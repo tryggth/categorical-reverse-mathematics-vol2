@@ -1,0 +1,327 @@
+id = "ch05:thm:covering-clopen-strategy-transfer"
+kind = "theorem"
+title = "Unraveling Coverings, Strategy Reflection, and Constructive Clopen Determinacy"
+chapter = "ch05"
+section = "5.1"
+seq_order = 520
+axis = "borel_unraveling"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["abramsky_laure_reggio2025", "martin1975"]
+
+[spec]
+statement = "Over sequential GameArena structures (Pos, Move, root, step, legal, isPlayerITurn), UnravelingCovering Ttilde T equips a projection (projPos, projMove) preserving root, step, legality, and turns with coherent history-lifting strategy pushforwards (pushI, pushII, liftPlayI, liftPlayII). In the constructive Emerald stratum (0 axioms): (1) UnravelingCoverings form a category under id and comp (with coveringFromLift constructing coverings from deterministic move-lifts); (2) Player-I and Player-II winning strategies on Ttilde for the pullback payoff pi^-1(A) reflect cleanly along pushI and pushII to winning strategies for A on T; and (3) every decidable clopen payoff at finite horizon N over Fin (b + 1) admits a constructively computable winning strategy."
+hypotheses = [
+  "GameArena structures Ttilde and T with UnravelingCovering",
+  "PlayExt A for pointwise play-extensionality without funext",
+  "Finite nonempty move alphabet Fin (b + 1) and horizon N : Nat for clopen determinacy"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.ArborealUnraveling"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol2.GameArena",
+  "HomotopyCRM.Vol2.playPrefix",
+  "HomotopyCRM.Vol2.GameArena.posAt",
+  "HomotopyCRM.Vol2.GameArena.IsLegalPrefix",
+  "HomotopyCRM.Vol2.GameArena.IsLegalPlay",
+  "HomotopyCRM.Vol2.GameArena.FollowsIPrefix",
+  "HomotopyCRM.Vol2.GameArena.FollowsIIPrefix",
+  "HomotopyCRM.Vol2.GameArena.FollowsI",
+  "HomotopyCRM.Vol2.GameArena.FollowsII",
+  "HomotopyCRM.Vol2.GameArena.IsWinningI",
+  "HomotopyCRM.Vol2.GameArena.IsWinningII",
+  "HomotopyCRM.Vol2.PlayExt",
+  "HomotopyCRM.Vol2.UnravelingCovering",
+  "HomotopyCRM.Vol2.UnravelingCovering.id",
+  "HomotopyCRM.Vol2.UnravelingCovering.comp",
+  "HomotopyCRM.Vol2.coveringFromLift",
+  "HomotopyCRM.Vol2.treeGameArena",
+  "HomotopyCRM.Vol2.clopenVal",
+  "HomotopyCRM.Vol2.clopenStratI",
+  "HomotopyCRM.Vol2.clopenStratII",
+  "HomotopyCRM.Vol2.covering_clopen_strategy_transfer"
+]
+expected_axioms = []
+lean_signature = """
+/-- Sequential two-player game arena with root, transitions, legality, and turn parity. -/
+structure GameArena : Type 1 where
+  Pos : Type
+  Move : Type
+  root : Pos
+  step : Pos → Move → Pos
+  legal : Pos → Move → Prop
+  isPlayerITurn : Pos → Bool
+
+/-- Reversed finite chronological play prefix (`head = latest` move). -/
+def playPrefix {M : Type} (p : Nat → M) : Nat → List M
+  | 0 => [] | n + 1 => p n :: playPrefix p n
+
+namespace GameArena
+def posAt (G : GameArena) (p : Nat → G.Move) : Nat → G.Pos
+  | 0 => G.root | n + 1 => G.step (G.posAt p n) (p n)
+def IsLegalPrefix (G : GameArena) (p : Nat → G.Move) (n : Nat) : Prop := ∀ k, k < n → G.legal (G.posAt p k) (p k)
+def IsLegalPlay (G : GameArena) (p : Nat → G.Move) : Prop := ∀ n, G.legal (G.posAt p n) (p n)
+def FollowsIPrefix (G : GameArena) (σ : List G.Move → G.Move) (p : Nat → G.Move) (n : Nat) : Prop := ∀ k, k < n → G.isPlayerITurn (G.posAt p k) = true → p k = σ (playPrefix p k)
+def FollowsIIPrefix (G : GameArena) (τ : List G.Move → G.Move) (p : Nat → G.Move) (n : Nat) : Prop := ∀ k, k < n → G.isPlayerITurn (G.posAt p k) = false → p k = τ (playPrefix p k)
+def FollowsI (G : GameArena) (σ : List G.Move → G.Move) (p : Nat → G.Move) : Prop := ∀ n, G.isPlayerITurn (G.posAt p n) = true → p n = σ (playPrefix p n)
+def FollowsII (G : GameArena) (τ : List G.Move → G.Move) (p : Nat → G.Move) : Prop := ∀ n, G.isPlayerITurn (G.posAt p n) = false → p n = τ (playPrefix p n)
+def IsWinningI (G : GameArena) (A : (Nat → G.Move) → Prop) (σ : List G.Move → G.Move) : Prop :=
+  (∀ p n, G.IsLegalPrefix p n → G.FollowsIPrefix σ p n → G.isPlayerITurn (G.posAt p n) = true → G.legal (G.posAt p n) (σ (playPrefix p n))) ∧ ∀ p, G.IsLegalPlay p → G.FollowsI σ p → A p
+def IsWinningII (G : GameArena) (A : (Nat → G.Move) → Prop) (τ : List G.Move → G.Move) : Prop :=
+  (∀ p n, G.IsLegalPrefix p n → G.FollowsIIPrefix τ p n → G.isPlayerITurn (G.posAt p n) = false → G.legal (G.posAt p n) (τ (playPrefix p n))) ∧ ∀ p, G.IsLegalPlay p → G.FollowsII τ p → ¬ A p
+end GameArena
+
+/-- Pointwise play-extensionality avoiding `funext` (`Quot.sound`). -/
+def PlayExt {M : Type} (A : (Nat → M) → Prop) : Prop := ∀ p q : Nat → M, (∀ n, p n = q n) → (A p ↔ A q)
+
+/-- Unraveling covering `π : Ttilde → T` with coherent play lifts and strategy pushforwards. -/
+structure UnravelingCovering (Ttilde T : GameArena) : Type where
+  projPos : Ttilde.Pos → T.Pos
+  projMove : Ttilde.Move → T.Move
+  proj_root : projPos Ttilde.root = T.root
+  proj_step : ∀ x m, projPos (Ttilde.step x m) = T.step (projPos x) (projMove m)
+  proj_legal : ∀ x m, Ttilde.legal x m → T.legal (projPos x) (projMove m)
+  proj_turn : ∀ x, Ttilde.isPlayerITurn x = T.isPlayerITurn (projPos x)
+  pushI : (List Ttilde.Move → Ttilde.Move) → (List T.Move → T.Move)
+  pushII : (List Ttilde.Move → Ttilde.Move) → (List T.Move → T.Move)
+  liftPlayI : (List Ttilde.Move → Ttilde.Move) → (Nat → T.Move) → (Nat → Ttilde.Move)
+  liftPlayII : (List Ttilde.Move → Ttilde.Move) → (Nat → T.Move) → (Nat → Ttilde.Move)
+  liftPlayI_spec : ∀ σtilde p, (∀ q n, Ttilde.IsLegalPrefix q n → Ttilde.FollowsIPrefix σtilde q n → Ttilde.isPlayerITurn (Ttilde.posAt q n) = true → Ttilde.legal (Ttilde.posAt q n) (σtilde (playPrefix q n))) →
+    T.IsLegalPlay p → T.FollowsI (pushI σtilde) p → Ttilde.IsLegalPlay (liftPlayI σtilde p) ∧ Ttilde.FollowsI σtilde (liftPlayI σtilde p) ∧ ∀ n, projMove (liftPlayI σtilde p n) = p n
+  pushI_legal : ∀ σtilde p n, (∀ q k, Ttilde.IsLegalPrefix q k → Ttilde.FollowsIPrefix σtilde q k → Ttilde.isPlayerITurn (Ttilde.posAt q k) = true → Ttilde.legal (Ttilde.posAt q k) (σtilde (playPrefix q k))) →
+    T.IsLegalPrefix p n → T.FollowsIPrefix (pushI σtilde) p n → T.isPlayerITurn (T.posAt p n) = true → T.legal (T.posAt p n) (pushI σtilde (playPrefix p n))
+  liftPlayII_spec : ∀ τtilde p, (∀ q n, Ttilde.IsLegalPrefix q n → Ttilde.FollowsIIPrefix τtilde q n → Ttilde.isPlayerITurn (Ttilde.posAt q n) = false → Ttilde.legal (Ttilde.posAt q n) (τtilde (playPrefix q n))) →
+    T.IsLegalPlay p → T.FollowsII (pushII τtilde) p → Ttilde.IsLegalPlay (liftPlayII τtilde p) ∧ Ttilde.FollowsII τtilde (liftPlayII τtilde p) ∧ ∀ n, projMove (liftPlayII τtilde p n) = p n
+  pushII_legal : ∀ τtilde p n, (∀ q k, Ttilde.IsLegalPrefix q k → Ttilde.FollowsIIPrefix τtilde q k → Ttilde.isPlayerITurn (Ttilde.posAt q k) = false → Ttilde.legal (Ttilde.posAt q k) (τtilde (playPrefix q k))) →
+    T.IsLegalPrefix p n → T.FollowsIIPrefix (pushII τtilde) p n → T.isPlayerITurn (T.posAt p n) = false → T.legal (T.posAt p n) (pushII τtilde (playPrefix p n))
+
+namespace UnravelingCovering
+def id (T : GameArena) : UnravelingCovering T T where
+  projPos x := x; projMove m := m; proj_root := rfl; proj_step _ _ := rfl; proj_legal _ _ h := h; proj_turn _ := rfl
+  pushI σ := σ; pushII τ := τ; liftPlayI _ p := p; liftPlayII _ p := p
+  liftPlayI_spec _ _ _ hl hf := ⟨hl, hf, fun _ ↦ rfl⟩; pushI_legal _ p n hLeg hp hf ht := hLeg p n hp hf ht
+  liftPlayII_spec _ _ _ hl hf := ⟨hl, hf, fun _ ↦ rfl⟩; pushII_legal _ p n hLeg hp hf ht := hLeg p n hp hf ht
+
+def comp {T₂ T₁ T₀ : GameArena} (π₁ : UnravelingCovering T₁ T₀) (π₂ : UnravelingCovering T₂ T₁) : UnravelingCovering T₂ T₀ where
+  projPos x := π₁.projPos (π₂.projPos x); projMove m := π₁.projMove (π₂.projMove m)
+  proj_root := by rw [π₂.proj_root, π₁.proj_root]
+  proj_step x m := by rw [π₂.proj_step, π₁.proj_step]
+  proj_legal x m h := π₁.proj_legal _ _ (π₂.proj_legal x m h)
+  proj_turn x := by rw [π₂.proj_turn, π₁.proj_turn]
+  pushI σ₂ := π₁.pushI (π₂.pushI σ₂); pushII τ₂ := π₁.pushII (π₂.pushII τ₂)
+  liftPlayI σ₂ p := π₂.liftPlayI σ₂ (π₁.liftPlayI (π₂.pushI σ₂) p); liftPlayII τ₂ p := π₂.liftPlayII τ₂ (π₁.liftPlayII (π₂.pushII τ₂) p)
+  liftPlayI_spec σ₂ p hL hl hf := by
+    obtain ⟨hl1, hf1, h1⟩ := π₁.liftPlayI_spec (π₂.pushI σ₂) p (fun q k hq hfq ht ↦ π₂.pushI_legal σ₂ q k hL hq hfq ht) hl hf
+    obtain ⟨hl2, hf2, h2⟩ := π₂.liftPlayI_spec σ₂ _ hL hl1 hf1; exact ⟨hl2, hf2, fun n ↦ Eq.trans (congrArg π₁.projMove (h2 n)) (h1 n)⟩
+  pushI_legal σ₂ p n hL hp hf ht := π₁.pushI_legal (π₂.pushI σ₂) p n (fun q k hq hfq hk ↦ π₂.pushI_legal σ₂ q k hL hq hfq hk) hp hf ht
+  liftPlayII_spec τ₂ p hL hl hf := by
+    obtain ⟨hl1, hf1, h1⟩ := π₁.liftPlayII_spec (π₂.pushII τ₂) p (fun q k hq hfq ht ↦ π₂.pushII_legal τ₂ q k hL hq hfq ht) hl hf
+    obtain ⟨hl2, hf2, h2⟩ := π₂.liftPlayII_spec τ₂ _ hL hl1 hf1; exact ⟨hl2, hf2, fun n ↦ Eq.trans (congrArg π₁.projMove (h2 n)) (h1 n)⟩
+  pushII_legal τ₂ p n hL hp hf ht := π₁.pushII_legal (π₂.pushII τ₂) p n (fun q k hq hfq hk ↦ π₂.pushII_legal τ₂ q k hL hq hfq hk) hp hf ht
+end UnravelingCovering
+
+private def replayAux {Ttilde T : GameArena} (liftMove : Ttilde.Pos → T.Move → Ttilde.Move)
+    (p1 : Bool) (σ : List Ttilde.Move → Ttilde.Move) : List T.Move → Ttilde.Pos × List Ttilde.Move
+  | [] => (Ttilde.root, [])
+  | m :: rest => let st := replayAux liftMove p1 σ rest; let mt := if Ttilde.isPlayerITurn st.1 = p1 then σ st.2 else liftMove st.1 m; (Ttilde.step st.1 mt, mt :: st.2)
+
+private theorem replayAux_prefix {Ttilde T : GameArena} (projPos : Ttilde.Pos → T.Pos) (projMove : Ttilde.Move → T.Move)
+    (hRoot : projPos Ttilde.root = T.root) (hStep : ∀ x m, projPos (Ttilde.step x m) = T.step (projPos x) (projMove m))
+    (hTurn : ∀ x, Ttilde.isPlayerITurn x = T.isPlayerITurn (projPos x)) (liftMove : Ttilde.Pos → T.Move → Ttilde.Move)
+    (hLiftProj : ∀ x m, projMove (liftMove x m) = m) (hLiftLegal : ∀ x m, T.legal (projPos x) m → Ttilde.legal x (liftMove x m))
+    (p1 : Bool) (σ : List Ttilde.Move → Ttilde.Move)
+    (hLeg : ∀ q k, Ttilde.IsLegalPrefix q k → (∀ j < k, Ttilde.isPlayerITurn (Ttilde.posAt q j) = p1 → q j = σ (playPrefix q j)) → Ttilde.isPlayerITurn (Ttilde.posAt q k) = p1 → Ttilde.legal (Ttilde.posAt q k) (σ (playPrefix q k)))
+    (p : Nat → T.Move) (m : Nat) (hp : T.IsLegalPrefix p m)
+    (hf : ∀ k < m, T.isPlayerITurn (T.posAt p k) = p1 → p k = projMove (σ (replayAux liftMove p1 σ (playPrefix p k)).2)) :
+    let q := fun k ↦ if Ttilde.isPlayerITurn (replayAux liftMove p1 σ (playPrefix p k)).1 = p1 then σ (replayAux liftMove p1 σ (playPrefix p k)).2 else liftMove (replayAux liftMove p1 σ (playPrefix p k)).1 (p k)
+    replayAux liftMove p1 σ (playPrefix p m) = (Ttilde.posAt q m, playPrefix q m) ∧ projPos (Ttilde.posAt q m) = T.posAt p m ∧
+      Ttilde.IsLegalPrefix q m ∧ (∀ k < m, Ttilde.isPlayerITurn (Ttilde.posAt q k) = p1 → q k = σ (playPrefix q k)) ∧ (∀ k < m, projMove (q k) = p k) := by
+  dsimp only; induction m with
+  | zero => exact ⟨rfl, hRoot, fun _ hk ↦ False.elim (Nat.not_lt_zero _ hk), fun _ hk _ ↦ False.elim (Nat.not_lt_zero _ hk), fun _ hk ↦ False.elim (Nat.not_lt_zero _ hk)⟩
+  | succ m ih =>
+    obtain ⟨hSt, hProj, hPL, hPF, hPM⟩ := ih (fun k hk ↦ hp k (Nat.lt_succ_of_lt hk)) (fun k hk ↦ hf k (Nat.lt_succ_of_lt hk))
+    let q : Nat → Ttilde.Move := fun k ↦ if Ttilde.isPlayerITurn (replayAux liftMove p1 σ (playPrefix p k)).1 = p1 then σ (replayAux liftMove p1 σ (playPrefix p k)).2 else liftMove (replayAux liftMove p1 σ (playPrefix p k)).1 (p k)
+    have h0 : replayAux liftMove p1 σ (playPrefix p (m + 1)) = (Ttilde.step (replayAux liftMove p1 σ (playPrefix p m)).1 (q m), q m :: (replayAux liftMove p1 σ (playPrefix p m)).2) := rfl
+    have hStepEq : replayAux liftMove p1 σ (playPrefix p (m + 1)) = (Ttilde.step (Ttilde.posAt q m) (q m), q m :: playPrefix q m) := by rw [h0, hSt]
+    have hStepM : Ttilde.legal (Ttilde.posAt q m) (q m) ∧ projMove (q m) = p m ∧ (Ttilde.isPlayerITurn (Ttilde.posAt q m) = p1 → q m = σ (playPrefix q m)) := by
+      by_cases hM : Ttilde.isPlayerITurn (Ttilde.posAt q m) = p1
+      · have hqm : q m = σ (playPrefix q m) := by dsimp only [q]; rw [hSt, if_pos hM]
+        have hBase : T.isPlayerITurn (T.posAt p m) = p1 := by rw [← hProj, ← hTurn, hM]
+        have hpm : p m = projMove (σ (playPrefix q m)) := by have := hf m (Nat.lt_succ_self m) hBase; rw [hSt] at this; exact this
+        exact ⟨by rw [hqm]; exact hLeg q m hPL hPF hM, by rw [hqm, hpm], fun _ ↦ hqm⟩
+      · have hqm : q m = liftMove (Ttilde.posAt q m) (p m) := by dsimp only [q]; rw [hSt, if_neg hM]
+        exact ⟨by rw [hqm]; exact hLiftLegal _ _ (by rw [hProj]; exact hp m (Nat.lt_succ_self m)), by rw [hqm]; exact hLiftProj _ _, fun hC ↦ False.elim (hM hC)⟩
+    refine ⟨hStepEq, ?_, fun k hk ↦ ?_, fun k hk ↦ ?_, fun k hk ↦ ?_⟩
+    · change projPos (Ttilde.step (Ttilde.posAt q m) (q m)) = T.step (T.posAt p m) (p m); rw [hStep, hProj, hStepM.2.1]
+    · exact match Nat.lt_succ_iff_lt_or_eq.mp hk with | .inl h => hPL k h | .inr h => h ▸ hStepM.1
+    · exact match Nat.lt_succ_iff_lt_or_eq.mp hk with | .inl h => hPF k h | .inr h => h ▸ hStepM.2.2
+    · exact match Nat.lt_succ_iff_lt_or_eq.mp hk with | .inl h => hPM k h | .inr h => h ▸ hStepM.2.1
+
+/-- Construct an `UnravelingCovering` axiom-free from a deterministic move-lifting section. -/
+def coveringFromLift {Ttilde T : GameArena} (projPos : Ttilde.Pos → T.Pos) (projMove : Ttilde.Move → T.Move)
+    (hRoot : projPos Ttilde.root = T.root) (hStep : ∀ x m, projPos (Ttilde.step x m) = T.step (projPos x) (projMove m))
+    (hLegal : ∀ x m, Ttilde.legal x m → T.legal (projPos x) (projMove m)) (hTurn : ∀ x, Ttilde.isPlayerITurn x = T.isPlayerITurn (projPos x))
+    (liftMove : Ttilde.Pos → T.Move → Ttilde.Move) (hLiftProj : ∀ x m, projMove (liftMove x m) = m)
+    (hLiftLegal : ∀ x m, T.legal (projPos x) m → Ttilde.legal x (liftMove x m)) : UnravelingCovering Ttilde T where
+  projPos := projPos; projMove := projMove; proj_root := hRoot; proj_step := hStep; proj_legal := hLegal; proj_turn := hTurn
+  pushI σ h := projMove (σ (replayAux liftMove true σ h).2); pushII τ h := projMove (τ (replayAux liftMove false τ h).2)
+  liftPlayI σ p n := let s := replayAux liftMove true σ (playPrefix p n); if Ttilde.isPlayerITurn s.1 = true then σ s.2 else liftMove s.1 (p n)
+  liftPlayII τ p n := let s := replayAux liftMove false τ (playPrefix p n); if Ttilde.isPlayerITurn s.1 = false then τ s.2 else liftMove s.1 (p n)
+  liftPlayI_spec σ p hL hl hf := let r := fun n ↦ replayAux_prefix projPos projMove hRoot hStep hTurn liftMove hLiftProj hLiftLegal true σ hL p (n + 1) (fun k _ ↦ hl k) (fun k _ ↦ hf k)
+    ⟨fun n ↦ (r n).2.2.1 n (Nat.lt_succ_self n), fun n ↦ (r n).2.2.2.1 n (Nat.lt_succ_self n), fun n ↦ (r n).2.2.2.2 n (Nat.lt_succ_self n)⟩
+  pushI_legal σ p n hL hp hf ht := by
+    have hI := replayAux_prefix projPos projMove hRoot hStep hTurn liftMove hLiftProj hLiftLegal true σ hL p n hp hf
+    have hT := hLegal _ _ (hL _ n hI.2.2.1 hI.2.2.2.1 (by rw [hTurn, hI.2.1]; exact ht)); rw [hI.2.1] at hT; dsimp only at hI hT; rw [congrArg Prod.snd hI.1]; exact hT
+  liftPlayII_spec τ p hL hl hf := let r := fun n ↦ replayAux_prefix projPos projMove hRoot hStep hTurn liftMove hLiftProj hLiftLegal false τ hL p (n + 1) (fun k _ ↦ hl k) (fun k _ ↦ hf k)
+    ⟨fun n ↦ (r n).2.2.1 n (Nat.lt_succ_self n), fun n ↦ (r n).2.2.2.1 n (Nat.lt_succ_self n), fun n ↦ (r n).2.2.2.2 n (Nat.lt_succ_self n)⟩
+  pushII_legal τ p n hL hp hf ht := by
+    have hI := replayAux_prefix projPos projMove hRoot hStep hTurn liftMove hLiftProj hLiftLegal false τ hL p n hp hf
+    have hT := hLegal _ _ (hL _ n hI.2.2.1 hI.2.2.2.1 (by rw [hTurn, hI.2.1]; exact ht)); rw [hI.2.1] at hT; dsimp only at hI hT; rw [congrArg Prod.snd hI.1]; exact hT
+
+/-- Uniform finitely branching game tree over move alphabet `Fin (b + 1)`. -/
+def treeGameArena (b : Nat) : GameArena where
+  Pos := Nat; Move := Fin (b + 1); root := 0; step d _ := d + 1; legal _ _ := True; isPlayerITurn d := d % 2 == 0
+
+private def finAny : (n : Nat) → (Fin n → Bool) → Bool
+  | 0, _ => false | n + 1, f => f ⟨n, Nat.lt_succ_self n⟩ || finAny n (fun i ↦ f i.castSucc)
+private def finAll : (n : Nat) → (Fin n → Bool) → Bool
+  | 0, _ => true | n + 1, f => f ⟨n, Nat.lt_succ_self n⟩ && finAll n (fun i ↦ f i.castSucc)
+private def finPickTrue : (n : Nat) → (Fin (n + 1) → Bool) → Fin (n + 1)
+  | 0, _ => ⟨0, Nat.zero_lt_succ 0⟩ | n + 1, f => if f ⟨n + 1, Nat.lt_succ_self (n + 1)⟩ then ⟨n + 1, Nat.lt_succ_self (n + 1)⟩ else (finPickTrue n (fun i ↦ f i.castSucc)).castSucc
+private def finPickFalse : (n : Nat) → (Fin (n + 1) → Bool) → Fin (n + 1)
+  | 0, _ => ⟨0, Nat.zero_lt_succ 0⟩ | n + 1, f => if !f ⟨n + 1, Nat.lt_succ_self (n + 1)⟩ then ⟨n + 1, Nat.lt_succ_self (n + 1)⟩ else (finPickFalse n (fun i ↦ f i.castSucc)).castSucc
+
+private theorem finAll_spec : ∀ n f, finAll n f = true → ∀ i : Fin n, f i = true
+  | 0, _, _, i => Fin.elim0 i
+  | n + 1, f, h, i => by
+    dsimp only [finAll] at h; cases h1 : f ⟨n, Nat.lt_succ_self n⟩ <;> rw [h1] at h
+    · cases h
+    · exact if ht : i.val = n then (Fin.ext ht : i = ⟨n, Nat.lt_succ_self n⟩) ▸ h1 else finAll_spec n _ h ⟨i.val, Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) ht⟩
+private theorem finAny_spec : ∀ n f, finAny n f = false → ∀ i : Fin n, f i = false
+  | 0, _, _, i => Fin.elim0 i
+  | n + 1, f, h, i => by
+    dsimp only [finAny] at h; cases h1 : f ⟨n, Nat.lt_succ_self n⟩ <;> rw [h1] at h
+    · exact if ht : i.val = n then (Fin.ext ht : i = ⟨n, Nat.lt_succ_self n⟩) ▸ h1 else finAny_spec n _ h ⟨i.val, Nat.lt_of_le_of_ne (Nat.le_of_lt_succ i.isLt) ht⟩
+    · cases h
+private theorem finPickTrue_spec : ∀ n f, finAny (n + 1) f = true → f (finPickTrue n f) = true
+  | 0, f, h => by
+    dsimp only [finAny, finPickTrue] at h ⊢
+    cases h1 : f ⟨0, Nat.zero_lt_succ 0⟩
+    · rw [h1, Bool.false_or] at h; cases h
+    · rfl
+  | n + 1, f, h => by
+    dsimp only [finPickTrue]
+    cases h1 : f ⟨n + 1, Nat.lt_succ_self (n + 1)⟩
+    · rw [if_neg (fun hc ↦ by cases hc)]; rw [finAny, h1, Bool.false_or] at h; exact finPickTrue_spec n _ h
+    · rw [if_pos rfl]; exact h1
+private theorem finPickFalse_spec : ∀ n f, finAll (n + 1) f = false → f (finPickFalse n f) = false
+  | 0, f, h => by
+    dsimp only [finAll, finPickFalse] at h ⊢
+    cases h1 : f ⟨0, Nat.zero_lt_succ 0⟩
+    · rfl
+    · rw [h1, Bool.true_and] at h; cases h
+  | n + 1, f, h => by
+    dsimp only [finPickFalse]
+    cases h1 : f ⟨n + 1, Nat.lt_succ_self (n + 1)⟩
+    · rw [Bool.not_false, if_pos rfl]; exact h1
+    · rw [if_neg (fun hc ↦ by cases hc)]; rw [finAll, h1, Bool.true_and] at h; exact finPickFalse_spec n _ h
+
+def clopenVal (b : Nat) (P : List (Fin (b + 1)) → Bool) : Nat → List (Fin (b + 1)) → Bool
+  | 0, h => P h | d + 1, h => if h.length % 2 == 0 then finAny (b + 1) (fun m ↦ clopenVal b P d (m :: h)) else finAll (b + 1) (fun m ↦ clopenVal b P d (m :: h))
+def clopenStratI (b N : Nat) (P : List (Fin (b + 1)) → Bool) (h : List (Fin (b + 1))) : Fin (b + 1) :=
+  if h.length < N then finPickTrue b (fun m ↦ clopenVal b P (N - (h.length + 1)) (m :: h)) else ⟨0, Nat.zero_lt_succ b⟩
+def clopenStratII (b N : Nat) (P : List (Fin (b + 1)) → Bool) (h : List (Fin (b + 1))) : Fin (b + 1) :=
+  if h.length < N then finPickFalse b (fun m ↦ clopenVal b P (N - (h.length + 1)) (m :: h)) else ⟨0, Nat.zero_lt_succ b⟩
+
+/-- **Unraveling Strategy Reflection and Constructive Clopen Determinacy (Emerald, 0 Axioms):** -/
+theorem covering_clopen_strategy_transfer (Ttilde T : GameArena) (π : UnravelingCovering Ttilde T) (A : (Nat → T.Move) → Prop) (hExt : PlayExt A) :
+    (∀ p n, Ttilde.IsLegalPlay p → T.posAt (fun k ↦ π.projMove (p k)) n = π.projPos (Ttilde.posAt p n) ∧ T.legal (π.projPos (Ttilde.posAt p n)) (π.projMove (p n)) ∧ T.isPlayerITurn (π.projPos (Ttilde.posAt p n)) = Ttilde.isPlayerITurn (Ttilde.posAt p n)) ∧
+    ((∀ σ, Ttilde.IsWinningI (fun q ↦ A (fun k ↦ π.projMove (q k))) σ → T.IsWinningI A (π.pushI σ)) ∧ (∀ τ, Ttilde.IsWinningII (fun q ↦ A (fun k ↦ π.projMove (q k))) τ → T.IsWinningII A (π.pushII τ))) ∧
+    (∀ b N (P : List (Fin (b + 1)) → Bool), (∃ σ, (treeGameArena b).IsWinningI (fun p ↦ P (playPrefix p N) = true) σ) ∨ (∃ τ, (treeGameArena b).IsWinningII (fun p ↦ P (playPrefix p N) = true) τ)) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.covering_clopen_strategy_transfer' does not depend on any axioms -/\n#guard_msgs in\n#print axioms covering_clopen_strategy_transfer"
+]
+
+[body]
+lean_body = """
+  refine ⟨fun p n hp ↦ ?_, ⟨fun σ hσ ↦ ?_, fun τ hτ ↦ ?_⟩, fun b N P ↦ ?_⟩
+  · have hPos : ∀ k, T.posAt (fun j ↦ π.projMove (p j)) k = π.projPos (Ttilde.posAt p k) := fun k ↦ Nat.rec π.proj_root.symm (fun k ih ↦ by change T.step _ _ = π.projPos (Ttilde.step _ _); rw [ih, π.proj_step]) k
+    exact ⟨hPos n, π.proj_legal _ _ (hp n), (π.proj_turn _).symm⟩
+  · refine ⟨fun p n hp hf ht ↦ π.pushI_legal σ p n hσ.1 hp hf ht, fun p hl hf ↦ ?_⟩
+    obtain ⟨hlT, hfT, hProj⟩ := π.liftPlayI_spec σ p hσ.1 hl hf; exact (hExt _ p hProj).mp (hσ.2 _ hlT hfT)
+  · refine ⟨fun p n hp hf ht ↦ π.pushII_legal τ p n hτ.1 hp hf ht, fun p hl hf ↦ ?_⟩
+    obtain ⟨hlT, hfT, hProj⟩ := π.liftPlayII_spec τ p hτ.1 hl hf; exact fun hA ↦ hτ.2 _ hlT hfT ((hExt _ p hProj).mpr hA)
+  · have hLen : ∀ (q : Nat → Fin (b + 1)) k, (playPrefix q k).length = k := fun _ k ↦ Nat.rec rfl (fun _ ih ↦ congrArg Nat.succ ih) k
+    have hPos : ∀ (q : Nat → Fin (b + 1)) k, (treeGameArena b).posAt q k = k := fun _ k ↦ Nat.rec rfl (fun _ ih ↦ congrArg Nat.succ ih) k
+    have hBack : ∀ tgt (q : Nat → Fin (b + 1)) d n, n + d = N → clopenVal b P d (playPrefix q n) = tgt →
+        (if tgt = true then (treeGameArena b).FollowsI (clopenStratI b N P) q else (treeGameArena b).FollowsII (clopenStratII b N P) q) → P (playPrefix q N) = tgt := by
+      intro tgt q d; induction d with
+      | zero => intro n hEq hV _; exact (Nat.add_zero n ▸ hEq) ▸ hV
+      | succ d ih =>
+        intro n hEq hV hf
+        have hLt : (playPrefix q n).length < N := by rw [hLen, ← hEq, ← Nat.add_assoc]; exact Nat.lt_succ_of_le (Nat.le_add_right n d)
+        have hSub : N - ((playPrefix q n).length + 1) = d := by
+          have hCancel : ∀ a b : Nat, (a + b) - a = b := fun a b ↦ Nat.rec (by rw [Nat.zero_add]; rfl) (fun _ ih ↦ by rw [Nat.succ_add, Nat.succ_sub_succ]; exact ih) a
+          rw [hLen, ← hEq, Nat.add_comm d 1, ← Nat.add_assoc, hCancel]
+        apply ih (n + 1) (by rw [Nat.succ_add]; exact hEq) _ hf
+        dsimp only [clopenVal] at hV; cases hT : (playPrefix q n).length % 2 == 0
+        · rw [hT, if_neg (fun hc ↦ by cases hc)] at hV; cases tgt
+          · have hF' : (treeGameArena b).isPlayerITurn ((treeGameArena b).posAt q n) = false := by rw [hPos, ← hLen q n]; exact hT
+            have hqn := hf n hF'; dsimp only [clopenStratII] at hqn; rw [if_pos hLt, hSub] at hqn; change clopenVal b P d (q n :: playPrefix q n) = false; rw [hqn]; exact finPickFalse_spec b _ hV
+          · exact finAll_spec (b + 1) _ hV (q n)
+        · rw [hT, if_pos rfl] at hV; cases tgt
+          · exact finAny_spec (b + 1) _ hV (q n)
+          · have hT' : (treeGameArena b).isPlayerITurn ((treeGameArena b).posAt q n) = true := by rw [hPos, ← hLen q n]; exact hT
+            have hqn := hf n hT'; dsimp only [clopenStratI] at hqn; rw [if_pos hLt, hSub] at hqn; change clopenVal b P d (q n :: playPrefix q n) = true; rw [hqn]; exact finPickTrue_spec b _ hV
+    cases hRoot : clopenVal b P N []
+    · refine Or.inr ⟨clopenStratII b N P, ⟨fun _ _ _ _ _ ↦ trivial, fun p _ hf hT ↦ ?_⟩⟩; have hF := hBack false p N 0 (Nat.zero_add N) hRoot hf; dsimp only at hT; rw [hF] at hT; cases hT
+    · refine Or.inl ⟨clopenStratI b N P, ⟨fun _ _ _ _ _ ↦ trivial, fun p _ hf ↦ ?_⟩⟩; exact hBack true p N 0 (Nat.zero_add N) hRoot hf
+"""
+tex = """
+\\begin{theorem}[Unraveling Coverings, Strategy Reflection, and Constructive Clopen Determinacy]\\label{ch05:thm:covering-clopen-strategy-transfer}%
+\\lean{HomotopyCRM.Vol2.covering_clopen_strategy_transfer}\\leanok%
+\\uses{vol1:prob:open-15-borel-determinacy,ch05:claim:abramsky-laure-reggio-em-unraveling,ch05:claim:oconghaile-cohomological-k-consistency}%
+Let $\\pi : \\widetilde{T} \\to T$ be an unraveling covering of sequential game arenas (preserving root, transitions, legality, turn parity, and equipped with coherent history-lifting strategy pushforwards $\\pi_I, \\pi_{II}$ via \\texttt{coveringFromLift} and associative category composition \\texttt{UnravelingCovering.comp}). Inside the zero-axiom Emerald stratum:
+\\begin{enumerate}
+  \\item Along every legal play on $\\widetilde{T}$, $\\pi$ coherently transports positions, move legality, and turn parity down to $T$.
+  \\item Any Player-I (resp.\\ Player-II) winning strategy for $\\pi^{-1}(A)$ on $\\widetilde{T}$ pushes forward via $\\pi_I$ (resp.\\ $\\pi_{II}$) to a winning strategy for $A$ on $T$ (assuming pointwise play-extensionality \\texttt{PlayExt A}).
+  \\item Over every finite non-empty branching factor \\texttt{Fin (b + 1)} and finite horizon $N$, every decidable clopen payoff admits a constructively computable winning strategy by finite backward induction.
+\\end{enumerate}
+\\end{theorem}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Categorical Equivalence", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.covering_clopen_strategy_transfer"
+purpose = "Zero-axiom Emerald mechanization of GameArena, UnravelingCovering category, strategy pushforward, and clopen determinacy"
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "prob:open-15"
+locator = "docs/categorical_reverse_mathematics.tex:3118"
+purpose = "Abstracts Martin's covering-tree strategy transfer step underlying Volume I Problem 15"
+
+[edges]
+logical_dep = [
+  "vol1:prob:open-15-borel-determinacy",
+  "ch05:claim:abramsky-laure-reggio-em-unraveling",
+  "ch05:claim:oconghaile-cohomological-k-consistency"
+]
+lean_dep = []
+curriculum = [
+  "vol1:prob:open-15-borel-determinacy",
+  "ch05:claim:abramsky-laure-reggio-em-unraveling",
+  "ch05:claim:oconghaile-cohomological-k-consistency"
+]
+prose_paraphrase = []

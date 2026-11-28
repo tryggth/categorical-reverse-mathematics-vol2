@@ -127,7 +127,7 @@ def build_stage() -> dict[str, Any]:
     # Copy mathlib_vol2 (excluding .lake)
     mv_src = REPO_ROOT / "mathlib_vol2"
     mv_dst = STAGE_DIR / "mathlib_vol2"
-    for rel in ("lakefile.toml", "lake-manifest.json", "lean-toolchain", "AuditEnv.lean", "HomotopyCRM.lean"):
+    for rel in ("lakefile.toml", "lake-manifest.json", "lean-toolchain", "AuditEnv.lean", "Tomography.lean", "HomotopyCRM.lean"):
         src_p = mv_src / rel
         if src_p.exists():
             (mv_dst / rel).parent.mkdir(parents=True, exist_ok=True)

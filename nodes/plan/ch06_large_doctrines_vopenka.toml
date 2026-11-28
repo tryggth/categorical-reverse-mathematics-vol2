@@ -23,7 +23,7 @@ deliverable_nodes = [
   "ch06:cor:large-2cat-localization-pricing"
 ]
 guardrails = []
-summary = "Price large doctrines and 2-categories across the strict hierarchy GBC subsetneq NBG subsetneq ETR_Ord subsetneq KM up to the Casacuberta-Mathias-Rosicky / Vopenka Sigma_2 localization reflection wall."
+summary = "Price large doctrines and 2-categories across the strict hierarchy GBC subsetneq NBG subsetneq ETR_Ord subsetneq KM up to the Casacuberta-Mathias-Rosicky / Vopenka Sigma_2 localization reflection wall. Queued 2025-2026 references: Di Liberti-Tarantino-Ye (arXiv:2607.02250), Di Liberti-Meadows (arXiv:2512.15613v2), and Chorny-Rosicky (arXiv:1110.0605v2)."
 
 [edges]
 logical_dep = ["plan:ch05-borel-unraveling"]

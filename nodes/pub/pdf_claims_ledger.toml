@@ -27,6 +27,10 @@ logical_dep = [
   "ch04:thm:pointillist-continuum-and-czf-split",
   "ch04:thm:prime-spectrum-krull-choice-gate",
   "ch04:thm:waterhouse-fpqc-smallness-escape",
+  "ch05:thm:covering-clopen-strategy-transfer",
+  "ch05:prop:open-game-determinacy-choice-gate",
+  "ch05:thm:borel-unraveling-residuum-dichotomy",
+  "ch05:thm:potentialist-cut-isolation-and-overspill",
   "ch09:def:cartesian-2ltt-cofibration-calculus",
   "ch09:prop:pure-kan-path-symmetry-cert",
   "ch09:thm:bool-univalence-holonomy-cert"

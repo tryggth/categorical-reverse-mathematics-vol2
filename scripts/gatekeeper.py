@@ -207,8 +207,19 @@ def run_mathlib_build_and_audit() -> tuple[bool, list[dict[str, Any]], dict[str,
         return False, mapped_diags, None
 
     audit_manifest = str((BUILD_DIR / "audit_nodes_manifest.json").resolve())
+    tomography_report = str((LOGS_DIR / "tomography_report.json").resolve())
     rc_audit, out_audit = run_logged(
-        [LAKE_BIN, "--quiet", "--dir", str(MATHLIB_VOL2_DIR), "exe", "audit_env", audit_manifest],
+        [
+            LAKE_BIN,
+            "--quiet",
+            "--dir",
+            str(MATHLIB_VOL2_DIR),
+            "exe",
+            "audit_env",
+            audit_manifest,
+            "--tomography",
+            tomography_report,
+        ],
         LOGS_DIR / "audit_env.raw.log",
     )
     audit_json: dict[str, Any] | None = None
@@ -513,7 +524,7 @@ def main() -> int:
         )
         return 0 if overall_ok else 1
 
-    # Full / Publish mode: emit TeX + compile all 6 Royal Octavo PDFs
+    # Full / Publish mode: emit TeX + compile all 7 Royal Octavo PDFs
     manifest, guardrails, nodes_meta, symbols, receipts = load_context()
     emit_monograph(manifest, guardrails, nodes_meta, symbols)
     emit_claims_ledger(manifest, guardrails, nodes_meta, receipts, audit_json)
@@ -521,6 +532,7 @@ def main() -> int:
     emit_course_pack("ch02:tab:vertical-class-spectrum")
     emit_course_pack("ch03:tab:piset-four-quadrant-ledger")
     emit_course_pack("ch04:tab:ast-valves-and-scheme-solvents")
+    emit_course_pack("ch05:tab:borel-unraveling-and-overspill-ledger")
 
     pdfs = {
         "crm_vol2_monograph": compile_pdf("crm_vol2_monograph", "monograph.tex.map.json", run_index=True),
@@ -543,6 +555,11 @@ def main() -> int:
         "course_pack_ch04_smallness_and_schemes": compile_pdf(
             "course_pack_ch04_smallness_and_schemes",
             "course_pack_ch04_smallness_and_schemes.tex.map.json",
+            run_index=False,
+        ),
+        "course_pack_ch05_borel_unraveling": compile_pdf(
+            "course_pack_ch05_borel_unraveling",
+            "course_pack_ch05_borel_unraveling.tex.map.json",
             run_index=False,
         ),
     }

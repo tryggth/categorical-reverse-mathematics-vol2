@@ -1,0 +1,95 @@
+grid_id = "ch05_borel_determinacy_pincer_grid"
+title = "Chapter 5 Borel Determinacy Pincer & Potentialist Overspill Incidence Grid"
+chapter = "ch05"
+
+[[probes]]
+id = "PowerSet"
+label = "Stratum II Power Set (P_S(X) in S)"
+
+[[probes]]
+id = "AxisVI_Rep"
+label = "Axis VI Replacement / Small-Image Descent"
+
+[[probes]]
+id = "StdOmegaWF"
+label = "Standard Well-Founded omega (No Overspill)"
+
+[[probes]]
+id = "Sigma04_Det"
+label = "Sigma^0_4 Borel Determinacy"
+
+[[probes]]
+id = "AllFinite_Sigma0k_Det"
+label = "All-Finite-Rank (forall k < omega) Sigma^0_k Determinacy"
+
+[[probes]]
+id = "Sigma0_omega1_Det"
+label = "Sigma^0_{omega+1} Borel Determinacy"
+
+[[probes]]
+id = "SmallUnraveling_omega1"
+label = "Small Unraveling Coalgebra Descent (Res(kappa_Det) = 0)"
+
+[[touchstones]]
+id = "M_beta_ZFCminus"
+label = "Minimal beta-Model M_beta |= ZFC^- (Refutes Sigma^0_4-Det)"
+k_ast = 3
+sat = ["AxisVI_Rep", "StdOmegaWF"]
+
+[[touchstones]]
+id = "H_aleph1_in_V"
+label = "True Ambient Subuniverse H(aleph_1) subset V |= ZFC"
+k_ast = 2
+sat = ["AxisVI_Rep", "StdOmegaWF", "Sigma04_Det", "AllFinite_Sigma0k_Det", "Sigma0_omega1_Det"]
+
+[[touchstones]]
+id = "M_min_ZC_wf"
+label = "Minimal Transitive omega-Model L_{alpha_0} |= ZC"
+k_ast = 3
+sat = ["PowerSet", "StdOmegaWF", "Sigma04_Det", "AllFinite_Sigma0k_Det"]
+
+[[touchstones]]
+id = "M_nonstd_ZC"
+label = "Nonstandard omega-Overspill Model M_nonstd |= ZC"
+k_ast = 4
+sat = ["PowerSet", "Sigma04_Det"]
+
+[[touchstones]]
+id = "V_omega_plus_omega_Def"
+label = "True Cumulative Universe (V_{omega+omega}, Def(V_{omega+omega})) subset V |= ZFC"
+k_ast = 2
+sat = ["PowerSet", "StdOmegaWF", "Sigma04_Det", "AllFinite_Sigma0k_Det", "Sigma0_omega1_Det"]
+
+[[touchstones]]
+id = "V_kappa_ZFC"
+label = "Grothendieck Universe (V_kappa, Def(V_kappa)) |= ZFC"
+k_ast = 1
+sat = ["PowerSet", "AxisVI_Rep", "StdOmegaWF", "Sigma04_Det", "AllFinite_Sigma0k_Det", "Sigma0_omega1_Det", "SmallUnraveling_omega1"]
+
+[[implications]]
+id = "imp_small_unraveling_pincer"
+premises = ["StdOmegaWF"]
+conclusion = "SmallUnraveling_omega1"
+candidates = ["PowerSet", "AxisVI_Rep", "Sigma04_Det", "AllFinite_Sigma0k_Det", "Sigma0_omega1_Det"]
+description = "2x2 Valve Pincer forcing Res(kappa_Det) = 0 via PowerSet + AxisVI_Rep"
+
+[[implications]]
+id = "imp_zc_allfinite_det"
+premises = ["PowerSet"]
+conclusion = "AllFinite_Sigma0k_Det"
+candidates = ["AxisVI_Rep", "StdOmegaWF", "Sigma04_Det", "Sigma0_omega1_Det", "SmallUnraveling_omega1"]
+description = "Singleton Reversal isolating omega-overspill failure in ZC via StdOmegaWF"
+
+[[implications]]
+id = "imp_sigma04_to_allfinite"
+premises = ["Sigma04_Det"]
+conclusion = "AllFinite_Sigma0k_Det"
+candidates = ["PowerSet", "AxisVI_Rep", "StdOmegaWF"]
+description = "Singleton Reversal separating Sigma^0_4-Det from uniform all-finite-rank determinacy"
+
+[[implications]]
+id = "imp_zc_std_to_omega1_det"
+premises = ["PowerSet", "StdOmegaWF"]
+conclusion = "Sigma0_omega1_Det"
+candidates = ["AxisVI_Rep", "Sigma04_Det", "AllFinite_Sigma0k_Det", "SmallUnraveling_omega1"]
+description = "Provable Scotoma distinguishing external V-inherited V_{omega+omega} from minimal L_{alpha_0} |= ZC"

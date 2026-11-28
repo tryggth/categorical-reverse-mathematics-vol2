@@ -1,0 +1,104 @@
+id = "ch05:prose:ch05-borel-unraveling-roadmap"
+kind = "prose_block"
+title = "Chapter 5 Roadmap and Part II Closing Synthesis: Arboreal Unraveling, Borel Determinacy, and Potentialist Overspill"
+chapter = "ch05"
+section = "5.1"
+seq_order = 505
+axis = "borel_unraveling"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["abramsky_laure_reggio2025", "abramsky2022", "oconghaile2022", "gale_stewart1953", "martin1975", "friedman1971", "montalban_shore2012", "hamkins2018_potentialism", "hamkins_woodin2017", "moerdijk1995"]
+
+[body]
+tex = """
+Chapter~5 closes Part~II by resolving Volume~I Horizon~VIII Problem~15 ({{ref:vol1:prob:open-15-borel-determinacy}})~\\cite{martin1975,friedman1971}: extracting the explicit class-coalgebra residuum invariant $\\mathrm{Res}({{sym:kappa-det}})$ governing Martin's inductive unraveling of Borel games inside Joyal--Moerdijk $(\\mathcal{C}, \\mathcal{S})$ while unifying finitary game comonads and potentialist nonstandard overspill. Building on Chapter~1's arboreal coalgebra prelude ({{ref:ch01:claim:abramsky-arboreal-coalgebra-numbers}}) and Chapter~4's iterated-powerset guardrail ({{ref:ch04:prop:iterated-powerset-escape-guardrail}}), Section~5.1 pairs Abramsky--Laur\\'e--Reggio's existential-positive game comonads ({{sym:ef-comonad}}, {{sym:pebble-comonad}}, {{sym:modal-comonad}})~\\cite{abramsky_laure_reggio2025,abramsky2022} and \\'O~Conghaile's sheaf-cohomological $H^1$ obstruction hierarchy~\\cite{oconghaile2022} (Claims~\\ref{ch05:claim:abramsky-laure-reggio-em-unraveling} and~\\ref{ch05:claim:oconghaile-cohomological-k-consistency}) with the first Lean-certified game engine: Theorem~\\ref{ch05:thm:covering-clopen-strategy-transfer} establishes the zero-axiom Emerald category of \\texttt{UnravelingCovering}s, two-player strategy reflection, and constructive finite-horizon clopen determinacy, followed immediately by Proposition~\\ref{ch05:prop:open-game-determinacy-choice-gate} certifying Gale--Stewart open determinacy~\\cite{gale_stewart1953} as Chapter~5's audited \\textbf{Crimson} boolean-EM Skolem gate.
+
+Sections~5.2--5.3 resolve Problem~15 directly along the strict ambient-vs.-syntactic parity contract of {{ref:vol1:claim:martin-borel-zc-zfcminus-pincer}}. Definition~\\ref{ch05:def:class-coalgebra-unraveling-system} constructs inverse-limit coalgebra arenas \\texttt{ClassLimitArena T} and defines \\texttt{ResKappaDet T} as failure of small compression into $\\mathcal{S}$. Theorem~\\ref{ch05:thm:borel-unraveling-residuum-dichotomy} proves axiom-free that class-level strategy synthesis succeeds unconditionally inside $\\mathcal{C}$ while Lawvere diagonalization on \\texttt{IterPowTuple} towers isolates the sharp $\\mathsf{ZFC}^-$ (Power-Set breakdown at stage~$1$ / ${{sym:sigma-borel}}_4$) vs.\\ $\\mathsf{ZC}$ (Replacement breakdown at the $\\omega$-limit while every finite stage~$k$ stays small) pincer, calibrated against Friedman--Martin--Montalb\\'an--Shore~\\cite{montalban_shore2012} (Claim~\\ref{ch05:claim:friedman-martin-montalban-shore-calibration}) and audited by Remark~\\ref{ch05:rem:problem-15-resolution-audit}. Section~5.4 closes Part~II with Theorem~\\ref{ch05:thm:potentialist-cut-isolation-and-overspill} and Claim~\\ref{ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum}, showing via $\\mathsf{S4}$ extension necessity {{sym:box-ext}} and constructive \\texttt{natPlusIntOverspillFrame} why {{sym:istd}} isolates the unique maximal well-founded cut and why $\\Sigma_1$/$\\Sigma_2$ potentialist overspill~\\cite{hamkins2018_potentialism,hamkins_woodin2017,moerdijk1995} prevents countable Borel unraveling from descending inside nonstandard $\\mathsf{ZC}$ models, summarized in Table~\\ref{ch05:tab:borel-unraveling-and-overspill-ledger}.
+"""
+
+[edges]
+logical_dep = [
+  "vol1:prob:open-15-borel-determinacy",
+  "vol1:claim:martin-borel-zc-zfcminus-pincer",
+  "ch01:claim:abramsky-arboreal-coalgebra-numbers",
+  "ch04:prop:iterated-powerset-escape-guardrail"
+]
+lean_dep = []
+curriculum = [
+  "vol1:prob:open-15-borel-determinacy",
+  "vol1:claim:martin-borel-zc-zfcminus-pincer",
+  "ch01:claim:abramsky-arboreal-coalgebra-numbers",
+  "ch04:prop:iterated-powerset-escape-guardrail"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:prob:open-15-borel-determinacy"
+locked_spec_hash = "12190dce75955ef2e51e9e2fa71c8c89d24a7e708f8c4ccdc0740baf3e4b23d9"
+scope_note = "Ch. 5 roadmap framing of Volume I Horizon VIII Problem 15"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:claim:abramsky-laure-reggio-em-unraveling"
+locked_spec_hash = "d479fb1747bcd3d2ff1fac673c06b3d62aea4cfb78bdf088261d6205806d9c19"
+scope_note = "Ch. 5 roadmap summary of finitary EM(G) game-comonadic unraveling"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:claim:oconghaile-cohomological-k-consistency"
+locked_spec_hash = "ee2bce81dd21956d67fcce03f4acf9344714d9d21b9cc6ca4dab2973913c6307"
+scope_note = "Ch. 5 roadmap summary of O Conghaile presheaf H^1 obstructions"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:covering-clopen-strategy-transfer"
+locked_spec_hash = "b8f94ce16fc15cd15052fb5ee326ac3e29f91a39328ff3fd73f2f18219a0c7ff"
+scope_note = "Ch. 5 roadmap summary of Emerald covering transfer and clopen determinacy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:prop:open-game-determinacy-choice-gate"
+locked_spec_hash = "1c208f2be7e584abfae346dd819df1e391634e0fc89d4623f0be2491fa0866da"
+scope_note = "Ch. 5 roadmap summary of Crimson Gale-Stewart open determinacy choice gate"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:def:class-coalgebra-unraveling-system"
+locked_spec_hash = "ff57207b4d9c8a633ce5d917dec5ce6aa7ab9f93c7e04d7293bdb465911c3835"
+scope_note = "Ch. 5 roadmap summary of GradedUnravelingTower and ResKappaDet"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:borel-unraveling-residuum-dichotomy"
+locked_spec_hash = "6d1641b8a64dd3758f8edc3d397c8186b544b69e9dde05f8512d702744453fa4"
+scope_note = "Ch. 5 roadmap summary of Vol. I Problem 15 resolution and ZFC^-/ZC pincer"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:claim:friedman-martin-montalban-shore-calibration"
+locked_spec_hash = "6a76ff0992a1d57f315f2815e24e205854e905eeec03b9e166bda6d7f5c2ba60"
+scope_note = "Ch. 5 roadmap summary of Friedman-Martin-Montalban-Shore Parity calibration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:rem:problem-15-resolution-audit"
+locked_spec_hash = "730d74245b6553e0ec375d57361feac31611394d44307ee5203a7c9a8b884c30"
+scope_note = "Ch. 5 roadmap summary of Problem 15 resolution and Borel pincer matrix audit"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:potentialist-cut-isolation-and-overspill"
+locked_spec_hash = "a8b237739db95347d173aea3425326321998dce598f760af53313fa01cf106de"
+scope_note = "Ch. 5 roadmap summary of S4 cut isolation and constructive overspill"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum"
+locked_spec_hash = "47864d1fbd65e7c9c8504f905ce9da68b650ab851b86ca77e908e7212292d02b"
+scope_note = "Ch. 5 roadmap summary of Woodin-Hamkins-Moerdijk overspill spectrum"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch05:thm:borel-unraveling-residuum-dichotomy"
+purpose = "Chapter 5 roadmap synthesis of Borel unraveling residuum resolution"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch05:thm:potentialist-cut-isolation-and-overspill"
+purpose = "Chapter 5 roadmap synthesis of S4 cut-isolation and overspill bridge"

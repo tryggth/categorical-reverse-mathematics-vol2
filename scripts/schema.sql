@@ -1,3 +1,4 @@
+DROP TABLE IF EXISTS incidence_grids;
 DROP TABLE IF EXISTS pub_targets;
 DROP TABLE IF EXISTS work_items;
 DROP TABLE IF EXISTS decl_ownership;
@@ -101,4 +102,13 @@ CREATE TABLE pub_targets (
   locked_cone_hash VARCHAR,
   pub_status VARCHAR NOT NULL,
   pub_reason VARCHAR NOT NULL
+);
+
+CREATE TABLE incidence_grids (
+  grid_id VARCHAR PRIMARY KEY,
+  title VARCHAR NOT NULL,
+  chapter VARCHAR NOT NULL,
+  file_path VARCHAR NOT NULL,
+  grid_hash VARCHAR NOT NULL,
+  raw_json VARCHAR NOT NULL
 );

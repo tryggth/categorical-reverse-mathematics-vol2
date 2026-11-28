@@ -14,16 +14,29 @@ milestone = "Chapter 5: Arboreal Comonads & Borel Unraveling"
 milestone_num = 5
 slice_code = "Ch. 5"
 target_modules = [
-  "HomotopyCRM.Vol2.ArborealGameComonads",
-  "HomotopyCRM.Vol2.BorelUnraveling"
+  "HomotopyCRM.Vol2.ArborealUnraveling",
+  "HomotopyCRM.Vol2.BorelDetResiduum",
+  "HomotopyCRM.Vol2.PotentialistOverspill"
 ]
 deliverable_nodes = [
-  "ch05:def:arboreal-comonads-ek-pk-mk",
-  "ch05:thm:martin-unraveling-coalgebra-cs",
-  "ch05:thm:vol1-problem15-borel-determinacy-residuum"
+  "vol1:prob:open-15-borel-determinacy",
+  "vol1:claim:martin-borel-zc-zfcminus-pincer",
+  "sym:borel-unraveling",
+  "ch05:prose:ch05-borel-unraveling-roadmap",
+  "ch05:claim:abramsky-laure-reggio-em-unraveling",
+  "ch05:claim:oconghaile-cohomological-k-consistency",
+  "ch05:thm:covering-clopen-strategy-transfer",
+  "ch05:prop:open-game-determinacy-choice-gate",
+  "ch05:def:class-coalgebra-unraveling-system",
+  "ch05:thm:borel-unraveling-residuum-dichotomy",
+  "ch05:claim:friedman-martin-montalban-shore-calibration",
+  "ch05:rem:problem-15-resolution-audit",
+  "ch05:thm:potentialist-cut-isolation-and-overspill",
+  "ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum",
+  "ch05:tab:borel-unraveling-and-overspill-ledger"
 ]
 guardrails = []
-summary = "Develop Abramsky-Reggio arboreal game comonads E_k, P_k, M_k and Martin's proper-class unraveling coalgebras in C \\ S to price Borel determinacy and resolve Volume I Problem 15."
+summary = "Formalize Abramsky-Laure-Reggio game comonads, O Conghaile H^1 k-consistency, Emerald covering/clopen determinacy and Crimson Gale-Stewart choice gate, inverse-limit class coalgebras resolving Vol. I Problem 15 along the ZFC^-/ZC Res(kappa_Det) pincer, and S4 potentialist cut-isolation/overspill."
 
 [edges]
 logical_dep = ["plan:ch04-smallness-and-schemes"]

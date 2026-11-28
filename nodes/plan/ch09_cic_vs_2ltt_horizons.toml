@@ -28,7 +28,7 @@ guardrails = [
   "global_section_dc",
   "cumulative_hierarchy_strict_inclusion"
 ]
-summary = "Establish the four-layer CICvsTwoLTTObstruction.lean separation, present the genre-signposted Proof Tomography case study, and synthesize Volume II Open Horizons under all five cross-volume precision guardrails."
+summary = "Establish the four-layer CICvsTwoLTTObstruction.lean separation, present the genre-signposted Proof Tomography case study, and synthesize Volume II Open Horizons under all five cross-volume precision guardrails. Queued 2025-2026 horizons & refs: Kraus-de Jong (TYPES 2025), Kajikawa-Kaku-Kihara-Nakata (arXiv:2608.02133), Kihara-Ng (arXiv:2602.08138), Moerdijk filter-topos NNO + Hamkins-Woodin potentialist S4 Open Problem, plus the post-Ch. 9 body_hash-only narrative cohesion pass."
 
 [edges]
 logical_dep = ["plan:ch08-boffa-nu-anima", "plan:tcb-rung3-presheaf-soundness"]

@@ -1,0 +1,85 @@
+id = "ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum"
+kind = "inline_claim"
+title = "Woodin-Hamkins Universal Finite Sequences, Top-Extension Sigma_2 Plasticity, and Moerdijk's Filter-Topos NNO"
+chapter = "ch05"
+section = "5.4"
+seq_order = 575
+axis = "borel_unraveling"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["woodin2011", "blanck_enayat2017", "hamkins2018_potentialism", "hamkins_woodin2017", "hamkins2021_univ_seq", "moerdijk1995"]
+
+[spec]
+statement = "Synthesizes the standard vs. nonstandard / top-extension overspill spectrum across Stratum II: (1) Woodin (2011, pp. 119-129) and Blanck-Enayat (JSL 82(1), 2017, Thm. A+, pp. 359-374) construct a Sigma_1 (recursively enumerable) universal finite set W_e in arithmetic end-extensions, refined by Hamkins (arXiv:1801.04599) and Hamkins-Williams (JSL 86(2), 2021, pp. 696-713) into a Sigma_1-definable universal finite sequence proving that arithmetic and set-theoretic end-extensional potentialism validate exact modal logic S4; (2) in ZFC set-theoretic top-extensions, Hamkins-Woodin (arXiv:1711.07952, Thm. 1) shift complexity to a Sigma_2-definable universal finite set, whereas S4 modal necessity Box_ext still isolates the standard well-founded cut I_std; and (3) Moerdijk (APAL 73(1), 1995, pp. 37-51) constructs a Choiceless filter-topos nonstandard arithmetic N_F properly extending gamma*(N) whose upward persistence contrasts orthogonally with the Crimson ultrafilter skies of Chapter 4."
+hypotheses = [
+  "ch05:thm:potentialist-cut-isolation-and-overspill abstract S4 cut-isolation and overspill plasticity theorem",
+  "ch04:claim:puritz-shelah-ultrafilter-sky-spectrum Crimson ultrafilter sky spectrum contrast"
+]
+
+[body]
+tex = """
+\\begin{inlineclaim}[Universal Finite Sequences, Top-Extension $\\Sigma_2$ Plasticity, and Filter-Topos NNOs]\\label{ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum}%
+\\uses{ch05:thm:potentialist-cut-isolation-and-overspill,ch04:claim:puritz-shelah-ultrafilter-sky-spectrum}%
+The modal cut-isolation framework of Theorem~\\ref{ch05:thm:potentialist-cut-isolation-and-overspill} calibrates four benchmark constructions linking Borel rank failure in nonstandard models to potentialist set theory:
+\\begin{enumerate}
+  \\item \\textbf{Arithmetic $\\Sigma_1$ End-Extensions:} Woodin's universal algorithm~\\cite[pp.~119--129]{woodin2011} and Blanck--Enayat's recursively enumerable strengthening~\\cite[Thm.~A+, pp.~359--374]{blanck_enayat2017} yield a single $\\Sigma_1$ definition whose extension-by-extension plasticity validates exact modal potentialist logic $\\mathsf{S4}$~\\cite{hamkins2018_potentialism}, mirrored for set end-extensions by the $\\Sigma_1$-definable universal finite sequence~\\cite[pp.~696--713]{hamkins2021_univ_seq}.
+  \\item \\textbf{Set-Theoretic Top-Extension $\\Sigma_2$ Jump:} Under arbitrary $\\mathsf{ZFC}$ top-extensions, Hamkins--Woodin~\\cite[Thm.~1]{hamkins_woodin2017} require a strictly stronger \\emph{$\\Sigma_2$}-definable universal finite set while preserving the $\\mathsf{S4}$ cut-isolation behavior of {{sym:box-ext}} over {{sym:istd}}.
+  \\item \\textbf{Constructive Filter-Topos Contrast:} Moerdijk's filter-topos model of intuitionistic nonstandard arithmetic~\\cite[pp.~37--51]{moerdijk1995} yields a proper nonstandard natural-number object $N_{\\mathcal{F}} \\supsetneq \\gamma^*\\mathbb{N}$ without Choice, contrasting directly with the \\textbf{Crimson} Stone--\\v{C}ech ultrafilter skies of Claim~\\ref{ch04:claim:puritz-shelah-ultrafilter-sky-spectrum}.
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Model-Theoretic Amalgamation", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "woodin2011"
+locator = "pp. 119–129"
+purpose = "Woodin universal finite set / algorithm across end-extensions"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "blanck_enayat2017"
+locator = "Thm. A+, pp. 359–374"
+purpose = "Sigma_1 recursively enumerable refinement across nonstandard arithmetic extensions"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "hamkins2018_potentialism"
+locator = "§§2–4 (arXiv:1801.04599)"
+purpose = "Exact S4 modal logic of end-extensional arithmetic potentialism"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "hamkins_woodin2017"
+locator = "Thm. 1 (arXiv:1711.07952)"
+purpose = "Sigma_2 universal finite set across ZFC top-extensions"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "hamkins2021_univ_seq"
+locator = "pp. 696–713"
+purpose = "Sigma_1-definable universal finite sequence and Barwise-free end-extensions"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "moerdijk1995"
+locator = "pp. 37–51"
+purpose = "Choiceless intuitionistic filter-topos nonstandard NNO"
+
+[edges]
+logical_dep = [
+  "ch05:thm:potentialist-cut-isolation-and-overspill",
+  "ch04:claim:puritz-shelah-ultrafilter-sky-spectrum"
+]
+lean_dep = []
+curriculum = [
+  "ch05:thm:potentialist-cut-isolation-and-overspill",
+  "ch04:claim:puritz-shelah-ultrafilter-sky-spectrum"
+]
+prose_paraphrase = []

@@ -1,0 +1,47 @@
+id = "ch05:claim:oconghaile-cohomological-k-consistency"
+kind = "inline_claim"
+title = "O Conghaile Cohomological k-Consistency and Presheaf H^1 Gluing Obstructions"
+chapter = "ch05"
+section = "5.1"
+seq_order = 515
+axis = "borel_unraveling"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["oconghaile2022"]
+
+[spec]
+statement = "By O Conghaile (MFCS 2022, LIPIcs vol. 241, §4, pp. 75:7-75:14), k-local partial homomorphisms and partial isomorphisms assemble into presheaves H_k(A, B) and I_k(A, B) whose Cech H^1 gluing obstructions strictly extend classical k-consistency and the k-Weisfeiler-Leman hierarchy (solving all linear equations over finite rings and distinguishing CFI gadget pairs), instantiating a finite-combinatorial avatar of CRM Modes (i) and (iii)."
+hypotheses = [
+  "O Conghaile MFCS 2022 §4 sheaf-cohomological k-consistency and k-WL"
+]
+
+[body]
+tex = """
+\\begin{inlineclaim}[\\'O~Conghaile Cohomological $k$-Consistency and Presheaf $H^1$ Obstructions]\\label{ch05:claim:oconghaile-cohomological-k-consistency}%
+\\uses{ch05:claim:abramsky-laure-reggio-em-unraveling}%
+In \\'O~Conghaile's sheaf-theoretic analysis of finite Constraint Satisfaction and Structure Isomorphism~\\cite[\\S 4, pp.~75:7--75:14]{oconghaile2022}, $k$-consistency and $k$-Weisfeiler--Leman detect only non-empty subpresheaves of $k$-local partial solutions $\\mathcal{H}_k(A, B)$ and $\\mathcal{I}_k(A, B)$, whereas passing to \\v{C}ech $H^1$ obstructions to gluing local sections into global homomorphisms strictly dominates $k$-WL (solving linear systems over finite rings and separating Cai--F\\\"urer--Immerman graphs). This supplies a purely finite-combinatorial avatar of Volume~II Modes~(i) and~(iii) inside resource-indexed game comonads.
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Cohomological / Spectral Obstruction", "Topological Separation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "oconghaile2022"
+locator = "§4, pp. 75:7–75:14 (MFCS 2022, LIPIcs 241)"
+purpose = "Sheaf-cohomological H^1 obstructions strictly extending k-consistency and k-WL"
+
+[edges]
+logical_dep = [
+  "ch05:claim:abramsky-laure-reggio-em-unraveling"
+]
+lean_dep = []
+curriculum = [
+  "ch05:claim:abramsky-laure-reggio-em-unraveling"
+]
+prose_paraphrase = []

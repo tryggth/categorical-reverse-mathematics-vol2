@@ -1,6 +1,6 @@
 id = "pub:pdf:course-packs"
 kind = "pub_target"
-title = "Publication Sink: Standalone Chapter Course Pack PDFs (Ch. 1–Ch. 4)"
+title = "Publication Sink: Standalone Chapter Course Pack PDFs (Ch. 1–Ch. 5)"
 chapter = "ch00"
 section = "PUB.5"
 seq_order = 905
@@ -21,7 +21,9 @@ outputs = [
   "build/tex/course_pack_ch03_piset_transgression.pdf",
   "build/gh_pages/pdfs/course_pack_ch03_piset_transgression.pdf",
   "build/tex/course_pack_ch04_smallness_and_schemes.pdf",
-  "build/gh_pages/pdfs/course_pack_ch04_smallness_and_schemes.pdf"
+  "build/gh_pages/pdfs/course_pack_ch04_smallness_and_schemes.pdf",
+  "build/tex/course_pack_ch05_borel_unraveling.pdf",
+  "build/gh_pages/pdfs/course_pack_ch05_borel_unraveling.pdf"
 ]
 
 [edges]
@@ -31,6 +33,7 @@ curriculum = [
   "ch01:tab:epistemic-probe-regimes",
   "ch02:tab:vertical-class-spectrum",
   "ch03:tab:piset-four-quadrant-ledger",
-  "ch04:tab:ast-valves-and-scheme-solvents"
+  "ch04:tab:ast-valves-and-scheme-solvents",
+  "ch05:tab:borel-unraveling-and-overspill-ledger"
 ]
 prose_paraphrase = []

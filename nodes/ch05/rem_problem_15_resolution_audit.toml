@@ -1,0 +1,62 @@
+id = "ch05:rem:problem-15-resolution-audit"
+kind = "remark"
+title = "Volume I Problem 15 Resolution Audit and Borel Pincer Hypergraph Verification"
+chapter = "ch05"
+section = "5.3"
+seq_order = 560
+axis = "borel_unraveling"
+grounding_tier = "prose_proof"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["friedman1971", "martin1975", "martin1985", "montalban_shore2012"]
+
+[spec]
+statement = "Synthesizes the closure of Volume I Horizon VIII Problem 15 (vol1:prob:open-15-borel-determinacy) via Theorem ch05:thm:borel-unraveling-residuum-dichotomy and Claim ch05:claim:friedman-martin-montalban-shore-calibration, cross-verified by dual hypergraph transversal mining on nodes/matrices/ch05_borel_determinacy_pincer_grid.toml (unseparated_pairs = 0, conjunctive pincer [[AxisVI_Rep, PowerSet]] for full Sigma^0_{omega+1} determinacy, singleton StdOmegaWF witness for uniform all-finite Sigma^0_k determinacy inside standard-omega ZC models, and Provable Scotoma for Sigma^0_{omega+1}-Det under ZC + StdOmegaWF)."
+hypotheses = [
+  "vol1:prob:open-15-borel-determinacy",
+  "ch05:thm:borel-unraveling-residuum-dichotomy",
+  "ch05:claim:friedman-martin-montalban-shore-calibration"
+]
+
+[body]
+tex = """
+\\begin{remark}[Resolution Audit of Volume~I Problem~15 and Pincer Hypergraph Verification]\\label{ch05:rem:problem-15-resolution-audit}%
+\\uses{vol1:prob:open-15-borel-determinacy,ch05:thm:borel-unraveling-residuum-dichotomy,ch05:claim:friedman-martin-montalban-shore-calibration}%
+Together, Theorem~\\ref{ch05:thm:borel-unraveling-residuum-dichotomy} and Claim~\\ref{ch05:claim:friedman-martin-montalban-shore-calibration} completely resolve Volume~I Horizon~VIII Problem~15 ({{ref:vol1:prob:open-15-borel-determinacy}}) along two mutually reinforcing axes:
+\\begin{enumerate}
+  \\item \\textbf{Formal Categorical Invariant:} The residuum blocking small descent of Martin's inductive unraveling coalgebras in $(\\mathcal{C}, \\mathcal{S})$ is identified axiom-free as $\\mathrm{Res}({{sym:kappa-det}}) := \\neg\\,\\mathtt{CompressesToSmall}\\,T$, cleanly separating unconditional strategy synthesis in the proper-class ambient $\\mathcal{C}$ from set-theoretic rank compression inside $\\mathcal{S}$ (recovering the exact $\\mathsf{ZFC}^-$ vs.\\ $\\mathsf{ZC}$ vs.\\ $\\mathsf{ZFC}$ trichotomy on cumulative \\texttt{IterPowTuple} towers).
+  \\item \\textbf{Dual Hypergraph Transversal Cross-Check:} Evaluating Berge hitting-set dualization (via \\texttt{mine\\_transversals.py}) on the six-stratum Borel determinacy pincer matrix (comparing minimal/true $H(\\aleph_1)$, $(V_{\\omega+\\omega}, \\mathrm{Def}(V_{\\omega+\\omega}))$, nonstandard $\\omega$-overspill $M_{\\mathrm{nonstd}} \\models \\mathsf{ZC}$, and $(V_\\kappa, \\mathrm{Def}(V_\\kappa))$) produces $0$ missing-touchstone unseparated pairs, isolates the unique conjunctive pincer $\\{\\mathrm{AxisVI\\_Rep}, \\mathrm{PowerSet}\\}$ separating finite unraveling from $\\mathbf{\\Sigma}^0_{\\omega+1}$-determinacy, confirms standard well-foundedness $\\mathrm{Std}\\omega$ as the singleton transversal for uniform $\\forall k < \\omega,\\, {{sym:sigma-borel}}_k$-determinacy in $\\mathsf{ZC}$, and detects a Provable Scotoma where $\\mathsf{ZC} + \\mathrm{Std}\\omega$ still fails to compress $\\omega + 1$ stages into $\\mathcal{S}$.
+\\end{enumerate}
+\\end{remark}
+"""
+
+[grounding]
+primary_category = "English language proof in monograph"
+blueprint_tier = "none"
+characterization_types = ["Conservation / Solvency", "Cohomological / Spectral Obstruction"]
+witness_scope = "Coherent finite hypergraph calibration across 6 Borel determinacy strata (unseparated_pairs = 0)"
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "prob:open-15"
+locator = "docs/categorical_reverse_mathematics.tex:3118"
+purpose = "Audits resolution of Volume I Problem 15 against Borel determinacy pincer hypergraph"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch05:thm:borel-unraveling-residuum-dichotomy"
+purpose = "Connects Lean-certified Res(kappa_Det) theorem to hypergraph transversal audit"
+
+[edges]
+logical_dep = [
+  "vol1:prob:open-15-borel-determinacy",
+  "ch05:thm:borel-unraveling-residuum-dichotomy",
+  "ch05:claim:friedman-martin-montalban-shore-calibration"
+]
+lean_dep = []
+curriculum = [
+  "vol1:prob:open-15-borel-determinacy",
+  "ch05:thm:borel-unraveling-residuum-dichotomy",
+  "ch05:claim:friedman-martin-montalban-shore-calibration"
+]
+prose_paraphrase = []

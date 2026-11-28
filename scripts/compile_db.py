@@ -328,6 +328,8 @@ def load_all_nodes() -> list[dict[str, Any]]:
     nodes: list[dict[str, Any]] = []
     seen_ids: dict[str, Path] = {}
     for path in sorted(NODES_DIR.rglob("*.toml")):
+        if "matrices" in path.relative_to(NODES_DIR).parts:
+            continue
         with path.open("rb") as fh:
             data = tomllib.load(fh)
         nid = data["id"]
@@ -337,6 +339,27 @@ def load_all_nodes() -> list[dict[str, Any]]:
         data["_file_path"] = str(path.relative_to(REPO_ROOT))
         nodes.append(data)
     return nodes
+
+
+def load_incidence_grids() -> list[dict[str, Any]]:
+    matrices_dir = NODES_DIR / "matrices"
+    if not matrices_dir.exists():
+        return []
+    grids: list[dict[str, Any]] = []
+    seen: set[str] = set()
+    for path in sorted(matrices_dir.glob("*.toml")):
+        with path.open("rb") as fh:
+            data = tomllib.load(fh)
+        gid = data["grid_id"]
+        if gid in seen:
+            raise ValueError(f"Duplicate incidence grid_id '{gid}' in {path}")
+        seen.add(gid)
+        data["_file_path"] = str(path.relative_to(REPO_ROOT))
+        data["_grid_hash"] = hashlib.sha256(
+            b"VOL2_GRID_V1\x00" + canonical_json({k: v for k, v in data.items() if not k.startswith("_")}).encode("utf-8")
+        ).hexdigest()
+        grids.append(data)
+    return grids
 
 
 def compute_tracked_lean_hashes() -> list[list[str]]:
@@ -353,6 +376,7 @@ def compute_tracked_lean_hashes() -> list[list[str]]:
         "mathlib_vol2/lake-manifest.json",
         "mathlib_vol2/lean-toolchain",
         "mathlib_vol2/AuditEnv.lean",
+        "mathlib_vol2/Tomography.lean",
         "mathlib_vol2/HomotopyCRM.lean",
     ):
         p = REPO_ROOT / rel
@@ -487,6 +511,19 @@ def compile_network() -> dict[str, Any]:
         con.execute(
             "INSERT INTO symbols VALUES (?, ?, ?, ?)",
             [srec["macro_key"], srec["symbol_node_id"], srec["latex_macro"], srec["description"]],
+        )
+
+    for grid in load_incidence_grids():
+        con.execute(
+            "INSERT INTO incidence_grids VALUES (?, ?, ?, ?, ?, ?)",
+            [
+                grid["grid_id"],
+                grid.get("title", grid["grid_id"]),
+                grid.get("chapter", ""),
+                grid["_file_path"],
+                grid["_grid_hash"],
+                canonical_json({k: v for k, v in grid.items() if not k.startswith("_")}),
+            ],
         )
 
     decl_owner_map: dict[str, str] = {}

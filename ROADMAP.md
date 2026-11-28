@@ -1,13 +1,13 @@
 # Volume II Project Roadmap — 14-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 5`).
+Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 6`).
 
 ## Progress Summary
 
 - **Total Slices:** `14` (Chapters 1–9 + 3 `KernelArena` 2LTT TCB Rungs)
-- **Verified (`VERIFIED`):** `7` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
+- **Verified (`VERIFIED`):** `8` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
 - **Active (`ACTIVE`):** `1` (lowest `seq_order` unverified slice)
-- **Planned (`PLANNED`):** `6`
+- **Planned (`PLANNED`):** `5`
 
 ## 14-Slice Master Schedule
 
@@ -20,8 +20,8 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 | 5 | `Ch. 3` (`plan:ch03-piset-transgression`) | Chapter 3: Leray Transgression Along pi_Set | `VERIFIED` | `15/15` | `HomotopyCRM.Vol2.EquivSplittingGC`, `HomotopyCRM.Vol2.ForcingMembrane`, `HomotopyCRM.Vol2.PiSetTransgression` | `global_section_dc` | [#3](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/3) |
 | 6 | `TCB Rung 1` (`plan:tcb-rung1-cubical-kan`) | TCB: KernelArena 2LTT | `VERIFIED` | `5/5` | `KernelArena.AST`, `KernelArena.Cofib`, `KernelArena.ShiftSubst`, `KernelArena.Whnf`, `KernelArena.Check`, `KernelArena.Cert`, `HomotopyCRM.Vol2.CertChecks` | — | [#4](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/4) |
 | 7 | `Ch. 4` (`plan:ch04-smallness-and-schemes`) | Chapter 4: Smallness Valves & Scheme Residuum | `VERIFIED` | `18/18` | `HomotopyCRM.Vol2.SmallnessValves`, `HomotopyCRM.Vol2.PointillistContinua`, `HomotopyCRM.Vol2.SchemeResiduum` | `cumulative_hierarchy_strict_inclusion` | [#5](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/5) |
-| 8 | `Ch. 5` (`plan:ch05-borel-unraveling`) | Chapter 5: Arboreal Comonads & Borel Unraveling | `ACTIVE` | `0/3` | `HomotopyCRM.Vol2.ArborealGameComonads`, `HomotopyCRM.Vol2.BorelUnraveling` | — | [#6](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/6) |
-| 9 | `Ch. 6` (`plan:ch06-large-doctrines-vopenka`) | Chapter 6: Large Doctrines & Vopenka Localization Wall | `PLANNED` | `0/3` | `HomotopyCRM.Vol2.LargeDoctrines`, `HomotopyCRM.Vol2.VopenkaLocalizationWall` | — | [#7](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7) |
+| 8 | `Ch. 5` (`plan:ch05-borel-unraveling`) | Chapter 5: Arboreal Comonads & Borel Unraveling | `VERIFIED` | `15/15` | `HomotopyCRM.Vol2.ArborealUnraveling`, `HomotopyCRM.Vol2.BorelDetResiduum`, `HomotopyCRM.Vol2.PotentialistOverspill` | — | [#6](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/6) |
+| 9 | `Ch. 6` (`plan:ch06-large-doctrines-vopenka`) | Chapter 6: Large Doctrines & Vopenka Localization Wall | `ACTIVE` | `0/3` | `HomotopyCRM.Vol2.LargeDoctrines`, `HomotopyCRM.Vol2.VopenkaLocalizationWall` | — | [#7](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7) |
 | 10 | `Ch. 7` (`plan:ch07-inf-inf-calibration`) | Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder | `PLANNED` | `0/3` | `HomotopyCRM.Vol2.InfInfLadder`, `HomotopyCRM.Vol2.CatOmegaStabilization` | `ordinal_rank_base` | [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8) |
 | 11 | `TCB Rung 2` (`plan:tcb-rung2-nu-anima`) | TCB: KernelArena 2LTT | `PLANNED` | `0/3` | `KernelArena.AST`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks` | — | [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9) |
 | 12 | `Ch. 8` (`plan:ch08-boffa-nu-anima`) | Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima | `PLANNED` | `0/3` | `HomotopyCRM.Vol2.BoffaNuAnima`, `HomotopyCRM.Vol2.NominalDecalage` | `nom_not_iac` | [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10) |
@@ -87,20 +87,20 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 - **Scope:** Calibrate Joyal-Moerdijk (C, S) Stratum II smallness valves across V_{omega+omega} (Guardrail 5), H(aleph_1), CZF Omega^X / 2^X, and Lawvere cohesion (SmallnessValves.lean, PointillistContinua.lean), culminating in SchemeResiduum.lean (Zariski frame vs. Krull Choice, Borger Lambda-lifts, and Waterhouse's fpqc escape).
 
 ### 8. Ch. 5 (Part II): Arboreal Game Comonads & Martin's Borel Unraveling (Vol. I Prob. 15) (`plan:ch05-borel-unraveling`)
-- **Status:** `ACTIVE` (`0/3` deliverables `CLEAN`) · Issue [#6](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/6)
+- **Status:** `VERIFIED` (`15/15` deliverables `CLEAN`) · Issue [#6](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/6)
 - **Milestone 5:** Chapter 5: Arboreal Comonads & Borel Unraveling (`Ch. 5`)
-- **Target Modules:** `HomotopyCRM.Vol2.ArborealGameComonads`, `HomotopyCRM.Vol2.BorelUnraveling`
-- **Deliverable Nodes:** `ch05:def:arboreal-comonads-ek-pk-mk`, `ch05:thm:martin-unraveling-coalgebra-cs`, `ch05:thm:vol1-problem15-borel-determinacy-residuum`
+- **Target Modules:** `HomotopyCRM.Vol2.ArborealUnraveling`, `HomotopyCRM.Vol2.BorelDetResiduum`, `HomotopyCRM.Vol2.PotentialistOverspill`
+- **Deliverable Nodes:** `vol1:prob:open-15-borel-determinacy`, `vol1:claim:martin-borel-zc-zfcminus-pincer`, `sym:borel-unraveling`, `ch05:prose:ch05-borel-unraveling-roadmap`, `ch05:claim:abramsky-laure-reggio-em-unraveling`, `ch05:claim:oconghaile-cohomological-k-consistency`, `ch05:thm:covering-clopen-strategy-transfer`, `ch05:prop:open-game-determinacy-choice-gate`, `ch05:def:class-coalgebra-unraveling-system`, `ch05:thm:borel-unraveling-residuum-dichotomy`, `ch05:claim:friedman-martin-montalban-shore-calibration`, `ch05:rem:problem-15-resolution-audit`, `ch05:thm:potentialist-cut-isolation-and-overspill`, `ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum`, `ch05:tab:borel-unraveling-and-overspill-ledger`
 - **Guardrails:** None
-- **Scope:** Develop Abramsky-Reggio arboreal game comonads E_k, P_k, M_k and Martin's proper-class unraveling coalgebras in C \ S to price Borel determinacy and resolve Volume I Problem 15.
+- **Scope:** Formalize Abramsky-Laure-Reggio game comonads, O Conghaile H^1 k-consistency, Emerald covering/clopen determinacy and Crimson Gale-Stewart choice gate, inverse-limit class coalgebras resolving Vol. I Problem 15 along the ZFC^-/ZC Res(kappa_Det) pincer, and S4 potentialist cut-isolation/overspill.
 
 ### 9. Ch. 6 (Part III): GBC to KM Large Doctrines & Vopenka Sigma_2 Localization Wall (`plan:ch06-large-doctrines-vopenka`)
-- **Status:** `PLANNED` (`0/3` deliverables `CLEAN`) · Issue [#7](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7)
+- **Status:** `ACTIVE` (`0/3` deliverables `CLEAN`) · Issue [#7](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7)
 - **Milestone 6:** Chapter 6: Large Doctrines & Vopenka Localization Wall (`Ch. 6`)
 - **Target Modules:** `HomotopyCRM.Vol2.LargeDoctrines`, `HomotopyCRM.Vol2.VopenkaLocalizationWall`
 - **Deliverable Nodes:** `ch06:thm:gbc-nbg-etr-km-hierarchy`, `ch06:thm:cmr-vopenka-sigma2-wall`, `ch06:cor:large-2cat-localization-pricing`
 - **Guardrails:** None
-- **Scope:** Price large doctrines and 2-categories across the strict hierarchy GBC subsetneq NBG subsetneq ETR_Ord subsetneq KM up to the Casacuberta-Mathias-Rosicky / Vopenka Sigma_2 localization reflection wall.
+- **Scope:** Price large doctrines and 2-categories across the strict hierarchy GBC subsetneq NBG subsetneq ETR_Ord subsetneq KM up to the Casacuberta-Mathias-Rosicky / Vopenka Sigma_2 localization reflection wall. Queued 2025-2026 references: Di Liberti-Tarantino-Ye (arXiv:2607.02250), Di Liberti-Meadows (arXiv:2512.15613v2), and Chorny-Rosicky (arXiv:1110.0605v2).
 
 ### 10. Ch. 7 (Part III): Class Calibration of 4-Tier (infty,infty)-Ladder (Vol. I Prob. 16) (`plan:ch07-inf-inf-calibration`)
 - **Status:** `PLANNED` (`0/3` deliverables `CLEAN`) · Issue [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8)
@@ -116,7 +116,7 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 - **Target Modules:** `KernelArena.AST`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks`
 - **Deliverable Nodes:** `tcb:ast:wsup-mu-panima`, `tcb:ast:nucoalg-nu-panima`, `tcb:cert:quine-double-loop-zmod2`
 - **Guardrails:** None
-- **Scope:** Extend KernelArena with polynomial container fixed points WSup (mu P_Anima) and NuCoalg (nu P_Anima) and verify the coalgebraic bisimulation path certificate certs/quine_double_loop_zmod2.2ltt.json.
+- **Scope:** Extend KernelArena with polynomial container fixed points WSup (mu P_Anima) and NuCoalg (nu P_Anima) and verify the coalgebraic bisimulation path certificate certs/quine_double_loop_zmod2.2ltt.json. Queued guardrail/reference: Gylterud-Stenholm-Veltri (LMCS 22(2), 2026 / arXiv:2001.06696v8) separating predicative M-types from impredicative resizing for nu P_0^U.
 
 ### 12. Ch. 8 (Part IV): Aczel-Boffa Coalgebras, nuP_Anima Z/2Z Loops, & Nominal Decalage (Vol. I Prob. 17) (`plan:ch08-boffa-nu-anima`)
 - **Status:** `PLANNED` (`0/3` deliverables `CLEAN`) · Issue [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10)
@@ -124,7 +124,7 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 - **Target Modules:** `HomotopyCRM.Vol2.BoffaNuAnima`, `HomotopyCRM.Vol2.NominalDecalage`
 - **Deliverable Nodes:** `ch08:thm:aczel-boffa-loop-zmod2`, `ch08:thm:decalage-q0-sym-cont`, `ch08:thm:vol1-problem17-boffa-resolution`
 - **Guardrails:** `nom_not_iac`
-- **Scope:** Connect Aczel-Boffa non-wellfounded coalgebras and Omega(nu P_Anima, [q,q]) ~= Z/2Z to decalage onto Q_0^{#(2)} ->> [Q_0]^2 and [T_odd(Q_0)] in Cont(Sym(Q_0)), enforcing Guardrail 1 and resolving Volume I Problem 17.
+- **Scope:** Connect Aczel-Boffa non-wellfounded coalgebras and Omega(nu P_Anima, [q,q]) ~= Z/2Z to decalage onto Q_0^{#(2)} ->> [Q_0]^2 and [T_odd(Q_0)] in Cont(Sym(Q_0)), enforcing Guardrail 1 and resolving Volume I Problem 17. Queued guardrail/reference: Gylterud-Stenholm-Veltri (LMCS 22(2), 2026 / arXiv:2001.06696v8) on predicative M-types vs. impredicative resizing for nu P_0^U.
 
 ### 13. TCB Rung 3: TwoLTTSoundness.lean Presheaf Semantics & Loop Non-Collapse (`plan:tcb-rung3-presheaf-soundness`)
 - **Status:** `PLANNED` (`0/2` deliverables `CLEAN`) · Issue [#11](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/11)
@@ -140,4 +140,4 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 - **Target Modules:** `HomotopyCRM.Vol2.CICvsTwoLTTObstruction`
 - **Deliverable Nodes:** `ch09:thm:four-layer-cic-vs-2ltt-obstruction`, `ch09:prose:proof-tomography-case-study`, `ch09:prob:volume2-open-horizons`
 - **Guardrails:** `nom_not_iac`, `ordinal_rank_base`, `ltt_eff_muchnik_meets`, `global_section_dc`, `cumulative_hierarchy_strict_inclusion`
-- **Scope:** Establish the four-layer CICvsTwoLTTObstruction.lean separation, present the genre-signposted Proof Tomography case study, and synthesize Volume II Open Horizons under all five cross-volume precision guardrails.
+- **Scope:** Establish the four-layer CICvsTwoLTTObstruction.lean separation, present the genre-signposted Proof Tomography case study, and synthesize Volume II Open Horizons under all five cross-volume precision guardrails. Queued 2025-2026 horizons & refs: Kraus-de Jong (TYPES 2025), Kajikawa-Kaku-Kihara-Nakata (arXiv:2608.02133), Kihara-Ng (arXiv:2602.08138), Moerdijk filter-topos NNO + Hamkins-Woodin potentialist S4 Open Problem, plus the post-Ch. 9 body_hash-only narrative cohesion pass.

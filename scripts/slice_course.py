@@ -46,6 +46,14 @@ COURSE_PACKS: dict[str, dict[str, str]] = {
         "section_title": r"Curriculum Cone and AST/Scheme Solvents Ledger",
         "extra_note": r" (sliced directly from Table~4.1 across \S\S 4.1--4.4)",
     },
+    "ch05:tab:borel-unraveling-and-overspill-ledger": {
+        "stem": "course_pack_ch05_borel_unraveling",
+        "subtitle": r"Standalone Course Pack: Chapter~5 Arboreal Game Comonads, Borel Unraveling, \& Potentialist Overspill",
+        "chapter_title": r"Arboreal Game Comonads, Martin's Borel Unraveling, and Potentialist Overspill (Standalone Course Pack)",
+        "chapter_label": "ch:course-ch05-borel-unraveling",
+        "section_title": r"Curriculum Cone and Arboreal/Borel Overspill Ledger",
+        "extra_note": r" (sliced directly from Table~5.1 across \S\S 5.1--5.4)",
+    },
 }
 
 

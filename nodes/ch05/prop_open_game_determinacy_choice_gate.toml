@@ -1,0 +1,193 @@
+id = "ch05:prop:open-game-determinacy-choice-gate"
+kind = "proposition"
+title = "Gale-Stewart Open Game Determinacy as the First Crimson Choice Gate"
+chapter = "ch05"
+section = "5.1"
+seq_order = 525
+axis = "borel_unraveling"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "crimson"
+cite_keys = ["gale_stewart1953"]
+
+[spec]
+statement = "Over any sequential GameArena G without dead ends (forall x, exists m, G.legal x m) and decidable open target O : List G.Move -> Bool (Payoff OpenPayoff O p := exists n, O (playPrefix p n) = true), classical excluded middle on the inductive forcing predicate CanForceI G O [] plus Skolem witness extraction yields Gale-Stewart determinacy: either Player I has a winning reachability strategy via ForceTree, or Player II has an invariant defensive strategy keeping every continuation outside CanForceI. Audited by Tomography.lean as Chapter 5's Crimson boolean_em gate."
+hypotheses = [
+  "G : GameArena from ch05:thm:covering-clopen-strategy-transfer",
+  "hTotal : forall x : G.Pos, exists m : G.Move, G.legal x m (no dead-end positions)",
+  "O : List G.Move -> Bool open prefix winning predicate"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.ArborealUnraveling"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol2.histPos",
+  "HomotopyCRM.Vol2.OpenPayoff",
+  "HomotopyCRM.Vol2.CanForceI",
+  "HomotopyCRM.Vol2.ForceTree",
+  "HomotopyCRM.Vol2.seekForce",
+  "HomotopyCRM.Vol2.openStratI",
+  "HomotopyCRM.Vol2.openStratII",
+  "HomotopyCRM.Vol2.open_game_determinacy_choice_gate"
+]
+expected_axioms = ["propext", "Classical.choice", "Quot.sound"]
+lean_signature = """
+/-- Position reached along reversed chronological move list `h`. -/
+def histPos (G : GameArena) : List G.Move → G.Pos
+  | [] => G.root | m :: r => G.step (histPos G r) m
+/-- Open winning condition: Player I reaches a finite prefix inside `O`. -/
+def OpenPayoff {M : Type} (O : List M → Bool) (p : Nat → M) : Prop := ∃ n : Nat, O (playPrefix p n) = true
+/-- Classical Player-I forcing predicate and well-founded Skolem witness tree. -/
+inductive CanForceI (G : GameArena) (O : List G.Move → Bool) : List G.Move → Prop where
+  | hit (h : List G.Move) : O h = true → CanForceI G O h
+  | stepI (h : List G.Move) : G.isPlayerITurn (histPos G h) = true → ∀ m, G.legal (histPos G h) m → CanForceI G O (m :: h) → CanForceI G O h
+  | stepII (h : List G.Move) : G.isPlayerITurn (histPos G h) = false → (∀ m, G.legal (histPos G h) m → CanForceI G O (m :: h)) → CanForceI G O h
+inductive ForceTree (G : GameArena) (O : List G.Move → Bool) : List G.Move → Type where
+  | hit (h : List G.Move) : O h = true → ForceTree G O h
+  | stepI (h : List G.Move) : G.isPlayerITurn (histPos G h) = true → ∀ m, G.legal (histPos G h) m → ForceTree G O (m :: h) → ForceTree G O h
+  | stepII (h : List G.Move) : G.isPlayerITurn (histPos G h) = false → (∀ m, G.legal (histPos G h) m → ForceTree G O (m :: h)) → ForceTree G O h
+
+private theorem histPos_playPrefix (G : GameArena) (p : Nat → G.Move) : ∀ n, histPos G (playPrefix p n) = G.posAt p n
+  | 0 => rfl | n + 1 => congrArg (fun x ↦ G.step x (p n)) (histPos_playPrefix G p n)
+private noncomputable def canForceI_tree {G : GameArena} {O : List G.Move → Bool} {h : List G.Move} (hF : CanForceI G O h) : Nonempty (ForceTree G O h) := by
+  induction hF with
+  | hit h hO => exact ⟨.hit h hO⟩
+  | stepI h ht m hm _ ih => exact ⟨.stepI h ht m hm (Classical.choice ih)⟩
+  | stepII h ht _ ih => exact ⟨.stepII h ht (fun m hm ↦ Classical.choice (ih m hm))⟩
+
+open Classical in
+/-- Seek inside `ForceTree` along chronological move prefix `chrono`. -/
+noncomputable def seekForce {G : GameArena} {O : List G.Move → Bool} :
+    ∀ {h : List G.Move}, ForceTree G O h → List G.Move → Option (Σ h', ForceTree G O h')
+  | h, t, [] => some ⟨h, t⟩
+  | _, t, a :: as => match t with
+    | .hit _ _ => none
+    | .stepI _ _ m _ child => if a = m then seekForce child as else none
+    | .stepII h _ br => if hLeg : G.legal (histPos G h) a then seekForce (br a hLeg) as else none
+
+private theorem seekForce_nil {G : GameArena} {O : List G.Move → Bool} {h : List G.Move}
+    (t : ForceTree G O h) : seekForce t [] = some ⟨h, t⟩ := by rw [seekForce]
+
+open Classical in
+private theorem seekForce_snoc {G : GameArena} {O : List G.Move → Bool} :
+    ∀ {h : List G.Move} (t : ForceTree G O h) (xs : List G.Move) (a : G.Move),
+      seekForce t (xs ++ [a]) = match seekForce t xs with | none => none | some ⟨_, t'⟩ => seekForce t' [a]
+  | _, t, [], _ => by rw [List.nil_append, seekForce_nil]
+  | _, .hit _ _, _ :: _, _ => rfl
+  | _, .stepI _ _ m _ child, x :: xs, b => by
+    rw [List.cons_append]; dsimp only [seekForce]; by_cases hxm : x = m
+    · simp only [if_pos hxm]; exact seekForce_snoc child xs b
+    · simp only [if_neg hxm]
+  | _, .stepII h _ br, x :: xs, b => by
+    rw [List.cons_append]; dsimp only [seekForce]; by_cases hL : G.legal (histPos G h) x
+    · simp only [dif_pos hL]; exact seekForce_snoc (br x hL) xs b
+    · simp only [dif_neg hL]
+
+open Classical in
+private theorem seekForce_hist {G : GameArena} {O : List G.Move → Bool} :
+    ∀ {h₀ : List G.Move} (t : ForceTree G O h₀) (xs : List G.Move) {h' t'},
+      seekForce t xs = some ⟨h', t'⟩ → h' = xs.reverse ++ h₀
+  | _, t, [], _, _, hEq => by rw [seekForce_nil] at hEq; cases hEq; simp
+  | _, .hit _ _, _ :: _, _, _, hEq => by cases hEq
+  | _, .stepI _ _ m _ child, a :: as, _, _, hEq => by
+    dsimp only [seekForce] at hEq; by_cases ham : a = m
+    · simp only [if_pos ham] at hEq; rw [seekForce_hist child as hEq, List.reverse_cons, List.append_assoc]; subst ham; rfl
+    · simp only [if_neg ham] at hEq; cases hEq
+  | _, .stepII h _ br, a :: as, _, _, hEq => by
+    dsimp only [seekForce] at hEq; by_cases hL : G.legal (histPos G h) a
+    · simp only [dif_pos hL] at hEq; rw [seekForce_hist (br a hL) as hEq, List.reverse_cons, List.append_assoc]; rfl
+    · simp only [dif_neg hL] at hEq; cases hEq
+
+/-- Player-I open forcing strategy and Player-II invariant defensive strategy. -/
+noncomputable def openStratI (G : GameArena) (hTotal : ∀ x, ∃ m, G.legal x m) (O : List G.Move → Bool) (w₀ : ForceTree G O []) (h : List G.Move) : G.Move :=
+  match seekForce w₀ h.reverse with | some ⟨_, .stepI _ _ m _ _⟩ => m | _ => (Classical.indefiniteDescription _ (hTotal (histPos G h))).1
+noncomputable def openStratII (G : GameArena) (hTotal : ∀ x, ∃ m, G.legal x m) (O : List G.Move → Bool) (h : List G.Move) : G.Move :=
+  open Classical in if hEx : ∃ m, G.legal (histPos G h) m ∧ ¬ CanForceI G O (m :: h) then (Classical.indefiniteDescription _ hEx).1 else (Classical.indefiniteDescription _ (hTotal (histPos G h))).1
+
+/-- **Gale-Stewart Open Determinacy (Crimson Choice Gate):** -/
+theorem open_game_determinacy_choice_gate (G : GameArena) (hTotal : ∀ x, ∃ m, G.legal x m) (O : List G.Move → Bool) :
+    (∃ σ, G.IsWinningI (OpenPayoff O) σ) ∨ (∃ τ, G.IsWinningII (OpenPayoff O) τ) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.open_game_determinacy_choice_gate' depends on axioms: [propext, Classical.choice, Quot.sound] -/\n#guard_msgs in\n#print axioms open_game_determinacy_choice_gate"
+]
+
+[body]
+lean_body = """
+  open Classical in by_cases hForce : CanForceI G O []
+  · obtain ⟨w₀⟩ := canForceI_tree hForce
+    refine Or.inl ⟨openStratI G hTotal O w₀, ⟨fun p n _ _ ht ↦ ?_, fun p hl hf ↦ ?_⟩⟩
+    · dsimp only [openStratI]; cases hSk : seekForce w₀ (playPrefix p n).reverse with
+      | none => rw [← histPos_playPrefix]; exact (Classical.indefiniteDescription _ (hTotal _)).2
+      | some val =>
+        obtain ⟨h', t'⟩ := val; have hEq := seekForce_hist w₀ (playPrefix p n).reverse hSk
+        rw [List.reverse_reverse, List.append_nil] at hEq; subst hEq; cases t' with
+        | hit _ _ => rw [← histPos_playPrefix]; exact (Classical.indefiniteDescription _ (hTotal _)).2
+        | stepI _ _ _ hL _ => rw [← histPos_playPrefix]; exact hL
+        | stepII _ hT _ => exfalso; rw [histPos_playPrefix] at hT; rw [hT] at ht; cases ht
+    · have hReach : ∀ h₀ (t : ForceTree G O h₀) n, h₀ = playPrefix p n → seekForce w₀ (playPrefix p n).reverse = some ⟨h₀, t⟩ → OpenPayoff O p := by
+        intro h₀ t; induction t with
+        | hit _ hO => intro n hEq _; exact ⟨n, by rw [← hEq]; exact hO⟩
+        | stepI h hT m _ child ih =>
+          intro n hEq hSeek; subst hEq
+          have hIT : G.isPlayerITurn (G.posAt p n) = true := by rw [← histPos_playPrefix]; exact hT
+          have hStrat : openStratI G hTotal O w₀ (playPrefix p n) = m := by dsimp only [openStratI]; rw [hSeek]
+          have hpn : p n = m := by rw [hf n hIT, hStrat]
+          apply ih (n + 1) (congrArg (· :: playPrefix p n) hpn.symm)
+          change seekForce w₀ (p n :: playPrefix p n).reverse = some ⟨m :: playPrefix p n, child⟩
+          rw [List.reverse_cons, seekForce_snoc, hSeek]; dsimp only [seekForce]; rw [if_pos hpn]; subst hpn; exact seekForce_nil child
+        | stepII h _ br ih =>
+          intro n hEq hSeek; subst hEq
+          have hpN : G.legal (histPos G (playPrefix p n)) (p n) := by rw [histPos_playPrefix]; exact hl n
+          apply ih (p n) hpN (n + 1) rfl
+          change seekForce w₀ (p n :: playPrefix p n).reverse = some ⟨p n :: playPrefix p n, br (p n) hpN⟩
+          rw [List.reverse_cons, seekForce_snoc, hSeek]; dsimp only [seekForce]; rw [dif_pos hpN]; exact seekForce_nil _
+      exact hReach [] w₀ 0 rfl (seekForce_nil w₀)
+  · have hExStep : ∀ h, ¬ CanForceI G O h → G.isPlayerITurn (histPos G h) = false → ∃ a, G.legal (histPos G h) a ∧ ¬ CanForceI G O (a :: h) := by
+      intro h hNF hF; exact Classical.byContradiction fun hAll ↦ hNF (.stepII h hF fun a ha ↦ Classical.byContradiction fun hNA ↦ hAll ⟨a, ha, hNA⟩)
+    have hNo : ∀ p n, G.IsLegalPrefix p n → G.FollowsIIPrefix (openStratII G hTotal O) p n → ∀ m ≤ n, ¬ CanForceI G O (playPrefix p m) := by
+      intro p n hp hf m; induction m with
+      | zero => intro _; exact hForce
+      | succ m ih =>
+        intro hm hCF; have hNotM := ih (Nat.le_of_lt hm); cases hIT : G.isPlayerITurn (G.posAt p m)
+        · have hEx := hExStep _ hNotM ((histPos_playPrefix G p m).symm ▸ hIT)
+          have hpm : p m = openStratII G hTotal O (playPrefix p m) := hf m hm hIT; dsimp only [openStratII] at hpm; rw [dif_pos hEx] at hpm
+          exact (Classical.indefiniteDescription _ hEx).2.2 (hpm ▸ hCF)
+        · exact hNotM (.stepI _ ((histPos_playPrefix G p m).symm ▸ hIT) (p m) ((histPos_playPrefix G p m).symm ▸ hp m hm) hCF)
+    refine Or.inr ⟨openStratII G hTotal O, ⟨fun p n hp hf ht ↦ ?_, fun p hl hf ⟨k, hk⟩ ↦ ?_⟩⟩
+    · have hEx := hExStep _ (hNo p n hp hf n (Nat.le_refl n)) (by rw [histPos_playPrefix]; exact ht)
+      dsimp only [openStratII]; rw [dif_pos hEx, ← histPos_playPrefix]; exact (Classical.indefiniteDescription _ hEx).2.1
+    · exact hNo p k (fun j _ ↦ hl j) (fun j _ ht ↦ hf j ht) k (Nat.le_refl k) (.hit _ hk)
+"""
+tex = """
+\\begin{proposition}[Gale--Stewart Open Determinacy as a \\textbf{Crimson} Choice Gate]\\label{ch05:prop:open-game-determinacy-choice-gate}%
+\\lean{HomotopyCRM.Vol2.open_game_determinacy_choice_gate}\\leanok%
+\\uses{ch05:thm:covering-clopen-strategy-transfer}%
+Let $G$ be any sequential \\texttt{GameArena} without dead ends ($\\forall x,\\, \\exists m,\\, G.\\mathrm{legal}\\,x\\,m$) and let $O : \\mathrm{List}(G.\\mathrm{Move}) \\to \\mathrm{Bool}$ define an open payoff \\texttt{OpenPayoff O p}. Via Boolean excluded middle on \\texttt{CanForceI G O []} together with Skolem witness selection (\\texttt{Classical.choice}), either Player~I has a winning reachability strategy built from a well-founded \\texttt{ForceTree}, or Player~II has a defensive strategy keeping every continuation outside \\texttt{CanForceI}~\\cite[pp.~245--266]{gale_stewart1953}.
+\\end{proposition}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Choice Calibration", "Inhabitation & Finiteness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.open_game_determinacy_choice_gate"
+purpose = "Crimson Lean 4 proof of Gale-Stewart open determinacy using excluded middle and Skolem selection"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gale_stewart1953"
+locator = "pp. 245–266"
+purpose = "Classical open game determinacy theorem"
+
+[edges]
+logical_dep = ["ch05:thm:covering-clopen-strategy-transfer"]
+lean_dep = ["ch05:thm:covering-clopen-strategy-transfer"]
+curriculum = ["ch05:thm:covering-clopen-strategy-transfer"]
+prose_paraphrase = []

@@ -1,0 +1,124 @@
+id = "ch05:tab:borel-unraveling-and-overspill-ledger"
+kind = "summary_table"
+title = "Table 5.1: Arboreal Comonads, Borel Determinacy Res(kappa_Det) Pincer, and Potentialist Overspill Ledger"
+chapter = "ch05"
+section = "5.4"
+seq_order = 590
+axis = "borel_unraveling"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["abramsky_laure_reggio2025", "oconghaile2022", "gale_stewart1953", "friedman1971", "martin1975", "montalban_shore2012", "hamkins2018_potentialism", "hamkins_woodin2017", "moerdijk1995"]
+
+[body]
+tex = """
+\\begin{table}[htbp]
+\\centering
+\\scriptsize
+\\setlength{\\tabcolsep}{2.4pt}
+\\renewcommand{\\arraystretch}{1.14}
+\\begin{tabularx}{\\textwidth}{@{}P{0.17\\textwidth}P{0.15\\textwidth}P{0.19\\textwidth}YY@{}}
+\\toprule
+\\textbf{Regime / Model} & \\textbf{Stratum / Valve} & \\textbf{Coalgebra / Cut Behavior} & \\textbf{Determinacy or Modal Scope} & \\textbf{Key Anchor} \\\\
+\\midrule
+Finitary {{sym:ef-comonad}}, {{sym:pebble-comonad}}, {{sym:modal-comonad}} & Finite combinatorics & ${{sym:em-cat}}(\\mathbb{G})$ forest coalgebras; presheaf $H^1 > k$-WL & Existential/positive fragments; finite CSP/isomorphism gluing~\\cite{abramsky_laure_reggio2025,oconghaile2022} & {{ref:ch05:claim:abramsky-laure-reggio-em-unraveling}}, {{ref:ch05:claim:oconghaile-cohomological-k-consistency}} \\\\
+Clopen vs.\\ Open Games & Emerald ($0$) $\\to$ Crimson EM & \\texttt{UnravelingCovering} pushforward vs.\\ \\texttt{CanForceI} Skolem tree & Finite-horizon clopen computable; general open uses EM~\\cite{gale_stewart1953} & {{ref:ch05:thm:covering-clopen-strategy-transfer}}, {{ref:ch05:prop:open-game-determinacy-choice-gate}} \\\\
+Minimal/nonstd $\\beta \\models \\mathsf{ZFC}^-$ & Power~Set off ($H(\\aleph_1)$ synt.) & \\texttt{powTower} stage~$1$ escapes \\texttt{isSmallZFCMinus}; $\\mathrm{Res}({{sym:kappa-det}}) \\neq \\bot$ & ${{sym:sigma-borel}}_3$-Det provable; ${{sym:sigma-borel}}_4$-Det fails~\\cite{montalban_shore2012} (external in true $H(\\aleph_1)$) & {{ref:ch05:thm:borel-unraveling-residuum-dichotomy}}, {{ref:ch05:claim:friedman-martin-montalban-shore-calibration}} \\\\
+$V_{\\omega+\\omega} \\models \\mathsf{ZC}$ vs.\\ $\\mathsf{ZFC}$ & Replacement valve & Every finite stage $k < \\omega$ small; $\\omega$-limit escapes $\\mathcal{S}$ by Lawvere diagonalization & $\\forall k<\\omega,\\,{{sym:sigma-borel}}_k$-Det small; ${{sym:sigma-borel}}_{\\omega+1}$ proper-class unless \\texttt{Axis~VI}~\\cite{friedman1971,martin1975} & {{ref:ch05:def:class-coalgebra-unraveling-system}}, {{ref:ch05:rem:problem-15-resolution-audit}} \\\\
+Potentialist $M_{\\mathrm{nonstd}}$ / Top-Ext. & Emerald $\\mathsf{S4}$ {{sym:box-ext}} & {{sym:istd}} maximal WF cut; $\\Sigma_1$/$\\Sigma_2$ plasticity in \\texttt{natPlusIntOverspillFrame} & Nonstandard $\\omega$-overspill breaks countable-stage descent~\\cite{hamkins2018_potentialism,hamkins_woodin2017,moerdijk1995} & {{ref:ch05:thm:potentialist-cut-isolation-and-overspill}}, {{ref:ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum}} \\\\
+\\bottomrule
+\\end{tabularx}
+\\caption{Chapter~5 Master Ledger calibrating finitary game comonads, Clopen/Open determinacy gates, the $(\\mathsf{ZFC}^- \\text{ vs. } \\mathsf{ZC})$ $\\mathrm{Res}({{sym:kappa-det}})$ pincer, and modal potentialist overspill across Part~II's closing synthesis.}
+\\label{ch05:tab:borel-unraveling-and-overspill-ledger}
+\\end{table}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "vol1:prob:open-15-borel-determinacy",
+  "vol1:claim:martin-borel-zc-zfcminus-pincer",
+  "ch05:prose:ch05-borel-unraveling-roadmap",
+  "ch05:claim:abramsky-laure-reggio-em-unraveling",
+  "ch05:claim:oconghaile-cohomological-k-consistency",
+  "ch05:thm:covering-clopen-strategy-transfer",
+  "ch05:prop:open-game-determinacy-choice-gate",
+  "ch05:def:class-coalgebra-unraveling-system",
+  "ch05:thm:borel-unraveling-residuum-dichotomy",
+  "ch05:claim:friedman-martin-montalban-shore-calibration",
+  "ch05:rem:problem-15-resolution-audit",
+  "ch05:thm:potentialist-cut-isolation-and-overspill",
+  "ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:prob:open-15-borel-determinacy"
+locked_spec_hash = "12190dce75955ef2e51e9e2fa71c8c89d24a7e708f8c4ccdc0740baf3e4b23d9"
+scope_note = "Table 5.1 anchor: Volume I Horizon VIII Problem 15"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:claim:abramsky-laure-reggio-em-unraveling"
+locked_spec_hash = "d479fb1747bcd3d2ff1fac673c06b3d62aea4cfb78bdf088261d6205806d9c19"
+scope_note = "Table 5.1 row 1: EM(G) game comonads"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:claim:oconghaile-cohomological-k-consistency"
+locked_spec_hash = "ee2bce81dd21956d67fcce03f4acf9344714d9d21b9cc6ca4dab2973913c6307"
+scope_note = "Table 5.1 row 1: presheaf H^1 cohomological k-consistency"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:covering-clopen-strategy-transfer"
+locked_spec_hash = "b8f94ce16fc15cd15052fb5ee326ac3e29f91a39328ff3fd73f2f18219a0c7ff"
+scope_note = "Table 5.1 row 2: UnravelingCovering and constructive clopen determinacy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:prop:open-game-determinacy-choice-gate"
+locked_spec_hash = "1c208f2be7e584abfae346dd819df1e391634e0fc89d4623f0be2491fa0866da"
+scope_note = "Table 5.1 row 2: Gale-Stewart open determinacy Crimson choice gate"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:def:class-coalgebra-unraveling-system"
+locked_spec_hash = "ff57207b4d9c8a633ce5d917dec5ce6aa7ab9f93c7e04d7293bdb465911c3835"
+scope_note = "Table 5.1 row 4: GradedUnravelingTower and ResKappaDet"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:borel-unraveling-residuum-dichotomy"
+locked_spec_hash = "6d1641b8a64dd3758f8edc3d397c8186b544b69e9dde05f8512d702744453fa4"
+scope_note = "Table 5.1 rows 3-4: ResKappaDet ZFC^-/ZC pincer resolving Problem 15"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:claim:friedman-martin-montalban-shore-calibration"
+locked_spec_hash = "6a76ff0992a1d57f315f2815e24e205854e905eeec03b9e166bda6d7f5c2ba60"
+scope_note = "Table 5.1 row 3: Friedman-Martin-Montalban-Shore Parity calibration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:rem:problem-15-resolution-audit"
+locked_spec_hash = "730d74245b6553e0ec375d57361feac31611394d44307ee5203a7c9a8b884c30"
+scope_note = "Table 5.1 row 4: Problem 15 resolution and hypergraph audit"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:potentialist-cut-isolation-and-overspill"
+locked_spec_hash = "a8b237739db95347d173aea3425326321998dce598f760af53313fa01cf106de"
+scope_note = "Table 5.1 row 5: S4 cut isolation and constructive overspill"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum"
+locked_spec_hash = "47864d1fbd65e7c9c8504f905ce9da68b650ab851b86ca77e908e7212292d02b"
+scope_note = "Table 5.1 row 5: Woodin-Hamkins-Moerdijk overspill spectrum"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Conservation / Solvency", "Model-Theoretic Amalgamation", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch05:thm:borel-unraveling-residuum-dichotomy"
+purpose = "Table 5.1 formal Borel unraveling residuum summary"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch05:thm:potentialist-cut-isolation-and-overspill"
+purpose = "Table 5.1 modal potentialist cut-isolation and overspill summary"

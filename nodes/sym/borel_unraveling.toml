@@ -1,0 +1,55 @@
+id = "sym:borel-unraveling"
+kind = "symbol"
+title = "Arboreal Game Comonads, Borel Unraveling, and Potentialist Overspill Notation Registry"
+chapter = "ch05"
+section = "5.1"
+seq_order = 504
+axis = "borel_unraveling"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+[[spec.exports]]
+key = "modal-comonad"
+latex = "\\ensuremath{\\mathbb{M}_k}"
+description = "Modal game comonad of bounded bisimulation depth k"
+
+[[spec.exports]]
+key = "em-cat"
+latex = "\\ensuremath{\\mathbf{EM}}"
+description = "Eilenberg-Moore category of coalgebras of a game comonad"
+
+[[spec.exports]]
+key = "kappa-det"
+latex = "\\ensuremath{\\kappa_{\\mathrm{Det}}}"
+description = "Class-to-set small strategy descent comparison map for Martin unraveling coalgebras"
+
+[[spec.exports]]
+key = "sigma-borel"
+latex = "\\ensuremath{\\mathbf{\\Sigma}^0}"
+description = "Boldface Borel pointclass prefix"
+
+[[spec.exports]]
+key = "box-ext"
+latex = "\\ensuremath{\\Box_{\\mathrm{ext}}}"
+description = "S4 potentialist necessity across end-/top-extension Kripke worlds"
+
+[[spec.exports]]
+key = "istd"
+latex = "\\ensuremath{I_{\\mathrm{std}}}"
+description = "Standard well-founded initial cut inside a potentially nonstandard model"
+
+[body]
+tex = """
+\\begin{remark}[Notation Registry: Chapter~5 Arboreal Unraveling and Potentialist Overspill]\\label{sym:borel-unraveling}%
+Chapter~5 introduces closed-world macros for the modal comonad {{sym:modal-comonad}}, Eilenberg--Moore coalgebra categories {{sym:em-cat}}, the strategy-descent comparison {{sym:kappa-det}}, Borel pointclasses {{sym:sigma-borel}}, the potentialist extension modality {{sym:box-ext}}, and the standard initial cut {{sym:istd}}.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

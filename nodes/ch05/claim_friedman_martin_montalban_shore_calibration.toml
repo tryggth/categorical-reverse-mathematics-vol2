@@ -1,0 +1,79 @@
+id = "ch05:claim:friedman-martin-montalban-shore-calibration"
+kind = "inline_claim"
+title = "Friedman-Martin-Montalban-Shore Calibration and the ZFC^- / ZC Unprovability Boundaries"
+chapter = "ch05"
+section = "5.3"
+seq_order = 555
+axis = "borel_unraveling"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["friedman1971", "martin1975", "martin1985", "montalban_shore2012", "gitman_hamkins_johnstone2016"]
+
+[spec]
+statement = "With strict Prose-Logic parity across Stratum II: by Friedman (Ann. Math. Logic 2, 1971, pp. 325-357) and Martin (Ann. Math. 102, 1975, pp. 363-371; Proc. Symp. Pure Math. 42, 1985, pp. 303-308), Borel determinacy is proved in ZFC via iterated open-game unraveling (and for each fixed meta-finite level Sigma^0_k in ZC using k finite powersets, and in ZFC^- for Sigma^0_3 via Martin 1985), whereas ZFC^- fails to prove Sigma^0_4 determinacy (Montalban-Shore, Proc. LMS 104, 2012, pp. 223-252; Power-Set-free beta-models; cf. Gitman-Hamkins-Johnstone, MLQ 62, 2016, pp. 391-406) and ZC fails to prove Sigma^0_omega determinacy across all omega-unbounded levels. Crucially, true ambient subuniverses H(aleph_1), V_{omega+omega} subset V |= ZFC inherit full Borel winning strategies externally from V, whereas failure of syntactic provability holds in minimal and nonstandard beta-models lacking full powersets or countable replacement families {P^n(N)}."
+hypotheses = [
+  "vol1:claim:martin-borel-zc-zfcminus-pincer Volume I parity contract (ch07:235)",
+  "ch05:thm:borel-unraveling-residuum-dichotomy abstract Rank-Compression Cost residuum"
+]
+
+[body]
+tex = """
+\\begin{inlineclaim}[Friedman--Martin--Montalb\\'an--Shore Calibration and Parity Guardrail]\\label{ch05:claim:friedman-martin-montalban-shore-calibration}%
+\\uses{vol1:claim:martin-borel-zc-zfcminus-pincer,ch05:thm:borel-unraveling-residuum-dichotomy}%
+By Friedman~\\cite[pp.~325--357]{friedman1971}, Martin~\\cite[pp.~363--371]{martin1975}, \\cite[pp.~303--308]{martin1985}, and Montalb\\'an--Shore~\\cite[pp.~223--252]{montalban_shore2012} (together with Gitman--Hamkins--Johnstone's analysis of $\\mathsf{ZFC}^-$~\\cite[pp.~391--406]{gitman_hamkins_johnstone2016}), Borel determinacy calibrates a sharp two-sided residuum pincer:
+\\begin{enumerate}
+  \\item \\textbf{Power-Set Valve ($\\mathsf{ZFC}^-$):} Unconditional inductive unraveling yields ${{sym:sigma-borel}}_3$-determinacy~\\cite{martin1985}, while ${{sym:sigma-borel}}_4$-determinacy is unprovable in $\\mathsf{ZFC}^-$ (and refutable inside minimal/nonstandard $\\beta$-models without $\\mathcal{P}(\\mathbb{N})$).
+  \\item \\textbf{Replacement Valve ($\\mathsf{ZC}$):} For each fixed standard meta-integer $k < \\omega$, iterated finite powersets inside $(V_{\\omega+\\omega}, \\mathrm{Def}(V_{\\omega+\\omega}))$ yield ${{sym:sigma-borel}}_k$-determinacy in $\\mathsf{ZC}$, whereas assembling the countable family $\\{\\mathcal{P}^n(\\mathbb{N})\\}_{n \\in \\mathbb{N}}$ leaves $\\mathcal{S}$ and makes ${{sym:sigma-borel}}_{\\omega+1}$-determinacy (already ${{sym:sigma-borel}}_\\omega$ across minimal models) unprovable in $\\mathsf{ZC}$.
+  \\item \\textbf{External Inheritance Parity:} In strict agreement with {{ref:vol1:claim:martin-borel-zc-zfcminus-pincer}}, true subuniverses $H(\\aleph_1), V_{\\omega+\\omega} \\subset V \\models \\mathsf{ZFC}$ inherit Borel winning strategies externally from $V$; unprovability manifests internally whenever minimal/nonstandard models or $(\\mathcal{C}, \\mathcal{S})$ forbid proper-class unraveling coalgebras from descending across ${{sym:kappa-det}}$.
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Conservation / Solvency", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "friedman1971"
+locator = "pp. 325–357"
+purpose = "Unprovability of full Borel determinacy without uncountably many iterates of the power set (ZC boundary)"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "martin1975"
+locator = "pp. 363–371"
+purpose = "ZFC proof of Borel determinacy via inductive unraveling of closed/open coverings"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "martin1985"
+locator = "pp. 303–308"
+purpose = "Purely inductive unraveling reducing Sigma^0_3 determinacy into ZFC^-"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "montalban_shore2012"
+locator = "pp. 223–252"
+purpose = "Pinpoints exact Sigma^0_4 threshold in second-order arithmetic and Power-Set-free regimes"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gitman_hamkins_johnstone2016"
+locator = "pp. 391–406"
+purpose = "Separates ZFC^- with Collection from Power-Set-free Replacement variants"
+
+[edges]
+logical_dep = [
+  "vol1:claim:martin-borel-zc-zfcminus-pincer",
+  "ch05:thm:borel-unraveling-residuum-dichotomy"
+]
+lean_dep = []
+curriculum = [
+  "vol1:claim:martin-borel-zc-zfcminus-pincer",
+  "ch05:thm:borel-unraveling-residuum-dichotomy"
+]
+prose_paraphrase = []

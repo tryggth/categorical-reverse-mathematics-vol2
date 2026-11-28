@@ -1,0 +1,55 @@
+id = "ch05:claim:abramsky-laure-reggio-em-unraveling"
+kind = "inline_claim"
+title = "Abramsky-Lauré-Reggio Existential-Positive Game Comonads and Forest Coalgebras"
+chapter = "ch05"
+section = "5.1"
+seq_order = 510
+axis = "borel_unraveling"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["abramsky_laure_reggio2025", "abramsky2022"]
+
+[spec]
+statement = "By Abramsky-Lauré-Reggio (arXiv:2503.01247v2, §§3-5) and Abramsky (arXiv:2206.07393, §§3-4), finite-resource game comonads (Ehrenfeucht-Fraisse E_k, pebbling P_k, and modal M_k) induce Eilenberg-Moore categories EM(G) of forest-ordered unraveling coalgebras equipped with forgetful-cofree adjunctions L -| F : Struct(sigma) -> EM(G) and equality-eliminating signature adjunctions H -| J characterizing existential and positive fragments via pathwise embeddings and positive bisimulations, providing the finitary categorical micro-avatar of Martin's Borel unraveling coverings."
+hypotheses = [
+  "Abramsky-Lauré-Reggio 2025 §§3-5 existential and positive game comonads",
+  "Abramsky 2022 §§3-4 forest-ordered Eilenberg-Moore coalgebras"
+]
+
+[body]
+tex = """
+\\begin{inlineclaim}[Abramsky--Laur\\'e--Reggio Existential--Positive Game Comonads]\\label{ch05:claim:abramsky-laure-reggio-em-unraveling}%
+\\uses{vol1:prob:open-15-borel-determinacy,ch01:claim:abramsky-arboreal-coalgebra-numbers}%
+In Abramsky--Laur\\'e--Reggio~\\cite[\\S\\S 3--5]{abramsky_laure_reggio2025} and Abramsky~\\cite[\\S\\S 3--4]{abramsky2022}, the finite-resource game comonads {{sym:ef-comonad}}, {{sym:pebble-comonad}}, and {{sym:modal-comonad}} assemble into forest-ordered Eilenberg--Moore coalgebra categories ${{sym:em-cat}}(\\mathbb{G})$ connected to relational structures via $L \\dashv F : \\mathbf{Struct}(\\sigma) \\to {{sym:em-cat}}(\\mathbb{G})$ and equality-eliminating signature adjunctions $H \\dashv J$. Existential preservation corresponds to pathwise embeddings and positive preservation to positive bisimulation, furnishing the finitary combinatorial micro-avatar of Martin's infinite-horizon covering trees ({{ref:vol1:prob:open-15-borel-determinacy}}).
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Categorical Equivalence", "Duality"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "abramsky_laure_reggio2025"
+locator = "§§3–5 (arXiv:2503.01247v2)"
+purpose = "Existential/positive game comonads, forest-ordered EM(G) coalgebras, and pathwise embeddings"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "abramsky2022"
+locator = "§§3–4 (arXiv:2206.07393)"
+purpose = "Game-comonadic structure-and-power adjunctions into Eilenberg-Moore categories"
+
+[edges]
+logical_dep = [
+  "vol1:prob:open-15-borel-determinacy",
+  "ch01:claim:abramsky-arboreal-coalgebra-numbers"
+]
+lean_dep = []
+curriculum = [
+  "vol1:prob:open-15-borel-determinacy"
+]
+prose_paraphrase = []

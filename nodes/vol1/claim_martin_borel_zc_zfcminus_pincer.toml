@@ -1,0 +1,46 @@
+id = "vol1:claim:martin-borel-zc-zfcminus-pincer"
+kind = "vol1_external"
+title = "The Borel Determinacy Pincer and Martin's Unraveling Coalgebra (Volume I)"
+chapter = "ch05"
+section = "5.1"
+seq_order = 502
+axis = "borel_unraveling"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["friedman1971", "martin1975", "montalban_shore2012", "gitman_hamkins_johnstone2016"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/ch07_sets_residuum.tex:235"
+vol1_label = "rem:martin-borel-coalgebra"
+vol1_lean_symbol = "Volume I ch07:235 Borel Determinacy Pincer (prose:ch07-sets-martin75 & prose:ch07-sets-friedman71)"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+Strict Prose-Logic parity across Stratum II: true ambient subuniverses H(aleph_1) |= ZFC^- and V_{omega+omega} |= ZC inside V |= ZFC inherit full Borel determinacy externally from V, whereas provability in ZFC^- breaks at Sigma^0_4 (refuted in minimal/nonstandard beta-models lacking P(N)) and provability in ZC breaks at Sigma^0_omega (refuted in minimal/nonstandard ZC models); inside (V_{omega+omega}, Def(V_{omega+omega})), finite iterates P^k(N) lie in S (yielding Sigma^0_k-Det for each fixed meta-integer k < omega) while {P^n(N)} escapes S and pushes Martin's inductive unraveling into proper classes C \\ S.
+"""
+
+[body]
+tex = """
+\\begin{remark}[Volume~I Grounding Contract: Borel Determinacy Pincer --- \\texttt{ch07:235}]\\label{vol1:claim:martin-borel-zc-zfcminus-pincer}%
+Pinned read-only to Volume~I (\\texttt{rem:martin-borel-coalgebra}, \\texttt{docs/ch07\\_sets\\_residuum.tex:235}, anchoring \\texttt{prose:ch07-sets-martin75-finite-borel-determinacy-in-zc} and \\texttt{prose:ch07-sets-friedman71-borel-determinacy-unprovable-zc})~\\cite{friedman1971,martin1975,montalban_shore2012,gitman_hamkins_johnstone2016}. Distinguishes external inheritance of Borel winning strategies in true $H(\\aleph_1), V_{\\omega+\\omega} \\subset V \\models \\mathsf{ZFC}$ from syntactic unprovability in minimal/nonstandard $\\beta$-models of $\\mathsf{ZFC}^-$ (at $\\mathbf{\\Sigma}^0_4$) and $\\mathsf{ZC}$ (at $\\mathbf{\\Sigma}^0_\\omega$), where finite levels $\\mathcal{P}^k(\\mathbb{N}) \\in \\mathcal{S}$ fail to assemble countable families $\\{\\mathcal{P}^n(\\mathbb{N})\\}_{n \\in \\mathbb{N}} \\notin \\mathcal{S}$.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Conservation / Solvency", "Topological Separation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "rem:martin-borel-coalgebra"
+locator = "docs/ch07_sets_residuum.tex:235"
+purpose = "Pinned Volume I contract enforcing Prose-Logic parity between external V-inheritance and ZFC^-/ZC unprovability"

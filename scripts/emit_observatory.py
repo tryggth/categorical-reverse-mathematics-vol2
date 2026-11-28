@@ -26,14 +26,17 @@ MANIFEST_PATH = REPO_ROOT / "manifest.toml"
 GUARDRAILS_PATH = REPO_ROOT / "manifest" / "guardrails.toml"
 PUB_LOCK_PATH = REPO_ROOT / "manifest" / "publication_lock.json"
 DRILL_PATH = REPO_ROOT / "logs" / "drill_report.json"
+TOMOGRAPHY_PATH = REPO_ROOT / "logs" / "tomography_report.json"
+TRANSVERSAL_PATH = BUILD_DIR / "transversal_tomography.json"
 
 PDF_FILES = [
-    ("crm_vol2_monograph.pdf", "Royal Octavo Monograph", "Overture + Part I (Chs. 2–3) + Part II Ch. 4 + Part IV §9.1 monograph draft with Four-Color Stratum badges, proofs, and cross-volume guardrails."),
+    ("crm_vol2_monograph.pdf", "Royal Octavo Monograph", "Overture + Part I (Chs. 2–3) + Part II (Chs. 4–5) + Part IV §9.1 monograph draft with Four-Color Stratum badges, proofs, and cross-volume guardrails."),
     ("crm_vol2_claims_ledger.pdf", "4-Part Master Claims & Grounding Ledger", "Complete Cohorts I–IV audit ledger, paraphrase lock matrix, and disjoint declaration ownership census."),
     ("course_pack_ch01_probe_calibration.pdf", "Standalone Ch. 1 Course Pack", "Curriculum-cone extract terminating at Table 1.1 (Epistemic Probe Regimes), excluding out-of-slice nodes."),
     ("course_pack_ch02_class_set_kaleidoscope.pdf", "Standalone Ch. 2 Course Pack", "Curriculum-cone extract terminating at Table 2.1 (Vertical Class Spectrum) across §§2.1–2.4."),
     ("course_pack_ch03_piset_transgression.pdf", "Standalone Ch. 3 Course Pack", "Curriculum-cone extract terminating at Table 3.1 (Four-Quadrant Transgression Ledger) across §§3.1–3.4."),
     ("course_pack_ch04_smallness_and_schemes.pdf", "Standalone Ch. 4 Course Pack", "Curriculum-cone extract terminating at Table 4.1 (AST Valves & Scheme Solvents) across §§4.1–4.4."),
+    ("course_pack_ch05_borel_unraveling.pdf", "Standalone Ch. 5 Course Pack", "Curriculum-cone extract terminating at Table 5.1 (Arboreal Unraveling & Potentialist Overspill) across §§5.1–5.4."),
 ]
 
 
@@ -51,6 +54,12 @@ def build_network_payload() -> dict[str, Any]:
     drill = {}
     if DRILL_PATH.exists():
         drill = json.loads(DRILL_PATH.read_text(encoding="utf-8"))
+    kernel_tomo = {}
+    if TOMOGRAPHY_PATH.exists():
+        kernel_tomo = json.loads(TOMOGRAPHY_PATH.read_text(encoding="utf-8"))
+    transversal_tomo = {}
+    if TRANSVERSAL_PATH.exists():
+        transversal_tomo = json.loads(TRANSVERSAL_PATH.read_text(encoding="utf-8"))
 
     vol1_default = manifest.get("vol1_root_default", "../categorical-reverse-mathematics")
     gh_repo = pub_lock.get("github_repo") or manifest.get("github_repo", "tryggth/categorical-reverse-mathematics-vol2")
@@ -282,6 +291,8 @@ def build_network_payload() -> dict[str, Any]:
         "symbols": symbols,
         "guardrails": guardrails,
         "pdfs": pdfs,
+        "kernel_tomography": kernel_tomo,
+        "transversal_tomography": transversal_tomo,
         "drill_summary": {
             "pass_a": drill.get("pass_a", {}).get("summary", "10/10 CLEAN, 0 TAINTED, 0 cycles, 0 TCB violations"),
             "pass_b": drill.get("pass_b", {}).get("summary", "7 TAINTED on Clause 3 injection, Lean error mapped to node, 2 PROSE_LOCK_MISMATCH"),
@@ -1418,6 +1429,162 @@ def render_app_js() -> str:
     });
   }
 
+  // Render Tab 5: Tomography & Gap Miner
+  function renderTomographyTab() {
+    const trans = DATA.transversal_tomography || {};
+    const kern = DATA.kernel_tomography || {};
+    const grids = trans.grids || [];
+    const kNodes = kern.nodes || [];
+    const unsepTotal = trans.unseparated_pairs_total ?? 0;
+    const totalUnused = kern.total_unused_projection_findings ?? 0;
+    const crimsonNodes = kNodes.filter((n) => n.choice_profile !== null && n.choice_profile !== undefined);
+
+    document.getElementById("tomo-summary-cards").innerHTML = `
+      <div class="card">
+        <h3>Hypergraph Incidence Grids</h3>
+        <div class="metric-value">${grids.length} grids</div>
+        <div class="metric-sub">${grids.reduce((a, g) => a + (g.implications || []).length, 0)} implication schemas mined</div>
+      </div>
+      <div class="card">
+        <h3>Missing-Touchstone Gap Check</h3>
+        <div class="metric-value">${badgeStatus(unsepTotal === 0 ? "CLEAN" : "TAINTED")} ${unsepTotal} gaps</div>
+        <div class="metric-sub">All probe columns &amp; touchstone rows separated</div>
+      </div>
+      <div class="card">
+        <h3>Crimson Choice Profiles</h3>
+        <div class="metric-value">${crimsonNodes.length} Crimson nodes</div>
+        <div class="metric-sub">Skolem &amp; axiom sites traced via <code>Tomography.lean</code></div>
+      </div>
+      <div class="card">
+        <h3>.olean Projection Audit</h3>
+        <div class="metric-value">${kern.audited_mathlib_nodes ?? 0} nodes · ${totalUnused} advisory</div>
+        <div class="metric-sub">Zero upstream churn on locked nodes</div>
+      </div>
+    `;
+
+    const gridsContainer = document.getElementById("tomo-grids-container");
+    gridsContainer.innerHTML = grids
+      .map((g, gi) => {
+        const probeIds = (g.probes || []).map((p) => p.id);
+        const sgById = new Map((g.specific_gravity || []).map((r) => [r.touchstone_id, r]));
+        const matrixRows = (g.touchstones || [])
+          .map((t) => {
+            const sat = new Set(t.sat || []);
+            const sg = sgById.get(t.id) || { sg_exact: "0/1", minimal_cuts: 0, k_ast: t.k_ast || 1 };
+            const cells = probeIds
+              .map((pid) => `<td data-label="${esc(pid)}">${sat.has(pid) ? '<span class="badge status-CLEAN">1</span>' : '<span class="badge stratum-none">0</span>'}</td>`)
+              .join("");
+            return `<tr>
+              <th scope="row"><code>${esc(t.id)}</code><br><span class="muted">${esc(t.label)}</span></th>
+              ${cells}
+              <td data-label="K_AST">${esc(sg.k_ast)}</td>
+              <td data-label="Cuts">${esc(sg.minimal_cuts)}</td>
+              <td data-label="SG(w)"><code>${esc(sg.sg_exact)}</code></td>
+            </tr>`;
+          })
+          .join("");
+
+        const impRows = (g.implications || [])
+          .map((imp) => {
+            const pts = (imp.prime_transversals || []).map((tr) => `<code>{${esc(tr.join(", "))}}</code>`).join(" · ") || '<span class="muted">∅ (Scotoma)</span>';
+            const rBadge = imp.regime.includes("Scotoma")
+              ? "status-TAINTED"
+              : imp.regime.includes("Schism")
+              ? "status-PLANNED"
+              : "status-CLEAN";
+            return `<tr>
+              <th scope="row"><code>${esc(imp.id)}</code><br><span class="muted">${esc((imp.premises || []).join(" ∧ "))} ⇒ ${esc(imp.conclusion)}</span></th>
+              <td data-label="Core K">${(imp.core_K || []).map((x) => `<code>${esc(x)}</code>`).join(", ") || "—"}</td>
+              <td data-label="Defects W">${(imp.defects_W || []).map((x) => `<code>${esc(x)}</code>`).join(", ") || "—"}</td>
+              <td data-label="Prime Transversals">${pts}</td>
+              <td data-label="Regime"><span class="badge ${rBadge}">${esc(imp.regime)}</span></td>
+            </tr>`;
+          })
+          .join("");
+
+        const gapBadge = g.unseparated_pairs === 0 ? badgeStatus("CLEAN") : badgeStatus("TAINTED");
+        return `
+          <div class="card" style="margin-block-end:1.25rem;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-block-end:0.65rem;">
+              <h3 style="margin:0;">${esc(g.title)} (<code>${esc(g.grid_id)}</code>)</h3>
+              <span>${gapBadge} <code>unseparated_pairs = ${esc(g.unseparated_pairs)}</code></span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="grid-mat-${gi}" class="table-wrapper responsive-table" style="margin-block-end:0.9rem;">
+              <table>
+                <caption id="grid-mat-${gi}" style="padding:0.45rem 0.65rem;font-weight:700;text-align:left;background:var(--surface-muted);border-block-end:1px solid var(--border);">Touchstone Incidence Matrix &amp; Specific Gravity SG(w)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Touchstone</th>
+                    ${probeIds.map((pid) => `<th scope="col">${esc(pid)}</th>`).join("")}
+                    <th scope="col">K_AST</th>
+                    <th scope="col">Cuts</th>
+                    <th scope="col">SG(w)</th>
+                  </tr>
+                </thead>
+                <tbody>${matrixRows}</tbody>
+              </table>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="grid-imp-${gi}" class="table-wrapper responsive-table">
+              <table>
+                <caption id="grid-imp-${gi}" style="padding:0.45rem 0.65rem;font-weight:700;text-align:left;background:var(--surface-muted);border-block-end:1px solid var(--border);">Berge Monotone Hitting-Set Dualization (Prime Transversals)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Implication</th>
+                    <th scope="col">Core K</th>
+                    <th scope="col">Defects W</th>
+                    <th scope="col">Prime Transversals</th>
+                    <th scope="col">Regime</th>
+                  </tr>
+                </thead>
+                <tbody>${impRows}</tbody>
+              </table>
+            </div>
+          </div>`;
+      })
+      .join("");
+
+    const crimsonTbody = document.getElementById("tomo-crimson-tbody");
+    crimsonTbody.innerHTML = crimsonNodes
+      .map((n) => {
+        const sites = (n.choice_skolem_signatures || [])
+          .slice(0, 6)
+          .map((s) => `<li><code>${esc(s.primitive)}</code> (${esc(s.via)}): <code>${esc(s.witness_signature)}</code></li>`)
+          .join("");
+        return `<tr>
+          <th scope="row"><button type="button" class="edge-btn" data-inspect="${esc(n.id)}">${esc(n.id)}</button></th>
+          <td data-label="Profile"><span class="badge stratum-crimson">${esc(n.choice_profile)}</span></td>
+          <td data-label="Skolem &amp; Choice Sites"><ul style="margin:0;padding-left:1.1rem;">${sites || "<li>—</li>"}</ul></td>
+        </tr>`;
+      })
+      .join("");
+    crimsonTbody.querySelectorAll("[data-inspect]").forEach((b) => {
+      b.addEventListener("click", () => openNodeInspector(b.getAttribute("data-inspect")));
+    });
+
+    const projTbody = document.getElementById("tomo-proj-tbody");
+    const projRows = [];
+    for (const n of kNodes) {
+      for (const f of n.unused_structure_projections || []) {
+        projRows.push({ id: n.id, stratum: n.stratum, ...f });
+      }
+    }
+    projTbody.innerHTML = projRows.length
+      ? projRows
+          .map(
+            (r) => `<tr>
+            <th scope="row"><button type="button" class="edge-btn" data-inspect="${esc(r.id)}">${esc(r.id)}</button></th>
+            <td data-label="Declaration"><code>${esc(r.decl)}</code></td>
+            <td data-label="Hypothesis"><code>${esc(r.binder)} : ${esc(r.struct_name)}</code></td>
+            <td data-label="Unused Fields">${(r.unused_fields || []).map((u) => `<code>${esc(u)}</code>`).join(", ")}</td>
+          </tr>`
+          )
+          .join("")
+      : `<tr><th scope="row" colspan="4">${badgeStatus("CLEAN")} 0 unused structure projections detected across ${esc(kern.audited_mathlib_nodes ?? 0)} audited Mathlib Vol II nodes.</th></tr>`;
+    projTbody.querySelectorAll("[data-inspect]").forEach((b) => {
+      b.addEventListener("click", () => openNodeInspector(b.getAttribute("data-inspect")));
+    });
+  }
+
   async function boot() {
     initTabs();
     const resp = await fetch("data/network.json");
@@ -1465,6 +1632,7 @@ def render_app_js() -> str:
     renderRoadmap();
     renderLedger();
     renderProcessTab();
+    renderTomographyTab();
   }
 
   boot().catch((err) => {
@@ -1544,6 +1712,7 @@ def render_index_html(payload: dict[str, Any]) -> str:
       <button type="button" role="tab" id="tab-plan" aria-selected="false" tabindex="-1">Volume II Project Plan &amp; Milestones</button>
       <button type="button" role="tab" id="tab-ledger" aria-selected="false" tabindex="-1">Master Claims &amp; Grounding Ledger</button>
       <button type="button" role="tab" id="tab-process" aria-selected="false" tabindex="-1">Glass-Box Process &amp; PDF Downloads</button>
+      <button type="button" role="tab" id="tab-tomography" aria-selected="false" tabindex="-1">Tomography &amp; Gap Miner</button>
     </div>
 
     <div class="panel-stack">
@@ -1717,7 +1886,7 @@ def render_index_html(payload: dict[str, Any]) -> str:
               <text x="22" y="72" font-size="11" fill="#166534">spec_hash (VOL2_SPEC_V1)</text>
               <text x="22" y="92" font-size="11" fill="#1d4ed8">body_hash (VOL2_BODY_V1)</text>
               <text x="22" y="112" font-size="11" fill="#b45309">grounding_hash</text>
-              <text x="22" y="135" font-size="10" fill="#475569">nodes/ch01-04, ch09, sym, plan, pub</text>
+              <text x="22" y="135" font-size="10" fill="#475569">nodes/ch01-05, ch09, sym, plan, pub</text>
 
               <line x1="175" y1="90" x2="220" y2="90" stroke="#1b365d" stroke-width="1.8" marker-end="url(#proc-arrow)"/>
 
@@ -1748,7 +1917,7 @@ def render_index_html(payload: dict[str, Any]) -> str:
               <rect x="742" y="25" width="225" height="130" rx="5" fill="#f8fafc" stroke="#1b365d" stroke-width="1.5"/>
               <text x="755" y="50" font-size="12" font-weight="700" fill="#0f172a">Publication Sinks (Out=0)</text>
               <text x="755" y="72" font-size="10.5" fill="#0f172a">• main Docs (README/PROCESS/ROADMAP)</text>
-              <text x="755" y="90" font-size="10.5" fill="#0f172a">• gh-pages Observatory + 6 PDFs</text>
+              <text x="755" y="90" font-size="10.5" fill="#0f172a">• gh-pages Observatory + 7 PDFs</text>
               <text x="755" y="108" font-size="10.5" fill="#0f172a">• lean-export standalone branch</text>
               <text x="755" y="126" font-size="10.5" fill="#0f172a">• GitHub Milestones &amp; Issues</text>
               <text x="755" y="144" font-size="10" fill="#991b1b">Hard-blocked on any TAINTED node</text>
@@ -1776,6 +1945,50 @@ def render_index_html(payload: dict[str, Any]) -> str:
                 </tr>
               </thead>
               <tbody id="pub-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="panel-tomography" aria-labelledby="tab-tomography" hidden="until-found">
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div>
+              <h2>Kernel Term Tomography &amp; Dual Hypergraph Gap Miner</h2>
+              <p class="muted" style="margin:0.2rem 0 0;font-size:0.86rem;">Pre-lock Lean 4 <code>.olean</code> projection/Skolem tomography (<code>Tomography.lean</code>) paired with exact Berge monotone hitting-set dualization (<code>mine_transversals.py</code>).</p>
+            </div>
+          </div>
+          <div id="tomo-summary-cards" class="cards-grid"></div>
+          <div id="tomo-grids-container"></div>
+
+          <h3 style="font-family:var(--font-serif);margin-block:0.6rem;">Crimson Choice &amp; Skolem Witness Signatures</h3>
+          <div tabindex="0" role="region" aria-labelledby="tomo-crimson-caption" class="table-wrapper responsive-table" style="margin-block-end:1.25rem;">
+            <table>
+              <caption id="tomo-crimson-caption" style="padding:0.55rem 0.65rem;font-weight:700;text-align:left;background:var(--surface-muted);border-block-end:1px solid var(--border);">Classical.choice Sub-Axiom Profiles Extracted from Compiled .olean Terms</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Node ID</th>
+                  <th scope="col">Choice Profile</th>
+                  <th scope="col">Skolem / Witness Call Sites</th>
+                </tr>
+              </thead>
+              <tbody id="tomo-crimson-tbody"></tbody>
+            </table>
+          </div>
+
+          <h3 style="font-family:var(--font-serif);margin-block:0.6rem;">Structure Hypothesis Projection Audit</h3>
+          <div tabindex="0" role="region" aria-labelledby="tomo-proj-caption" class="table-wrapper responsive-table">
+            <table>
+              <caption id="tomo-proj-caption" style="padding:0.55rem 0.65rem;font-weight:700;text-align:left;background:var(--surface-muted);border-block-end:1px solid var(--border);">Unused Structure Projections (Read-Only Advisory on Locked Upstream Nodes)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Node ID</th>
+                  <th scope="col">Declaration</th>
+                  <th scope="col">Hypothesis</th>
+                  <th scope="col">Unused Fields</th>
+                </tr>
+              </thead>
+              <tbody id="tomo-proj-tbody"></tbody>
             </table>
           </div>
         </div>

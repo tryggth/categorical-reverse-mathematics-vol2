@@ -22,6 +22,7 @@ logical_dep = [
   "plan:ch02-class-set-adjunction",
   "plan:ch03-piset-transgression",
   "plan:ch04-smallness-and-schemes",
+  "plan:ch05-borel-unraveling",
   "plan:tcb-rung1-cubical-kan",
   "pub:web:observatory",
   "pub:pdf:monograph",
@@ -175,3 +176,18 @@ scope_note = "Front-door summary of Crimson Krull prime-spectrum inhabitation Ch
 target_id = "ch04:thm:waterhouse-fpqc-smallness-escape"
 locked_spec_hash = "3ab58d389b4676acbbc0063c67a20aecc72bd69c27ca17fc7d295321f6a47fed"
 scope_note = "Front-door summary of Emerald Waterhouse fpqc smallness escape and Clausen-Scholze cutoff"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:covering-clopen-strategy-transfer"
+locked_spec_hash = "b8f94ce16fc15cd15052fb5ee326ac3e29f91a39328ff3fd73f2f18219a0c7ff"
+scope_note = "Front-door summary of Emerald UnravelingCovering strategy reflection and constructive clopen determinacy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:borel-unraveling-residuum-dichotomy"
+locked_spec_hash = "6d1641b8a64dd3758f8edc3d397c8186b544b69e9dde05f8512d702744453fa4"
+scope_note = "Front-door summary of Emerald Class-Coalgebra Res(kappa_Det) ZFC^-/ZC pincer resolving Volume I Problem 15"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:potentialist-cut-isolation-and-overspill"
+locked_spec_hash = "a8b237739db95347d173aea3425326321998dce598f760af53313fa01cf106de"
+scope_note = "Front-door summary of Emerald S4 cut-isolation and constructive nonstandard overspill bridge"

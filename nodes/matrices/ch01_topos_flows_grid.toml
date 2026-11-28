@@ -1,0 +1,121 @@
+grid_id = "ch01_topos_flows_grid"
+title = "Chapter 1 Touchstone Incidence Grid: Choice & Doctrinal Flows F1–F3"
+chapter = "ch01"
+
+[[probes]]
+id = "LEM"
+label = "Law of Excluded Middle"
+
+[[probes]]
+id = "IAC"
+label = "Internal Axiom of Choice"
+
+[[probes]]
+id = "AC"
+label = "External Axiom of Choice"
+
+[[probes]]
+id = "Proj1"
+label = "Global-Section Projectivity (1)"
+
+[[probes]]
+id = "ProjSub"
+label = "Hereditary Subterminal Projectivity"
+
+[[probes]]
+id = "Localic"
+label = "Localic Topos Generation"
+
+[[probes]]
+id = "C_open"
+label = "Open-Subtopos Stability (Mod(IAC -> AC))"
+
+[[probes]]
+id = "C_LT"
+label = "Lawvere-Tierney Stability (Mod(IAC -> AC))"
+
+[[probes]]
+id = "C_sliceLT"
+label = "Slice + LT Stability (Mod(IAC -> AC))"
+
+[[touchstones]]
+id = "Set"
+label = "Classical Sets (Set)"
+k_ast = 1
+sat = ["LEM", "IAC", "AC", "Proj1", "ProjSub", "Localic", "C_open", "C_LT", "C_sliceLT"]
+
+[[touchstones]]
+id = "Set_Z2"
+label = "Group Actions Set^{Z/2Z}"
+k_ast = 2
+sat = ["LEM", "IAC"]
+
+[[touchstones]]
+id = "Nom"
+label = "Schanuel Nominal Topos Cont(Sym(N))"
+k_ast = 4
+sat = ["LEM", "C_open", "C_LT", "C_sliceLT"]
+
+[[touchstones]]
+id = "Set_M1"
+label = "Idempotent Monoid Set^{M_1}"
+k_ast = 2
+sat = ["Proj1", "ProjSub", "C_open", "C_LT", "C_sliceLT"]
+
+[[touchstones]]
+id = "Set_V"
+label = "V-Poset Presheaves Set^V"
+k_ast = 2
+sat = ["Localic", "C_open", "C_LT", "C_sliceLT"]
+
+[[touchstones]]
+id = "Set_D4"
+label = "Diamond Poset Presheaves Set^{D_4}"
+k_ast = 3
+sat = ["Proj1", "Localic", "C_open", "C_LT", "C_sliceLT"]
+
+[[touchstones]]
+id = "Scone_Z2"
+label = "Artin Scone Set^{(B(Z/2Z))_bot}"
+k_ast = 3
+sat = ["Proj1"]
+
+[[touchstones]]
+id = "Coscone_Z2"
+label = "Coscone Set^{(B(Z/2Z))^top}"
+k_ast = 3
+sat = ["C_open"]
+
+[[touchstones]]
+id = "Monoid_Z2_0"
+label = "Zero-Adjoined Set^{(Z/2Z)^0}"
+k_ast = 3
+sat = ["Proj1", "ProjSub", "C_open", "C_LT"]
+
+[[implications]]
+id = "imp_iac_to_ac_schism"
+premises = ["IAC"]
+conclusion = "AC"
+candidates = ["ProjSub", "Localic"]
+description = "Pareto Schism isolating IAC -> AC via Proj_sub vs. Localic"
+
+[[implications]]
+id = "imp_copen_to_clt"
+premises = ["C_open"]
+conclusion = "C_LT"
+candidates = ["LEM", "Proj1", "Localic", "C_LT"]
+description = "Singleton Reversal separating C_open from C_LT via Coscone"
+
+[[implications]]
+id = "imp_proj1_to_projsub"
+premises = ["Proj1"]
+conclusion = "ProjSub"
+candidates = ["LEM", "Localic", "C_open", "C_LT", "C_sliceLT"]
+description = "Provable Scotoma on Proj_1 -> Proj_sub (Set^{D_4} satisfies all valid probes)"
+
+[[implications]]
+id = "imp_lem_to_ac"
+premises = ["LEM"]
+conclusion = "AC"
+candidates = ["IAC", "Proj1", "ProjSub", "Localic", "C_open", "C_LT", "C_sliceLT"]
+description = "Pareto Schism for LEM -> AC separated by Set^{Z/2Z} and Nom"

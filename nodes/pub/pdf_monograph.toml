@@ -29,6 +29,8 @@ logical_dep = [
   "ch03:tab:piset-four-quadrant-ledger",
   "ch04:prose:part2-ch04-roadmap",
   "ch04:tab:ast-valves-and-scheme-solvents",
+  "ch05:prose:ch05-borel-unraveling-roadmap",
+  "ch05:tab:borel-unraveling-and-overspill-ledger",
   "ch09:prose:ch09-tcb-r1-roadmap",
   "ch09:thm:bool-univalence-holonomy-cert"
 ]

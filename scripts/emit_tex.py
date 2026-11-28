@@ -55,6 +55,10 @@ CHAPTER_HEADERS = {
         r"\chapter{Smallness Ideals, Scheme Solvents, and Pointillist Continua}\label{ch:smallness-and-schemes}",
         "",
     ],
+    "ch05": [
+        r"\chapter{Arboreal Game Comonads, Martin's Borel Unraveling, and Potentialist Overspill}\label{ch:borel-unraveling-overspill}",
+        "",
+    ],
     "ch09": [
         r"\part{Axis VII: Coalgebraic Hypersets, Univalent Multisets, and Higher Symmetry}\label{part:2ltt-tcb}",
         r"\chapter{Cartesian Cubical 2LTT, \texorpdfstring{$\mathsf{V}$}{V}-Univalence, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~1}\label{ch:tcb-rung1-2ltt}",
@@ -130,6 +134,22 @@ SECTION_TITLES = {
     "4.4": (
         r"Borger \texorpdfstring{$\Lambda/\mathbb{F}_1$}{Lambda/F\_1}-Descent, Waterhouse's \texorpdfstring{$\mathrm{fpqc}$}{fpqc} Escape, and Chapter~4 Synthesis",
         "sec:borger-waterhouse-fpqc",
+    ),
+    "5.1": (
+        r"Arboreal Game Comonads, Cohomological \texorpdfstring{$k$}{k}-Consistency, and Covering Strategy Transfer",
+        "sec:arboreal-comonads-covering",
+    ),
+    "5.2": (
+        r"Inverse-Limit Class Coalgebras and the \texorpdfstring{$\mathrm{Res}(\kappa_{\mathrm{Det}})$}{Res(kappa\_Det)} Pincer",
+        "sec:class-coalgebra-residuum",
+    ),
+    "5.3": (
+        r"Friedman--Martin--Montalb\'an--Shore Calibration and Problem~15 Resolution Audit",
+        "sec:problem-15-calibration",
+    ),
+    "5.4": (
+        r"Modal \texorpdfstring{$\mathsf{S4}$}{S4} Cut-Isolation, Potentialist Overspill, and Part~II Synthesis",
+        "sec:potentialist-overspill-synthesis",
     ),
     "9.1": (
         r"Cartesian Cubical 2LTT, Univalent Transport, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~1",

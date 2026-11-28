@@ -1,0 +1,46 @@
+id = "vol1:prob:open-15-borel-determinacy"
+kind = "vol1_external"
+title = "Explicit Class-Coalgebra Residuum of Borel Determinacy (Volume I Problem 15)"
+chapter = "ch05"
+section = "5.1"
+seq_order = 501
+axis = "borel_unraveling"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["martin1975", "friedman1971", "joyal_moerdijk1995"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/categorical_reverse_mathematics.tex:3118"
+vol1_label = "prob:open-15"
+vol1_lean_symbol = "Volume I Horizon VIII Problem 15: Borel Determinacy Res(kappa_Det)"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+Extract the explicit class-level obstruction invariant Res(kappa_Det) blocking small strategy descent on Tony Martin's proper-class inductive unraveling coalgebras inside Joyal-Moerdijk (C, S), calibrating the sharp pincer between Power-Set-free ZFC^- (broken at Sigma^0_4 in minimal/nonstandard beta-models, vs. external V-inherited H(aleph_1)) and Replacement-free ZC / ETCS (broken at Sigma^0_omega in minimal/nonstandard models, vs. external V-inherited V_{omega+omega} where {P^n(N)}_{n in N} escapes S).
+"""
+
+[body]
+tex = """
+\\begin{problem}[Volume~I Grounding Contract: Horizon~VIII Problem~15 --- \\texttt{prob:open-15}]\\label{vol1:prob:open-15-borel-determinacy}%
+Pinned read-only to Volume~I (\\texttt{prob:open-15}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:3118}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{martin1975,friedman1971,joyal_moerdijk1995}. Extract the class-coalgebra obstruction invariant $\\mathrm{Res}(\\kappa_{\\mathrm{Det}})$ governing small strategy descent across Martin's inductive unraveling coverings in $(\\mathcal{C}, \\mathcal{S})$ along the $\\mathsf{ZFC}^-$ ($H(\\aleph_1)$ at $\\mathbf{\\Sigma}^0_4$) vs.\\ $\\mathsf{ZC}$ ($V_{\\omega+\\omega}$ at $\\mathbf{\\Sigma}^0_\\omega$) pincer.
+\\end{problem}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "prob:open-15"
+locator = "docs/categorical_reverse_mathematics.tex:3118"
+purpose = "Pinned read-only Volume I Horizon VIII Problem 15 contract for Borel Determinacy Res(kappa_Det)"
