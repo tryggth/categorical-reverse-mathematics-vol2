@@ -31,7 +31,7 @@
       "PLANNED": 6
     },
     "pub_targets_total": 7,
-    "pub_targets_clean": 5,
+    "pub_targets_clean": 7,
     "total_edges": 668,
     "edges_by_fiber": {
       "curriculum": 144,
@@ -5803,8 +5803,8 @@
       "spec_hash": "fccb83a028d798902b9bf10c894daee46757aa15e2fe4219a01a6c106e381210",
       "body_hash": "6e864faf974a4055f08aa74b00c13a74789946a33ab199716f636d718b6f6b0f",
       "grounding_hash": "0ac689f7c498f3dbee304dbd36dd54f8fa5b52560f085a74807cc568ea00a21f",
-      "taint_status": "ARTIFACT_DIRTY",
-      "taint_reason": "CONE_HASH_CHANGED",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
       "file_path": "nodes/pub/doc_repo_frontdoor.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -5851,8 +5851,8 @@
       "spec_hash": "f466917e90791cfede2140c38e2ce6b720b79cc15b745abf005b51359c71c408",
       "body_hash": "6e864faf974a4055f08aa74b00c13a74789946a33ab199716f636d718b6f6b0f",
       "grounding_hash": "0ac689f7c498f3dbee304dbd36dd54f8fa5b52560f085a74807cc568ea00a21f",
-      "taint_status": "ARTIFACT_DIRTY",
-      "taint_reason": "CONE_HASH_CHANGED",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
       "file_path": "nodes/pub/web_observatory.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -11653,9 +11653,9 @@
         "CITATION.cff"
       ],
       "cone_hash": "0ed3b9b8c0ea7d1d78ac0cedb8945c6b23dfb4b5f5fb2baa17b40607521f0294",
-      "locked_cone_hash": "abafe74186247f8eae78fb30dbeb88725113ebc1925c17e425add9a40e9a4ad2",
-      "pub_status": "ARTIFACT_DIRTY",
-      "pub_reason": "CONE_HASH_CHANGED",
+      "locked_cone_hash": "0ed3b9b8c0ea7d1d78ac0cedb8945c6b23dfb4b5f5fb2baa17b40607521f0294",
+      "pub_status": "CLEAN",
+      "pub_reason": "",
       "published_paths": []
     },
     {
@@ -11672,9 +11672,9 @@
         "build/gh_pages/.nojekyll"
       ],
       "cone_hash": "e3617ae987c4c6818a625aa1a499ecf33abb3af9d20cba7154401c4c9f065695",
-      "locked_cone_hash": "1fe741a48ac65d6fae5f376ba7bf422f193b4392cb66d1221e8ff2be63dbe627",
-      "pub_status": "ARTIFACT_DIRTY",
-      "pub_reason": "CONE_HASH_CHANGED",
+      "locked_cone_hash": "e3617ae987c4c6818a625aa1a499ecf33abb3af9d20cba7154401c4c9f065695",
+      "pub_status": "CLEAN",
+      "pub_reason": "",
       "published_paths": [
         "index.html",
         "data/network.json",
