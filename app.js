@@ -534,6 +534,162 @@
     });
   }
 
+  // Render Tab 5: Tomography & Gap Miner
+  function renderTomographyTab() {
+    const trans = DATA.transversal_tomography || {};
+    const kern = DATA.kernel_tomography || {};
+    const grids = trans.grids || [];
+    const kNodes = kern.nodes || [];
+    const unsepTotal = trans.unseparated_pairs_total ?? 0;
+    const totalUnused = kern.total_unused_projection_findings ?? 0;
+    const crimsonNodes = kNodes.filter((n) => n.choice_profile !== null && n.choice_profile !== undefined);
+
+    document.getElementById("tomo-summary-cards").innerHTML = `
+      <div class="card">
+        <h3>Hypergraph Incidence Grids</h3>
+        <div class="metric-value">${grids.length} grids</div>
+        <div class="metric-sub">${grids.reduce((a, g) => a + (g.implications || []).length, 0)} implication schemas mined</div>
+      </div>
+      <div class="card">
+        <h3>Missing-Touchstone Gap Check</h3>
+        <div class="metric-value">${badgeStatus(unsepTotal === 0 ? "CLEAN" : "TAINTED")} ${unsepTotal} gaps</div>
+        <div class="metric-sub">All probe columns &amp; touchstone rows separated</div>
+      </div>
+      <div class="card">
+        <h3>Crimson Choice Profiles</h3>
+        <div class="metric-value">${crimsonNodes.length} Crimson nodes</div>
+        <div class="metric-sub">Skolem &amp; axiom sites traced via <code>Tomography.lean</code></div>
+      </div>
+      <div class="card">
+        <h3>.olean Projection Audit</h3>
+        <div class="metric-value">${kern.audited_mathlib_nodes ?? 0} nodes · ${totalUnused} advisory</div>
+        <div class="metric-sub">Zero upstream churn on locked nodes</div>
+      </div>
+    `;
+
+    const gridsContainer = document.getElementById("tomo-grids-container");
+    gridsContainer.innerHTML = grids
+      .map((g, gi) => {
+        const probeIds = (g.probes || []).map((p) => p.id);
+        const sgById = new Map((g.specific_gravity || []).map((r) => [r.touchstone_id, r]));
+        const matrixRows = (g.touchstones || [])
+          .map((t) => {
+            const sat = new Set(t.sat || []);
+            const sg = sgById.get(t.id) || { sg_exact: "0/1", minimal_cuts: 0, k_ast: t.k_ast || 1 };
+            const cells = probeIds
+              .map((pid) => `<td data-label="${esc(pid)}">${sat.has(pid) ? '<span class="badge status-CLEAN">1</span>' : '<span class="badge stratum-none">0</span>'}</td>`)
+              .join("");
+            return `<tr>
+              <th scope="row"><code>${esc(t.id)}</code><br><span class="muted">${esc(t.label)}</span></th>
+              ${cells}
+              <td data-label="K_AST">${esc(sg.k_ast)}</td>
+              <td data-label="Cuts">${esc(sg.minimal_cuts)}</td>
+              <td data-label="SG(w)"><code>${esc(sg.sg_exact)}</code></td>
+            </tr>`;
+          })
+          .join("");
+
+        const impRows = (g.implications || [])
+          .map((imp) => {
+            const pts = (imp.prime_transversals || []).map((tr) => `<code>{${esc(tr.join(", "))}}</code>`).join(" · ") || '<span class="muted">∅ (Scotoma)</span>';
+            const rBadge = imp.regime.includes("Scotoma")
+              ? "status-TAINTED"
+              : imp.regime.includes("Schism")
+              ? "status-PLANNED"
+              : "status-CLEAN";
+            return `<tr>
+              <th scope="row"><code>${esc(imp.id)}</code><br><span class="muted">${esc((imp.premises || []).join(" ∧ "))} ⇒ ${esc(imp.conclusion)}</span></th>
+              <td data-label="Core K">${(imp.core_K || []).map((x) => `<code>${esc(x)}</code>`).join(", ") || "—"}</td>
+              <td data-label="Defects W">${(imp.defects_W || []).map((x) => `<code>${esc(x)}</code>`).join(", ") || "—"}</td>
+              <td data-label="Prime Transversals">${pts}</td>
+              <td data-label="Regime"><span class="badge ${rBadge}">${esc(imp.regime)}</span></td>
+            </tr>`;
+          })
+          .join("");
+
+        const gapBadge = g.unseparated_pairs === 0 ? badgeStatus("CLEAN") : badgeStatus("TAINTED");
+        return `
+          <div class="card" style="margin-block-end:1.25rem;">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.5rem;margin-block-end:0.65rem;">
+              <h3 style="margin:0;">${esc(g.title)} (<code>${esc(g.grid_id)}</code>)</h3>
+              <span>${gapBadge} <code>unseparated_pairs = ${esc(g.unseparated_pairs)}</code></span>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="grid-mat-${gi}" class="table-wrapper responsive-table" style="margin-block-end:0.9rem;">
+              <table>
+                <caption id="grid-mat-${gi}" style="padding:0.45rem 0.65rem;font-weight:700;text-align:left;background:var(--surface-muted);border-block-end:1px solid var(--border);">Touchstone Incidence Matrix &amp; Specific Gravity SG(w)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Touchstone</th>
+                    ${probeIds.map((pid) => `<th scope="col">${esc(pid)}</th>`).join("")}
+                    <th scope="col">K_AST</th>
+                    <th scope="col">Cuts</th>
+                    <th scope="col">SG(w)</th>
+                  </tr>
+                </thead>
+                <tbody>${matrixRows}</tbody>
+              </table>
+            </div>
+            <div tabindex="0" role="region" aria-labelledby="grid-imp-${gi}" class="table-wrapper responsive-table">
+              <table>
+                <caption id="grid-imp-${gi}" style="padding:0.45rem 0.65rem;font-weight:700;text-align:left;background:var(--surface-muted);border-block-end:1px solid var(--border);">Berge Monotone Hitting-Set Dualization (Prime Transversals)</caption>
+                <thead>
+                  <tr>
+                    <th scope="col">Implication</th>
+                    <th scope="col">Core K</th>
+                    <th scope="col">Defects W</th>
+                    <th scope="col">Prime Transversals</th>
+                    <th scope="col">Regime</th>
+                  </tr>
+                </thead>
+                <tbody>${impRows}</tbody>
+              </table>
+            </div>
+          </div>`;
+      })
+      .join("");
+
+    const crimsonTbody = document.getElementById("tomo-crimson-tbody");
+    crimsonTbody.innerHTML = crimsonNodes
+      .map((n) => {
+        const sites = (n.choice_skolem_signatures || [])
+          .slice(0, 6)
+          .map((s) => `<li><code>${esc(s.primitive)}</code> (${esc(s.via)}): <code>${esc(s.witness_signature)}</code></li>`)
+          .join("");
+        return `<tr>
+          <th scope="row"><button type="button" class="edge-btn" data-inspect="${esc(n.id)}">${esc(n.id)}</button></th>
+          <td data-label="Profile"><span class="badge stratum-crimson">${esc(n.choice_profile)}</span></td>
+          <td data-label="Skolem &amp; Choice Sites"><ul style="margin:0;padding-left:1.1rem;">${sites || "<li>—</li>"}</ul></td>
+        </tr>`;
+      })
+      .join("");
+    crimsonTbody.querySelectorAll("[data-inspect]").forEach((b) => {
+      b.addEventListener("click", () => openNodeInspector(b.getAttribute("data-inspect")));
+    });
+
+    const projTbody = document.getElementById("tomo-proj-tbody");
+    const projRows = [];
+    for (const n of kNodes) {
+      for (const f of n.unused_structure_projections || []) {
+        projRows.push({ id: n.id, stratum: n.stratum, ...f });
+      }
+    }
+    projTbody.innerHTML = projRows.length
+      ? projRows
+          .map(
+            (r) => `<tr>
+            <th scope="row"><button type="button" class="edge-btn" data-inspect="${esc(r.id)}">${esc(r.id)}</button></th>
+            <td data-label="Declaration"><code>${esc(r.decl)}</code></td>
+            <td data-label="Hypothesis"><code>${esc(r.binder)} : ${esc(r.struct_name)}</code></td>
+            <td data-label="Unused Fields">${(r.unused_fields || []).map((u) => `<code>${esc(u)}</code>`).join(", ")}</td>
+          </tr>`
+          )
+          .join("")
+      : `<tr><th scope="row" colspan="4">${badgeStatus("CLEAN")} 0 unused structure projections detected across ${esc(kern.audited_mathlib_nodes ?? 0)} audited Mathlib Vol II nodes.</th></tr>`;
+    projTbody.querySelectorAll("[data-inspect]").forEach((b) => {
+      b.addEventListener("click", () => openNodeInspector(b.getAttribute("data-inspect")));
+    });
+  }
+
   async function boot() {
     initTabs();
     const resp = await fetch("data/network.json");
@@ -581,6 +737,7 @@
     renderRoadmap();
     renderLedger();
     renderProcessTab();
+    renderTomographyTab();
   }
 
   boot().catch((err) => {

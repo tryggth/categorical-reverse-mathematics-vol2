@@ -12,9 +12,9 @@
       <div class="eyebrow">
         <span>Glass-Box 5-Fiber Observatory</span>
         <span>·</span>
-        <span>Phase 5</span>
+        <span>Phase 6</span>
         <span>·</span>
-        <span>Vol I Fence: <code>../categorical-reverse-mathematics (b849be75)</code></span>
+        <span>Vol I Fence: <code>../categorical-reverse-mathematics (e0cf7c0b)</code></span>
       </div>
       <h1>Categorical Reverse Mathematics — Volume II</h1>
       <p class="subtitle">Universes, Classes, and Higher Fixed Points <span class="badge stratum-none">title_locked = false</span></p>
@@ -22,7 +22,7 @@
         <span><strong>Author:</strong> James F. Walters (Port Townsend, Washington)</span>
         <span><strong>Toolchain:</strong> <code>leanprover/lean4:v4.28.0</code></span>
         <span><strong>GitHub:</strong> <a href="https://github.com/tryggth/categorical-reverse-mathematics-vol2" target="_blank" rel="noopener">tryggth/categorical-reverse-mathematics-vol2</a></span>
-        <span><strong>Standalone Lean:</strong> <a href="https://github.com/tryggth/categorical-reverse-mathematics-vol2/tree/lean-export" target="_blank" rel="noopener"><code>lean-export</code></a> (commit <code>c8f4d109</code>)</span>
+        <span><strong>Standalone Lean:</strong> <a href="https://github.com/tryggth/categorical-reverse-mathematics-vol2/tree/lean-export" target="_blank" rel="noopener"><code>lean-export</code></a> (commit <code>d595a346</code>)</span>
         <span><strong>Vol I DOI:</strong> <a href="https://doi.org/10.5281/zenodo.24238086" target="_blank" rel="noopener">10.5281/zenodo.24238086</a></span>
       </div>
     </div>
@@ -31,22 +31,22 @@
   <section class="telemetry-strip" aria-label="Verification telemetry">
     <div class="metric-card">
       <div class="metric-label">Core Nodes</div>
-      <div class="metric-value">85 / 85 CLEAN</div>
-      <div class="metric-sub">0 tainted · 668 edges</div>
+      <div class="metric-value">100 / 100 CLEAN</div>
+      <div class="metric-sub">0 tainted · 807 edges</div>
     </div>
     <div class="metric-card">
       <div class="metric-label">14-Slice Plan</div>
-      <div class="metric-value">7 VERIFIED · 1 ACTIVE</div>
-      <div class="metric-sub">6 PLANNED across 9 Ch + 3 TCB</div>
+      <div class="metric-value">8 VERIFIED · 1 ACTIVE</div>
+      <div class="metric-sub">5 PLANNED across 9 Ch + 3 TCB</div>
     </div>
     <div class="metric-card">
       <div class="metric-label">Four-Color Strata</div>
-      <div class="metric-value">49 Emerald · 1 Sapphire · 1 Amber</div>
-      <div class="metric-sub">4 Crimson · 30 prose/symbol</div>
+      <div class="metric-value">55 Emerald · 1 Sapphire · 1 Amber</div>
+      <div class="metric-sub">5 Crimson · 38 prose/symbol</div>
     </div>
     <div class="metric-card">
       <div class="metric-label">Disjoint Ownership</div>
-      <div class="metric-value">457 Lean / Certs</div>
+      <div class="metric-value">508 Lean / Certs</div>
       <div class="metric-sub">0 TCB crossings · 0 cycles</div>
     </div>
     <div class="metric-card">
@@ -62,6 +62,7 @@
       <button type="button" role="tab" id="tab-plan" aria-selected="false" tabindex="-1">Volume II Project Plan &amp; Milestones</button>
       <button type="button" role="tab" id="tab-ledger" aria-selected="false" tabindex="-1">Master Claims &amp; Grounding Ledger</button>
       <button type="button" role="tab" id="tab-process" aria-selected="false" tabindex="-1">Glass-Box Process &amp; PDF Downloads</button>
+      <button type="button" role="tab" id="tab-tomography" aria-selected="false" tabindex="-1">Tomography &amp; Gap Miner</button>
     </div>
 
     <div class="panel-stack">
@@ -235,7 +236,7 @@
               <text x="22" y="72" font-size="11" fill="#166534">spec_hash (VOL2_SPEC_V1)</text>
               <text x="22" y="92" font-size="11" fill="#1d4ed8">body_hash (VOL2_BODY_V1)</text>
               <text x="22" y="112" font-size="11" fill="#b45309">grounding_hash</text>
-              <text x="22" y="135" font-size="10" fill="#475569">nodes/ch01-04, ch09, sym, plan, pub</text>
+              <text x="22" y="135" font-size="10" fill="#475569">nodes/ch01-05, ch09, sym, plan, pub</text>
 
               <line x1="175" y1="90" x2="220" y2="90" stroke="#1b365d" stroke-width="1.8" marker-end="url(#proc-arrow)"/>
 
@@ -266,7 +267,7 @@
               <rect x="742" y="25" width="225" height="130" rx="5" fill="#f8fafc" stroke="#1b365d" stroke-width="1.5"/>
               <text x="755" y="50" font-size="12" font-weight="700" fill="#0f172a">Publication Sinks (Out=0)</text>
               <text x="755" y="72" font-size="10.5" fill="#0f172a">• main Docs (README/PROCESS/ROADMAP)</text>
-              <text x="755" y="90" font-size="10.5" fill="#0f172a">• gh-pages Observatory + 6 PDFs</text>
+              <text x="755" y="90" font-size="10.5" fill="#0f172a">• gh-pages Observatory + 7 PDFs</text>
               <text x="755" y="108" font-size="10.5" fill="#0f172a">• lean-export standalone branch</text>
               <text x="755" y="126" font-size="10.5" fill="#0f172a">• GitHub Milestones &amp; Issues</text>
               <text x="755" y="144" font-size="10" fill="#991b1b">Hard-blocked on any TAINTED node</text>
@@ -294,6 +295,50 @@
                 </tr>
               </thead>
               <tbody id="pub-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section role="tabpanel" id="panel-tomography" aria-labelledby="tab-tomography" hidden="until-found">
+        <div class="panel-inner">
+          <div class="panel-header">
+            <div>
+              <h2>Kernel Term Tomography &amp; Dual Hypergraph Gap Miner</h2>
+              <p class="muted" style="margin:0.2rem 0 0;font-size:0.86rem;">Pre-lock Lean 4 <code>.olean</code> projection/Skolem tomography (<code>Tomography.lean</code>) paired with exact Berge monotone hitting-set dualization (<code>mine_transversals.py</code>).</p>
+            </div>
+          </div>
+          <div id="tomo-summary-cards" class="cards-grid"></div>
+          <div id="tomo-grids-container"></div>
+
+          <h3 style="font-family:var(--font-serif);margin-block:0.6rem;">Crimson Choice &amp; Skolem Witness Signatures</h3>
+          <div tabindex="0" role="region" aria-labelledby="tomo-crimson-caption" class="table-wrapper responsive-table" style="margin-block-end:1.25rem;">
+            <table>
+              <caption id="tomo-crimson-caption" style="padding:0.55rem 0.65rem;font-weight:700;text-align:left;background:var(--surface-muted);border-block-end:1px solid var(--border);">Classical.choice Sub-Axiom Profiles Extracted from Compiled .olean Terms</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Node ID</th>
+                  <th scope="col">Choice Profile</th>
+                  <th scope="col">Skolem / Witness Call Sites</th>
+                </tr>
+              </thead>
+              <tbody id="tomo-crimson-tbody"></tbody>
+            </table>
+          </div>
+
+          <h3 style="font-family:var(--font-serif);margin-block:0.6rem;">Structure Hypothesis Projection Audit</h3>
+          <div tabindex="0" role="region" aria-labelledby="tomo-proj-caption" class="table-wrapper responsive-table">
+            <table>
+              <caption id="tomo-proj-caption" style="padding:0.55rem 0.65rem;font-weight:700;text-align:left;background:var(--surface-muted);border-block-end:1px solid var(--border);">Unused Structure Projections (Read-Only Advisory on Locked Upstream Nodes)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Node ID</th>
+                  <th scope="col">Declaration</th>
+                  <th scope="col">Hypothesis</th>
+                  <th scope="col">Unused Fields</th>
+                </tr>
+              </thead>
+              <tbody id="tomo-proj-tbody"></tbody>
             </table>
           </div>
         </div>
