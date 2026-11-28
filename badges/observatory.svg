@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="351" height="28" role="img" aria-label="Glass-Box Observatory: 85/85 CLEAN · Phase 5">
+  <title>Glass-Box Observatory: 85/85 CLEAN · Phase 5</title>
+  <linearGradient id="obs-sheen" x2="0" y2="100%">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".12"/>
+    <stop offset="1" stop-opacity=".12"/>
+  </linearGradient>
+  <clipPath id="obs-clip">
+    <rect width="351" height="28" rx="4" fill="#ffffff"/>
+  </clipPath>
+  <g clip-path="url(#obs-clip)">
+    <rect width="176" height="28" fill="#0f172a"/>
+    <rect x="176" width="175" height="28" fill="#0f766e"/>
+    <rect width="351" height="28" fill="url(#obs-sheen)"/>
+  </g>
+  <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="10.5" font-weight="700">
+    <text x="88.0" y="18.5" fill="#010101" fill-opacity=".35">GLASS-BOX OBSERVATORY</text>
+    <text x="88.0" y="17.5" fill="#f8fafc">GLASS-BOX OBSERVATORY</text>
+    <text x="263.5" y="18.5" fill="#010101" fill-opacity=".35">85/85 CLEAN · Phase 5</text>
+    <text x="263.5" y="17.5" fill="#ffffff">85/85 CLEAN · Phase 5</text>
+  </g>
+</svg>
