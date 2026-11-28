@@ -1,13 +1,13 @@
 # Volume II Project Roadmap — 14-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 6`).
+Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 7`).
 
 ## Progress Summary
 
 - **Total Slices:** `14` (Chapters 1–9 + 3 `KernelArena` 2LTT TCB Rungs)
-- **Verified (`VERIFIED`):** `8` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
+- **Verified (`VERIFIED`):** `9` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
 - **Active (`ACTIVE`):** `1` (lowest `seq_order` unverified slice)
-- **Planned (`PLANNED`):** `5`
+- **Planned (`PLANNED`):** `4`
 
 ## 14-Slice Master Schedule
 
@@ -21,8 +21,8 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 | 6 | `TCB Rung 1` (`plan:tcb-rung1-cubical-kan`) | TCB: KernelArena 2LTT | `VERIFIED` | `5/5` | `KernelArena.AST`, `KernelArena.Cofib`, `KernelArena.ShiftSubst`, `KernelArena.Whnf`, `KernelArena.Check`, `KernelArena.Cert`, `HomotopyCRM.Vol2.CertChecks` | — | [#4](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/4) |
 | 7 | `Ch. 4` (`plan:ch04-smallness-and-schemes`) | Chapter 4: Smallness Valves & Scheme Residuum | `VERIFIED` | `18/18` | `HomotopyCRM.Vol2.SmallnessValves`, `HomotopyCRM.Vol2.PointillistContinua`, `HomotopyCRM.Vol2.SchemeResiduum` | `cumulative_hierarchy_strict_inclusion` | [#5](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/5) |
 | 8 | `Ch. 5` (`plan:ch05-borel-unraveling`) | Chapter 5: Arboreal Comonads & Borel Unraveling | `VERIFIED` | `15/15` | `HomotopyCRM.Vol2.ArborealUnraveling`, `HomotopyCRM.Vol2.BorelDetResiduum`, `HomotopyCRM.Vol2.PotentialistOverspill` | — | [#6](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/6) |
-| 9 | `Ch. 6` (`plan:ch06-large-doctrines-vopenka`) | Chapter 6: Large Doctrines & Vopenka Localization Wall | `ACTIVE` | `0/3` | `HomotopyCRM.Vol2.LargeDoctrines`, `HomotopyCRM.Vol2.VopenkaLocalizationWall` | — | [#7](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7) |
-| 10 | `Ch. 7` (`plan:ch07-inf-inf-calibration`) | Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder | `PLANNED` | `0/3` | `HomotopyCRM.Vol2.InfInfLadder`, `HomotopyCRM.Vol2.CatOmegaStabilization` | `ordinal_rank_base` | [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8) |
+| 9 | `Ch. 6` (`plan:ch06-large-doctrines-vopenka`) | Chapter 6: Large Doctrines & Vopenka Localization Wall | `VERIFIED` | `16/16` | `HomotopyCRM.Vol2.SmallDoctrinalCompletions`, `HomotopyCRM.Vol2.TransfiniteClassDoctrines`, `HomotopyCRM.Vol2.VopenkaLocalizationWall` | — | [#7](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7) |
+| 10 | `Ch. 7` (`plan:ch07-inf-inf-calibration`) | Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder | `ACTIVE` | `0/3` | `HomotopyCRM.Vol2.InfInfLadder`, `HomotopyCRM.Vol2.CatOmegaStabilization` | `ordinal_rank_base` | [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8) |
 | 11 | `TCB Rung 2` (`plan:tcb-rung2-nu-anima`) | TCB: KernelArena 2LTT | `PLANNED` | `0/3` | `KernelArena.AST`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks` | — | [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9) |
 | 12 | `Ch. 8` (`plan:ch08-boffa-nu-anima`) | Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima | `PLANNED` | `0/3` | `HomotopyCRM.Vol2.BoffaNuAnima`, `HomotopyCRM.Vol2.NominalDecalage` | `nom_not_iac` | [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10) |
 | 13 | `TCB Rung 3` (`plan:tcb-rung3-presheaf-soundness`) | TCB: KernelArena 2LTT | `PLANNED` | `0/2` | `HomotopyCRM.Vol2.TwoLTTSoundness` | — | [#11](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/11) |
@@ -95,15 +95,15 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 - **Scope:** Formalize Abramsky-Laure-Reggio game comonads, O Conghaile H^1 k-consistency, Emerald covering/clopen determinacy and Crimson Gale-Stewart choice gate, inverse-limit class coalgebras resolving Vol. I Problem 15 along the ZFC^-/ZC Res(kappa_Det) pincer, and S4 potentialist cut-isolation/overspill.
 
 ### 9. Ch. 6 (Part III): GBC to KM Large Doctrines & Vopenka Sigma_2 Localization Wall (`plan:ch06-large-doctrines-vopenka`)
-- **Status:** `ACTIVE` (`0/3` deliverables `CLEAN`) · Issue [#7](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7)
+- **Status:** `VERIFIED` (`16/16` deliverables `CLEAN`) · Issue [#7](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7)
 - **Milestone 6:** Chapter 6: Large Doctrines & Vopenka Localization Wall (`Ch. 6`)
-- **Target Modules:** `HomotopyCRM.Vol2.LargeDoctrines`, `HomotopyCRM.Vol2.VopenkaLocalizationWall`
-- **Deliverable Nodes:** `ch06:thm:gbc-nbg-etr-km-hierarchy`, `ch06:thm:cmr-vopenka-sigma2-wall`, `ch06:cor:large-2cat-localization-pricing`
+- **Target Modules:** `HomotopyCRM.Vol2.SmallDoctrinalCompletions`, `HomotopyCRM.Vol2.TransfiniteClassDoctrines`, `HomotopyCRM.Vol2.VopenkaLocalizationWall`
+- **Deliverable Nodes:** `vol1:thm:coshep-svc`, `vol1:rem:framed-equipments`, `sym:large-doctrines`, `ch06:prose:part3-ch06-roadmap`, `ch06:thm:pseudo-exact-completion-coshep-reversal`, `ch06:prop:pointbased-vs-generic-conceptual-completeness`, `ch06:claim:makkai-diliberti-conceptual-completeness-split`, `ch06:thm:adamek-chain-initial-algebra-calibration`, `ch06:claim:chorny-rosicky-class-accessible-gbc`, `ch06:thm:large-kan-impredicative-comprehension-barrier`, `ch06:prob:class-bousfield-pi11-calibration`, `ch06:prop:triviality-trap-and-chirality-obstruction`, `ch06:thm:orthogonality-reflector-vopenka-equivalence`, `ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder`, `ch06:claim:efimov-ramzi-lehner-motloc-barriers`, `ch06:tab:large-doctrines-vopenka-ledger`
 - **Guardrails:** None
 - **Scope:** Price large doctrines and 2-categories across the strict hierarchy GBC subsetneq NBG subsetneq ETR_Ord subsetneq KM up to the Casacuberta-Mathias-Rosicky / Vopenka Sigma_2 localization reflection wall. Queued 2025-2026 references: Di Liberti-Tarantino-Ye (arXiv:2607.02250), Di Liberti-Meadows (arXiv:2512.15613v2), and Chorny-Rosicky (arXiv:1110.0605v2).
 
 ### 10. Ch. 7 (Part III): Class Calibration of 4-Tier (infty,infty)-Ladder (Vol. I Prob. 16) (`plan:ch07-inf-inf-calibration`)
-- **Status:** `PLANNED` (`0/3` deliverables `CLEAN`) · Issue [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8)
+- **Status:** `ACTIVE` (`0/3` deliverables `CLEAN`) · Issue [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8)
 - **Milestone 7:** Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder (`Ch. 7`)
 - **Target Modules:** `HomotopyCRM.Vol2.InfInfLadder`, `HomotopyCRM.Vol2.CatOmegaStabilization`
 - **Deliverable Nodes:** `ch07:def:four-tier-inf-inf-ladder`, `ch07:thm:alpha0-gbc-stabilization-cat-omega`, `ch07:thm:vol1-problem16-inf-inf-calibration`

@@ -1,0 +1,328 @@
+id = "ch06:prop:pointbased-vs-generic-conceptual-completeness"
+kind = "proposition"
+title = "Point-Based Set Scotoma Without BPI vs. Constructive Generic/Yoneda Completeness"
+chapter = "ch06"
+section = "6.1"
+seq_order = 618
+axis = "large_doctrines"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["makkai1987", "diliberti_tarantino_ye2026_subgeom", "johnstone1982"]
+
+[spec]
+statement = "Over any coherent/frame presentation T : FrameTheory in the zero-axiom Emerald stratum: (1) Point-Based Scotoma Without BPI: any PointModel T refutes inconsistency T.le T.top T.bot; whenever PointModel T is empty, Set-point evaluation PointEntails T collapses every pair (matching the inconsistent theory botFrameTheory), witnessed concretely with zero axioms by the Cantor-collapse locale pointlessNonDegenFrame which is non-degenerate yet admits no Bool-valued PointModel; (2) Constructive Generic/Yoneda Fidelity: evaluating along the generic classifying locus GenericEval T a x := T.le x a reflects order, top, bot, binary meets, covering heads/branches, and non-degeneracy constructively with zero Choice or BPI."
+hypotheses = [
+  "T : FrameTheory (poset with bot, top, meet, and indexed covering families)",
+  "pointlessNonDegenFrame : constructive Cantor-collapse locale Coll(Nat, 2^Nat)"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.SmallDoctrinalCompletions"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol2.FrameTheory",
+  "HomotopyCRM.Vol2.PointModel",
+  "HomotopyCRM.Vol2.PointEntails",
+  "HomotopyCRM.Vol2.botFrameTheory",
+  "HomotopyCRM.Vol2.pointlessNonDegenFrame",
+  "HomotopyCRM.Vol2.GenericEval",
+  "HomotopyCRM.Vol2.pointbased_vs_generic_conceptual_completeness"
+]
+expected_axioms = []
+lean_signature = """
+/-- Coherent/frame doctrinal presentation with bottom, top, binary meets, and indexed covers. -/
+structure FrameTheory : Type 1 where
+  Form : Type
+  le : Form → Form → Prop
+  le_refl : ∀ a, le a a
+  le_trans : ∀ {a b c}, le a b → le b c → le a c
+  bot : Form
+  top : Form
+  meet : Form → Form → Form
+  bot_le : ∀ a, le bot a
+  le_top : ∀ a, le a top
+  meet_le_left : ∀ a b, le (meet a b) a
+  meet_le_right : ∀ a b, le (meet a b) b
+  le_meet : ∀ {c a b}, le c a → le c b → le c (meet a b)
+  CovIdx : Type
+  covHead : CovIdx → Form
+  covBranch : CovIdx → Nat → Form
+
+/-- Set/Bool-valued point model of a frame presentation `T`. -/
+structure PointModel (T : FrameTheory) : Type where
+  val : T.Form → Bool
+  map_bot : val T.bot = false
+  map_top : val T.top = true
+  map_le : ∀ {a b}, T.le a b → val a = true → val b = true
+  map_meet : ∀ a b, val (T.meet a b) = (val a && val b)
+  map_cov : ∀ i : T.CovIdx, val (T.covHead i) = true → ∃ n : Nat, val (T.covBranch i n) = true
+
+/-- Point-based semantic entailment `T ⊨_pt (a ≤ b)`. -/
+def PointEntails (T : FrameTheory) (a b : T.Form) : Prop :=
+  ∀ p : PointModel T, p.val a = true → p.val b = true
+
+/-- Inconsistent one-element frame theory `⊤ = ⊥`. -/
+def botFrameTheory : FrameTheory where
+  Form := Unit
+  le _ _ := True
+  le_refl _ := trivial
+  le_trans _ _ := trivial
+  bot := ()
+  top := ()
+  meet _ _ := ()
+  bot_le _ := trivial
+  le_top _ := trivial
+  meet_le_left _ _ := trivial
+  meet_le_right _ _ := trivial
+  le_meet _ _ := trivial
+  CovIdx := Empty
+  covHead := Empty.elim
+  covBranch := Empty.elim
+
+private inductive CollAtom : Type where
+  | eqFun (n : Nat) (f : Nat → Bool)
+  | eqBit (n k : Nat) (b : Bool)
+
+private def CollConsistent (xs : List CollAtom) : Prop :=
+  (∀ n f g, .eqFun n f ∈ xs → .eqFun n g ∈ xs → ∀ k, f k = g k) ∧
+  (∀ n f k b, .eqFun n f ∈ xs → .eqBit n k b ∈ xs → f k = b) ∧
+  (∀ n k b₁ b₂, .eqBit n k b₁ ∈ xs → .eqBit n k b₂ ∈ xs → b₁ = b₂)
+
+private def CollForces (xs : List CollAtom) : CollAtom → Prop
+  | .eqFun n f => ∃ g, .eqFun n g ∈ xs ∧ ∀ k, g k = f k
+  | .eqBit n k b => .eqBit n k b ∈ xs ∨ ∃ g, .eqFun n g ∈ xs ∧ g k = b
+
+private theorem listMem_append_iff {α : Type} (x : α) (xs ys : List α) :
+    x ∈ xs ++ ys ↔ x ∈ xs ∨ x ∈ ys := by
+  induction xs with
+  | nil => exact ⟨Or.inr, fun | Or.inl h => nomatch h | Or.inr h => h⟩
+  | cons _ _ ih =>
+    constructor
+    · intro h
+      cases h with
+      | head => exact Or.inl (List.Mem.head _)
+      | tail _ h => exact (ih.mp h).elim (fun h₁ ↦ Or.inl (List.Mem.tail _ h₁)) Or.inr
+    · intro h
+      cases h with
+      | inl h₁ =>
+        cases h₁ with
+        | head => exact List.Mem.head _
+        | tail _ h' => exact List.Mem.tail _ (ih.mpr (Or.inl h'))
+      | inr h₂ => exact List.Mem.tail _ (ih.mpr (Or.inr h₂))
+
+private theorem collConsistent_of_forces {xs ys : List CollAtom}
+    (hCons : CollConsistent xs) (hF : ∀ a, a ∈ ys → CollForces xs a) : CollConsistent ys := by
+  refine ⟨fun n f g hf hg k ↦ ?_, fun n f k b hf hb ↦ ?_, fun n k b₁ b₂ h₁ h₂ ↦ ?_⟩
+  · obtain ⟨gf, hgf, hEqf⟩ := hF (.eqFun n f) hf
+    obtain ⟨gg, hgg, hEqg⟩ := hF (.eqFun n g) hg
+    exact (hEqf k).symm.trans ((hCons.1 n gf gg hgf hgg k).trans (hEqg k))
+  · obtain ⟨gf, hgf, hEqf⟩ := hF (.eqFun n f) hf
+    rcases hF (.eqBit n k b) hb with hb' | ⟨gb, hgb, hEqb⟩
+    · exact (hEqf k).symm.trans (hCons.2.1 n gf k b hgf hb')
+    · exact (hEqf k).symm.trans ((hCons.1 n gf gb hgf hgb k).trans hEqb)
+  · rcases hF (.eqBit n k b₁) h₁ with h₁' | ⟨g₁, hg₁, hEq₁⟩
+    · rcases hF (.eqBit n k b₂) h₂ with h₂' | ⟨g₂, hg₂, hEq₂⟩
+      · exact hCons.2.2 n k b₁ b₂ h₁' h₂'
+      · exact (hCons.2.1 n g₂ k b₁ hg₂ h₁').symm.trans hEq₂
+    · rcases hF (.eqBit n k b₂) h₂ with h₂' | ⟨g₂, hg₂, hEq₂⟩
+      · exact hEq₁.symm.trans (hCons.2.1 n g₁ k b₂ hg₁ h₂')
+      · exact hEq₁.symm.trans ((hCons.1 n g₁ g₂ hg₁ hg₂ k).trans hEq₂)
+
+private def collLe (a b : Option (List CollAtom)) : Prop :=
+  match a with
+  | none => True
+  | some xs =>
+    match b with
+    | none => ¬ CollConsistent xs
+    | some ys => CollConsistent xs → ∀ u, u ∈ ys → CollForces xs u
+
+private def collMeet (a b : Option (List CollAtom)) : Option (List CollAtom) :=
+  match a with
+  | none => none
+  | some xs =>
+    match b with
+    | none => none
+    | some ys => some (xs ++ ys)
+
+/-- Constructive non-degenerate pointless Cantor-collapse locale `Coll(ℕ, 2^ℕ)`. -/
+def pointlessNonDegenFrame : FrameTheory where
+  Form := Option (List CollAtom)
+  le := collLe
+  le_refl
+    | none => trivial
+    | some _ => fun _ a ha ↦ match a with
+      | .eqFun _ f => ⟨f, ha, fun _ ↦ rfl⟩
+      | .eqBit _ _ _ => Or.inl ha
+  le_trans {a b c} hab hbc := by
+    cases a with
+    | none => trivial
+    | some xs =>
+      cases b with
+      | none =>
+        cases c with
+        | none => exact hab
+        | some _ => exact fun hCons ↦ False.elim (hab hCons)
+      | some ys =>
+        have hConsY : CollConsistent xs → CollConsistent ys :=
+          fun hCons ↦ collConsistent_of_forces hCons (hab hCons)
+        cases c with
+        | none => exact fun hCons ↦ hbc (hConsY hCons)
+        | some zs =>
+          intro hCons c hc
+          cases c with
+          | eqFun m f' =>
+            obtain ⟨g, hg, hEq⟩ := hbc (hConsY hCons) (.eqFun m f') hc
+            obtain ⟨h, hh, hEq'⟩ := hab hCons (.eqFun m g) hg
+            exact ⟨h, hh, fun k ↦ (hEq' k).trans (hEq k)⟩
+          | eqBit m k b' =>
+            rcases hbc (hConsY hCons) (.eqBit m k b') hc with hb' | ⟨g, hg, hEq⟩
+            · exact hab hCons (.eqBit m k b') hb'
+            · obtain ⟨h, hh, hEq'⟩ := hab hCons (.eqFun m g) hg
+              exact Or.inr ⟨h, hh, (hEq' k).trans hEq⟩
+  bot := none
+  top := some []
+  meet := collMeet
+  bot_le _ := trivial
+  le_top | none => trivial | some _ => fun _ _ h ↦ by cases h
+  meet_le_left a b := by
+    cases a with | none => trivial | some xs => cases b with | none => trivial | some ys =>
+      intro _ a ha
+      have ha' := (listMem_append_iff a xs ys).mpr (Or.inl ha)
+      cases a with
+      | eqFun _ f => exact ⟨f, ha', fun _ ↦ rfl⟩
+      | eqBit _ _ _ => exact Or.inl ha'
+  meet_le_right a b := by
+    cases a with | none => trivial | some xs => cases b with | none => trivial | some ys =>
+      intro _ a ha
+      have ha' := (listMem_append_iff a xs ys).mpr (Or.inr ha)
+      cases a with
+      | eqFun _ f => exact ⟨f, ha', fun _ ↦ rfl⟩
+      | eqBit _ _ _ => exact Or.inl ha'
+  le_meet {c a b} hca hcb := by
+    cases c with | none => trivial | some xs =>
+      cases a with | none => exact hca | some ys =>
+        cases b with | none => exact hcb | some zs =>
+          intro hCons u hu
+          exact ((listMem_append_iff u ys zs).mp hu).elim (hca hCons u) (hcb hCons u)
+  CovIdx := (Nat → Bool) ⊕ (Nat × Nat)
+  covHead _ := some []
+  covBranch
+    | .inl f, n => some [.eqFun n f]
+    | .inr (n, k), 0 => some [.eqBit n k true]
+    | .inr (n, k), _ + 1 => some [.eqBit n k false]
+
+/-- Canonical Yoneda evaluation inside the generic classifying locus of `T`. -/
+def GenericEval (T : FrameTheory) (a x : T.Form) : Prop :=
+  T.le x a
+
+/-- **Point-Based Scotoma vs. Generic/Yoneda Conceptual Completeness (Emerald, 0 Axioms):** -/
+theorem pointbased_vs_generic_conceptual_completeness (T : FrameTheory) :
+    ((PointModel T → ¬ T.le T.top T.bot) ∧
+     (∀ (p : PointModel T) (i : T.CovIdx),
+       p.val (T.covHead i) = true → ∃ n : Nat, p.val (T.covBranch i n) = true) ∧
+     ((PointModel T → False) →
+       (PointModel botFrameTheory → False) ∧ (∀ a b : T.Form, PointEntails T a b)) ∧
+     (¬ pointlessNonDegenFrame.le pointlessNonDegenFrame.top pointlessNonDegenFrame.bot ∧
+       (PointModel pointlessNonDegenFrame → False) ∧
+       PointEntails pointlessNonDegenFrame pointlessNonDegenFrame.top pointlessNonDegenFrame.bot)) ∧
+    ((∀ a b : T.Form, (∀ x : T.Form, GenericEval T a x → GenericEval T b x) ↔ T.le a b) ∧
+     (∀ x : T.Form, GenericEval T T.top x) ∧
+     (∀ a x : T.Form, GenericEval T T.bot x → GenericEval T a x) ∧
+     (∀ a b x : T.Form, GenericEval T (T.meet a b) x ↔ GenericEval T a x ∧ GenericEval T b x) ∧
+     (∀ i : T.CovIdx, GenericEval T (T.covHead i) (T.covHead i) ∧
+       ∀ n : Nat, GenericEval T (T.covBranch i n) (T.covBranch i n)) ∧
+     ((∀ x : T.Form, GenericEval T T.top x → GenericEval T T.bot x) ↔ T.le T.top T.bot)) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.pointbased_vs_generic_conceptual_completeness' does not depend on any axioms -/\n#guard_msgs in\n#print axioms pointbased_vs_generic_conceptual_completeness"
+]
+
+[body]
+lean_body = """
+  have hPointless : PointModel pointlessNonDegenFrame → False := by
+    intro p
+    let d : Nat → Bool := fun n ↦ !(p.val (some [.eqBit n n true]))
+    obtain ⟨n, hn⟩ := p.map_cov (.inl d) p.map_top
+    change p.val (some [.eqFun n d]) = true at hn
+    cases hb : p.val (some [.eqBit n n true])
+    · have hd : d n = true := by dsimp only [d]; rw [hb]; rfl
+      obtain ⟨j, hj⟩ := p.map_cov (.inr (n, n)) p.map_top
+      cases j with
+      | zero =>
+        change p.val (some [.eqBit n n true]) = true at hj
+        rw [hb] at hj; cases hj
+      | succ j =>
+        change p.val (some [.eqBit n n false]) = true at hj
+        have hMeetBot : pointlessNonDegenFrame.le
+            (pointlessNonDegenFrame.meet (some [.eqFun n d]) (some [.eqBit n n false]))
+            pointlessNonDegenFrame.bot := by
+          intro hCons
+          have hEq := hCons.2.1 n d n false (List.Mem.head _) (List.Mem.tail _ (List.Mem.head _))
+          rw [hd] at hEq; cases hEq
+        have hTrue : p.val (pointlessNonDegenFrame.meet (some [.eqFun n d]) (some [.eqBit n n false])) = true := by
+          rw [p.map_meet, hn, hj]; rfl
+        have hBot := p.map_le hMeetBot hTrue
+        rw [p.map_bot] at hBot; cases hBot
+    · have hd : d n = false := by dsimp only [d]; rw [hb]; rfl
+      have hMeetBot : pointlessNonDegenFrame.le
+          (pointlessNonDegenFrame.meet (some [.eqFun n d]) (some [.eqBit n n true]))
+          pointlessNonDegenFrame.bot := by
+        intro hCons
+        have hEq := hCons.2.1 n d n true (List.Mem.head _) (List.Mem.tail _ (List.Mem.head _))
+        rw [hd] at hEq; cases hEq
+      have hTrue : p.val (pointlessNonDegenFrame.meet (some [.eqFun n d]) (some [.eqBit n n true])) = true := by
+        rw [p.map_meet, hn, hb]; rfl
+      have hBot := p.map_le hMeetBot hTrue
+      rw [p.map_bot] at hBot; cases hBot
+  refine ⟨⟨fun p hTopBot ↦ ?_, fun p i hi ↦ p.map_cov i hi, fun hNoPts ↦ ⟨fun q ↦ ?_, fun a b p _ ↦ False.elim (hNoPts p)⟩,
+      ⟨fun hDeg ↦ hDeg ⟨fun _ _ _ h ↦ (by cases h), fun _ _ _ _ h ↦ (by cases h), fun _ _ _ _ h ↦ (by cases h)⟩,
+       hPointless, fun p _ ↦ False.elim (hPointless p)⟩⟩,
+      ⟨fun a b ↦ ⟨fun h ↦ h a (T.le_refl a), fun hab x hxa ↦ T.le_trans hxa hab⟩,
+       fun x ↦ T.le_top x, fun a x hx ↦ T.le_trans hx (T.bot_le a),
+       fun a b x ↦ ⟨fun h ↦ ⟨T.le_trans h (T.meet_le_left a b), T.le_trans h (T.meet_le_right a b)⟩,
+         fun ⟨ha, hb⟩ ↦ T.le_meet ha hb⟩,
+       fun i ↦ ⟨T.le_refl (T.covHead i), fun n ↦ T.le_refl (T.covBranch i n)⟩,
+       ⟨fun h ↦ h T.top (T.le_refl T.top), fun h x hx ↦ T.le_trans hx h⟩⟩⟩
+  · have h := p.map_le hTopBot p.map_top; rw [p.map_bot] at h; cases h
+  · have h := q.map_top; change q.val () = true at h
+    have hb := q.map_bot; change q.val () = false at hb; rw [h] at hb; cases hb
+"""
+tex = """
+\\begin{proposition}[Point-Based $\\mathbf{Set}$ Scotoma Without $\\mathrm{BPI}$ vs.\\ Generic/Yoneda Completeness]\\label{ch06:prop:pointbased-vs-generic-conceptual-completeness}%
+\\lean{HomotopyCRM.Vol2.pointbased_vs_generic_conceptual_completeness}\\leanok%
+\\uses{ch06:thm:pseudo-exact-completion-coshep-reversal}%
+Let $T$ be any frame/coherent presentation (\\texttt{FrameTheory}) in the zero-axiom Emerald stratum:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Point-Based Scotoma Without $\\mathrm{BPI}$:} Every $\\mathbf{Bool}$-valued point model witnesses consistency ($\\top \\not\\le \\bot$). Whenever $\\mathtt{PointModel}\\,T = \\emptyset$, point evaluation $\\mathtt{PointEntails}\\,T$ collapses $T$ onto the inconsistent theory $\\mathtt{botFrameTheory}$---realized constructively by the non-degenerate pointless Cantor-collapse locale $\\mathtt{pointlessNonDegenFrame}$ modeling $\\mathrm{Coll}(\\mathbb{N}, 2^{\\mathbb{N}})$~\\cite{makkai1987,johnstone1982}.
+  \\item \\textbf{Constructive Generic/Yoneda Fidelity:} Evaluating in the generic classifying locus $\\mathtt{GenericEval}\\,T\\,a\\,x := (x \\le a)$ reflects entailment, meets, bounds, covering data, and non-degeneracy conservatively with zero Choice or $\\mathrm{BPI}$~\\cite{diliberti_tarantino_ye2026_subgeom}.
+\\end{enumerate}
+\\end{proposition}
+\\begin{proof}
+Constructing $\\mathtt{pointlessNonDegenFrame}$ from finite atom lists of $\\mathrm{eqFun}\\,n\\,f$ and $\\mathrm{eqBit}\\,n\\,k\\,b$ gives a decidable inconsistency barrier $\\top \\not\\le \\bot$ without quotients or propositional extensionality, while any point model $p$ yields the diagonal bit map $d(n) := \\neg p([\\mathrm{eqBit}\\,n\\,n\\,\\mathrm{true}])$ whose cover instance $\\mathrm{eqFun}\\,n\\,d$ contradicts $\\mathrm{eqBit}\\,n\\,n\\,b$. Conversely, Yoneda evaluation $x \\mapsto (x \\le a)$ reflects $a \\le b$ directly at $x = a$ by reflexivity and transitivity.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Duality", "Topological Separation", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.pointbased_vs_generic_conceptual_completeness"
+purpose = "Zero-axiom Emerald formalization of pointless Cantor-collapse scotoma under Bool-point semantics vs. constructive Yoneda generic conceptual completeness"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "diliberti_tarantino_ye2026_subgeom"
+locator = "arXiv:2607.02250 (2026), §§3–4"
+purpose = "Generic classifying-locus conceptual completeness over arbitrary topoi without BPI"
+
+[edges]
+logical_dep = ["ch06:thm:pseudo-exact-completion-coshep-reversal"]
+lean_dep = []
+curriculum = ["ch06:thm:pseudo-exact-completion-coshep-reversal"]
+prose_paraphrase = []

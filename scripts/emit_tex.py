@@ -59,6 +59,11 @@ CHAPTER_HEADERS = {
         r"\chapter{Arboreal Game Comonads, Martin's Borel Unraveling, and Potentialist Overspill}\label{ch:borel-unraveling-overspill}",
         "",
     ],
+    "ch06": [
+        r"\part{2-Categorical and \texorpdfstring{$(\infty,\infty)$}{(infinity,infinity)}-Categorical Reverse Mathematics Without Universes}\label{part:2cat-inf-inf}",
+        r"\chapter{Large Doctrines, Transfinite Class Recursion, and the Vop\v{e}nka Localization Wall}\label{ch:large-doctrines-vopenka}",
+        "",
+    ],
     "ch09": [
         r"\part{Axis VII: Coalgebraic Hypersets, Univalent Multisets, and Higher Symmetry}\label{part:2ltt-tcb}",
         r"\chapter{Cartesian Cubical 2LTT, \texorpdfstring{$\mathsf{V}$}{V}-Univalence, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~1}\label{ch:tcb-rung1-2ltt}",
@@ -151,6 +156,22 @@ SECTION_TITLES = {
         r"Modal \texorpdfstring{$\mathsf{S4}$}{S4} Cut-Isolation, Potentialist Overspill, and Part~II Synthesis",
         "sec:potentialist-overspill-synthesis",
     ),
+    "6.1": (
+        r"Finitary Doctrinal Completions in \texorpdfstring{$\mathbf{Cat}(\mathcal{S})$}{Cat(S)} vs.\ Conceptual Completeness",
+        "sec:finitary-doctrines-conceptual",
+    ),
+    "6.2": (
+        r"Pricing \texorpdfstring{$\mathsf{GBC} \subsetneq \mathsf{NBG} \subsetneq \mathsf{ETR}_{\mathrm{Ord}}$}{GBC < NBG < ETR\_Ord}: Ad\'amek Chains and Class Accessibility",
+        "sec:adamek-class-accessible",
+    ),
+    "6.3": (
+        r"Impredicative Comprehension Barriers and Pointwise Large Kan Extensions",
+        "sec:large-kan-impredicative",
+    ),
+    "6.4": (
+        r"Meta-Barriers to Global \texorpdfstring{$\mathrm{Res}$}{Res}, \texorpdfstring{$\mathbf{Mot}^{\mathrm{loc}}$}{Mot\textasciicircum loc}, and the Vop\v{e}nka Localization Wall",
+        "sec:meta-barriers-vopenka-wall",
+    ),
     "9.1": (
         r"Cartesian Cubical 2LTT, Univalent Transport, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~1",
         "sec:tcb-rung1-2ltt",
@@ -231,6 +252,11 @@ def tex_escape(s: str) -> str:
         "₀": r"\textsubscript{0}",
         "₁": r"\textsubscript{1}",
         "₂": r"\textsubscript{2}",
+        "¹": r"\textsuperscript{1}",
+        "μ": r"$\mu$",
+        "ě": r"\v{e}",
+        "á": r"\'a",
+        "ý": r"\'y",
         "⟨": r"$\langle$",
         "⟩": r"$\rangle$",
         "§": r"\S{}",

@@ -1,0 +1,142 @@
+id = "ch06:tab:large-doctrines-vopenka-ledger"
+kind = "summary_table"
+title = "Table 6.1: Large Doctrines, Transfinite Class Recursion, Kan Barriers, and the Vopenka Localization Wall Ledger"
+chapter = "ch06"
+section = "6.4"
+seq_order = 690
+axis = "large_doctrines"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["carboni_vitale1998", "makkai1987", "diliberti_tarantino_ye2026_subgeom", "adamek1974", "chorny_rosicky2012", "simpson2009", "gitman2020", "bcmr2015", "css2005", "ramzi2026_motloc", "lehner2026_duality"]
+
+[body]
+tex = """
+\\begin{table}[htbp]
+\\centering
+\\scriptsize
+\\setlength{\\tabcolsep}{2.3pt}
+\\renewcommand{\\arraystretch}{1.14}
+\\begin{tabularx}{\\textwidth}{@{}P{0.17\\textwidth}P{0.15\\textwidth}P{0.22\\textwidth}YY@{}}
+\\toprule
+\\textbf{Foundational Rung} & \\textbf{Stratum / Principle} & \\textbf{Doctrine, Chain, or Kan Behavior} & \\textbf{Completeness / Localization Scope} & \\textbf{Key Anchor} \\\\
+\\midrule
+$\\mathbf{Cat}(\\mathcal{S}_{\\neg\\mathrm{BPI}})$ & Emerald ($\\times,\\subseteq$) & Carboni--Vitale {{sym:ex-lex}} small; $\\mathrm{COSHEP}$ saturation; pointless $\\mathrm{Coll}(\\mathbb{N},2^{\\mathbb{N}})$ & Generic Yoneda completeness holds without $\\mathrm{BPI}$; $\\mathbf{Set}$-points fail~\\cite{carboni_vitale1998,diliberti_tarantino_ye2026_subgeom} & {{ref:ch06:thm:pseudo-exact-completion-coshep-reversal}}, {{ref:ch06:prop:pointbased-vs-generic-conceptual-completeness}} \\\\
+$(M,\\mathrm{Def}(M)) \\models {{sym:gbc}}$ & $+\\,\\mathrm{BPI}$, $\\neg\\mathsf{GC}$ & Bounded finite Ad\\'amek iterates; cosolution-set class localizations & $\\mathbf{Set}$-pointed Makkai completeness holds~\\cite{makkai1987}; $\\mathbf{Card} \\hookrightarrow \\mathbf{Set}$ unsplit & {{ref:ch06:claim:makkai-diliberti-conceptual-completeness-split}}, {{ref:ch06:claim:chorny-rosicky-class-accessible-gbc}} \\\\
+$(M,\\mathcal{C}_{\\mathrm{NBG}}) \\models {{sym:nbg}}$ & $+\\,\\mathsf{GC}$, $\\neg{{sym:etr-ord}}$ & Functorial $\\mathbf{Card} \\hookrightarrow \\mathbf{Set}$ splitting; Chorny--Rosick\\'y $\\mathcal{P}(\\mathcal{K})$ small-object arg.~\\cite{chorny_rosicky2012} & Lacks global $\\mathrm{Ord}$-length Ad\\'amek $\\mu F$ recursion~\\cite{adamek1974} & {{ref:ch06:thm:adamek-chain-initial-algebra-calibration}}, {{ref:ch06:claim:chorny-rosicky-class-accessible-gbc}} \\\\
+$(M,\\mathcal{C}_{\\mathrm{ETR}}) \\models {{sym:nbg}}+{{sym:etr-ord}}$ & $+\\,\\mathrm{Ord}$-recursion & Global class chains $X_\\alpha = G(\\alpha, X_{<\\alpha})$ via coherent prefixes~\\cite{gitman2020} & Refutes $\\{0,1\\}$-enriched pointwise large {{sym:ran}} / $\\Pi^1_1\\text{-}\\mathsf{CA}$ & {{ref:ch06:thm:adamek-chain-initial-algebra-calibration}}, {{ref:ch06:thm:large-kan-impredicative-comprehension-barrier}} \\\\
+$(V_\\kappa, V_{\\kappa+1}) \\models {{sym:km}}$ & Impredicative $\\Pi^1_\\infty$ & Full pointwise $\\{0,1\\}$-large {{sym:ran}}/{{sym:lan}}; $\\Sigma^1_1$ Bousfield calibration (Prob.~6.1) & $\\Sigma_1$ orth.\\ safe (Clause~3); $\\Sigma_2$ cohom.\\ localizations \\& {{sym:mot-loc}} non-compact~\\cite{simpson2009,ramzi2026_motloc} & {{ref:ch06:thm:large-kan-impredicative-comprehension-barrier}}, {{ref:ch06:prob:class-bousfield-pi11-calibration}}, {{ref:ch06:claim:efimov-ramzi-lehner-motloc-barriers}} \\\\
+Supercompact $\\to {{sym:vp}}$ & L\\'evy $\\Sigma_2 \\to {{sym:vp}}$ & No unbounded rigid classes under small subgeneration; Brauer chirality trap ($\\mathbb{Z}/3\\mathbb{Z}$) & $\\Sigma_2$ refl.\\ ($\\exists$ supercompact); all full subcats reflective ($\\iff {{sym:vp}}$)~\\cite{bcmr2015,css2005,lehner2026_duality} & {{ref:ch06:prop:triviality-trap-and-chirality-obstruction}}, {{ref:ch06:thm:orthogonality-reflector-vopenka-equivalence}}, {{ref:ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder}} \\\\
+\\bottomrule
+\\end{tabularx}
+\\caption{Chapter~6 Master Calibration Ledger pricing large doctrines across $\\mathbf{Cat}(\\mathcal{S}) \\subsetneq {{sym:gbc}} \\subsetneq {{sym:nbg}} \\subsetneq {{sym:etr-ord}} \\subsetneq {{sym:km}} \\subsetneq \\text{Supercompact} \\subsetneq {{sym:vp}}$ and the {{ref:ch01:def:probe-suite}} Clause~(3) safety wall.}
+\\label{ch06:tab:large-doctrines-vopenka-ledger}
+\\end{table}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "vol1:thm:coshep-svc",
+  "vol1:rem:framed-equipments",
+  "ch01:def:probe-suite",
+  "ch06:prose:part3-ch06-roadmap",
+  "ch06:thm:pseudo-exact-completion-coshep-reversal",
+  "ch06:prop:pointbased-vs-generic-conceptual-completeness",
+  "ch06:claim:makkai-diliberti-conceptual-completeness-split",
+  "ch06:thm:adamek-chain-initial-algebra-calibration",
+  "ch06:claim:chorny-rosicky-class-accessible-gbc",
+  "ch06:thm:large-kan-impredicative-comprehension-barrier",
+  "ch06:prob:class-bousfield-pi11-calibration",
+  "ch06:prop:triviality-trap-and-chirality-obstruction",
+  "ch06:thm:orthogonality-reflector-vopenka-equivalence",
+  "ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder",
+  "ch06:claim:efimov-ramzi-lehner-motloc-barriers"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:thm:coshep-svc"
+locked_spec_hash = "1ec4afaca6d51d03d0c1d4d749659e5570a21d6d96f1194328ae52e230dd89c0"
+scope_note = "Table 6.1 anchor: Vol. I rectified COSHEP-SVC residuum"
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:rem:framed-equipments"
+locked_spec_hash = "1f93525057d14ced5ccafd41cb53a5a87b228aeed8b942e791c94000f83abb50"
+scope_note = "Table 6.1 anchor: Vol. I framed equipments and mate calculus"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:probe-suite"
+locked_spec_hash = "069b4c14ccf72941ebf4d343136bb113105d4d8540ed0b9dab8dfa777efb5769"
+scope_note = "Table 6.1 anchor: ProbeSuite Clause (2) and Clause (3) Levy discipline"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:pseudo-exact-completion-coshep-reversal"
+locked_spec_hash = "f797961d0ec3b4da949a7af2a64f111873fba8b8fc7982d58b973eef69349ce6"
+scope_note = "Table 6.1 row 1: Stratum I exact completion and COSHEP reversal"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:prop:pointbased-vs-generic-conceptual-completeness"
+locked_spec_hash = "30abfb14ac7cae520a4a46321cc875cf976612f3ac607066c07da0a975446c51"
+scope_note = "Table 6.1 row 1: pointless Coll(N, 2^N) scotoma vs. generic Yoneda completeness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:claim:makkai-diliberti-conceptual-completeness-split"
+locked_spec_hash = "195ba7a5088056f95c462db83fe2555111cbaf0d36daf20f0c39356d828a7b38"
+scope_note = "Table 6.1 row 2: Makkai Set-pointed completeness vs. Di Liberti-Tarantino-Ye"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:adamek-chain-initial-algebra-calibration"
+locked_spec_hash = "5afbef8eaeb9e5dd9a3fa248957a01f9c08ce7e5e0da86d1519cb4bf13fb774c"
+scope_note = "Table 6.1 rows 3-4: Adamek initial-algebra chain and GBC vs. ETR_Ord calibration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:claim:chorny-rosicky-class-accessible-gbc"
+locked_spec_hash = "35feeaa6bd7ec73cab097bbf2869c221c61cf9af8f84057980a9257d20ebe309"
+scope_note = "Table 6.1 rows 2-3: Chorny-Rosicky class-accessible localizations in GBC/NBG"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:large-kan-impredicative-comprehension-barrier"
+locked_spec_hash = "3e1b411808b590e2e864e2c62ccb9da9281575643f427d5e026208034165005a"
+scope_note = "Table 6.1 rows 4-5: {0,1}-enriched large Kan extensions and Pi^1_1 comprehension barrier"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:prob:class-bousfield-pi11-calibration"
+locked_spec_hash = "ae755cf4bdffd78d5fcf57f83bc56396a9cc4beb31c15f70964e3f72decfc978"
+scope_note = "Table 6.1 row 5: Open Problem 6.1 on Sigma^1_1 class-Bousfield calibration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:prop:triviality-trap-and-chirality-obstruction"
+locked_spec_hash = "3c778642e657d2586edc5f96ddc740b9a291c7714d48c9343395d8201a9e5b07"
+scope_note = "Table 6.1 row 6: Clause (2) tautological trap and Brauer chirality obstruction"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:orthogonality-reflector-vopenka-equivalence"
+locked_spec_hash = "d0d3be529bb3daecc756f22dfe81e9ff88abebe011a8687cba94d66d583f6e76"
+scope_note = "Table 6.1 row 6: small orthogonality safety, Vopenka core, and Clause (3) vindication"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder"
+locked_spec_hash = "e36583fd78ec6dc29ec95e50d5d0868a92e74172670c334dccf313cf486e9915"
+scope_note = "Table 6.1 row 6: BCMR Levy Sigma_2/supercompact-to-VP orthogonality ladder"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:claim:efimov-ramzi-lehner-motloc-barriers"
+locked_spec_hash = "1e0012812661b7b82c3c1a83638fef051dda1b093bd1499baf8f44279b8da8e3"
+scope_note = "Table 6.1 row 5: Efimov-Ramzi Mot^loc non-compactness and Lehner Brauer duality blindness"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Choice Calibration", "Conservation / Solvency", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch06:thm:large-kan-impredicative-comprehension-barrier"
+purpose = "Table 6.1 Pi^1_1 large Kan comprehension threshold summary"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch06:thm:orthogonality-reflector-vopenka-equivalence"
+purpose = "Table 6.1 Vopenka localization wall and Clause (3) safety summary"

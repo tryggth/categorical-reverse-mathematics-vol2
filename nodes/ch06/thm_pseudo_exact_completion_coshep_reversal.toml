@@ -1,0 +1,178 @@
+id = "ch06:thm:pseudo-exact-completion-coshep-reversal"
+kind = "theorem"
+title = "Stratum I Smallness Conservation and Constructive COSHEP Saturation Reversal"
+chapter = "ch06"
+section = "6.1"
+seq_order = 610
+axis = "large_doctrines"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["carboni_vitale1998"]
+
+[spec]
+statement = "In the zero-axiom Emerald stratum: (1) Stratum I Smallness Conservation: over any StratumISmallness closed under binary products and bounded subobjects (requiring zero Axis VI Replacement or Power Set), every Carboni-Vitale pseudo-equivalence relation E over a small object carrier P yields small pseudo-equivalence graphs PseudoEquivGraph E, small exact-completion object carriers ExLexObjCarrier E, and small morphism graphs ExLexHomGraph F preserving reflexivity, symmetry, and transitivity; (2) Constructive COSHEP Saturation Reversal: over any RegProjDoctrine D, regular-quotient projective saturation (ExactSaturation D) holds if and only if D has enough regular projectives (HasEnoughRegProj D / COSHEP), every regular projective object splits any regular epimorphism onto it, regular projectives are closed under retracts, and regular epimorphisms are closed under identities and composition."
+hypotheses = [
+  "S : StratumISmallness (binary products and bounded subobjects, no Replacement or Power Set)",
+  "E : PseudoEquivRel P over carrier P : Type",
+  "D : RegProjDoctrine with identities, composition, and regular epimorphism structure"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.SmallDoctrinalCompletions"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol2.StratumISmallness",
+  "HomotopyCRM.Vol2.PseudoEquivRel",
+  "HomotopyCRM.Vol2.PseudoEquivGraph",
+  "HomotopyCRM.Vol2.ExLexObjCarrier",
+  "HomotopyCRM.Vol2.ExLexHomGraph",
+  "HomotopyCRM.Vol2.RegProjDoctrine",
+  "HomotopyCRM.Vol2.IsRegProjective",
+  "HomotopyCRM.Vol2.SplitsRegEpi",
+  "HomotopyCRM.Vol2.HasEnoughRegProj",
+  "HomotopyCRM.Vol2.ExactSaturation",
+  "HomotopyCRM.Vol2.pseudo_exact_completion_coshep_reversal"
+]
+expected_axioms = []
+lean_signature = """
+/-- Stratum I predicative smallness closed under binary products and bounded subobjects
+    (requiring zero Axis VI Replacement or Power Set). -/
+structure StratumISmallness : Type 1 where
+  isSmall : Type → Prop
+  small_prod : ∀ {A B : Type}, isSmall A → isSmall B → isSmall (A × B)
+  small_sub : ∀ {A : Type} (Q : A → Prop), isSmall A → isSmall { a : A // Q a }
+
+/-- Carboni--Vitale pseudo-equivalence presentation `(P, R)` over a carrier `P`. -/
+structure PseudoEquivRel (P : Type) : Type where
+  rel : P × P → Prop
+  refl : ∀ p : P, rel (p, p)
+  symm : ∀ {p q : P}, rel (p, q) → rel (q, p)
+  trans : ∀ {p q r : P}, rel (p, q) → rel (q, r) → rel (p, r)
+
+/-- Bounded subobject graph `{ q : P × P // E.rel q }` of a pseudo-equivalence. -/
+def PseudoEquivGraph {P : Type} (E : PseudoEquivRel P) : Type :=
+  { q : P × P // E.rel q }
+
+/-- Exact-completion object carrier `P × PseudoEquivGraph E` without Quotient axioms. -/
+def ExLexObjCarrier {P : Type} (E : PseudoEquivRel P) : Type :=
+  P × PseudoEquivGraph E
+
+/-- Exact-completion morphism graph `{ pq : P × Q // F pq }` over functional relation `F`. -/
+def ExLexHomGraph {P Q : Type} (F : P × Q → Prop) : Type :=
+  { pq : P × Q // F pq }
+
+/-- Constructive category with distinguished regular epimorphisms (`COSHEP` substrate). -/
+structure RegProjDoctrine : Type 1 where
+  Obj : Type
+  Hom : Obj → Obj → Type
+  id : ∀ X : Obj, Hom X X
+  comp : ∀ {X Y Z : Obj}, Hom X Y → Hom Y Z → Hom X Z
+  comp_id : ∀ {X Y : Obj} (f : Hom X Y), comp f (id Y) = f
+  id_comp : ∀ {X Y : Obj} (f : Hom X Y), comp (id X) f = f
+  comp_assoc : ∀ {W X Y Z : Obj} (f : Hom W X) (g : Hom X Y) (h : Hom Y Z),
+    comp (comp f g) h = comp f (comp g h)
+  IsRegEpi : ∀ {X Y : Obj}, Hom X Y → Prop
+  regEpi_id : ∀ X : Obj, IsRegEpi (id X)
+  regEpi_comp : ∀ {X Y Z : Obj} {f : Hom X Y} {g : Hom Y Z},
+    IsRegEpi f → IsRegEpi g → IsRegEpi (comp f g)
+
+/-- Regular projectivity of `P` against all regular epimorphisms in `D`. -/
+def IsRegProjective (D : RegProjDoctrine) (P : D.Obj) : Prop :=
+  ∀ {E X : D.Obj} (e : D.Hom E X), D.IsRegEpi e → ∀ f : D.Hom P X, ∃ g : D.Hom P E, D.comp g e = f
+
+/-- Section splitting witness for a regular epimorphism `e : D.Hom E X`. -/
+def SplitsRegEpi (D : RegProjDoctrine) {E X : D.Obj} (e : D.Hom E X) : Prop :=
+  ∃ s : D.Hom X E, D.comp s e = D.id X
+
+/-- `COSHEP` in `D`: every object admits a regular-epimorphic cover from a regular projective. -/
+def HasEnoughRegProj (D : RegProjDoctrine) : Prop :=
+  ∀ X : D.Obj, ∃ P : D.Obj, ∃ q : D.Hom P X, IsRegProjective D P ∧ D.IsRegEpi q
+
+/-- Carboni--Vitale exact-completion saturation: every object is a regular quotient of a
+    regular projective that splits all regular epis onto it and lifts along covers of `X`. -/
+def ExactSaturation (D : RegProjDoctrine) : Prop :=
+  ∀ X : D.Obj, ∃ P : D.Obj, ∃ q : D.Hom P X,
+    D.IsRegEpi q ∧
+    IsRegProjective D P ∧
+    (∀ {E : D.Obj} (e : D.Hom E P), D.IsRegEpi e → SplitsRegEpi D e) ∧
+    (∀ {E : D.Obj} (e : D.Hom E X), D.IsRegEpi e → ∃ lift : D.Hom P E, D.comp lift e = q)
+
+/-- **Stratum I Smallness Conservation and Constructive `COSHEP` Saturation Reversal
+    (Emerald, 0 Axioms):** -/
+theorem pseudo_exact_completion_coshep_reversal
+    (S : StratumISmallness) {P Q : Type} (E : PseudoEquivRel P) (D : RegProjDoctrine) :
+    ((S.isSmall P → S.isSmall (PseudoEquivGraph E) ∧ S.isSmall (ExLexObjCarrier E)) ∧
+     (∀ F : P × Q → Prop, S.isSmall P → S.isSmall Q → S.isSmall (ExLexHomGraph F)) ∧
+     ((∀ p : P, E.rel (p, p)) ∧ (∀ p q : P, E.rel (p, q) → E.rel (q, p)) ∧
+      (∀ p q r : P, E.rel (p, q) → E.rel (q, r) → E.rel (p, r)))) ∧
+    ((ExactSaturation D ↔ HasEnoughRegProj D) ∧
+     (∀ P : D.Obj, IsRegProjective D P →
+       ∀ {E : D.Obj} (e : D.Hom E P), D.IsRegEpi e → SplitsRegEpi D e) ∧
+     (∀ {P Q : D.Obj} (i : D.Hom Q P) (r : D.Hom P Q),
+       D.comp i r = D.id Q → IsRegProjective D P → IsRegProjective D Q) ∧
+     (∀ X : D.Obj, D.IsRegEpi (D.id X) ∧
+       ∀ {Y : D.Obj} (f : D.Hom X Y), D.comp f (D.id Y) = f ∧ D.comp (D.id X) f = f) ∧
+     (∀ {X Y Z : D.Obj} {f : D.Hom X Y} {g : D.Hom Y Z},
+       D.IsRegEpi f → D.IsRegEpi g → D.IsRegEpi (D.comp f g))) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.pseudo_exact_completion_coshep_reversal' does not depend on any axioms -/\n#guard_msgs in\n#print axioms pseudo_exact_completion_coshep_reversal"
+]
+
+[body]
+lean_body = """
+  refine ⟨⟨fun hP ↦ ?_, fun F hP hQ ↦ ?_, ⟨E.refl, fun _ _ h ↦ E.symm h, fun _ _ _ h₁ h₂ ↦ E.trans h₁ h₂⟩⟩,
+      ⟨⟨fun hSat X ↦ ?_, fun hEnough X ↦ ?_⟩, fun P hProj E e he ↦ hProj e he (D.id P),
+       fun {P Q} i r hRet hProj E X e he f ↦ ?_,
+       fun X ↦ ⟨D.regEpi_id X, fun f ↦ ⟨D.comp_id f, D.id_comp f⟩⟩,
+       fun hf hg ↦ D.regEpi_comp hf hg⟩⟩
+  · have hGraph : S.isSmall (PseudoEquivGraph E) := S.small_sub E.rel (S.small_prod hP hP)
+    exact ⟨hGraph, S.small_prod hP hGraph⟩
+  · exact S.small_sub F (S.small_prod hP hQ)
+  · obtain ⟨P₀, q, hEpi, hProj, _, _⟩ := hSat X
+    exact ⟨P₀, q, hProj, hEpi⟩
+  · obtain ⟨P₀, q, hProj, hEpi⟩ := hEnough X
+    exact ⟨P₀, q, hEpi, hProj, fun e he ↦ hProj e he (D.id P₀), fun e he ↦ hProj e he q⟩
+  · obtain ⟨g, hg⟩ := hProj e he (D.comp r f)
+    refine ⟨D.comp i g, ?_⟩
+    rw [D.comp_assoc, hg, ← D.comp_assoc, hRet, D.id_comp]
+"""
+tex = """
+\\begin{theorem}[Stratum~I Smallness Conservation and Constructive $\\mathrm{COSHEP}$ Saturation Reversal]\\label{ch06:thm:pseudo-exact-completion-coshep-reversal}%
+\\lean{HomotopyCRM.Vol2.pseudo_exact_completion_coshep_reversal}\\leanok%
+\\uses{vol1:thm:coshep-svc,vol1:rem:framed-equipments}%
+Over any Stratum~I smallness predicate closed solely under binary products and bounded subobjects (without Axis~VI Replacement or Power~Set) and any Carboni--Vitale pseudo-equivalence presentation $(P, E)$~\\cite{carboni_vitale1998}, inside the zero-axiom Emerald stratum:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Stratum~I Smallness Conservation:} Both the pseudo-equivalence graph $\\mathtt{PseudoEquivGraph}(E) \\subseteq P \\times P$, the exact-completion object carrier {{sym:ex-lex}} $P \\times \\mathtt{PseudoEquivGraph}(E)$, and every exact-completion morphism graph $\\mathtt{ExLexHomGraph}(F) \\subseteq P \\times Q$ remain small while preserving reflexivity, symmetry, and transitivity.
+  \\item \\textbf{Constructive $\\mathrm{COSHEP}$ Saturation Reversal:} In any regular-epimorphism doctrine $D$, exact-completion saturation (every $X$ is covered by a regular projective $P$ lifting across every regular epimorphism onto $X$) holds if and only if $D$ satisfies $\\mathrm{COSHEP}$ (enough regular projectives), every regular projective splits every regular epimorphism onto it, regular projectivity is retract-closed, and regular epimorphisms are closed under identities and composition (without Booleanness or $\\mathrm{SVC}_{\\mathrm{ret}}$, complementing {{ref:vol1:thm:coshep-svc}}).
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+Because every Carboni--Vitale object and morphism datum in {{sym:ex-lex}} is carved out by a bounded subobject of a binary product $P \\times P$ or $P \\times Q$ rather than by a quotient or powerset, Stratum~I smallness is preserved directly by \\texttt{small\\_prod} and \\texttt{small\\_sub}. Under any regular-epimorphism doctrine $D$, $\\mathrm{COSHEP}$ immediately supplies the projective cover $q : P \\twoheadrightarrow X$, and applying regular projectivity of $P$ to $\\mathrm{id}_P$ and to $q$ recovers both regular-cover splitting and exact-completion lifting, while retract stability follows by precomposing along $i : Q \\to P$ ($r \\circ i = \\mathrm{id}_Q$).
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Conservation / Solvency", "Categorical Equivalence", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.pseudo_exact_completion_coshep_reversal"
+purpose = "Zero-axiom Emerald verification of Stratum I smallness conservation for Carboni-Vitale pseudo-equivalence completions and constructive COSHEP saturation reversal"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "carboni_vitale1998"
+locator = "JPAA 125 (1998), §§1–2, pp. 79–116"
+purpose = "Carboni-Vitale regular/exact completions and COSHEP projective-cover characterization"
+
+[edges]
+logical_dep = ["vol1:thm:coshep-svc", "vol1:rem:framed-equipments"]
+lean_dep = []
+curriculum = ["vol1:thm:coshep-svc", "vol1:rem:framed-equipments"]
+prose_paraphrase = []

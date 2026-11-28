@@ -66,6 +66,8 @@ def run_logged(
         env=env,
         capture_output=True,
         text=True,
+        encoding="utf-8",
+        errors="replace",
         check=False,
     )
     combined = proc.stdout + ("\n" + proc.stderr if proc.stderr else "")
@@ -524,7 +526,7 @@ def main() -> int:
         )
         return 0 if overall_ok else 1
 
-    # Full / Publish mode: emit TeX + compile all 7 Royal Octavo PDFs
+    # Full / Publish mode: emit TeX + compile all 8 Royal Octavo PDFs
     manifest, guardrails, nodes_meta, symbols, receipts = load_context()
     emit_monograph(manifest, guardrails, nodes_meta, symbols)
     emit_claims_ledger(manifest, guardrails, nodes_meta, receipts, audit_json)
@@ -533,6 +535,7 @@ def main() -> int:
     emit_course_pack("ch03:tab:piset-four-quadrant-ledger")
     emit_course_pack("ch04:tab:ast-valves-and-scheme-solvents")
     emit_course_pack("ch05:tab:borel-unraveling-and-overspill-ledger")
+    emit_course_pack("ch06:tab:large-doctrines-vopenka-ledger")
 
     pdfs = {
         "crm_vol2_monograph": compile_pdf("crm_vol2_monograph", "monograph.tex.map.json", run_index=True),
@@ -560,6 +563,11 @@ def main() -> int:
         "course_pack_ch05_borel_unraveling": compile_pdf(
             "course_pack_ch05_borel_unraveling",
             "course_pack_ch05_borel_unraveling.tex.map.json",
+            run_index=False,
+        ),
+        "course_pack_ch06_large_doctrines_vopenka": compile_pdf(
+            "course_pack_ch06_large_doctrines_vopenka",
+            "course_pack_ch06_large_doctrines_vopenka.tex.map.json",
             run_index=False,
         ),
     }

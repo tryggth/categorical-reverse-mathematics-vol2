@@ -1,0 +1,98 @@
+grid_id = "ch06_large_doctrines_vopenka_grid"
+title = "Chapter 6 Large Doctrines, Transfinite Class Recursion, and Vopenka Localization Incidence Grid"
+chapter = "ch06"
+
+[[probes]]
+id = "Finitary_Exact_Comp"
+label = "Stratum I Finitary Exact & Generic Completions (Cat(S))"
+
+[[probes]]
+id = "SetPoint_CC"
+label = "Point-Based Set Conceptual Completeness (BPI / Deligne)"
+
+[[probes]]
+id = "Card_Split_GC"
+label = "Functorial Card -> Set Splitting (GC / NBG)"
+
+[[probes]]
+id = "Ord_Adamek_MuF"
+label = "Ord-Length Adamek Initial-Algebra Recursion (ETR_Ord)"
+
+[[probes]]
+id = "Bool_Large_Kan"
+label = "{0,1}-Enriched Pointwise Large Kan Extensions (Pi^1_1-CA / KM)"
+
+[[probes]]
+id = "Sigma2_Orth_Refl"
+label = "Sigma_2 Cohomological Orthogonality Reflectivity (Supercompact / VP)"
+
+[[touchstones]]
+id = "S_not_BPI"
+label = "Choiceless / Pointless Base S_{not BPI}"
+k_ast = 3
+sat = ["Finitary_Exact_Comp"]
+
+[[touchstones]]
+id = "M_Def_GBC"
+label = "Minimal Definable Model (M, Def(M)) |= GBC + not GC"
+k_ast = 2
+sat = ["Finitary_Exact_Comp", "SetPoint_CC"]
+
+[[touchstones]]
+id = "M_Felgner_NBG"
+label = "Felgner Global-Choice Model (M, C_NBG) |= NBG + not ETR_Ord"
+k_ast = 3
+sat = ["Finitary_Exact_Comp", "SetPoint_CC", "Card_Split_GC"]
+
+[[touchstones]]
+id = "M_Min_ETR"
+label = "Minimal ETR_Ord Model (M, C_ETR) |= NBG + ETR_Ord + not Pi^1_1-CA"
+k_ast = 3
+sat = ["Finitary_Exact_Comp", "SetPoint_CC", "Card_Split_GC", "Ord_Adamek_MuF"]
+
+[[touchstones]]
+id = "V_kappa_KM"
+label = "Inaccessible Kelley-Morse Model (V_kappa, V_{kappa+1}) |= KM + not exists supercompact"
+k_ast = 2
+sat = ["Finitary_Exact_Comp", "SetPoint_CC", "Card_Split_GC", "Ord_Adamek_MuF", "Bool_Large_Kan"]
+
+[[touchstones]]
+id = "V_lambda_VP"
+label = "Vopenka Universe (V_lambda, V_{lambda+1}) |= KM + VP"
+k_ast = 1
+sat = ["Finitary_Exact_Comp", "SetPoint_CC", "Card_Split_GC", "Ord_Adamek_MuF", "Bool_Large_Kan", "Sigma2_Orth_Refl"]
+
+[[implications]]
+id = "imp_finitary_to_setpoint_cc"
+premises = ["Finitary_Exact_Comp"]
+conclusion = "SetPoint_CC"
+candidates = ["Card_Split_GC", "Ord_Adamek_MuF", "Bool_Large_Kan", "Sigma2_Orth_Refl"]
+description = "Strict BPI gap: pointless Cantor collapse locale separates constructive generic/exact completion from Set-valued conceptual completeness"
+
+[[implications]]
+id = "imp_gbc_to_card_split"
+premises = ["SetPoint_CC"]
+conclusion = "Card_Split_GC"
+candidates = ["Finitary_Exact_Comp", "Ord_Adamek_MuF", "Bool_Large_Kan", "Sigma2_Orth_Refl"]
+description = "Strict GBC vs. NBG cut: (M, Def(M)) fails functorial Card -> Set splitting while admitting Set points"
+
+[[implications]]
+id = "imp_nbg_to_adamek_muf"
+premises = ["Card_Split_GC"]
+conclusion = "Ord_Adamek_MuF"
+candidates = ["Finitary_Exact_Comp", "SetPoint_CC", "Bool_Large_Kan", "Sigma2_Orth_Refl"]
+description = "Strict NBG vs. ETR_Ord cut: Felgner model splits Card -> Set without global Ord-length Adamek mu F recursion"
+
+[[implications]]
+id = "imp_etr_to_bool_kan"
+premises = ["Ord_Adamek_MuF"]
+conclusion = "Bool_Large_Kan"
+candidates = ["Finitary_Exact_Comp", "SetPoint_CC", "Card_Split_GC", "Sigma2_Orth_Refl"]
+description = "Strict ETR_Ord vs. Pi^1_1-CA/KM cut: {0,1}-enriched pointwise large Kan extensions jump from predicative recursion to impredicative comprehension"
+
+[[implications]]
+id = "imp_km_to_sigma2_orth"
+premises = ["Bool_Large_Kan"]
+conclusion = "Sigma2_Orth_Refl"
+candidates = ["Finitary_Exact_Comp", "SetPoint_CC", "Card_Split_GC", "Ord_Adamek_MuF"]
+description = "Vopenka Localization Wall above KM: (V_kappa, V_{kappa+1}) separates impredicative KM comprehension from Sigma_2 cohomological orthogonality reflectivity"

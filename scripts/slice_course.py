@@ -54,6 +54,14 @@ COURSE_PACKS: dict[str, dict[str, str]] = {
         "section_title": r"Curriculum Cone and Arboreal/Borel Overspill Ledger",
         "extra_note": r" (sliced directly from Table~5.1 across \S\S 5.1--5.4)",
     },
+    "ch06:tab:large-doctrines-vopenka-ledger": {
+        "stem": "course_pack_ch06_large_doctrines_vopenka",
+        "subtitle": r"Standalone Course Pack: Chapter~6 Large Doctrines, Transfinite Class Recursion, \& the Vop\v{e}nka Wall",
+        "chapter_title": r"Large Doctrines, Transfinite Class Recursion, and the Vop\v{e}nka Localization Wall (Standalone Course Pack)",
+        "chapter_label": "ch:course-ch06-large-doctrines-vopenka",
+        "section_title": r"Curriculum Cone and Large-Doctrines / Vop\v{e}nka Calibration Ledger",
+        "extra_note": r" (sliced directly from Table~6.1 across \S\S 6.1--6.4)",
+    },
 }
 
 

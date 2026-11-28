@@ -1,0 +1,117 @@
+id = "ch06:prose:part3-ch06-roadmap"
+kind = "prose_block"
+title = "Part III Opening & Chapter 6 Roadmap: Pricing Large Doctrines Along GBC -> NBG -> ETR_Ord -> KM to the Vopenka Wall"
+chapter = "ch06"
+section = "6.1"
+seq_order = 605
+axis = "large_doctrines"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["carboni_vitale1998", "makkai1987", "diliberti_tarantino_ye2026_subgeom", "adamek1974", "chorny_rosicky2012", "bcmr2015", "ramzi2026_motloc", "lehner2026_duality"]
+
+[body]
+tex = """
+Part~III launches $2$-categorical and $(\\infty,\\infty)$-categorical reverse mathematics without universes by pricing doctrinal completions, transfinite class recursion, large Kan extensions, and localization reflectors directly across the strict foundational ladder ${{sym:gbc}} \\subsetneq {{sym:nbg}} \\subsetneq {{sym:etr-ord}} \\subsetneq {{sym:km}} \\subsetneq \\text{Supercompact} \\subsetneq {{sym:vp}}$. Anchored by Volume~I's $\\mathrm{COSHEP}$--$\\mathrm{SVC}$ residuum ({{ref:vol1:thm:coshep-svc}}) and Shulman--HHLN framed equipments ({{ref:vol1:rem:framed-equipments}}), Section~6.1 begins at the Stratum~I floor: Theorem~\\ref{ch06:thm:pseudo-exact-completion-coshep-reversal} proves constructively that Carboni--Vitale pseudo-equivalence exact completions {{sym:ex-lex}} preserve smallness using only binary products and bounded subobjects while reversing exact-completion saturation onto $\\mathrm{COSHEP}$~\\cite{carboni_vitale1998}. Proposition~\\ref{ch06:prop:pointbased-vs-generic-conceptual-completeness} and Claim~\\ref{ch06:claim:makkai-diliberti-conceptual-completeness-split} then separate point-based $\\mathbf{Set}$-model Conceptual Completeness (which collapses on the pointless Cantor locale $\\mathrm{Coll}(\\mathbb{N}, 2^{\\mathbb{N}})$ without $\\mathrm{BPI}$~\\cite{makkai1987}) from Di~Liberti--Tarantino--Ye's BPI-free generic mirror symmetry~\\cite{diliberti_tarantino_ye2026_subgeom}.
+
+Sections~6.2--6.3 price transfinite constructions above Stratum~I. Theorem~\\ref{ch06:thm:adamek-chain-initial-algebra-calibration} calibrates Ad\\'amek initial-algebra chains $\\mu F$~\\cite{adamek1974}: fixed finite iterations sit unconditionally in {{sym:gbc}}, whereas global $\\mathrm{Ord}$-length chains are bi-definable with coherent class prefix recursion ({{sym:etr-ord}}), complementing Chorny--Rosick\\'y's cosolution-set Bousfield localizations in {{sym:gbc}}/{{sym:nbg}} (Claim~\\ref{ch06:claim:chorny-rosicky-class-accessible-gbc}~\\cite{chorny_rosicky2012}). Theorem~\\ref{ch06:thm:large-kan-impredicative-comprehension-barrier} isolates the impredicative class-quantifier barrier separately from Freyd's size barrier: even over $\\{0, 1\\}$-enriched categories, pointwise large Right Kan extensions {{sym:ran}} are bi-definable with $\\Pi^1_1$ class comprehension, jumping into impredicative ${{sym:km}}$ (Open Problem~\\ref{ch06:prob:class-bousfield-pi11-calibration}). Finally, Section~6.4 audits six meta-barriers against a naive global $\\mathrm{Res}$ functor: Proposition~\\ref{ch06:prop:triviality-trap-and-chirality-obstruction} and Claim~\\ref{ch06:claim:efimov-ramzi-lehner-motloc-barriers} formalize the Clause~(2) tautological localization trap, non-involutive Brauer chirality ($\\mathbb{Z}/3\\mathbb{Z}$ / $K(A) \\simeq K(A^{\\mathrm{op}})$ vs.\\ $U_{\\mathbb{Q}}$)~\\cite{lehner2026_duality}, and non-compactness of {{sym:mot-loc}}~\\cite{ramzi2026_motloc}, while Theorem~\\ref{ch06:thm:orthogonality-reflector-vopenka-equivalence} and Claim~\\ref{ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder} vindicate Chapter~1's {{ref:ch01:def:probe-suite}} Clause~(3) L\\'evy bound by proving small-orthogonality safety against unbounded rigid proper classes and calibrating the Bagaria--Casacuberta--Mathias--Rosick\\'y supercompact-to-{{sym:vp}} ladder~\\cite{bcmr2015}, synthesized in Table~\\ref{ch06:tab:large-doctrines-vopenka-ledger}.
+"""
+
+[edges]
+logical_dep = [
+  "vol1:thm:coshep-svc",
+  "vol1:rem:framed-equipments",
+  "ch01:def:probe-suite"
+]
+lean_dep = []
+curriculum = [
+  "vol1:thm:coshep-svc",
+  "vol1:rem:framed-equipments",
+  "ch01:def:probe-suite"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:thm:coshep-svc"
+locked_spec_hash = "1ec4afaca6d51d03d0c1d4d749659e5570a21d6d96f1194328ae52e230dd89c0"
+scope_note = "Ch. 6 roadmap reference to Vol. I rectified COSHEP-SVC residuum"
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:rem:framed-equipments"
+locked_spec_hash = "1f93525057d14ced5ccafd41cb53a5a87b228aeed8b942e791c94000f83abb50"
+scope_note = "Ch. 6 roadmap reference to Vol. I framed equipments and HHLN mate calculus"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:probe-suite"
+locked_spec_hash = "069b4c14ccf72941ebf4d343136bb113105d4d8540ed0b9dab8dfa777efb5769"
+scope_note = "Ch. 6 roadmap link to ProbeSuite Clause (2) anti-tautology and Clause (3) Levy bound"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:pseudo-exact-completion-coshep-reversal"
+locked_spec_hash = "f797961d0ec3b4da949a7af2a64f111873fba8b8fc7982d58b973eef69349ce6"
+scope_note = "Ch. 6 roadmap summary of Stratum I exact completion and COSHEP saturation reversal"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:prop:pointbased-vs-generic-conceptual-completeness"
+locked_spec_hash = "30abfb14ac7cae520a4a46321cc875cf976612f3ac607066c07da0a975446c51"
+scope_note = "Ch. 6 roadmap summary of pointless Coll(N, 2^N) scotoma vs. Yoneda generic fidelity"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:claim:makkai-diliberti-conceptual-completeness-split"
+locked_spec_hash = "195ba7a5088056f95c462db83fe2555111cbaf0d36daf20f0c39356d828a7b38"
+scope_note = "Ch. 6 roadmap summary of Makkai BPI vs. Di Liberti-Tarantino-Ye-Meadows subgeometric mirror symmetry"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:adamek-chain-initial-algebra-calibration"
+locked_spec_hash = "5afbef8eaeb9e5dd9a3fa248957a01f9c08ce7e5e0da86d1519cb4bf13fb774c"
+scope_note = "Ch. 6 roadmap summary of Adamek initial-algebra stabilization and GBC vs. ETR_Ord recursion"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:claim:chorny-rosicky-class-accessible-gbc"
+locked_spec_hash = "35feeaa6bd7ec73cab097bbf2869c221c61cf9af8f84057980a9257d20ebe309"
+scope_note = "Ch. 6 roadmap summary of Chorny-Rosicky class-accessible Bousfield localizations in GBC/NBG"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:large-kan-impredicative-comprehension-barrier"
+locked_spec_hash = "3e1b411808b590e2e864e2c62ccb9da9281575643f427d5e026208034165005a"
+scope_note = "Ch. 6 roadmap summary of {0,1}-enriched large Kan extensions and Pi^1_1 comprehension barrier"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:prob:class-bousfield-pi11-calibration"
+locked_spec_hash = "ae755cf4bdffd78d5fcf57f83bc56396a9cc4beb31c15f70964e3f72decfc978"
+scope_note = "Ch. 6 roadmap mention of Open Problem 6.1 on Sigma^1_1 class-Bousfield calibration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:prop:triviality-trap-and-chirality-obstruction"
+locked_spec_hash = "3c778642e657d2586edc5f96ddc740b9a291c7714d48c9343395d8201a9e5b07"
+scope_note = "Ch. 6 roadmap summary of Clause (2) tautological trap and Brauer chirality obstruction"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:orthogonality-reflector-vopenka-equivalence"
+locked_spec_hash = "d0d3be529bb3daecc756f22dfe81e9ff88abebe011a8687cba94d66d583f6e76"
+scope_note = "Ch. 6 roadmap summary of small orthogonality safety, Vopenka core, and Clause (3) vindication"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder"
+locked_spec_hash = "e36583fd78ec6dc29ec95e50d5d0868a92e74172670c334dccf313cf486e9915"
+scope_note = "Ch. 6 roadmap summary of BCMR Sigma_2/supercompact-to-VP orthogonality ladder"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:claim:efimov-ramzi-lehner-motloc-barriers"
+locked_spec_hash = "1e0012812661b7b82c3c1a83638fef051dda1b093bd1499baf8f44279b8da8e3"
+scope_note = "Ch. 6 roadmap summary of Efimov-Ramzi Mot^loc non-compactness and Lehner Brauer duality blindness"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch06:thm:large-kan-impredicative-comprehension-barrier"
+purpose = "Chapter 6 roadmap synthesis of {0,1}-enriched large Kan extensions and Pi^1_1 barrier"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch06:thm:orthogonality-reflector-vopenka-equivalence"
+purpose = "Chapter 6 roadmap synthesis of ProbeSuite Clause (3) safety and the Vopenka wall"

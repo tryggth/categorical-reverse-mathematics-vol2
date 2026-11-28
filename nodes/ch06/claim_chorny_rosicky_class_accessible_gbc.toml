@@ -1,0 +1,49 @@
+id = "ch06:claim:chorny-rosicky-class-accessible-gbc"
+kind = "inline_claim"
+title = "Chorny-Rosicky Locally Class-Presentable & Class-Accessible Categories in GBC/NBG"
+chapter = "ch06"
+section = "6.2"
+seq_order = 638
+axis = "large_doctrines"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["chorny_rosicky2012", "adamek_rosicky1994"]
+
+[spec]
+statement = "By Chorny and Rosicky (J. Pure Appl. Algebra 216(10), 2012, Thm. 2.10 & §3, pp. 2113-2125, arXiv:1110.0605v2; generalizing Adamek-Rosicky 1994 without universes), locally class-presentable and class-accessible categories---such as categories of small presheaves P(K) over a large locally small category K---admit small-object arguments and left Bousfield localizations inside predicative GBC/NBG whenever an explicit class-indexed cosolution-set / accessibility witness is supplied, remaining strictly below Kelley-Morse KM and Vopenka's Principle."
+hypotheses = [
+  "ch06:thm:adamek-chain-initial-algebra-calibration Adamek stabilization and bounded vs. Ord-length recursion"
+]
+
+[body]
+tex = """
+\\begin{inlineclaim}[Chorny--Rosick\\'y Class-Accessible Localizations Inside {{sym:gbc}}/{{sym:nbg}}]\\label{ch06:claim:chorny-rosicky-class-accessible-gbc}%
+\\uses{ch06:thm:adamek-chain-initial-algebra-calibration}%
+By Chorny and Rosick\\'y~\\cite[Thm.~2.10 \\& \\S 3, pp.~2113--2125]{chorny_rosicky2012} (generalizing Ad\\'amek--Rosick\\'y~\\cite{adamek_rosicky1994} without Grothendieck universes), locally class-presentable and class-accessible categories---prototypically categories of small presheaves $\\mathcal{P}(\\mathcal{K})$ over a large locally small category $\\mathcal{K}$---admit small-object arguments and Bousfield localizations entirely inside predicative {{sym:gbc}}/{{sym:nbg}} whenever an explicit cosolution-set witness is supplied, sitting strictly below {{sym:km}} and {{sym:vp}}.
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Conservation / Solvency", "Postnikov / Coinductive Completeness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "chorny_rosicky2012"
+locator = "JPAA 216(10) (2012), Thm. 2.10 & §3, pp. 2113–2125"
+purpose = "Locally class-presentable and class-accessible Bousfield localizations under explicit cosolution sets in GBC/NBG"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "adamek_rosicky1994"
+locator = "Chs. 1–2, pp. 1–108"
+purpose = "Classical accessible and locally presentable category theory baseline"
+
+[edges]
+logical_dep = ["ch06:thm:adamek-chain-initial-algebra-calibration"]
+lean_dep = []
+curriculum = ["ch06:thm:adamek-chain-initial-algebra-calibration"]
+prose_paraphrase = []

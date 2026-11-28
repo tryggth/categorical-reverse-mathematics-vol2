@@ -1,0 +1,49 @@
+id = "ch06:prob:class-bousfield-pi11-calibration"
+kind = "problem"
+title = "Open Problem 6.1: Second-Order Class Calibration of Class-Combinatorial Bousfield Localization Without Explicit Cosolution Sets"
+chapter = "ch06"
+section = "6.3"
+seq_order = 652
+axis = "large_doctrines"
+grounding_tier = "open_problem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["chorny_rosicky2012", "diliberti_meadows2026", "bcmr2015"]
+
+[spec]
+statement = "Locate the exact Pi^1_n second-order class comprehension reversal between NBG + ETR_Ord and impredicative Kelley-Morse KM for Chorny-Rosicky left Bousfield localizations of locally class-presentable infinity-categories and Di Liberti-Meadows weighted-limit classifying infinity-topoi when explicit small/class cosolution-set witnesses are replaced by Sigma^1_1-definable class generators."
+
+[body]
+tex = """
+\\begin{problem}[Second-Order Class Calibration of Class-Combinatorial Bousfield Localization]\\label{ch06:prob:class-bousfield-pi11-calibration}%
+\\uses{ch06:claim:chorny-rosicky-class-accessible-gbc,ch06:thm:large-kan-impredicative-comprehension-barrier}%
+Locate the exact $\\Pi^1_n$ second-order class comprehension reversal between ${{sym:nbg}} + {{sym:etr-ord}}$ and impredicative ${{sym:km}}$ for Chorny--Rosick\\'y left Bousfield localizations~\\cite{chorny_rosicky2012} and Di~Liberti--Meadows weighted-limit classifying $\\infty$-topoi~\\cite{diliberti_meadows2026} when explicit cosolution-set witnesses are replaced by $\\Sigma^1_1$-definable class generators (bridging Theorem~\\ref{ch06:thm:large-kan-impredicative-comprehension-barrier} and the Bagaria--Casacuberta--Mathias--Rosick\\'y L\\'evy reflection ladder~\\cite{bcmr2015}).
+\\end{problem}
+"""
+
+[edges]
+logical_dep = [
+  "ch06:claim:chorny-rosicky-class-accessible-gbc",
+  "ch06:thm:large-kan-impredicative-comprehension-barrier"
+]
+lean_dep = []
+curriculum = ["ch06:thm:large-kan-impredicative-comprehension-barrier"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Open problem"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Choice Calibration", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "chorny_rosicky2012"
+locator = "JPAA 216(10) (2012), §3, pp. 2118–2125"
+purpose = "Class-combinatorial Bousfield localizations parameterized by cosolution-set hypotheses"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "diliberti_meadows2026"
+locator = "arXiv:2512.15613v2 (2026), §§2–3"
+purpose = "Weighted-limit classifying infinity-topoi without fixed Grothendieck universes"

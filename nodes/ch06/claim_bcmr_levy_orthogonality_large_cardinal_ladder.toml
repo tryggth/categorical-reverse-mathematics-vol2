@@ -1,0 +1,60 @@
+id = "ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder"
+kind = "inline_claim"
+title = "Bagaria-Casacuberta-Mathias-Rosicky Levy-Complexity Orthogonality Ladder (Supercompact to Vopenka)"
+chapter = "ch06"
+section = "6.4"
+seq_order = 678
+axis = "large_doctrines"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["bcmr2015", "css2005", "adamek_rosicky1994"]
+
+[spec]
+statement = "By Bagaria, Casacuberta, Mathias, and Rosicky (JEMS 17(3), 2015, Thms. 2.3, 3.3, 4.5, pp. 549-589), Casacuberta, Scevenels, and Smith (Adv. Math. 197(1), 2005, pp. 120-139), and Adamek-Rosicky (1994, Ch. 6, Thms. 6.9 & 6.22): definable orthogonality classes in locally presentable / accessible categories stratify strictly along the Levy hierarchy: Sigma_1-definable homological localizations are small-generated inside ZFC; Sigma_2-definable cohomological localizations are small-generated (and reflective) iff a proper class of supercompact cardinals exists; Sigma_{n+1}-definable classes correspond to C^{(n)}-extendible cardinals; homotopy idempotents localize iff weak Vopenka's Principle holds; and all full subcategories of locally presentable categories are reflective iff full Vopenka's Principle (VP) holds."
+hypotheses = [
+  "ch06:thm:orthogonality-reflector-vopenka-equivalence small-orthogonality safety vs. Vopenka core"
+]
+
+[body]
+tex = """
+\\begin{inlineclaim}[Bagaria--Casacuberta--Mathias--Rosick\\'y L\\'evy Orthogonality Ladder]\\label{ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder}%
+\\uses{ch06:thm:orthogonality-reflector-vopenka-equivalence}%
+By Bagaria, Casacuberta, Mathias, and Rosick\\'y~\\cite[Thms.~2.3, 3.3, 4.5, pp.~549--589]{bcmr2015}, Casacuberta--Scevenels--Smith~\\cite[pp.~120--139]{css2005}, and Ad\\'amek--Rosick\\'y~\\cite[Ch.~6, Thms.~6.9 \\&~6.22]{adamek_rosicky1994}, reflectivity of definable orthogonality classes in locally presentable categories calibrates exact large-cardinal thresholds along the L\\'evy hierarchy:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item $\\Sigma_1$-definable (homological) orthogonality localizations remain small-generated inside $\\mathsf{ZFC}$ (justifying \\texttt{ProbeSuite} Clause~(3) safety in Theorem~\\ref{ch06:thm:orthogonality-reflector-vopenka-equivalence});
+  \\item $\\Sigma_2$-definable (cohomological) localizations are small-generated if and only if a proper class of supercompact cardinals exists (equivalently for $\\Sigma_{n+1}$ at $C^{(n)}$-extendible cardinals);
+  \\item all homotopy idempotent functors induce small-generated localizations iff weak {{sym:vp}} holds, and all full subcategories (equivalently all definable orthogonality classes) are reflective iff full {{sym:vp}} holds.
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Choice Calibration", "Cohomological / Spectral Obstruction", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "bcmr2015"
+locator = "JEMS 17(3) (2015), Thms. 2.3, 3.3, 4.5, pp. 549–589"
+purpose = "Exact Levy complexity equivalence between Sigma_2 / Sigma_{n+1} orthogonality reflectivity and supercompact / C^{(n)}-extendible cardinals"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "css2005"
+locator = "Adv. Math. 197(1) (2005), pp. 120–139"
+purpose = "Homotopical cohomological localization large-cardinal thresholds and weak Vopenka's Principle"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "adamek_rosicky1994"
+locator = "Ch. 6, Thms. 6.9 & 6.22, pp. 253–267"
+purpose = "Reflectivity of all full subcategories equivalent to Vopenka's Principle"
+
+[edges]
+logical_dep = ["ch06:thm:orthogonality-reflector-vopenka-equivalence"]
+lean_dep = []
+curriculum = ["ch06:thm:orthogonality-reflector-vopenka-equivalence"]
+prose_paraphrase = []

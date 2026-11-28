@@ -31,6 +31,8 @@ logical_dep = [
   "ch04:tab:ast-valves-and-scheme-solvents",
   "ch05:prose:ch05-borel-unraveling-roadmap",
   "ch05:tab:borel-unraveling-and-overspill-ledger",
+  "ch06:prose:part3-ch06-roadmap",
+  "ch06:tab:large-doctrines-vopenka-ledger",
   "ch09:prose:ch09-tcb-r1-roadmap",
   "ch09:thm:bool-univalence-holonomy-cert"
 ]

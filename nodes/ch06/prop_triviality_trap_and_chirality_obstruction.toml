@@ -1,0 +1,164 @@
+id = "ch06:prop:triviality-trap-and-chirality-obstruction"
+kind = "proposition"
+title = "Tautological Localization Triviality Trap and Non-Involutive Brauer Chirality Obstruction"
+chapter = "ch06"
+section = "6.4"
+seq_order = 660
+axis = "large_doctrines"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["lehner2026_duality", "efimov2025_ktheory"]
+
+[spec]
+statement = "In the zero-axiom Emerald stratum over any BrauerChiralitySystem B: (1) Tautological Localization Trap (Clause 2): any decidable probe kappa : D -> Bool whose vanishing locus equals Phi.T verbatim (IsTautologicalProbe Phi kappa) accepts every core element Phi.K d, rejects every obstruction Phi.W w, and cannot be realized by any probe p0 of a calibrated ProbeSuite Phi P (violating Clause 2 strictNonConservative); (2) Non-Involutive Brauer Chirality Obstruction: whenever B.op a != a, op-involution preserves K (B.K (B.op a) = B.K a) while a universal faithful invariant B.U separates a from B.op a (B.U (B.op a) != B.U a), precluding any factorization B.U = phi o B.K, witnessed concretely on Fin 3 by brauerZMod3System."
+hypotheses = [
+  "B : BrauerChiralitySystem with involution op, faithful U, and op-invariant K",
+  "Phi : DoctrinalProblem D and calibrated ProbeSuite Phi P"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.VopenkaLocalizationWall"
+imports = ["HomotopyCRM.Vol2.ProbeSuite"]
+decl_names = [
+  "HomotopyCRM.Vol2.IsTautologicalProbe",
+  "HomotopyCRM.Vol2.BrauerChiralitySystem",
+  "HomotopyCRM.Vol2.brauerZMod3System",
+  "HomotopyCRM.Vol2.triviality_trap_and_chirality_obstruction"
+]
+expected_axioms = []
+lean_signature = """
+/-- Predicate asserting that a decidable probe `κ : D → Bool` coincides extensionally with `Φ.T`. -/
+def IsTautologicalProbe {D : Type} (Φ : DoctrinalProblem D) (κ : D → Bool) : Prop :=
+  ∀ d : D, κ d = true ↔ Φ.T d
+
+/-- Abstract Brauer-chirality system contrasting a faithful opposite-sensitive invariant `U`
+    with an opposite-invariant shadow `K`. -/
+structure BrauerChiralitySystem : Type 1 where
+  Carrier : Type
+  op : Carrier → Carrier
+  op_invol : ∀ x : Carrier, op (op x) = x
+  UOut : Type
+  U : Carrier → UOut
+  U_faithful : ∀ {x y : Carrier}, U x = U y → x = y
+  KOut : Type
+  K : Carrier → KOut
+  K_op_invariant : ∀ x : Carrier, K (op x) = K x
+
+private def fin3Op (x : Fin 3) : Fin 3 :=
+  if Nat.beq x.1 0 then ⟨0, Nat.zero_lt_succ 2⟩
+  else if Nat.beq x.1 1 then ⟨2, Nat.succ_lt_succ (Nat.succ_lt_succ (Nat.zero_lt_succ 0))⟩
+  else ⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩
+
+private def fin3K (x : Fin 3) : Bool :=
+  !(Nat.beq x.1 0)
+
+/-- Concrete `ℤ/3ℤ` non-involutive Brauer chirality witness separating `U = id` from `K`. -/
+def brauerZMod3System : BrauerChiralitySystem where
+  Carrier := Fin 3
+  op := fin3Op
+  op_invol x := by
+    rcases x with ⟨n, hn⟩
+    cases n with
+    | zero => rfl
+    | succ n =>
+      cases n with
+      | zero => rfl
+      | succ n =>
+        cases n with
+        | zero => rfl
+        | succ k =>
+          exact absurd hn (Nat.not_lt_of_le (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le k)))))
+  UOut := Fin 3
+  U x := x
+  U_faithful h := h
+  KOut := Bool
+  K := fin3K
+  K_op_invariant x := by
+    rcases x with ⟨n, hn⟩
+    cases n with
+    | zero => rfl
+    | succ n =>
+      cases n with
+      | zero => rfl
+      | succ n =>
+        cases n with
+        | zero => rfl
+        | succ k =>
+          exact absurd hn (Nat.not_lt_of_le (Nat.succ_le_succ (Nat.succ_le_succ (Nat.succ_le_succ (Nat.zero_le k)))))
+
+/-- **Tautological Localization Trap & Non-Involutive Brauer Chirality Obstruction
+    (Emerald, 0 Axioms):** -/
+theorem triviality_trap_and_chirality_obstruction (B : BrauerChiralitySystem) :
+    ((∀ {D P : Type} (Φ : DoctrinalProblem D) (κ : D → Bool),
+        IsTautologicalProbe Φ κ →
+        (∀ d : D, Φ.K d → κ d = true) ∧
+        (∀ w : D, Φ.W w → κ w = false) ∧
+        (¬ ∃ S : ProbeSuite Φ P, ∃ p₀ : P, ∀ d : D, S.I d p₀ = κ d)) ∧
+     (∀ a : B.Carrier, B.op a ≠ a →
+        B.op (B.op a) = a ∧
+        B.U (B.op a) ≠ B.U a ∧
+        B.K (B.op a) = B.K a ∧
+        ¬ ∃ φ : B.KOut → B.UOut, ∀ x : B.Carrier, B.U x = φ (B.K x)) ∧
+     (∃ a : brauerZMod3System.Carrier, brauerZMod3System.op a ≠ a)) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.triviality_trap_and_chirality_obstruction' does not depend on any axioms -/\n#guard_msgs in\n#print axioms triviality_trap_and_chirality_obstruction"
+]
+
+[body]
+lean_body = """
+  refine ⟨fun Φ κ hKappa ↦ ⟨fun d hd ↦ (hKappa d).mpr (fun _ ↦ Φ.core_sub_concl d hd),
+      fun w hw ↦ ?_, fun ⟨S, p₀, hEq⟩ ↦ ?_⟩,
+    fun a ha ↦ ⟨B.op_invol a, fun hU ↦ ha (B.U_faithful hU), B.K_op_invariant a, fun ⟨φ, hPhi⟩ ↦ ?_⟩,
+    ⟨⟨1, Nat.succ_lt_succ (Nat.zero_lt_succ 1)⟩,
+     fun h ↦ by have h' : (2 : Nat) = 1 := congrArg Fin.val h; exact Nat.noConfusion (Nat.succ.inj h')⟩⟩
+  · cases hk : κ w
+    · rfl
+    · exact False.elim (hw.2 ((hKappa w).mp hk hw.1))
+  · obtain ⟨d, hd⟩ := S.strictNonConservative p₀
+    exact hd ⟨fun hI ↦ (hKappa d).mp ((hEq d).symm.trans hI),
+      fun hT ↦ (hEq d).trans ((hKappa d).mpr hT)⟩
+  · exact ha (B.U_faithful ((hPhi (B.op a)).trans ((congrArg φ (B.K_op_invariant a)).trans (hPhi a).symm)))
+"""
+tex = """
+\\begin{proposition}[Tautological Localization Trap and Non-Involutive Brauer Chirality Obstruction]\\label{ch06:prop:triviality-trap-and-chirality-obstruction}%
+\\lean{HomotopyCRM.Vol2.triviality_trap_and_chirality_obstruction}\\leanok%
+\\uses{ch01:def:probe-suite,vol1:rem:framed-equipments}%
+Inside the zero-axiom Emerald stratum, two structural no-go barriers preclude a naive single-valued self-dual global residuum functor $\\mathrm{Res}$ across {{sym:doct-2cat}}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Tautological Localization Violates Clause~(2):} Any decidable probe $\\kappa : D \\to \\mathbf{Bool}$ coextensive with $\\Phi.T$ (reflecting $\\mathcal{D}_1$ membership verbatim) accepts every core object, rejects every defect, and cannot belong to any calibrated \\texttt{ProbeSuite} ({{ref:ch01:def:probe-suite}} Clause~(2)), banning tautological arrow-localization probes.
+  \\item \\textbf{Non-Involutive Brauer Chirality Obstruction:} In any involutive Brauer-chirality system possessing a non-self-dual element $\\mathrm{op}(a) \\neq a$ (witnessed on $\\mathbb{Z}/3\\mathbb{Z}$ by $\\mathtt{brauerZMod3System}$), a faithful invariant $U$ separates $\\mathrm{op}(a)$ from $a$ whereas any $\\mathrm{op}$-symmetric shadow $K$ identifies $K(\\mathrm{op}(a)) = K(a)$, blocking any factorization $U = \\varphi \\circ K$ (capturing $K$-theory vs.\\ $U_{\\mathbb{Q}}$ separation in Claim~\\ref{ch06:claim:efimov-ramzi-lehner-motloc-barriers}~\\cite{lehner2026_duality,efimov2025_ktheory}).
+\\end{enumerate}
+\\end{proposition}
+\\begin{proof}
+For~(1), if $S.I(d, p_0) = \\kappa(d)$ for all $d$, then $S.I(d, p_0) = \\mathrm{true} \\iff \\kappa(d) = \\mathrm{true} \\iff \\Phi.T(d)$, directly contradicting Clause~(2) (\\texttt{strictNonConservative}~$p_0$). For~(2), any factorization $U = \\varphi \\circ K$ yields $U(\\mathrm{op}(a)) = \\varphi(K(\\mathrm{op}(a))) = \\varphi(K(a)) = U(a)$, contradicting faithfulness of $U$ at $\\mathrm{op}(a) \\neq a$.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Counterexample / Disproof", "Torsion Obstruction", "Framework Definition"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.triviality_trap_and_chirality_obstruction"
+purpose = "Zero-axiom Emerald proof of the Clause (2) tautological localization trap and non-involutive Brauer chirality obstruction on Fin 3"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "lehner2026_duality"
+locator = "arXiv:2603.08344 (2026), Thm. 6 & Prop. 9"
+purpose = "Failure of K(A) ~= K(A^op) to reflect non-2-torsion Brauer chirality A != A^op in Mot^loc"
+
+[edges]
+logical_dep = ["ch01:def:probe-suite", "vol1:rem:framed-equipments"]
+lean_dep = ["ch01:def:probe-suite"]
+curriculum = [
+  "ch01:def:probe-suite",
+  "ch06:thm:large-kan-impredicative-comprehension-barrier"
+]
+prose_paraphrase = []

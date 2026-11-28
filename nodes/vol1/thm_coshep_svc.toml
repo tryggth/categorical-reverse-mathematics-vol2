@@ -1,0 +1,46 @@
+id = "vol1:thm:coshep-svc"
+kind = "vol1_external"
+title = "The Rectified COSHEP-SVC Residuum (Volume I)"
+chapter = "ch06"
+section = "6.1"
+seq_order = 601
+axis = "large_doctrines"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["Johnstone02", "Hyland82"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/categorical_reverse_mathematics.tex:1048"
+vol1_label = "thm:coshep-svc"
+vol1_lean_symbol = "Volume I thm:coshep-svc (docs/categorical_reverse_mathematics.tex:1048)"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+Over Set_AC, a cocomplete elementary topos E (in particular any Grothendieck topos) satisfies AC if and only if E is Boolean (Omega_E ~= 1+1), satisfies COSHEP (enough externally projective objects) and SVC_ret(S) for a retract-adequate seed object S in E, and every externally projective cover P ->> S splits. In constructive/realizability topoi such as Eff, COSHEP holds without LEM or AC, decoupling projective-cover saturation from global split epimorphisms.
+"""
+
+[body]
+tex = """
+\\begin{theorem}[Volume~I Grounding Contract: Rectified $\\mathrm{COSHEP}$--$\\mathrm{SVC}$ Residuum --- \\texttt{thm:coshep-svc}]\\label{vol1:thm:coshep-svc}%
+Pinned read-only to Volume~I (\\texttt{thm:coshep-svc}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:1048}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{Johnstone02,Hyland82}. Over $\\mathbf{Set}_{\\mathrm{AC}}$, a Grothendieck topos $\\mathcal{E}$ validates $\\mathrm{AC}$ if and only if $\\mathcal{E}$ is Boolean, validates $\\mathrm{COSHEP}$ and $\\mathrm{SVC}_{\\mathrm{ret}}(S)$ for a retract-adequate seed $S \\in \\mathcal{E}$, and splits every externally projective cover $P \\twoheadrightarrow S$. Without Booleanness or $\\mathrm{SVC}_{\\mathrm{ret}}(S)$ splitting (as in $\\Eff$), enough regular projectives ($\\mathrm{COSHEP}$) decouples strictly from external choice and anchors Carboni--Vitale exact completions in Stratum~I.
+\\end{theorem}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Choice Calibration", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "thm:coshep-svc"
+locator = "docs/categorical_reverse_mathematics.tex:1048"
+purpose = "Pinned Volume I contract decoupling COSHEP projective covers from external AC and anchoring Carboni-Vitale exact completions"

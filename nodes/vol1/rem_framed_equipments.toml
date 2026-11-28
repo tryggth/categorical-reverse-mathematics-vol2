@@ -1,0 +1,46 @@
+id = "vol1:rem:framed-equipments"
+kind = "vol1_external"
+title = "Framed Equipments, Axiom Encoding, and Morita Invariance (Volume I)"
+chapter = "ch06"
+section = "6.1"
+seq_order = 602
+axis = "large_doctrines"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["Shulman08", "HHLN23", "hhln2023"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/categorical_reverse_mathematics.tex:694"
+vol1_label = "rem:framed-equipments"
+vol1_lean_symbol = "Volume I rem:framed-equipments (docs/categorical_reverse_mathematics.tex:694)"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+Global doctrinal comparison squares assemble into a framed bicategory / framed (infty,2)-equipment D (Shulman 2008) governed by the two-variable fibration calculus of mates (Haugseng-Hebestreit-Linskens-Nuiten 2023). Leading with explicit comparison triples and adjoint mate squares isolates modeling choice (encoding an informal principle Phi into a comparison datum alpha_Phi) from Morita-invariant residuum extraction Res(kappa_Phi), motivating Part III's 2-categorical pricing of doctrinal completions, Kan extensions, and localization walls.
+"""
+
+[body]
+tex = """
+\\begin{remark}[Volume~I Grounding Contract: Framed Equipments and Mate Calculus --- \\texttt{rem:framed-equipments}]\\label{vol1:rem:framed-equipments}%
+Pinned read-only to Volume~I (\\texttt{rem:framed-equipments}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:694}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{Shulman08,HHLN23,hhln2023}. Organizing comparison fibrations globally yields a framed bicategory or framed $(\\infty, 2)$-equipment in the sense of Shulman~\\cite{Shulman08} governed by the two-variable fibration mate calculus of Haugseng--Hebestreit--Linskens--Nuiten~\\cite{HHLN23,hhln2023}. Separating explicit comparison data from axiomatic equipments distinguishes the encoding step ($\\Phi \\mapsto \\alpha_\\Phi$) from the Morita-invariant residuum $\\mathrm{Res}(\\kappa_\\Phi)$, launching Part~III's $2$-categorical calibration of doctrines without universes.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Framework Definition", "Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "rem:framed-equipments"
+locator = "docs/categorical_reverse_mathematics.tex:694"
+purpose = "Pinned Volume I contract for framed (infty,2)-equipments, mate squares, and Morita-invariant residuum extraction"

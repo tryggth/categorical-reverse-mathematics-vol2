@@ -1,0 +1,55 @@
+id = "sym:large-doctrines"
+kind = "symbol"
+title = "Large Doctrines, Completions, Kan Extensions, and Vopenka Notation Registry"
+chapter = "ch06"
+section = "6.1"
+seq_order = 604
+axis = "large_doctrines"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+[[spec.exports]]
+key = "doct-2cat"
+latex = "\\ensuremath{\\mathbf{Doct}}"
+description = "2-category of large doctrines and morphism-preserving doctrinal 2-functors"
+
+[[spec.exports]]
+key = "ex-lex"
+latex = "\\ensuremath{(-)_{\\mathrm{ex/lex}}}"
+description = "Carboni-Vitale exact completion on a finite-limit / pseudo-equivalence category"
+
+[[spec.exports]]
+key = "lan"
+latex = "\\ensuremath{\\mathrm{Lan}}"
+description = "Pointwise left Kan extension"
+
+[[spec.exports]]
+key = "ran"
+latex = "\\ensuremath{\\mathrm{Ran}}"
+description = "Pointwise right Kan extension"
+
+[[spec.exports]]
+key = "mot-loc"
+latex = "\\ensuremath{\\mathbf{Mot}^{\\mathrm{loc}}}"
+description = "Efimov-Ramzi category of localizing motives of dualizable stable categories"
+
+[[spec.exports]]
+key = "vp"
+latex = "\\ensuremath{\\mathsf{VP}}"
+description = "Vopenka's Principle"
+
+[body]
+tex = """
+\\begin{remark}[Notation Registry: Part~III Large Doctrines and Vop\\v{e}nka Localization Wall]\\label{sym:large-doctrines}%
+Chapter~6 introduces closed-world Volume~II macros for the doctrinal $2$-category {{sym:doct-2cat}}, Carboni--Vitale exact completions {{sym:ex-lex}}, pointwise left and right Kan extensions {{sym:lan}} and {{sym:ran}}, the category of localizing motives {{sym:mot-loc}}, and Vop\\v{e}nka's Principle {{sym:vp}}.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

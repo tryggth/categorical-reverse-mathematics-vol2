@@ -1,0 +1,72 @@
+id = "ch06:claim:efimov-ramzi-lehner-motloc-barriers"
+kind = "inline_claim"
+title = "Efimov, Ramzi, and Lehner Mot^loc Obstructions: Non-Compact Generation & Brauer Duality Blindness"
+chapter = "ch06"
+section = "6.4"
+seq_order = 682
+axis = "large_doctrines"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["efimov2025_ktheory", "efimov2025_rigidity", "ramzi2026_motloc", "lehner2026_duality"]
+
+[spec]
+statement = "By Efimov (arXiv:2405.12169, 2025; arXiv:2510.17010, 2025, Thm. 0.3), Ramzi (arXiv:2608.10681, Aug 2026, Main Theorem), and Lehner (arXiv:2603.08344, Mar 2026, Thm. 6 & Prop. 9): universal localizing motives Mot^loc of dualizable/large stable categories exhibit two structural barriers prohibiting naive compact-generator or K-theoretic global Res reductions: (1) Non-Compact Generation: Mot^loc_R is not compactly generated for any connective E_2-ring spectrum R with R_Q != 0 (in particular for R = S); and (2) Brauer Chirality Blindness: K(A) ~= K(A^op) holds universally for algebraic K-theory while the rationalized universal localizing motive U_Q(A) != U_Q(A^op) separates central division algebras A in Br(Q) of order != 2."
+hypotheses = [
+  "ch06:prop:triviality-trap-and-chirality-obstruction non-involutive Brauer chirality barrier",
+  "ch06:thm:orthogonality-reflector-vopenka-equivalence small-generated orthogonality boundary"
+]
+
+[body]
+tex = """
+\\begin{inlineclaim}[Efimov--Ramzi--Lehner {{sym:mot-loc}} Barriers: Non-Compactness \\& Brauer Duality Blindness]\\label{ch06:claim:efimov-ramzi-lehner-motloc-barriers}%
+\\uses{ch06:prop:triviality-trap-and-chirality-obstruction,ch06:thm:orthogonality-reflector-vopenka-equivalence}%
+Complementing Proposition~\\ref{ch06:prop:triviality-trap-and-chirality-obstruction} in derived/large stable $2$-categories, Efimov~\\cite{efimov2025_ktheory}, \\cite[Thm.~0.3]{efimov2025_rigidity}, Ramzi~\\cite[Main Theorem]{ramzi2026_motloc}, and Lehner~\\cite[Thm.~6 \\& Prop.~9]{lehner2026_duality} establish two obstructions against compressing large invariants into small compact/symmetric probes:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Non-Compact Generation of {{sym:mot-loc}}:} Although Efimov extends localizing invariants and $K$-theory to large dualizable stable categories, Ramzi proves that {{sym:mot-loc}}$_R$ is \\emph{not compactly generated} for any connective $\\mathbb{E}_2$-ring spectrum $R$ with $R_{\\mathbb{Q}} \\neq 0$ (in particular $R = \\mathbb{S}$), blocking naive small-compact generation.
+  \\item \\textbf{Brauer Chirality Blindness:} Algebraic $K$-theory satisfies $K(A) \\simeq K(A^{\\mathrm{op}})$, whereas Lehner proves that the rational universal localizing motive distinguishes $U_{\\mathbb{Q}}(A) \\not\\simeq U_{\\mathbb{Q}}(A^{\\mathrm{op}})$ for central division algebras $A \\in \\mathrm{Br}(\\mathbb{Q})$ of order $\\neq 2$.
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Torsion Obstruction", "Cohomological / Spectral Obstruction", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "efimov2025_rigidity"
+locator = "arXiv:2510.17010 (2025), Thm. 0.3"
+purpose = "Rigidity and dualizable large-category localizing invariants Mot^loc"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "ramzi2026_motloc"
+locator = "arXiv:2608.10681 (2026), Main Theorem"
+purpose = "Non-compact generation of Mot^loc_R when R_Q != 0 (including R = S)"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "lehner2026_duality"
+locator = "arXiv:2603.08344 (2026), Thm. 6 & Prop. 9"
+purpose = "K(A) ~= K(A^op) vs. U_Q(A) !~= U_Q(A^op) for non-2-torsion Brauer classes in Br(Q)"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "efimov2025_ktheory"
+locator = "arXiv:2405.12169 (2025), §§1–3"
+purpose = "Continuous K-theory and localizing invariants of dualizable large categories"
+
+[edges]
+logical_dep = [
+  "ch06:prop:triviality-trap-and-chirality-obstruction",
+  "ch06:thm:orthogonality-reflector-vopenka-equivalence"
+]
+lean_dep = []
+curriculum = [
+  "ch06:prop:triviality-trap-and-chirality-obstruction",
+  "ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder"
+]
+prose_paraphrase = []

@@ -1,0 +1,315 @@
+id = "ch06:thm:large-kan-impredicative-comprehension-barrier"
+kind = "theorem"
+title = "Pointwise {0,1}-Enriched Large Kan Extensions Bi-Definable with Impredicative Pi^1_1 Comprehension"
+chapter = "ch06"
+section = "6.3"
+seq_order = 645
+axis = "large_doctrines"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["maclane1998", "simpson2009", "gitman2020"]
+
+[spec]
+statement = "Separating the impredicative class-quantifier barrier cleanly from Freyd's small-hom product size barrier (ch02:claim:kelley-morse-freyd-kan-barrier): over any {0,1}-enriched (posetal / truth-value) class-category system (S : BoolClassSystem) where hom-values live in Bool (eliminating size blowup), in the zero-axiom Emerald stratum: (1) For every class-indexed functor F : Base x ClassCarrier -> Bool, PointwiseRanPred S F and PointwiseLanPred S F are covariant {0,1}-functors satisfying the pointwise Right and Left Kan adjunctions with unit/counit reflection along homBool_refl; (2) Under IsDiscreteEnriched S, existence of all pointwise Right Kan extensions Ran_K F along K : Base x ClassCarrier -> Base inside ClassCarrier is bi-definably equivalent to universal Pi^1_1 class comprehension HasPi11Comp S (and dually HasPointwiseLargeLan S <-> HasSigma11Comp S); (3) Under IsDiscreteEnriched S and class complementation HasClassComplement S, HasPointwiseLargeLan S implies HasPointwiseLargeRan S constructively; and (4) The discrete finite/cofinite system predicativeBoolSystem validates IsDiscreteEnriched and HasClassComplement yet refutes HasPointwiseLargeRan with zero axioms."
+hypotheses = [
+  "S : BoolClassSystem ({0,1}-enriched class-category substrate with Base, ClassCarrier, mem, homBool)",
+  "predicativeBoolSystem : discrete finite-or-cofinite witness refuting Pi^1_1 Ran"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.TransfiniteClassDoctrines"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol2.BoolClassSystem",
+  "HomotopyCRM.Vol2.IsCovariantBoolPred",
+  "HomotopyCRM.Vol2.PointwiseRanPred",
+  "HomotopyCRM.Vol2.PointwiseLanPred",
+  "HomotopyCRM.Vol2.IsDiscreteEnriched",
+  "HomotopyCRM.Vol2.HasPointwiseLargeRan",
+  "HomotopyCRM.Vol2.HasPointwiseLargeLan",
+  "HomotopyCRM.Vol2.HasPi11Comp",
+  "HomotopyCRM.Vol2.HasSigma11Comp",
+  "HomotopyCRM.Vol2.HasClassComplement",
+  "HomotopyCRM.Vol2.predicativeBoolSystem",
+  "HomotopyCRM.Vol2.large_kan_impredicative_comprehension_barrier"
+]
+expected_axioms = []
+lean_signature = """
+/-- `{0,1}`-enriched (posetal) class-category system isolating class-quantifier impredicativity
+    from small-hom size blowup. -/
+structure BoolClassSystem : Type 1 where
+  Base : Type
+  ClassCarrier : Type
+  mem : Base → ClassCarrier → Prop
+  homBool : Base → Base → Bool
+  homBool_refl : ∀ b : Base, homBool b b = true
+  homBool_trans : ∀ {a b c : Base}, homBool a b = true → homBool b c = true → homBool a c = true
+
+/-- Covariance of a `{0,1}`-valued predicate over `S.Base`. -/
+def IsCovariantBoolPred (S : BoolClassSystem) (P : S.Base → Prop) : Prop :=
+  ∀ {a b : S.Base}, S.homBool a b = true → P a → P b
+
+/-- Pointwise `{0,1}`-enriched Right Kan extension `Ran_K F` along `K : Base × ClassCarrier → Base`. -/
+def PointwiseRanPred (S : BoolClassSystem) (F : S.Base → S.ClassCarrier → Bool) (b : S.Base) : Prop :=
+  ∀ a : S.Base, S.homBool b a = true → ∀ X : S.ClassCarrier, F a X = true
+
+/-- Pointwise `{0,1}`-enriched Left Kan extension `Lan_K F` along `K : Base × ClassCarrier → Base`. -/
+def PointwiseLanPred (S : BoolClassSystem) (F : S.Base → S.ClassCarrier → Bool) (b : S.Base) : Prop :=
+  ∃ a : S.Base, S.homBool a b = true ∧ ∃ X : S.ClassCarrier, F a X = true
+
+/-- Discreteness condition on `S.homBool`: `homBool a b = true → a = b`. -/
+def IsDiscreteEnriched (S : BoolClassSystem) : Prop :=
+  ∀ a b : S.Base, S.homBool a b = true → a = b
+
+/-- Existence of pointwise `{0,1}`-enriched large Right Kan extensions inside `S.ClassCarrier`. -/
+def HasPointwiseLargeRan (S : BoolClassSystem) : Prop :=
+  ∀ F : S.Base → S.ClassCarrier → Bool,
+    ∃ C : S.ClassCarrier, ∀ b : S.Base, S.mem b C ↔ PointwiseRanPred S F b
+
+/-- Existence of pointwise `{0,1}`-enriched large Left Kan extensions inside `S.ClassCarrier`. -/
+def HasPointwiseLargeLan (S : BoolClassSystem) : Prop :=
+  ∀ F : S.Base → S.ClassCarrier → Bool,
+    ∃ C : S.ClassCarrier, ∀ b : S.Base, S.mem b C ↔ PointwiseLanPred S F b
+
+/-- Impredicative universal `Π¹₁` class comprehension over `S`. -/
+def HasPi11Comp (S : BoolClassSystem) : Prop :=
+  ∀ Φ : S.Base → S.ClassCarrier → Bool,
+    ∃ C : S.ClassCarrier, ∀ b : S.Base, S.mem b C ↔ ∀ X : S.ClassCarrier, Φ b X = true
+
+/-- Impredicative existential `Σ¹₁` class comprehension over `S`. -/
+def HasSigma11Comp (S : BoolClassSystem) : Prop :=
+  ∀ Φ : S.Base → S.ClassCarrier → Bool,
+    ∃ C : S.ClassCarrier, ∀ b : S.Base, S.mem b C ↔ ∃ X : S.ClassCarrier, Φ b X = true
+
+/-- Class complementation closure inside `S.ClassCarrier`. -/
+def HasClassComplement (S : BoolClassSystem) : Prop :=
+  ∀ C : S.ClassCarrier, ∃ D : S.ClassCarrier, ∀ b : S.Base, S.mem b D ↔ ¬ S.mem b C
+
+private theorem natBeq_refl : ∀ n : Nat, Nat.beq n n = true
+  | 0 => rfl
+  | n + 1 => natBeq_refl n
+
+private def natMemList (x : Nat) : List Nat → Bool
+  | [] => false
+  | y :: ys => Nat.beq x y || natMemList x ys
+
+private def natMax : Nat → Nat → Nat
+  | 0, b => b
+  | a, 0 => a
+  | a + 1, b + 1 => natMax a b + 1
+
+private theorem nat_le_max_left : ∀ a b : Nat, a ≤ natMax a b
+  | 0, _ => Nat.zero_le _
+  | a + 1, 0 => Nat.le_refl (a + 1)
+  | a + 1, b + 1 => Nat.succ_le_succ (nat_le_max_left a b)
+
+private theorem nat_le_max_right : ∀ a b : Nat, b ≤ natMax a b
+  | 0, b => Nat.le_refl b
+  | _ + 1, 0 => Nat.zero_le _
+  | a + 1, b + 1 => Nat.succ_le_succ (nat_le_max_right a b)
+
+private def isEvenNat : Nat → Bool
+  | 0 => true
+  | 1 => false
+  | n + 2 => isEvenNat n
+
+private theorem isEvenNat_double_succ (k : Nat) : isEvenNat (2 * (k + 1)) = true := by
+  induction k with | zero => rfl | succ _ ih => exact ih
+
+private theorem isEvenNat_double_succ_add_one (k : Nat) : isEvenNat (2 * (k + 1) + 1) = false := by
+  induction k with | zero => rfl | succ _ ih => exact ih
+
+private def listMax : List Nat → Nat
+  | [] => 0
+  | y :: ys => natMax y (listMax ys)
+
+private theorem le_listMax (x : Nat) : ∀ xs : List Nat, natMemList x xs = true → x ≤ listMax xs
+  | [], h => by cases h
+  | y :: ys, h => by
+    dsimp only [natMemList] at h
+    cases hb : Nat.beq x y
+    · rw [hb] at h; exact Nat.le_trans (le_listMax x ys h) (nat_le_max_right y (listMax ys))
+    · have hxy : x = y := Nat.eq_of_beq_eq_true hb
+      subst hxy; exact nat_le_max_left x (listMax ys)
+
+private theorem nat_not_double_succ_le (k : Nat) : ¬ (2 * (k + 1) ≤ k) := by
+  have hk : k < 2 * (k + 1) := by
+    rw [Nat.two_mul]
+    exact Nat.lt_of_lt_of_le (Nat.lt_succ_self k) (Nat.le_add_left (k + 1) (k + 1))
+  exact Nat.not_le_of_gt hk
+
+private theorem nat_not_double_succ_add_one_le (k : Nat) : ¬ (2 * (k + 1) + 1 ≤ k) := by
+  have hk : k < 2 * (k + 1) + 1 := by
+    rw [Nat.two_mul]
+    exact Nat.lt_of_lt_of_le (Nat.lt_succ_self k)
+      (Nat.le_trans (Nat.le_add_left (k + 1) (k + 1)) (Nat.le_succ _))
+  exact Nat.not_le_of_gt hk
+
+/-- Discrete predicative finite/cofinite class system (`ClassCarrier := Bool × List Nat`)
+    validating complementation and discrete `{0,1}`-enrichment yet refuting `Π¹₁` `Ran`. -/
+def predicativeBoolSystem : BoolClassSystem where
+  Base := Nat
+  ClassCarrier := Bool × List Nat
+  mem b X := if X.1 then natMemList b X.2 = false else natMemList b X.2 = true
+  homBool a b := Nat.beq a b
+  homBool_refl b := natBeq_refl b
+  homBool_trans hab hbc := by
+    have h₁ := Nat.eq_of_beq_eq_true hab
+    have h₂ := Nat.eq_of_beq_eq_true hbc
+    subst h₁; subst h₂; exact natBeq_refl _
+
+/-- **`{0,1}`-Enriched Pointwise Large Kan Extensions vs. `Π¹₁` Comprehension Barrier
+    (Emerald, 0 Axioms):** -/
+theorem large_kan_impredicative_comprehension_barrier (S : BoolClassSystem) :
+    ((∀ F : S.Base → S.ClassCarrier → Bool,
+        IsCovariantBoolPred S (PointwiseRanPred S F) ∧
+        IsCovariantBoolPred S (PointwiseLanPred S F)) ∧
+     (∀ (P : S.Base → Prop) (F : S.Base → S.ClassCarrier → Bool),
+        (∀ b, P b → PointwiseRanPred S F b) → ∀ b, P b → ∀ X, F b X = true) ∧
+     (∀ (Q : S.Base → Prop) (F : S.Base → S.ClassCarrier → Bool),
+        (∀ b, PointwiseLanPred S F b → Q b) → ∀ a X, F a X = true → Q a) ∧
+     (IsDiscreteEnriched S →
+       (HasPointwiseLargeRan S ↔ HasPi11Comp S) ∧
+       (HasPointwiseLargeLan S ↔ HasSigma11Comp S)) ∧
+     (IsDiscreteEnriched S → HasClassComplement S →
+       HasPointwiseLargeLan S → HasPointwiseLargeRan S) ∧
+     (IsDiscreteEnriched predicativeBoolSystem ∧
+       HasClassComplement predicativeBoolSystem ∧
+       ¬ HasPointwiseLargeRan predicativeBoolSystem)) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.large_kan_impredicative_comprehension_barrier' does not depend on any axioms -/\n#guard_msgs in\n#print axioms large_kan_impredicative_comprehension_barrier"
+]
+
+[body]
+lean_body = """
+  have hDiscPred : IsDiscreteEnriched predicativeBoolSystem :=
+    fun a b hab ↦ Nat.eq_of_beq_eq_true hab
+  have hCompPred : HasClassComplement predicativeBoolSystem := by
+    intro ⟨c, xs⟩
+    refine ⟨(!c, xs), fun b ↦ ?_⟩
+    cases c <;> cases hm : natMemList b xs
+    · dsimp only [predicativeBoolSystem]; rw [hm]; exact ⟨fun _ h ↦ Bool.noConfusion h, fun _ ↦ rfl⟩
+    · dsimp only [predicativeBoolSystem]; rw [hm]; exact ⟨fun h ↦ Bool.noConfusion h, fun h ↦ False.elim (h rfl)⟩
+    · dsimp only [predicativeBoolSystem]; rw [hm]; exact ⟨fun h ↦ Bool.noConfusion h, fun h ↦ False.elim (h rfl)⟩
+    · dsimp only [predicativeBoolSystem]; rw [hm]; exact ⟨fun _ h ↦ Bool.noConfusion h, fun _ ↦ rfl⟩
+  have hNoRanPred : ¬ HasPointwiseLargeRan predicativeBoolSystem := by
+    intro hRan
+    let Φ : Nat → Bool × List Nat → Bool := fun b X ↦
+      cond (isEvenNat b) true (!(Bool.and (!X.1) (natMemList b X.2)))
+    obtain ⟨⟨c, xs⟩, hMem⟩ := hRan Φ
+    have hEven : ∀ m : Nat, isEvenNat m = true →
+        predicativeBoolSystem.mem m (c, xs) := by
+      intro m hm
+      refine (hMem m).mpr fun a ha X ↦ ?_
+      have hma : m = a := hDiscPred m a ha
+      subst hma
+      dsimp only [Φ]; rw [hm]; rfl
+    have hNotOdd : ∀ m : Nat, isEvenNat m = false →
+        ¬ predicativeBoolSystem.mem m (c, xs) := by
+      intro m hm hmem
+      have hContra := (hMem m).mp hmem m (predicativeBoolSystem.homBool_refl m) (false, [m])
+      dsimp only [Φ] at hContra
+      rw [hm] at hContra
+      have hSelf : natMemList m [m] = true := by
+        dsimp only [natMemList]; rw [natBeq_refl m]; rfl
+      rw [hSelf] at hContra
+      change false = true at hContra
+      cases hContra
+    cases c
+    · let m := 2 * (listMax xs + 1)
+      have hmMod : isEvenNat m = true := isEvenNat_double_succ (listMax xs)
+      have hIn := hEven m hmMod
+      dsimp only [predicativeBoolSystem] at hIn
+      exact nat_not_double_succ_le (listMax xs) (le_listMax m xs hIn)
+    · let m := 2 * (listMax xs + 1) + 1
+      have hmMod : isEvenNat m = false := isEvenNat_double_succ_add_one (listMax xs)
+      have hNotMem : ¬ predicativeBoolSystem.mem m (true, xs) := hNotOdd m hmMod
+      apply hNotMem
+      dsimp only [predicativeBoolSystem]
+      cases hm : natMemList m xs
+      · rfl
+      · exact False.elim (nat_not_double_succ_add_one_le (listMax xs) (le_listMax m xs hm))
+  refine ⟨fun F ↦ ⟨fun {a b} hab hRa c hbc X ↦ hRa c (S.homBool_trans hab hbc) X,
+      fun {a b} hab ⟨x, hxa, hX⟩ ↦ ⟨x, S.homBool_trans hxa hab, hX⟩⟩,
+    fun P F hAdj b hPb X ↦ hAdj b hPb b (S.homBool_refl b) X,
+    fun Q F hAdj a X hFa ↦ hAdj a ⟨a, S.homBool_refl a, X, hFa⟩,
+    fun hDisc ↦ ?_,
+    fun hDisc hComp hLan F ↦ ?_,
+    ⟨hDiscPred, hCompPred, hNoRanPred⟩⟩
+  · have hRanEq : ∀ F b, PointwiseRanPred S F b ↔ ∀ X, F b X = true := fun F b ↦
+      ⟨fun h X ↦ h b (S.homBool_refl b) X, fun h a hba X ↦ hDisc b a hba ▸ h X⟩
+    have hLanEq : ∀ F b, PointwiseLanPred S F b ↔ ∃ X, F b X = true := fun F b ↦
+      ⟨fun ⟨a, hab, X, hX⟩ ↦ ⟨X, hDisc a b hab ▸ hX⟩,
+       fun ⟨X, hX⟩ ↦ ⟨b, S.homBool_refl b, X, hX⟩⟩
+    exact ⟨⟨fun hRan Φ ↦ let ⟨C, hC⟩ := hRan Φ; ⟨C, fun b ↦ (hC b).trans (hRanEq Φ b)⟩,
+            fun hPi F ↦ let ⟨C, hC⟩ := hPi F; ⟨C, fun b ↦ (hC b).trans (hRanEq F b).symm⟩⟩,
+           ⟨fun hLan Φ ↦ let ⟨C, hC⟩ := hLan Φ; ⟨C, fun b ↦ (hC b).trans (hLanEq Φ b)⟩,
+            fun hSig F ↦ let ⟨C, hC⟩ := hSig F; ⟨C, fun b ↦ (hC b).trans (hLanEq F b).symm⟩⟩⟩
+  · obtain ⟨C, hC⟩ := hLan (fun a X ↦ !(F a X))
+    obtain ⟨D, hD⟩ := hComp C
+    refine ⟨D, fun b ↦ (hD b).trans ⟨fun hNotC a hba X ↦ ?_, fun hRan hMemC ↦ ?_⟩⟩
+    · have hbaEq : b = a := hDisc b a hba
+      subst hbaEq
+      cases hFb : F b X
+      · exact False.elim (hNotC ((hC b).mpr ⟨b, S.homBool_refl b, X, by change (!(F b X)) = true; rw [hFb]; rfl⟩))
+      · rfl
+    · obtain ⟨a, hab, X, hNeg⟩ := (hC b).mp hMemC
+      have habEq : a = b := hDisc a b hab
+      subst habEq
+      have hTrue := hRan a (S.homBool_refl a) X
+      change (!(F a X)) = true at hNeg
+      rw [hTrue] at hNeg; cases hNeg
+"""
+tex = """
+\\begin{theorem}[Impredicative $\\Pi^1_1$ Class Comprehension Barrier for Pointwise Large Kan Extensions]\\label{ch06:thm:large-kan-impredicative-comprehension-barrier}%
+\\lean{HomotopyCRM.Vol2.large_kan_impredicative_comprehension_barrier}\\leanok%
+\\uses{ch02:claim:kelley-morse-freyd-kan-barrier,ch06:thm:adamek-chain-initial-algebra-calibration}%
+Separating impredicative second-order class comprehension cleanly from Freyd's small-hom product collapse ({{ref:ch02:claim:kelley-morse-freyd-kan-barrier}})~\\cite{maclane1998,simpson2009}: over any $\\{0, 1\\}$-enriched (truth-value) class-category system $S$ (whose hom-values lie in $\\mathbf{Bool}$, eliminating all set-size blowup), inside the zero-axiom Emerald stratum:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Pointwise Kan Adjunction:} For every $F : \\mathrm{Base} \\times \\mathrm{ClassCarrier} \\to \\mathbf{Bool}$, {{sym:ran}} and {{sym:lan}} are covariant $\\{0,1\\}$-functors satisfying the pointwise Kan adjunction identities.
+  \\item \\textbf{Exact $\\Pi^1_1$-Comprehension Reversal:} Whenever $S$ is discrete, existence of all pointwise large Right Kan extensions $\\mathrm{Ran}_K F$ inside $\\mathrm{ClassCarrier}$ is bi-definably equivalent to universal $\\Pi^1_1$-class comprehension $\\forall \\Phi,\\, \\exists C,\\, (b \\in C \\leftrightarrow \\forall X,\\, \\Phi(b, X) = \\mathrm{true})$ (dually, $\\mathrm{Lan}_K F \\iff \\Sigma^1_1\\text{-}\\mathsf{CA}$), forcing any theory supporting unrestricted pointwise large Kan extensions out of $\\mathcal{L}_\\in$-conservative {{sym:gbc}}+{{sym:etr-ord}} into impredicative $\\Pi^1_1\\text{-}\\mathsf{CA} \\subsetneq {{sym:km}}$~\\cite{gitman2020}.
+  \\item \\textbf{Constructive Separation Witness:} The discrete finite/cofinite system $\\mathtt{predicativeBoolSystem}$ validates class complementation yet refutes $\\mathrm{HasPointwiseLargeRan}$ with zero axioms.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+Because hom-values in $S$ are Booleans, Freyd's product-size obstruction cannot fire. Yet evaluating $(\\mathrm{Ran}_K F)(b) = \\forall a,\\, S.\\mathrm{hom}(b, a) \\to \\forall X,\\, F(a, X)$ on discrete $S$ reduces directly to universal quantification $\\forall X \\in \\mathrm{ClassCarrier},\\, F(b, X)$, equating large pointwise {{sym:ran}} existence to $\\Pi^1_1$ comprehension. Over $\\mathtt{predicativeBoolSystem}$ ($\\mathrm{ClassCarrier} = \\mathbf{Bool} \\times \\mathrm{List}\\,\\mathbb{N}$), the $\\Pi^1_1$ predicate picking out even integers cannot be represented by any finite or cofinite list, refuting $\\mathrm{HasPointwiseLargeRan}$ constructively.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Choice Calibration", "Conservation / Solvency", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.large_kan_impredicative_comprehension_barrier"
+purpose = "Zero-axiom Emerald equivalence between {0,1}-enriched pointwise large Kan extensions and impredicative Pi^1_1 / Sigma^1_1 class comprehension"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "simpson2009"
+locator = "Chs. I & VII, pp. 1–60, 243–305"
+purpose = "Impredicative Pi^1_1-CA comprehension threshold strictly above predicative transfinite recursion"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gitman2020"
+locator = "J. Symbolic Logic 85(3) (2020), §1, pp. 869–905"
+purpose = "Separation between L_in-conservative ETR_Ord and impredicative KM comprehension"
+
+[edges]
+logical_dep = [
+  "ch02:claim:kelley-morse-freyd-kan-barrier",
+  "ch06:thm:adamek-chain-initial-algebra-calibration"
+]
+lean_dep = []
+curriculum = [
+  "ch06:thm:adamek-chain-initial-algebra-calibration",
+  "ch06:claim:chorny-rosicky-class-accessible-gbc"
+]
+prose_paraphrase = []

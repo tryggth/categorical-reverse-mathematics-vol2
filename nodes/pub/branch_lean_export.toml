@@ -48,6 +48,12 @@ lean_dep = [
   "ch05:def:class-coalgebra-unraveling-system",
   "ch05:thm:borel-unraveling-residuum-dichotomy",
   "ch05:thm:potentialist-cut-isolation-and-overspill",
+  "ch06:thm:pseudo-exact-completion-coshep-reversal",
+  "ch06:prop:pointbased-vs-generic-conceptual-completeness",
+  "ch06:thm:adamek-chain-initial-algebra-calibration",
+  "ch06:thm:large-kan-impredicative-comprehension-barrier",
+  "ch06:prop:triviality-trap-and-chirality-obstruction",
+  "ch06:thm:orthogonality-reflector-vopenka-equivalence",
   "ch09:prop:pure-kan-path-symmetry-cert",
   "ch09:thm:bool-univalence-holonomy-cert"
 ]

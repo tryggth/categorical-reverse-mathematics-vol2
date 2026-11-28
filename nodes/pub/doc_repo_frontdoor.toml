@@ -23,6 +23,7 @@ logical_dep = [
   "plan:ch03-piset-transgression",
   "plan:ch04-smallness-and-schemes",
   "plan:ch05-borel-unraveling",
+  "plan:ch06-large-doctrines-vopenka",
   "plan:tcb-rung1-cubical-kan",
   "pub:web:observatory",
   "pub:pdf:monograph",
@@ -191,3 +192,23 @@ scope_note = "Front-door summary of Emerald Class-Coalgebra Res(kappa_Det) ZFC^-
 target_id = "ch05:thm:potentialist-cut-isolation-and-overspill"
 locked_spec_hash = "a8b237739db95347d173aea3425326321998dce598f760af53313fa01cf106de"
 scope_note = "Front-door summary of Emerald S4 cut-isolation and constructive nonstandard overspill bridge"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:pseudo-exact-completion-coshep-reversal"
+locked_spec_hash = "f797961d0ec3b4da949a7af2a64f111873fba8b8fc7982d58b973eef69349ce6"
+scope_note = "Front-door summary of Emerald Stratum I exact completion and COSHEP saturation reversal"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:adamek-chain-initial-algebra-calibration"
+locked_spec_hash = "5afbef8eaeb9e5dd9a3fa248957a01f9c08ce7e5e0da86d1519cb4bf13fb774c"
+scope_note = "Front-door summary of Emerald Adamek initial-algebra stabilization and GBC vs. ETR_Ord calibration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:large-kan-impredicative-comprehension-barrier"
+locked_spec_hash = "3e1b411808b590e2e864e2c62ccb9da9281575643f427d5e026208034165005a"
+scope_note = "Front-door summary of Emerald {0,1}-enriched large Kan extension and Pi^1_1 comprehension barrier"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:orthogonality-reflector-vopenka-equivalence"
+locked_spec_hash = "d0d3be529bb3daecc756f22dfe81e9ff88abebe011a8687cba94d66d583f6e76"
+scope_note = "Front-door summary of Emerald small-orthogonality safety, Vopenka core, and Clause (3) vindication"

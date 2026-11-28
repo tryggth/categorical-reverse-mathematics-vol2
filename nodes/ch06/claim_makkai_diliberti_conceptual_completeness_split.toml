@@ -1,0 +1,75 @@
+id = "ch06:claim:makkai-diliberti-conceptual-completeness-split"
+kind = "inline_claim"
+title = "Makkai Set-Based Ultracategory Completeness vs. Di Liberti-Tarantino-Ye Generic Logic-Doctrine Mirror Symmetry"
+chapter = "ch06"
+section = "6.1"
+seq_order = 622
+axis = "large_doctrines"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["carboni_vitale1998", "makkai1987", "diliberti_tarantino_ye2026_subgeom", "diliberti_tarantino_ye2026", "diliberti_meadows2026", "hhln2023"]
+
+[spec]
+statement = "Calibrating Conceptual Completeness across doctrines without universes: (1) Makkai (Adv. Math. 65(2), 1987, pp. 97-170) proves Conceptual Completeness for coherent and first-order doctrines via Set-valued ultracategory models, relying essentially on Deligne's theorem / BPI (and Los's ultraproduct theorem / AC for first-order ultrastructure); (2) Di Liberti, Tarantino, and Ye (arXiv:2607.02250, §§3-4; arXiv:2610.29771, §§4-5) eliminate point-based BPI altogether by replacing Set-models with generic/classifying evaluation in subgeometric right-Kan-injectivity doctrines over arbitrary topoi and the object classifier Set[O], dualizing logics and doctrines as a mirror symmetry; and (3) Di Liberti and Meadows (arXiv:2512.15613v2, §§2-3) extend classifying-topos presentation to infinity-topoi via weighted limits alongside the two-variable span mate calculus (HHLN23), linking directly to Open Problem 1.1 (ch01:prob:two-giraud-prototopos-nerve)."
+hypotheses = [
+  "ch06:thm:pseudo-exact-completion-coshep-reversal Stratum I exact completion and COSHEP saturation",
+  "ch06:prop:pointbased-vs-generic-conceptual-completeness Bool-point scotoma vs. Yoneda generic fidelity"
+]
+
+[body]
+tex = """
+\\begin{inlineclaim}[Makkai Point-Based Completeness vs.\\ Generic Subgeometric Mirror Symmetry]\\label{ch06:claim:makkai-diliberti-conceptual-completeness-split}%
+\\uses{ch06:thm:pseudo-exact-completion-coshep-reversal,ch06:prop:pointbased-vs-generic-conceptual-completeness}%
+Synthesizing Carboni--Vitale~\\cite[pp.~79--116]{carboni_vitale1998}, Makkai~\\cite[pp.~97--170]{makkai1987}, Di~Liberti--Tarantino--Ye~\\cite[\\S\\S 3--4]{diliberti_tarantino_ye2026_subgeom}, \\cite[\\S\\S 4--5]{diliberti_tarantino_ye2026}, Di~Liberti--Meadows~\\cite[\\S\\S 2--3]{diliberti_meadows2026}, and Haugseng--Hebestreit--Linskens--Nuiten~\\cite[e111]{hhln2023}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Set-Pointed Completeness (BPI / Ultracategories):} Makkai's Conceptual Completeness reconstructs a pretopos from its category of $\\mathbf{Set}$-models $\\mathbf{Mod}_{\\mathbf{Set}}(T)$ endowed with ultraproduct structure, requiring Deligne's completeness theorem ($\\mathrm{BPI}$) for coherent fragments and \\L{}o\\'s's theorem ($\\mathrm{AC}$) for full first-order theories.
+  \\item \\textbf{Generic / Mirror-Symmetry Completeness (Zero BPI):} Di~Liberti, Tarantino, and Ye bypass $\\mathbf{Set}$-points altogether by establishing a contravariant mirror symmetry between subgeometric doctrines {{sym:doct-2cat}} (modeled via right-Kan injectivity over arbitrary base topoi and the object classifier $\\mathbf{Set}[\\mathbb{O}]$) and their classifying-topos logics, while Di~Liberti and Meadows lift classifying presentations to $\\infty$-topoi via weighted limits---directly motivating the $2$-Giraud prototopos nerve problem ({{ref:ch01:prob:two-giraud-prototopos-nerve}}).
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Duality", "Categorical Equivalence", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "makkai1987"
+locator = "Adv. Math. 65(2) (1987), pp. 97–170"
+purpose = "Ultracategory Stone duality and Set-valued Conceptual Completeness using Deligne/BPI"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "diliberti_tarantino_ye2026_subgeom"
+locator = "arXiv:2607.02250 (2026), §§3–4"
+purpose = "BPI-free Conceptual Completeness for subgeometric logics via generic topoi"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "diliberti_tarantino_ye2026"
+locator = "arXiv:2610.29771 (2026), §§4–5"
+purpose = "Logics vs. doctrines mirror symmetry over Set[O] and right-Kan injectivity"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "diliberti_meadows2026"
+locator = "arXiv:2512.15613v2 (2026), §§2–3"
+purpose = "Classifying infinity-topoi via weighted limits"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "hhln2023"
+locator = "Forum Math. Sigma 11 (2023), e111, §§2–4"
+purpose = "Two-variable fibrations, factorization systems, and span mate calculus"
+
+[edges]
+logical_dep = [
+  "ch06:thm:pseudo-exact-completion-coshep-reversal",
+  "ch06:prop:pointbased-vs-generic-conceptual-completeness"
+]
+lean_dep = []
+curriculum = ["ch06:prop:pointbased-vs-generic-conceptual-completeness"]
+prose_paraphrase = []

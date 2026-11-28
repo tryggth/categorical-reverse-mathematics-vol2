@@ -1,12 +1,12 @@
 {
   "schema": "vol2.publication_lock.v1",
-  "updated_at_utc": "2026-11-28T21:51:24.370143+00:00",
+  "updated_at_utc": "2026-11-28T23:22:11.790988+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
-  "lean_export_commit": "d595a3460e4b76e6064f47925c402ba9ebc2df43",
+  "lean_export_commit": "7ff1fa0b5297ee1544da93729884b9a0029a39f4",
   "pub_targets": {
     "pub:branch:lean-export": {
-      "cone_hash": "7029d7fc955eef784d82b9ddf774a2c0cf161966f5d381b960a97bfd2c251922",
+      "cone_hash": "f5f70f9448bbd14418b292cc7a9bec80a13589f949303f0b32e5d45de9d68646",
       "channel": "lean_export",
       "sensitivity": "lean_only",
       "outputs": [
@@ -14,10 +14,10 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-28T21:51:24.370143+00:00"
+      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "0fd59f8c0e564ae3fdfab6860e41801afc4571dc165ad6de6e4625774c88d478",
+      "cone_hash": "889cbd63077903727405bb5654e55a95873c20156a71a61b8bc05757c2bdbe11",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
@@ -27,10 +27,10 @@
         "CITATION.cff"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-28T21:51:24.370143+00:00"
+      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
     },
     "pub:gh:issues-board": {
-      "cone_hash": "790ff7b93e070fcb3876906b10c4d5b4e924b2c076af408d450418f5c1a5a8de",
+      "cone_hash": "e95bdeb467528cd3ddbae6a0bca18d6664299fb116ebcf1f7284117bc7862dca",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
       "outputs": [
@@ -38,10 +38,10 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-28T21:51:24.370143+00:00"
+      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
     },
     "pub:pdf:claims-ledger": {
-      "cone_hash": "08983ff3a846554a49aa1d52ece90913648597a67795b3ef54a472130fc17d11",
+      "cone_hash": "3055f50a622fd6229c50ec95bc0be93974f93b79a47ecb3099084e67b32079ac",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -51,10 +51,10 @@
       "published_paths": [
         "pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-11-28T21:51:24.370143+00:00"
+      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
     },
     "pub:pdf:course-packs": {
-      "cone_hash": "42ec7781416a7de75a463aef18dcf04bd910f84ab934562b9dfd69788f2ec374",
+      "cone_hash": "bfd40f35000723dc6269fa156ce019c93dd295e203eafa79a012e2d1dc1cbc6b",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -67,19 +67,22 @@
         "build/tex/course_pack_ch04_smallness_and_schemes.pdf",
         "build/gh_pages/pdfs/course_pack_ch04_smallness_and_schemes.pdf",
         "build/tex/course_pack_ch05_borel_unraveling.pdf",
-        "build/gh_pages/pdfs/course_pack_ch05_borel_unraveling.pdf"
+        "build/gh_pages/pdfs/course_pack_ch05_borel_unraveling.pdf",
+        "build/tex/course_pack_ch06_large_doctrines_vopenka.pdf",
+        "build/gh_pages/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf"
       ],
       "published_paths": [
         "pdfs/course_pack_ch01_probe_calibration.pdf",
         "pdfs/course_pack_ch02_class_set_kaleidoscope.pdf",
         "pdfs/course_pack_ch03_piset_transgression.pdf",
         "pdfs/course_pack_ch04_smallness_and_schemes.pdf",
-        "pdfs/course_pack_ch05_borel_unraveling.pdf"
+        "pdfs/course_pack_ch05_borel_unraveling.pdf",
+        "pdfs/course_pack_ch06_large_doctrines_vopenka.pdf"
       ],
-      "locked_at_utc": "2026-11-28T21:51:24.370143+00:00"
+      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
     },
     "pub:pdf:monograph": {
-      "cone_hash": "e686587c98c85840645662cc8c630158bdf018b67fb65423c718c886e55d570a",
+      "cone_hash": "65b0e2e3b183d3a91def400f5731e8b94a260991b412123fe5aae5a2ec044e08",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -89,10 +92,10 @@
       "published_paths": [
         "pdfs/crm_vol2_monograph.pdf"
       ],
-      "locked_at_utc": "2026-11-28T21:51:24.370143+00:00"
+      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "ae8fa9e9f3bfe9775790beee0fd8d51d1118d9dd60de3ec6d3821898f0c0a4b5",
+      "cone_hash": "ae8d6244c7e8fc5e4b103ac16e3e6254693e7908b9c4b334e6e5f32a1bc206d0",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -108,7 +111,7 @@
         "data/network.json",
         "badges/observatory.svg"
       ],
-      "locked_at_utc": "2026-11-28T21:51:24.370143+00:00"
+      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
     }
   },
   "milestones": {
@@ -124,16 +127,6 @@
     "TCB: KernelArena 2LTT": 10
   },
   "issues": {
-    "plan:ch06-large-doctrines-vopenka": {
-      "number": 7,
-      "title": "[Ch. 6] Ch. 6 (Part III): GBC to KM Large Doctrines & Vopenka Sigma_2 Localization Wall",
-      "state": "OPEN",
-      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7",
-      "milestone": "Chapter 6: Large Doctrines & Vopenka Localization Wall",
-      "labels": [
-        "slice:active"
-      ]
-    },
     "plan:ch07-inf-inf-calibration": {
       "number": 8,
       "title": "[Ch. 7] Ch. 7 (Part III): Class Calibration of 4-Tier (infty,infty)-Ladder (Vol. I Prob. 16)",
@@ -141,7 +134,7 @@
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8",
       "milestone": "Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder",
       "labels": [
-        "slice:planned"
+        "slice:active"
       ]
     },
     "plan:tcb-rung2-nu-anima": {
@@ -206,6 +199,16 @@
         "horizon:open-problem"
       ]
     },
+    "ch06:prob:class-bousfield-pi11-calibration": {
+      "number": 15,
+      "title": "[Open Problem] Open Problem 6.1: Second-Order Class Calibration of Class-Combinatorial Bousfield Localization Without Explicit Cosolution Sets",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/15",
+      "milestone": "",
+      "labels": [
+        "horizon:open-problem"
+      ]
+    },
     "plan:ch01-p1b": {
       "number": 1,
       "title": "[Phase 1B] Phase 1B: Ch. 1 \u00a7\u00a71.4\u20131.5 Zero-Giraud Axioms, Currencies, & Morita Interleaving",
@@ -252,6 +255,16 @@
       "state": "CLOSED",
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/6",
       "milestone": "Chapter 5: Arboreal Comonads & Borel Unraveling",
+      "labels": [
+        "slice:verified"
+      ]
+    },
+    "plan:ch06-large-doctrines-vopenka": {
+      "number": 7,
+      "title": "[Ch. 6] Ch. 6 (Part III): GBC to KM Large Doctrines & Vopenka Sigma_2 Localization Wall",
+      "state": "CLOSED",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7",
+      "milestone": "Chapter 6: Large Doctrines & Vopenka Localization Wall",
       "labels": [
         "slice:verified"
       ]

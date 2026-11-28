@@ -14,13 +14,27 @@ milestone = "Chapter 6: Large Doctrines & Vopenka Localization Wall"
 milestone_num = 6
 slice_code = "Ch. 6"
 target_modules = [
-  "HomotopyCRM.Vol2.LargeDoctrines",
+  "HomotopyCRM.Vol2.SmallDoctrinalCompletions",
+  "HomotopyCRM.Vol2.TransfiniteClassDoctrines",
   "HomotopyCRM.Vol2.VopenkaLocalizationWall"
 ]
 deliverable_nodes = [
-  "ch06:thm:gbc-nbg-etr-km-hierarchy",
-  "ch06:thm:cmr-vopenka-sigma2-wall",
-  "ch06:cor:large-2cat-localization-pricing"
+  "vol1:thm:coshep-svc",
+  "vol1:rem:framed-equipments",
+  "sym:large-doctrines",
+  "ch06:prose:part3-ch06-roadmap",
+  "ch06:thm:pseudo-exact-completion-coshep-reversal",
+  "ch06:prop:pointbased-vs-generic-conceptual-completeness",
+  "ch06:claim:makkai-diliberti-conceptual-completeness-split",
+  "ch06:thm:adamek-chain-initial-algebra-calibration",
+  "ch06:claim:chorny-rosicky-class-accessible-gbc",
+  "ch06:thm:large-kan-impredicative-comprehension-barrier",
+  "ch06:prob:class-bousfield-pi11-calibration",
+  "ch06:prop:triviality-trap-and-chirality-obstruction",
+  "ch06:thm:orthogonality-reflector-vopenka-equivalence",
+  "ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder",
+  "ch06:claim:efimov-ramzi-lehner-motloc-barriers",
+  "ch06:tab:large-doctrines-vopenka-ledger"
 ]
 guardrails = []
 summary = "Price large doctrines and 2-categories across the strict hierarchy GBC subsetneq NBG subsetneq ETR_Ord subsetneq KM up to the Casacuberta-Mathias-Rosicky / Vopenka Sigma_2 localization reflection wall. Queued 2025-2026 references: Di Liberti-Tarantino-Ye (arXiv:2607.02250), Di Liberti-Meadows (arXiv:2512.15613v2), and Chorny-Rosicky (arXiv:1110.0605v2)."
