@@ -213,6 +213,12 @@ def render_readme(ctx: dict[str, Any]) -> str:
     web_prov = pub_by_id.get("pub:web:observatory", {})
     web_paths = web_prov.get("published_paths", ["index.html"])
     obs_href = pages_url if "index.html" in web_paths else f"{pages_base_raw}/{web_paths[0].lstrip('/')}"
+    badge_rel = next((rp for rp in web_paths if rp.endswith(".svg")), None)
+    badge_img = (
+        f"{pages_base_raw}/{badge_rel.lstrip('/')}"
+        if badge_rel
+        else "https://img.shields.io/badge/Glass--Box_Observatory-Live_Dashboard-0f766e?style=for-the-badge&logo=githubpages&logoColor=white"
+    )
 
     pdf_rel_paths: list[str] = []
     for pid in ("pub:pdf:monograph", "pub:pdf:claims-ledger", "pub:pdf:course-packs"):
@@ -248,6 +254,8 @@ def render_readme(ctx: dict[str, Any]) -> str:
     lines = [
         f"# {m['working_title']}",
         f"### *{m['working_subtitle']}*",
+        "",
+        f"[![Glass-Box Observatory]({badge_img})]({obs_href})",
         "",
         f"> **[Live Interactive Glass-Box Observatory (GitHub Pages)]({obs_href})** · **[How This Book Is Built (`PROCESS.md`)](PROCESS.md)** · **[14-Slice Project Plan (`ROADMAP.md`)](ROADMAP.md)**  ",
         f"> **Live Royal Octavo PDFs:** {inline_pdf_links}  ",

@@ -184,6 +184,14 @@ def check_published_endpoint_links(manifest: dict[str, Any]) -> tuple[bool, list
                         "reason": f"UNLINKED_PDF_FROM_{pid}",
                     }
                 )
+            if rel.startswith("badges/") and rel.endswith(".svg") and f"{base_url}/{rel}" not in checked_urls:
+                dead_links.append(
+                    {
+                        "source": "README.md",
+                        "url": f"{base_url}/{rel}",
+                        "reason": f"UNLINKED_BADGE_FROM_{pid}",
+                    }
+                )
 
     ok = len(checked_urls) > 0 and len(dead_links) == 0
     return ok, sorted(checked_urls), dead_links

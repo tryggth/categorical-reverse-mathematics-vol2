@@ -1802,10 +1802,55 @@ def render_index_html(payload: dict[str, Any]) -> str:
 """
 
 
+def render_observatory_badge_svg(payload: dict[str, Any]) -> str:
+    """Render self-hosted SVG shield badge reflecting live Observatory verification telemetry."""
+    metrics = payload["metrics"]
+    phase = str(payload["meta"].get("phase", "")).strip()
+    tainted = int(metrics.get("core_tainted", 0))
+    clean = int(metrics.get("core_clean", 0))
+    total = int(metrics.get("core_nodes", 0))
+
+    left_label = "GLASS-BOX OBSERVATORY"
+    status_prefix = f"{clean}/{total} CLEAN" if tainted == 0 else f"{tainted} TAINTED"
+    right_label = f"{status_prefix} · {phase}" if phase else status_prefix
+    right_bg = "#0f766e" if tainted == 0 else "#b45309"
+
+    left_w = 176
+    right_w = max(132, len(right_label) * 7 + 28)
+    total_w = left_w + right_w
+    left_x = left_w / 2
+    right_x = left_w + right_w / 2
+    aria_label = html.escape(f"Glass-Box Observatory: {right_label}")
+
+    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{total_w}" height="28" role="img" aria-label="{aria_label}">
+  <title>{aria_label}</title>
+  <linearGradient id="obs-sheen" x2="0" y2="100%">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".12"/>
+    <stop offset="1" stop-opacity=".12"/>
+  </linearGradient>
+  <clipPath id="obs-clip">
+    <rect width="{total_w}" height="28" rx="4" fill="#ffffff"/>
+  </clipPath>
+  <g clip-path="url(#obs-clip)">
+    <rect width="{left_w}" height="28" fill="#0f172a"/>
+    <rect x="{left_w}" width="{right_w}" height="28" fill="{right_bg}"/>
+    <rect width="{total_w}" height="28" fill="url(#obs-sheen)"/>
+  </g>
+  <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="10.5" font-weight="700">
+    <text x="{left_x:.1f}" y="18.5" fill="#010101" fill-opacity=".35">{html.escape(left_label)}</text>
+    <text x="{left_x:.1f}" y="17.5" fill="#f8fafc">{html.escape(left_label)}</text>
+    <text x="{right_x:.1f}" y="18.5" fill="#010101" fill-opacity=".35">{html.escape(right_label)}</text>
+    <text x="{right_x:.1f}" y="17.5" fill="#ffffff">{html.escape(right_label)}</text>
+  </g>
+</svg>
+"""
+
+
 def emit_observatory() -> dict[str, Any]:
     payload = build_network_payload()
     GH_PAGES_DIR.mkdir(parents=True, exist_ok=True)
     (GH_PAGES_DIR / "data").mkdir(parents=True, exist_ok=True)
+    (GH_PAGES_DIR / "badges").mkdir(parents=True, exist_ok=True)
     pdfs_dir = GH_PAGES_DIR / "pdfs"
     pdfs_dir.mkdir(parents=True, exist_ok=True)
 
@@ -1815,6 +1860,9 @@ def emit_observatory() -> dict[str, Any]:
     (GH_PAGES_DIR / "index.html").write_text(render_index_html(payload), encoding="utf-8")
     (GH_PAGES_DIR / "data" / "network.json").write_text(
         json.dumps(payload, indent=2) + "\n", encoding="utf-8"
+    )
+    (GH_PAGES_DIR / "badges" / "observatory.svg").write_text(
+        render_observatory_badge_svg(payload), encoding="utf-8"
     )
 
     copied_pdfs: list[str] = []

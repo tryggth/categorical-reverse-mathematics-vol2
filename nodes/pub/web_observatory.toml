@@ -12,12 +12,13 @@ stratum = "none"
 [pub]
 channel = "gh_pages"
 sensitivity = "spec_body_and_grounding"
-published_paths = ["index.html", "data/network.json"]
+published_paths = ["index.html", "data/network.json", "badges/observatory.svg"]
 outputs = [
   "build/gh_pages/index.html",
   "build/gh_pages/styles.css",
   "build/gh_pages/app.js",
   "build/gh_pages/data/network.json",
+  "build/gh_pages/badges/observatory.svg",
   "build/gh_pages/.nojekyll"
 ]
 

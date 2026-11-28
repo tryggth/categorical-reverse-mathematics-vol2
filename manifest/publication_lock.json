@@ -1,6 +1,6 @@
 {
   "schema": "vol2.publication_lock.v1",
-  "updated_at_utc": "2026-11-28T04:54:43.444054+00:00",
+  "updated_at_utc": "2026-11-28T14:36:28.079020+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
   "lean_export_commit": "c8f4d109b56c3890d2128bc4dc61d14c30d39746",
@@ -14,10 +14,10 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-28T04:54:43.444054+00:00"
+      "locked_at_utc": "2026-11-28T14:36:28.079020+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "abafe74186247f8eae78fb30dbeb88725113ebc1925c17e425add9a40e9a4ad2",
+      "cone_hash": "0ed3b9b8c0ea7d1d78ac0cedb8945c6b23dfb4b5f5fb2baa17b40607521f0294",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
@@ -27,7 +27,7 @@
         "CITATION.cff"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-28T04:54:43.444054+00:00"
+      "locked_at_utc": "2026-11-28T14:36:28.079020+00:00"
     },
     "pub:gh:issues-board": {
       "cone_hash": "691374bff6b5025cc00c1f14d3ef77d5a17d5cafc53df576cc992c2d2b879c39",
@@ -38,7 +38,7 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-28T04:54:43.444054+00:00"
+      "locked_at_utc": "2026-11-28T14:36:28.079020+00:00"
     },
     "pub:pdf:claims-ledger": {
       "cone_hash": "eff316d83aaf4005e66890372a772950f13037bb0aa292e25268abcc39cef1b8",
@@ -51,7 +51,7 @@
       "published_paths": [
         "pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-11-28T04:54:43.444054+00:00"
+      "locked_at_utc": "2026-11-28T14:36:28.079020+00:00"
     },
     "pub:pdf:course-packs": {
       "cone_hash": "f8cc277ab5b3599a50f497b27ee455a30cad711de02a2cd5371f3a3069dc0705",
@@ -73,7 +73,7 @@
         "pdfs/course_pack_ch03_piset_transgression.pdf",
         "pdfs/course_pack_ch04_smallness_and_schemes.pdf"
       ],
-      "locked_at_utc": "2026-11-28T04:54:43.444054+00:00"
+      "locked_at_utc": "2026-11-28T14:36:28.079020+00:00"
     },
     "pub:pdf:monograph": {
       "cone_hash": "7044d44031f443525437024daf22b2e19eb7144b9a8de6785324bec49994aa1d",
@@ -86,10 +86,10 @@
       "published_paths": [
         "pdfs/crm_vol2_monograph.pdf"
       ],
-      "locked_at_utc": "2026-11-28T04:54:43.444054+00:00"
+      "locked_at_utc": "2026-11-28T14:36:28.079020+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "1fe741a48ac65d6fae5f376ba7bf422f193b4392cb66d1221e8ff2be63dbe627",
+      "cone_hash": "e3617ae987c4c6818a625aa1a499ecf33abb3af9d20cba7154401c4c9f065695",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -97,13 +97,15 @@
         "build/gh_pages/styles.css",
         "build/gh_pages/app.js",
         "build/gh_pages/data/network.json",
+        "build/gh_pages/badges/observatory.svg",
         "build/gh_pages/.nojekyll"
       ],
       "published_paths": [
         "index.html",
-        "data/network.json"
+        "data/network.json",
+        "badges/observatory.svg"
       ],
-      "locked_at_utc": "2026-11-28T04:54:43.444054+00:00"
+      "locked_at_utc": "2026-11-28T14:36:28.079020+00:00"
     }
   },
   "milestones": {
