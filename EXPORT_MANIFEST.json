@@ -19,8 +19,11 @@
     "HomotopyCRM.Vol2.PotentialistOverspill",
     "HomotopyCRM.Vol2.ProbeSuite",
     "HomotopyCRM.Vol2.SchemeResiduum",
+    "HomotopyCRM.Vol2.SmallDoctrinalCompletions",
     "HomotopyCRM.Vol2.SmallnessValves",
+    "HomotopyCRM.Vol2.TransfiniteClassDoctrines",
     "HomotopyCRM.Vol2.VerticalKaleidoscope",
+    "HomotopyCRM.Vol2.VopenkaLocalizationWall",
     "HomotopyCRM.Vol2.ZeroGiraud"
   ],
   "cert_files": [
@@ -28,7 +31,7 @@
     "certs/tcb_r1_path_sym_kan.2ltt.json",
     "certs/tcb_r1_univ_bool_ua_not_holonomy.2ltt.json"
   ],
-  "formal_node_count": 48,
+  "formal_node_count": 54,
   "formal_nodes": [
     {
       "id": "ch01:def:essential-fiber-trident",
@@ -1197,6 +1200,146 @@
       "cert_path": null,
       "spec_hash": "a8b237739db95347d173aea3425326321998dce598f760af53313fa01cf106de",
       "body_hash": "d6994dbffe17597bfb41593b738a7fb9cc945c792e927e1d6e6ed4981858e741"
+    },
+    {
+      "id": "ch06:thm:pseudo-exact-completion-coshep-reversal",
+      "kind": "theorem",
+      "title": "Stratum I Smallness Conservation and Constructive COSHEP Saturation Reversal",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.SmallDoctrinalCompletions",
+      "decl_names": [
+        "HomotopyCRM.Vol2.StratumISmallness",
+        "HomotopyCRM.Vol2.PseudoEquivRel",
+        "HomotopyCRM.Vol2.PseudoEquivGraph",
+        "HomotopyCRM.Vol2.ExLexObjCarrier",
+        "HomotopyCRM.Vol2.ExLexHomGraph",
+        "HomotopyCRM.Vol2.RegProjDoctrine",
+        "HomotopyCRM.Vol2.IsRegProjective",
+        "HomotopyCRM.Vol2.SplitsRegEpi",
+        "HomotopyCRM.Vol2.HasEnoughRegProj",
+        "HomotopyCRM.Vol2.ExactSaturation",
+        "HomotopyCRM.Vol2.pseudo_exact_completion_coshep_reversal"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "f797961d0ec3b4da949a7af2a64f111873fba8b8fc7982d58b973eef69349ce6",
+      "body_hash": "27756fe4593cacc42eedd0962c091092b19dcf70d49e9cdcc2cc550235bac2e4"
+    },
+    {
+      "id": "ch06:prop:pointbased-vs-generic-conceptual-completeness",
+      "kind": "proposition",
+      "title": "Point-Based Set Scotoma Without BPI vs. Constructive Generic/Yoneda Completeness",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.SmallDoctrinalCompletions",
+      "decl_names": [
+        "HomotopyCRM.Vol2.FrameTheory",
+        "HomotopyCRM.Vol2.PointModel",
+        "HomotopyCRM.Vol2.PointEntails",
+        "HomotopyCRM.Vol2.botFrameTheory",
+        "HomotopyCRM.Vol2.pointlessNonDegenFrame",
+        "HomotopyCRM.Vol2.GenericEval",
+        "HomotopyCRM.Vol2.pointbased_vs_generic_conceptual_completeness"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "30abfb14ac7cae520a4a46321cc875cf976612f3ac607066c07da0a975446c51",
+      "body_hash": "35bd35ab145e61917045c89cdc4eabe2461ee61800c407d65cc0e497710886bc"
+    },
+    {
+      "id": "ch06:thm:adamek-chain-initial-algebra-calibration",
+      "kind": "theorem",
+      "title": "Adamek Chain Initial Algebra Stabilization and Bounded (GBC) vs. Ord-Length (ETR_Ord) Recursion",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.TransfiniteClassDoctrines",
+      "decl_names": [
+        "HomotopyCRM.Vol2.EndoSystem",
+        "HomotopyCRM.Vol2.FAlgebra",
+        "HomotopyCRM.Vol2.FAlgHom",
+        "HomotopyCRM.Vol2.IsInitialFAlg",
+        "HomotopyCRM.Vol2.AdamekChain",
+        "HomotopyCRM.Vol2.ClassOrdRecSystem",
+        "HomotopyCRM.Vol2.boundedIter",
+        "HomotopyCRM.Vol2.GlobalChainSolution",
+        "HomotopyCRM.Vol2.CoherentPrefixRecursion",
+        "HomotopyCRM.Vol2.adamek_chain_initial_algebra_calibration"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "5afbef8eaeb9e5dd9a3fa248957a01f9c08ce7e5e0da86d1519cb4bf13fb774c",
+      "body_hash": "7ce726e017704bde6753a31eea43ed78dbefc23198d1b22737a92d4cd1c2ce23"
+    },
+    {
+      "id": "ch06:thm:large-kan-impredicative-comprehension-barrier",
+      "kind": "theorem",
+      "title": "Pointwise {0,1}-Enriched Large Kan Extensions Bi-Definable with Impredicative Pi^1_1 Comprehension",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.TransfiniteClassDoctrines",
+      "decl_names": [
+        "HomotopyCRM.Vol2.BoolClassSystem",
+        "HomotopyCRM.Vol2.IsCovariantBoolPred",
+        "HomotopyCRM.Vol2.PointwiseRanPred",
+        "HomotopyCRM.Vol2.PointwiseLanPred",
+        "HomotopyCRM.Vol2.IsDiscreteEnriched",
+        "HomotopyCRM.Vol2.HasPointwiseLargeRan",
+        "HomotopyCRM.Vol2.HasPointwiseLargeLan",
+        "HomotopyCRM.Vol2.HasPi11Comp",
+        "HomotopyCRM.Vol2.HasSigma11Comp",
+        "HomotopyCRM.Vol2.HasClassComplement",
+        "HomotopyCRM.Vol2.predicativeBoolSystem",
+        "HomotopyCRM.Vol2.large_kan_impredicative_comprehension_barrier"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "3e1b411808b590e2e864e2c62ccb9da9281575643f427d5e026208034165005a",
+      "body_hash": "f95e599fbe3fc3580b5ef214d1e3085b0cbe51af1f3e1238b92982c7c7ab4c98"
+    },
+    {
+      "id": "ch06:prop:triviality-trap-and-chirality-obstruction",
+      "kind": "proposition",
+      "title": "Tautological Localization Triviality Trap and Non-Involutive Brauer Chirality Obstruction",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.VopenkaLocalizationWall",
+      "decl_names": [
+        "HomotopyCRM.Vol2.IsTautologicalProbe",
+        "HomotopyCRM.Vol2.BrauerChiralitySystem",
+        "HomotopyCRM.Vol2.brauerZMod3System",
+        "HomotopyCRM.Vol2.triviality_trap_and_chirality_obstruction"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "3c778642e657d2586edc5f96ddc740b9a291c7714d48c9343395d8201a9e5b07",
+      "body_hash": "b70b46cc2727f3f615e8c39aa245ab1712f6e74c2feba5788180808584fe86a5"
+    },
+    {
+      "id": "ch06:thm:orthogonality-reflector-vopenka-equivalence",
+      "kind": "theorem",
+      "title": "Small-Orthogonality Reflectivity, Rigid Proper Classes (Vopenka Core), and Clause (3) Safety",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.VopenkaLocalizationWall",
+      "decl_names": [
+        "HomotopyCRM.Vol2.OrthCategory",
+        "HomotopyCRM.Vol2.OrthArrow",
+        "HomotopyCRM.Vol2.IsOrth",
+        "HomotopyCRM.Vol2.OrthClass",
+        "HomotopyCRM.Vol2.SmallOrthPresented",
+        "HomotopyCRM.Vol2.IsRigidFamily",
+        "HomotopyCRM.Vol2.IsProperClassIdx",
+        "HomotopyCRM.Vol2.IsUnboundedRigidFamily",
+        "HomotopyCRM.Vol2.SmallSubGen",
+        "HomotopyCRM.Vol2.EqHom",
+        "HomotopyCRM.Vol2.discreteRigidOrthCategory",
+        "HomotopyCRM.Vol2.orthogonality_reflector_vopenka_equivalence"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "d0d3be529bb3daecc756f22dfe81e9ff88abebe011a8687cba94d66d583f6e76",
+      "body_hash": "edcb0cd1dfed8d7e37caa96c479c152193b9239f2ce90df6e79ba9a6451dc2d5"
     },
     {
       "id": "ch09:prop:pure-kan-path-symmetry-cert",

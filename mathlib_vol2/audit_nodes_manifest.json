@@ -1078,6 +1078,130 @@
       ]
     },
     {
+      "id": "ch06:prop:pointbased-vs-generic-conceptual-completeness",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.FrameTheory",
+        "HomotopyCRM.Vol2.PointModel",
+        "HomotopyCRM.Vol2.PointEntails",
+        "HomotopyCRM.Vol2.botFrameTheory",
+        "HomotopyCRM.Vol2.pointlessNonDegenFrame",
+        "HomotopyCRM.Vol2.GenericEval",
+        "HomotopyCRM.Vol2.pointbased_vs_generic_conceptual_completeness"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch06:prop:pointbased-vs-generic-conceptual-completeness"
+      ]
+    },
+    {
+      "id": "ch06:prop:triviality-trap-and-chirality-obstruction",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.IsTautologicalProbe",
+        "HomotopyCRM.Vol2.BrauerChiralitySystem",
+        "HomotopyCRM.Vol2.brauerZMod3System",
+        "HomotopyCRM.Vol2.triviality_trap_and_chirality_obstruction"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:probe-suite",
+        "ch06:prop:triviality-trap-and-chirality-obstruction"
+      ]
+    },
+    {
+      "id": "ch06:thm:adamek-chain-initial-algebra-calibration",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.EndoSystem",
+        "HomotopyCRM.Vol2.FAlgebra",
+        "HomotopyCRM.Vol2.FAlgHom",
+        "HomotopyCRM.Vol2.IsInitialFAlg",
+        "HomotopyCRM.Vol2.AdamekChain",
+        "HomotopyCRM.Vol2.ClassOrdRecSystem",
+        "HomotopyCRM.Vol2.boundedIter",
+        "HomotopyCRM.Vol2.GlobalChainSolution",
+        "HomotopyCRM.Vol2.CoherentPrefixRecursion",
+        "HomotopyCRM.Vol2.adamek_chain_initial_algebra_calibration"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch06:thm:adamek-chain-initial-algebra-calibration"
+      ]
+    },
+    {
+      "id": "ch06:thm:large-kan-impredicative-comprehension-barrier",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.BoolClassSystem",
+        "HomotopyCRM.Vol2.IsCovariantBoolPred",
+        "HomotopyCRM.Vol2.PointwiseRanPred",
+        "HomotopyCRM.Vol2.PointwiseLanPred",
+        "HomotopyCRM.Vol2.IsDiscreteEnriched",
+        "HomotopyCRM.Vol2.HasPointwiseLargeRan",
+        "HomotopyCRM.Vol2.HasPointwiseLargeLan",
+        "HomotopyCRM.Vol2.HasPi11Comp",
+        "HomotopyCRM.Vol2.HasSigma11Comp",
+        "HomotopyCRM.Vol2.HasClassComplement",
+        "HomotopyCRM.Vol2.predicativeBoolSystem",
+        "HomotopyCRM.Vol2.large_kan_impredicative_comprehension_barrier"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch06:thm:large-kan-impredicative-comprehension-barrier"
+      ]
+    },
+    {
+      "id": "ch06:thm:orthogonality-reflector-vopenka-equivalence",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.OrthCategory",
+        "HomotopyCRM.Vol2.OrthArrow",
+        "HomotopyCRM.Vol2.IsOrth",
+        "HomotopyCRM.Vol2.OrthClass",
+        "HomotopyCRM.Vol2.SmallOrthPresented",
+        "HomotopyCRM.Vol2.IsRigidFamily",
+        "HomotopyCRM.Vol2.IsProperClassIdx",
+        "HomotopyCRM.Vol2.IsUnboundedRigidFamily",
+        "HomotopyCRM.Vol2.SmallSubGen",
+        "HomotopyCRM.Vol2.EqHom",
+        "HomotopyCRM.Vol2.discreteRigidOrthCategory",
+        "HomotopyCRM.Vol2.orthogonality_reflector_vopenka_equivalence"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:probe-suite",
+        "ch06:thm:orthogonality-reflector-vopenka-equivalence"
+      ]
+    },
+    {
+      "id": "ch06:thm:pseudo-exact-completion-coshep-reversal",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.StratumISmallness",
+        "HomotopyCRM.Vol2.PseudoEquivRel",
+        "HomotopyCRM.Vol2.PseudoEquivGraph",
+        "HomotopyCRM.Vol2.ExLexObjCarrier",
+        "HomotopyCRM.Vol2.ExLexHomGraph",
+        "HomotopyCRM.Vol2.RegProjDoctrine",
+        "HomotopyCRM.Vol2.IsRegProjective",
+        "HomotopyCRM.Vol2.SplitsRegEpi",
+        "HomotopyCRM.Vol2.HasEnoughRegProj",
+        "HomotopyCRM.Vol2.ExactSaturation",
+        "HomotopyCRM.Vol2.pseudo_exact_completion_coshep_reversal"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch06:thm:pseudo-exact-completion-coshep-reversal"
+      ]
+    },
+    {
       "id": "ch09:prop:pure-kan-path-symmetry-cert",
       "formal_pkg": "kernel_arena",
       "stratum": "emerald",
