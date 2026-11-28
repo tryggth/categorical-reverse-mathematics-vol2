@@ -964,6 +964,120 @@
       ]
     },
     {
+      "id": "ch05:def:class-coalgebra-unraveling-system",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.TypeIso",
+        "HomotopyCRM.Vol2.GradedUnravelingTower",
+        "HomotopyCRM.Vol2.ClassLimitPos",
+        "HomotopyCRM.Vol2.ClassLimitMove",
+        "HomotopyCRM.Vol2.ClassLimitArena",
+        "HomotopyCRM.Vol2.classLimitCovering",
+        "HomotopyCRM.Vol2.CompressesToSmall",
+        "HomotopyCRM.Vol2.ResKappaDet"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch05:def:class-coalgebra-unraveling-system",
+        "ch05:thm:covering-clopen-strategy-transfer"
+      ]
+    },
+    {
+      "id": "ch05:prop:open-game-determinacy-choice-gate",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "crimson",
+      "decl_names": [
+        "HomotopyCRM.Vol2.histPos",
+        "HomotopyCRM.Vol2.OpenPayoff",
+        "HomotopyCRM.Vol2.CanForceI",
+        "HomotopyCRM.Vol2.ForceTree",
+        "HomotopyCRM.Vol2.seekForce",
+        "HomotopyCRM.Vol2.openStratI",
+        "HomotopyCRM.Vol2.openStratII",
+        "HomotopyCRM.Vol2.open_game_determinacy_choice_gate"
+      ],
+      "expected_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "allowed_ancestors": [
+        "ch05:prop:open-game-determinacy-choice-gate",
+        "ch05:thm:covering-clopen-strategy-transfer"
+      ]
+    },
+    {
+      "id": "ch05:thm:borel-unraveling-residuum-dichotomy",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.IterPowTuple",
+        "HomotopyCRM.Vol2.iterPowDefault",
+        "HomotopyCRM.Vol2.isSmallZFCMinus",
+        "HomotopyCRM.Vol2.isSmallZC",
+        "HomotopyCRM.Vol2.isSmallZFC",
+        "HomotopyCRM.Vol2.powTower",
+        "HomotopyCRM.Vol2.borel_unraveling_residuum_dichotomy"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch05:def:class-coalgebra-unraveling-system",
+        "ch05:thm:borel-unraveling-residuum-dichotomy",
+        "ch05:thm:covering-clopen-strategy-transfer"
+      ]
+    },
+    {
+      "id": "ch05:thm:covering-clopen-strategy-transfer",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.GameArena",
+        "HomotopyCRM.Vol2.playPrefix",
+        "HomotopyCRM.Vol2.GameArena.posAt",
+        "HomotopyCRM.Vol2.GameArena.IsLegalPrefix",
+        "HomotopyCRM.Vol2.GameArena.IsLegalPlay",
+        "HomotopyCRM.Vol2.GameArena.FollowsIPrefix",
+        "HomotopyCRM.Vol2.GameArena.FollowsIIPrefix",
+        "HomotopyCRM.Vol2.GameArena.FollowsI",
+        "HomotopyCRM.Vol2.GameArena.FollowsII",
+        "HomotopyCRM.Vol2.GameArena.IsWinningI",
+        "HomotopyCRM.Vol2.GameArena.IsWinningII",
+        "HomotopyCRM.Vol2.PlayExt",
+        "HomotopyCRM.Vol2.UnravelingCovering",
+        "HomotopyCRM.Vol2.UnravelingCovering.id",
+        "HomotopyCRM.Vol2.UnravelingCovering.comp",
+        "HomotopyCRM.Vol2.coveringFromLift",
+        "HomotopyCRM.Vol2.treeGameArena",
+        "HomotopyCRM.Vol2.clopenVal",
+        "HomotopyCRM.Vol2.clopenStratI",
+        "HomotopyCRM.Vol2.clopenStratII",
+        "HomotopyCRM.Vol2.covering_clopen_strategy_transfer"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch05:thm:covering-clopen-strategy-transfer"
+      ]
+    },
+    {
+      "id": "ch05:thm:potentialist-cut-isolation-and-overspill",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.PotentialistFrame",
+        "HomotopyCRM.Vol2.BoxExt",
+        "HomotopyCRM.Vol2.IStd",
+        "HomotopyCRM.Vol2.Overspill",
+        "HomotopyCRM.Vol2.IsWFCut",
+        "HomotopyCRM.Vol2.natPlusIntOverspillFrame",
+        "HomotopyCRM.Vol2.potentialist_cut_isolation_and_overspill"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch05:thm:potentialist-cut-isolation-and-overspill"
+      ]
+    },
+    {
       "id": "ch09:prop:pure-kan-path-symmetry-cert",
       "formal_pkg": "kernel_arena",
       "stratum": "emerald",

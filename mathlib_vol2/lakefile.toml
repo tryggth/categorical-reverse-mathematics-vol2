@@ -21,6 +21,9 @@ path = "../kernel_arena"
 [[lean_lib]]
 name = "HomotopyCRM"
 
+[[lean_lib]]
+name = "Tomography"
+
 [[lean_exe]]
 name = "audit_env"
 root = "AuditEnv"
