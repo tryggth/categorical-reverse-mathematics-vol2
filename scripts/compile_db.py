@@ -167,7 +167,7 @@ def parse_bib_keys(bib_path: Path) -> set[str]:
 def kernel_arena_expected_stratum(strata_flags: dict[str, Any]) -> str:
     if strata_flags.get("inner_univalence_V") or strata_flags.get("inner_coalgebra_nu"):
         return "sapphire"
-    if strata_flags.get("outer_strict_eq") or strata_flags.get("smallness_replacement"):
+    if strata_flags.get("outer_strict_eq"):
         return "amber"
     return "emerald"
 
@@ -204,6 +204,14 @@ def expand_cert_ast(nodes_by_id: dict[int, dict[str, Any]], node_id: int) -> Any
     args = node.get("args", [])
     if op in ("UnivS", "UnivF", "Var", "DimVar"):
         return {"op": op, "val": args[0]}
+    if op in ("WAnima", "NuAnima"):
+        return {"op": op, "level": args[0]}
+    if op in ("WSup", "WDes", "WElim", "NuIn", "NuDes", "NuCorec", "NuUniq"):
+        return {
+            "op": op,
+            "level": args[0],
+            "children": [expand_cert_ast(nodes_by_id, child_id) for child_id in args[1:]],
+        }
     if op in (
         "BoolS",
         "BoolF",

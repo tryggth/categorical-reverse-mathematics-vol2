@@ -222,6 +222,15 @@ def emit_node_op_lean(node: dict[str, Any]) -> str:
         "VType": lambda a: f".vType {a[0]} {a[1]} {a[2]} {a[3]} {a[4]} {a[5]} {a[6]}",
         "VIn": lambda a: f".vIn {a[0]} {a[1]} {a[2]}",
         "VProj": lambda a: f".vProj {a[0]} {a[1]} {a[2]} {a[3]} {a[4]}",
+        "WAnima": lambda a: f".wAnima {a[0]}",
+        "WSup": lambda a: f".wSup {a[0]} {a[1]} {a[2]}",
+        "WDes": lambda a: f".wDes {a[0]} {a[1]}",
+        "WElim": lambda a: f".wElim {a[0]} {a[1]} {a[2]} {a[3]}",
+        "NuAnima": lambda a: f".nuAnima {a[0]}",
+        "NuIn": lambda a: f".nuIn {a[0]} {a[1]} {a[2]}",
+        "NuDes": lambda a: f".nuDes {a[0]} {a[1]}",
+        "NuCorec": lambda a: f".nuCorec {a[0]} {a[1]} {a[2]} {a[3]} {a[4]}",
+        "NuUniq": lambda a: f".nuUniq {a[0]} {a[1]} {a[2]} {a[3]} {a[4]} {a[5]} {a[6]}",
     }
     return f"{{ id := {nid}, op := {mapping[op](args)} }}"
 
@@ -258,7 +267,19 @@ def emit_cert_checks(con: duckdb.DuckDBPyConnection) -> str:
 
         flags = cert_data["strata_flags"]
         dim_ctxs = ", ".join(lean_str_lit(c) for c in cert_data["dim_contexts"])
-        nodes_lines = [f"    {emit_node_op_lean(n)}" for n in cert_data["nodes"]]
+        node_strs = [emit_node_op_lean(n) for n in cert_data["nodes"]]
+        node_pairs = [", ".join(node_strs[i : i + 2]) for i in range(0, len(node_strs), 2)]
+        node_lines = [
+            f"    {pair}" + ("," if idx + 1 < len(node_pairs) else "")
+            for idx, pair in enumerate(node_pairs)
+        ]
+        strata_line = (
+            "  strataFlags := { "
+            f"innerUnivalenceV := {lean_bool(flags['inner_univalence_V'])}, "
+            f"innerCoalgebraNu := {lean_bool(flags['inner_coalgebra_nu'])}, "
+            f"outerStrictEq := {lean_bool(flags['outer_strict_eq'])}, "
+            f"smallnessReplacement := {lean_bool(flags['smallness_replacement'])} }}"
+        )
         start_line = len(lines) + 1
         lines.extend(
             [
@@ -268,15 +289,10 @@ def emit_cert_checks(con: duckdb.DuckDBPyConnection) -> str:
                 f"  declName := {lean_str_lit(cert_data['decl_name'])}",
                 f"  universeDepthK := {cert_data['universe_depth_k']}",
                 f"  fuelHint := {cert_data['fuel_hint']}",
-                f"  strataFlags := {{",
-                f"    innerUnivalenceV := {lean_bool(flags['inner_univalence_V'])}",
-                f"    innerCoalgebraNu := {lean_bool(flags['inner_coalgebra_nu'])}",
-                f"    outerStrictEq := {lean_bool(flags['outer_strict_eq'])}",
-                f"    smallnessReplacement := {lean_bool(flags['smallness_replacement'])}",
-                f"  }}",
+                strata_line,
                 f"  dimContexts := [{dim_ctxs}]",
                 "  nodes := #[",
-                ",\n".join(nodes_lines),
+                *node_lines,
                 "  ]",
                 f"  goalTypeNode := {cert_data['goal_type_node']}",
                 f"  proofTermNode := {cert_data['proof_term_node']}",

@@ -1,0 +1,71 @@
+id = "ch09:prop:nu-anima-boffa-twocycle-bisim-cert"
+kind = "proposition"
+title = "Boffa Two-Cycle Twin Coalgebra Bisimilarity to the Quine Atom via NuUniq (Sapphire Certificate)"
+chapter = "ch09"
+section = "9.2"
+seq_order = 935
+axis = "2ltt_tcb"
+grounding_tier = "twoltt_ok"
+formal_pkg = "kernel_arena"
+stratum = "sapphire"
+cert_path = "certs/tcb_r2_nu_boffa_twocycle_bisim_quine.2ltt.json"
+cite_keys = ["aczel1988", "gylterud_stenholm_veltri2026"]
+
+[spec]
+cert_path = "certs/tcb_r2_nu_boffa_twocycle_bisim_quine.2ltt.json"
+statement = "In KernelArena Rung 2 at universe depth k = 2 (Sapphire stratum: inner_coalgebra_nu = true, smallness_replacement = true), let q := NuCorec 0 1^f (lam _. 1^f) (lam _ _. star^f) star^f : NuAnima 0 be the singleton Quine atom and let c_twin := NuCorec 0 2^f (lam _. 1^f) (lam b _. not b) true^f : NuAnima 0 be Boffa's alternating 2-cycle coalgebra. Applying NuUniq with the constant coalgebra homomorphism h := lam (b : 2^f). q and definitional reflexivity homPath inhabits Path (_. NuAnima 0) q c_twin."
+hypotheses = ["Rung 2 NuAnima, NuDes, NuCorec, and NuUniq typing and single-step WHNF unfolding."]
+
+[spec.kernel_arena]
+decl_names = [
+  "HomotopyCRM.Vol2.cert_ch09_prop_nu_anima_boffa_twocycle_bisim_cert",
+  "HomotopyCRM.Vol2.check_ch09_prop_nu_anima_boffa_twocycle_bisim_cert"
+]
+expected_axioms = []
+cert_const_short = "cert_ch09_prop_nu_anima_boffa_twocycle_bisim_cert"
+check_thm_short = "check_ch09_prop_nu_anima_boffa_twocycle_bisim_cert"
+
+[body]
+tex = """
+\\begin{proposition}[Boffa Two-Cycle Bisimilarity via $\\mathsf{NuUniq}$]\\label{ch09:prop:nu-anima-boffa-twocycle-bisim-cert}%
+\\uses{ch09:def:polynomial-anima-fixed-points,ch09:claim:gylterud-stenholm-veltri-predicative-mtypes}%
+At universe depth $k = 2$ in the \\textbf{Sapphire} coalgebraic stratum (\\texttt{inner\\_coalgebra\\_nu = true}, \\texttt{smallness\\_replacement = true}), form the singleton Quine atom
+\\[
+  q := \\mathsf{NuCorec}\\,0\\,1^f\\,(\\lambda^f\\_.\\,1^f)\\,(\\lambda^f\\_\\,\\_.\\,\\star^f)\\,\\star^f : \\mathsf{NuAnima}\\,0
+\\]
+and Boffa's alternating $2$-cycle coalgebra
+\\[
+  c_{\\mathrm{twin}} := \\mathsf{NuCorec}\\,0\\,2^f\\,(\\lambda^f\\_.\\,1^f)\\,(\\lambda^f b\\,\\_.\\,\\mathsf{not}\\,b)\\,\\mathsf{true}^f : \\mathsf{NuAnima}\\,0.
+\\]
+Then the constant morphism $h := \\lambda^f(b : 2^f).\\,q$ lifts to a bisimulation path $\\mathsf{Path}_{\\_.\\,\\mathsf{NuAnima}\\,0}(q, c_{\\mathrm{twin}})$ via $\\mathsf{NuUniq}$.
+\\end{proposition}
+\\begin{proof}
+For every $b : 2^f$, the single-step $\\mathsf{NuDes}$ unfolding of $h\\,b \\equiv q$ reduces in WHNF to $(1^f, \\lambda^f\\_.\\,q)$, matching the coalgebraic transition $(1^f, \\lambda^f\\_.\\,h\\,(\\mathsf{not}\\,b))$ definitionally since $h$ is constant at $q$. Hence reflexivity $\\lambda^f b.\\,\\langle i \\rangle\\,(1^f, \\lambda^f\\_.\\,q)$ satisfies the $\\mathsf{homPath}$ obligation of $\\mathsf{NuUniq}\\,0\\,2^f\\,(\\lambda^f\\_.\\,1^f)\\,(\\lambda^f b\\,\\_.\\,\\mathsf{not}\\,b)\\,h\\,\\mathsf{homPath}\\,\\mathsf{true}^f$, yielding a term of type $\\mathsf{Path}_{\\_.\\,\\mathsf{NuAnima}\\,0}(h\\,\\mathsf{true}^f, c_{\\mathrm{twin}}) \\equiv \\mathsf{Path}_{\\_.\\,\\mathsf{NuAnima}\\,0}(q, c_{\\mathrm{twin}})$. Certificate \\texttt{certs/tcb\\_r2\\_nu\\_boffa\\_twocycle\\_bisim\\_quine.2ltt.json} (26 DAG nodes) verifies in \\texttt{KernelArena} and via \\texttt{rfl} in \\texttt{HomotopyCRM.Vol2.CertChecks} with zero axioms \\cite{aczel1988,gylterud_stenholm_veltri2026}.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by 2LTT certificate"
+blueprint_tier = "twoltt_ok"
+characterization_types = ["Postnikov / Coinductive Completeness", "Homotopy Type / Classifying Space"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "twoltt_cert"
+ref = "certs/tcb_r2_nu_boffa_twocycle_bisim_quine.2ltt.json"
+purpose = "26-node Sapphire Rung 2 certificate witnessing NuUniq bisimulation between Quine atom and Boffa 2-cycle"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "aczel1988"
+locator = "Ch. 1--2, pp. 3--27"
+purpose = "Anti-foundation bisimulation collapse of non-well-founded 2-cycles to Quine atom"
+
+[edges]
+logical_dep = [
+  "ch09:def:polynomial-anima-fixed-points",
+  "ch09:claim:gylterud-stenholm-veltri-predicative-mtypes"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

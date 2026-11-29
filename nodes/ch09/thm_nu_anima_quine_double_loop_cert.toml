@@ -1,0 +1,74 @@
+id = "ch09:thm:nu-anima-quine-double-loop-cert"
+kind = "theorem"
+title = "Quine Double-Loop Z/2Z Univalence Holonomy and Internal Non-Triviality (Sapphire Certificate)"
+chapter = "ch09"
+section = "9.2"
+seq_order = 938
+axis = "2ltt_tcb"
+grounding_tier = "twoltt_ok"
+formal_pkg = "kernel_arena"
+stratum = "sapphire"
+cert_path = "certs/quine_double_loop_zmod2.2ltt.json"
+cite_keys = ["gylterud_stenholm_veltri2026", "abcfhl2021", "acks2023"]
+
+[spec]
+cert_path = "certs/quine_double_loop_zmod2.2ltt.json"
+statement = "In KernelArena Rung 2 at universe depth k = 2 (Sapphire stratum: inner_univalence_V = true, inner_coalgebra_nu = true, outer_strict_eq = false, smallness_replacement = true), let q : NuAnima 0 be the Quine atom, let [q, q] := NuIn 0 2^f (_. q), and let swapPath := <i> NuIn 0 (V_i(2^f, 2^f, notEquiv)) (_. q). Then certificate quine_double_loop_zmod2 inhabits a SigmaF bundle verifying simultaneously: (a) loop inhabitation swapPath : Path (_. NuAnima 0) [q, q] [q, q]; (b) computational Z/2Z holonomy Path (_. 2^f) (coe 0 1 (i. FstF (NuDes 0 (swapPath @ i))) false^f) true^f; and (c) internal non-triviality Pi^f (H : Path (_. Path (_. NuAnima 0) [q, q] [q, q]) swapPath (<i> [q, q])), 0^f."
+hypotheses = ["Joint activation of Cartesian V-univalence (inner_univalence_V = true) and NuAnima coalgebraic container rules (inner_coalgebra_nu = true, smallness_replacement = true)."]
+
+[spec.kernel_arena]
+decl_names = [
+  "HomotopyCRM.Vol2.cert_ch09_thm_nu_anima_quine_double_loop_cert",
+  "HomotopyCRM.Vol2.check_ch09_thm_nu_anima_quine_double_loop_cert"
+]
+expected_axioms = []
+cert_const_short = "cert_ch09_thm_nu_anima_quine_double_loop_cert"
+check_thm_short = "check_ch09_thm_nu_anima_quine_double_loop_cert"
+
+[body]
+tex = """
+\\begin{theorem}[Quine Double-Loop $\\mathbb{Z}/2\\mathbb{Z}$ Holonomy and Non-Triviality]\\label{ch09:thm:nu-anima-quine-double-loop-cert}%
+\\uses{ch09:def:polynomial-anima-fixed-points,ch09:thm:bool-univalence-holonomy-cert,ch09:prop:wanima-wellfounded-separation-cert,ch09:prop:nu-anima-boffa-twocycle-bisim-cert}%
+In \\texttt{KernelArena} Rung~2 at universe depth $k = 2$, jointly activating $\\mathsf{V}$-univalence and $\\mathsf{NuAnima}$ coalgebra rules (\\textbf{Sapphire} stratum: \\texttt{inner\\_univalence\\_V = true}, \\texttt{inner\\_coalgebra\\_nu = true}, \\texttt{smallness\\_replacement = true}), form the two-fold Quine multiset {{sym:quine-pair}}$:= \\mathsf{NuIn}\\,0\\,2^f\\,(\\lambda^f\\_.\\,q)$ and the swap loop
+\\[
+  \\mathsf{swapPath} := \\langle i \\rangle\\, \\mathsf{NuIn}\\,0\\,\\bigl({{sym:vtype}}_i(2^f, 2^f, \\mathsf{notEquiv})\\bigr)\\,(\\lambda^f\\_.\\,q).
+\\]
+Then the certified $\\Sigma^f$-bundle simultaneously establishes:
+\\begin{enumerate}[leftmargin=1.8em]
+  \\item \\textbf{Loop inhabitation:} $\\mathsf{swapPath} : \\mathsf{Path}_{\\_.\\,\\mathsf{NuAnima}\\,0}({{sym:quine-pair}}, {{sym:quine-pair}})$;
+  \\item \\textbf{Computational $\\mathbb{Z}/2\\mathbb{Z}$ holonomy:} $\\langle j \\rangle\\,\\mathsf{true}^f : \\mathsf{Path}_{\\_.2^f}\\!\\bigl({{sym:kan-coe}}^{0\\to 1}_{i.\\,\\mathrm{fst}^f(\\mathsf{NuDes}\\,0\\,(\\mathsf{swapPath} \\mathbin{@} i))}(\\mathsf{false}^f),\\; \\mathsf{true}^f\\bigr)$;
+  \\item \\textbf{Internal non-triviality:} $\\Pi^f\\bigl(H : \\mathsf{Path}_{\\_.\\,\\mathsf{Path}([q,q],[q,q])}(\\mathsf{swapPath}, \\langle i \\rangle\\,[q,q])\\bigr),\\; 0^f$.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+At boundaries $i=0,1$, structural $\\mathsf{defEq}$ congruence on $\\mathsf{NuIn}$ reduces $\\mathsf{V}_0(2^f,2^f,\\mathsf{notEquiv}) \\equiv 2^f$ and $\\mathsf{V}_1(2^f,2^f,\\mathsf{notEquiv}) \\equiv 2^f$, validating part~(1). Inside ${{sym:kan-coe}}^{0\\to 1}$ in part~(2), WHNF reduces the target line $\\mathrm{fst}^f(\\mathsf{NuDes}\\,0\\,(\\mathsf{swapPath} \\mathbin{@} i))$ under bound dimension $i$ to $\\mathsf{V}_i(2^f,2^f,\\mathsf{notEquiv})$, so regularity-safe $\\mathsf{V}$-coercion evaluates $\\mathsf{false}^f$ directly to $\\mathsf{true}^f$ as in Theorem~\\ref{ch09:thm:bool-univalence-holonomy-cert}. For part~(3), given any homotopy $H$ from $\\mathsf{swapPath}$ to $\\langle i \\rangle\\,[q,q]$, evaluating $c(j) := {{sym:kan-coe}}^{0\\to 1}_{i.\\,\\mathrm{fst}^f(\\mathsf{NuDes}\\,0\\,((H \\mathbin{@} j) \\mathbin{@} i))}(\\mathsf{false}^f)$ yields $c(0) \\equiv \\mathsf{true}^f$ and $c(1) \\equiv \\mathsf{false}^f$. Coercing $\\star^f : 1^f$ across the discriminating line $j.\\,\\mathsf{BoolElim}^f(\\_.\\,{{sym:univ-f}}_0, 1^f, 0^f, c(j))$ produces an inhabitant of $0^f$. Certificate \\texttt{certs/quine\\_double\\_loop\\_zmod2.2ltt.json} (53 DAG nodes) verifies in \\texttt{KernelArena} and reduces by \\texttt{rfl} in \\texttt{HomotopyCRM.Vol2.CertChecks} with zero Lean axioms \\cite{gylterud_stenholm_veltri2026,abcfhl2021,acks2023}.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by 2LTT certificate"
+blueprint_tier = "twoltt_ok"
+characterization_types = ["Homotopy Type / Classifying Space", "Postnikov / Coinductive Completeness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "twoltt_cert"
+ref = "certs/quine_double_loop_zmod2.2ltt.json"
+purpose = "53-node flagship Sapphire Rung 2 certificate proving [q,q] swap loop, Z/2Z holonomy, and swap != refl"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gylterud_stenholm_veltri2026"
+locator = "Sec. 3--5"
+purpose = "Higher univalent symmetries on non-well-founded multisets [q, q] in nu P_Anima"
+
+[edges]
+logical_dep = [
+  "ch09:def:polynomial-anima-fixed-points",
+  "ch09:thm:bool-univalence-holonomy-cert",
+  "ch09:prop:wanima-wellfounded-separation-cert",
+  "ch09:prop:nu-anima-boffa-twocycle-bisim-cert"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

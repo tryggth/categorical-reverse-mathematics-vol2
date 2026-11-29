@@ -1,0 +1,45 @@
+id = "sym:anima-containers"
+kind = "symbol"
+title = "Polynomial Anima Container Fixed-Point Notation Registry"
+chapter = "ch09"
+section = "9.2"
+seq_order = 922
+axis = "2ltt_tcb"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+[[spec.exports]]
+key = "p-anima"
+latex = "\\ensuremath{\\mathcal{P}_{\\mathrm{Anima}}}"
+description = "Small-branching polynomial endofunctor Sigma^f (A : U^f_l), (A ->^f X)"
+
+[[spec.exports]]
+key = "mu-anima"
+latex = "\\ensuremath{\\mu\\mathcal{P}_{\\mathrm{Anima}}}"
+description = "Well-founded iterative multiset initial algebra (WAnima)"
+
+[[spec.exports]]
+key = "nu-anima"
+latex = "\\ensuremath{\\nu\\mathcal{P}_{\\mathrm{Anima}}}"
+description = "Non-well-founded univalent multiset terminal coalgebra (NuAnima)"
+
+[[spec.exports]]
+key = "quine-pair"
+latex = "\\ensuremath{[q, q]}"
+description = "Two-fold Quine multiset coalgebra element witnessing Z/2Z loop holonomy"
+
+[body]
+tex = """
+\\begin{remark}[Notation Registry: Polynomial Anima Container Fixed Points]\\label{sym:anima-containers}%
+This registry exports the Section~9.2 macros for the polynomial container endofunctor {{sym:p-anima}}, its well-founded initial algebra {{sym:mu-anima}}, its non-well-founded terminal coalgebra {{sym:nu-anima}}, and the two-fold Quine multiset {{sym:quine-pair}}.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

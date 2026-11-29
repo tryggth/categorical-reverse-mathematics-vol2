@@ -106,6 +106,16 @@ inductive NodeOp where
   | vType (r a b f g sec ret : Nat)
   | vIn (r a b : Nat)
   | vProj (r a b f v : Nat)
+  -- Rung 2 polynomial container fixed points (WAnima = μP_Anima, NuAnima = νP_Anima)
+  | wAnima (level : Nat)
+  | wSup (level : Nat) (a f : Nat)
+  | wDes (level : Nat) (w : Nat)
+  | wElim (level : Nat) (motive step w : Nat)
+  | nuAnima (level : Nat)
+  | nuIn (level : Nat) (a f : Nat)
+  | nuDes (level : Nat) (c : Nat)
+  | nuCorec (level : Nat) (s shape step s0 : Nat)
+  | nuUniq (level : Nat) (s shape step h homPath s0 : Nat)
   deriving BEq, DecidableEq, Repr, Inhabited
 
 /-- Indexed DAG node inside a flat topological arena. -/
@@ -220,6 +230,15 @@ mutual
     | vType (r : Dim) (a b f g sec ret : Term)
     | vIn (r : Dim) (a b : Term)
     | vProj (r : Dim) (a b f v : Term)
+    | wAnima (level : Nat)
+    | wSup (level : Nat) (a f : Term)
+    | wDes (level : Nat) (w : Term)
+    | wElim (level : Nat) (motive step w : Term)
+    | nuAnima (level : Nat)
+    | nuIn (level : Nat) (a f : Term)
+    | nuDes (level : Nat) (c : Term)
+    | nuCorec (level : Nat) (s shape step s0 : Term)
+    | nuUniq (level : Nat) (s shape step h homPath s0 : Term)
     deriving Repr
 
   /-- Tube list `(φ_j, i.u_j)` for Cartesian `hcom`. -/
@@ -301,6 +320,24 @@ mutual
     | vProj r1 a1 b1 f1 v1 => cases b with
       | vProj r2 a2 b2 f2 v2 =>
         exact beqDim r1 r2 && beqTerm a1 a2 && beqTerm b1 b2 && beqTerm f1 f2 && beqTerm v1 v2
+      | _ => exact false
+    | wAnima l1 => cases b with | wAnima l2 => exact l1 == l2 | _ => exact false
+    | wSup l1 a1 f1 => cases b with | wSup l2 a2 f2 => exact l1 == l2 && beqTerm a1 a2 && beqTerm f1 f2 | _ => exact false
+    | wDes l1 w1 => cases b with | wDes l2 w2 => exact l1 == l2 && beqTerm w1 w2 | _ => exact false
+    | wElim l1 m1 s1 w1 => cases b with
+      | wElim l2 m2 s2 w2 => exact l1 == l2 && beqTerm m1 m2 && beqTerm s1 s2 && beqTerm w1 w2
+      | _ => exact false
+    | nuAnima l1 => cases b with | nuAnima l2 => exact l1 == l2 | _ => exact false
+    | nuIn l1 a1 f1 => cases b with | nuIn l2 a2 f2 => exact l1 == l2 && beqTerm a1 a2 && beqTerm f1 f2 | _ => exact false
+    | nuDes l1 c1 => cases b with | nuDes l2 c2 => exact l1 == l2 && beqTerm c1 c2 | _ => exact false
+    | nuCorec l1 s1 sh1 st1 z1 => cases b with
+      | nuCorec l2 s2 sh2 st2 z2 =>
+        exact l1 == l2 && beqTerm s1 s2 && beqTerm sh1 sh2 && beqTerm st1 st2 && beqTerm z1 z2
+      | _ => exact false
+    | nuUniq l1 s1 sh1 st1 h1 hp1 z1 => cases b with
+      | nuUniq l2 s2 sh2 st2 h2 hp2 z2 =>
+        exact l1 == l2 && beqTerm s1 s2 && beqTerm sh1 sh2 && beqTerm st1 st2 &&
+          beqTerm h1 h2 && beqTerm hp1 hp2 && beqTerm z1 z2
       | _ => exact false
 
   def beqTubes (a b : Tubes) : Bool := by

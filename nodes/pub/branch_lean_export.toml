@@ -61,7 +61,10 @@ lean_dep = [
   "ch07:thm:enr-iteration-etr-ord-vs-km-threshold",
   "ch07:thm:directed-loop-truncation-dichotomy",
   "ch09:prop:pure-kan-path-symmetry-cert",
-  "ch09:thm:bool-univalence-holonomy-cert"
+  "ch09:thm:bool-univalence-holonomy-cert",
+  "ch09:prop:wanima-wellfounded-separation-cert",
+  "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
+  "ch09:thm:nu-anima-quine-double-loop-cert"
 ]
 curriculum = []
 prose_paraphrase = []

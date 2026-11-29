@@ -235,7 +235,10 @@ private def runSelfTest : IO UInt32 := do
     IO.eprintln "SELF_TEST_FAIL checkCert failed on vOkCert"
     return 1
 
-  IO.println "SELF_TEST_OK sha256=PASS cofib=PASS bootstrap=PASS topo=E_TOPO_CYCLE hash=E_HASH_MISMATCH strata=E_STRATA_MISMATCH typecheck=E_TYPECHECK_FAIL oob=E_UNIV_OOB firewall=E_LEVEL_FIREWALL path=E_PATH_BOUNDARY tube=E_TUBE_MISMATCH uip=PASS sapphire=PASS"
+  -- 8. Rung 2 Container Fixed Points (WAnima / NuAnima / NuUniq / Quine swap / E_UNIV_OOB)
+  unless ← SelfTestR2.runSelfTestR2 do return 1
+
+  IO.println "SELF_TEST_OK sha256=PASS cofib=PASS bootstrap=PASS topo=E_TOPO_CYCLE hash=E_HASH_MISMATCH strata=E_STRATA_MISMATCH typecheck=E_TYPECHECK_FAIL oob=E_UNIV_OOB firewall=E_LEVEL_FIREWALL path=E_PATH_BOUNDARY tube=E_TUBE_MISMATCH uip=PASS sapphire=PASS wanima=PASS nu_corec=PASS nu_uniq=PASS quine_swap=PASS nu_oob=E_UNIV_OOB"
   return 0
 
 def main (args : List String) : IO UInt32 := do

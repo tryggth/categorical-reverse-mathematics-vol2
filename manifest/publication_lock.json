@@ -1,12 +1,12 @@
 {
   "schema": "vol2.publication_lock.v1",
-  "updated_at_utc": "2026-11-29T04:09:39.866225+00:00",
+  "updated_at_utc": "2026-11-29T05:22:05.209468+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
-  "lean_export_commit": "1a57629e88b43c1d891d7fbca0df98f8636903e8",
+  "lean_export_commit": "3d17b831bfdf079ba2f9aaa56ce2238b15dfe831",
   "pub_targets": {
     "pub:branch:lean-export": {
-      "cone_hash": "364f2cdafd452157d8bffda3f27ed4ff00c4bb3e59168f86afd0992f8c845fcf",
+      "cone_hash": "cce03084c305451f4c38143480c6ed37ff364a7ce0936822dbbdb89e5cb621a4",
       "channel": "lean_export",
       "sensitivity": "lean_only",
       "outputs": [
@@ -14,10 +14,10 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
+      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "cb644c43c8ba0318e601b6bf8b6815408f693473bc102fc08f95f0ed2676e3bc",
+      "cone_hash": "135d27d4a3e71a716ded08dfd3b537046a52707fd9cb9fae181be787f8c49cd1",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
@@ -27,10 +27,10 @@
         "CITATION.cff"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
+      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
     },
     "pub:gh:issues-board": {
-      "cone_hash": "533cb04f937540357ec3255f5e6b6ad89b4c78357f4cf8a8b3634fb76ebf96e8",
+      "cone_hash": "d2b3cf1eb948dc2b1086c12b1eaf2130b2e85edceb62b25710a90179fa340c8e",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
       "outputs": [
@@ -38,10 +38,10 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
+      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
     },
     "pub:pdf:claims-ledger": {
-      "cone_hash": "49d21306b93633fa3b240de4a161df45488efd47c6b236ca5335c8636658e3ed",
+      "cone_hash": "3a9eae02614aefb4df862861a6dda2747ca5e21c37bf2750b14e4c07b5ddf6e9",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -51,7 +51,7 @@
       "published_paths": [
         "pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
+      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
     },
     "pub:pdf:course-packs": {
       "cone_hash": "e8696b8bf187841a34ddd330fe2b54fa74959326aec2bd13bb765664670c84df",
@@ -82,10 +82,10 @@
         "pdfs/course_pack_ch06_large_doctrines_vopenka.pdf",
         "pdfs/course_pack_ch07_inf_inf_calibration.pdf"
       ],
-      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
+      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
     },
     "pub:pdf:monograph": {
-      "cone_hash": "f26ae53d94c329b4f206ac25c226722deed1cf65d91db2e14cea6e627af8f142",
+      "cone_hash": "3e015ded89fb4e6195a6ada839a0a6ee0d8bd4e52c8096a2dc0c31712255119a",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -95,10 +95,10 @@
       "published_paths": [
         "pdfs/crm_vol2_monograph.pdf"
       ],
-      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
+      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "822d56a3b06726c3275e9ad1ff7cf6346ee4d07dd6509093a5ee3f7fdb727c5f",
+      "cone_hash": "a0340110858ad75f1df5fd6e80f6e2fac0d0fdf61a1ae91ff51e4a91eb76facb",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -114,7 +114,7 @@
         "data/network.json",
         "badges/observatory.svg"
       ],
-      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
+      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
     }
   },
   "milestones": {
@@ -130,17 +130,6 @@
     "TCB: KernelArena 2LTT": 10
   },
   "issues": {
-    "plan:tcb-rung2-nu-anima": {
-      "number": 9,
-      "title": "[TCB Rung 2] TCB Rung 2: Container Fixed Points WSup / NuCoalg & Quine Double-Loop Cert",
-      "state": "OPEN",
-      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9",
-      "milestone": "TCB: KernelArena 2LTT",
-      "labels": [
-        "slice:active",
-        "tcb:kernel-arena"
-      ]
-    },
     "plan:ch08-boffa-nu-anima": {
       "number": 10,
       "title": "[Ch. 8] Ch. 8 (Part IV): Aczel-Boffa Coalgebras, nuP_Anima Z/2Z Loops, & Nominal Decalage (Vol. I Prob. 17)",
@@ -148,7 +137,7 @@
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10",
       "milestone": "Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima",
       "labels": [
-        "slice:planned"
+        "slice:active"
       ]
     },
     "plan:tcb-rung3-presheaf-soundness": {
@@ -287,6 +276,16 @@
       "title": "[TCB Rung 1] TCB Rung 1: Cubical Kan KernelArena DSL, Cofibrations, & V-Univalence ua(not)",
       "state": "CLOSED",
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/4",
+      "milestone": "TCB: KernelArena 2LTT",
+      "labels": [
+        "slice:verified"
+      ]
+    },
+    "plan:tcb-rung2-nu-anima": {
+      "number": 9,
+      "title": "[TCB Rung 2] TCB Rung 2: Container Fixed Points WSup / NuCoalg & Quine Double-Loop Cert",
+      "state": "CLOSED",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9",
       "milestone": "TCB: KernelArena 2LTT",
       "labels": [
         "slice:verified"

@@ -7,6 +7,8 @@ import KernelArena.Cofib
 import KernelArena.Arena
 import KernelArena.ShiftSubst
 import KernelArena.Whnf
+import KernelArena.DefEq
+import KernelArena.ContainerCheck
 
 namespace KernelArena
 namespace Check
@@ -321,6 +323,15 @@ mutual
           bindE (inferUniv false (infer fuel k) fuel dLen cof ctx t1) fun l => .ok (.univS l)
         else .error (.eTypecheckFail "OuterStrictEq endpoint type mismatch")
       | .smallnessReplacement arg => bindE (inferUniv false (infer fuel k) fuel dLen cof ctx arg) fun l => .ok (.univS l)
+      | .wAnima l => ContainerCheck.inferWAnima k l
+      | .wSup l a f => ContainerCheck.inferWSup (check fuel k) k dLen cof ctx l a f
+      | .wDes l w => ContainerCheck.inferWDes (check fuel k) k dLen cof ctx l w
+      | .wElim l m st w => ContainerCheck.inferWElim (check fuel k) (infer fuel k) fuel k dLen cof ctx l m st w
+      | .nuAnima l => ContainerCheck.inferNuAnima k l
+      | .nuIn l a f => ContainerCheck.inferNuIn (check fuel k) k dLen cof ctx l a f
+      | .nuDes l c => ContainerCheck.inferNuDes (check fuel k) k dLen cof ctx l c
+      | .nuCorec l s sh st s0 => ContainerCheck.inferNuCorec (check fuel k) (infer fuel k) fuel k dLen cof ctx l s sh st s0
+      | .nuUniq l s sh st h hp s0 => ContainerCheck.inferNuUniq (check fuel k) (infer fuel k) fuel k dLen cof ctx l s sh st h hp s0
 end
 
 private def extractTerm? (v : ArenaVal) : Option Term := by

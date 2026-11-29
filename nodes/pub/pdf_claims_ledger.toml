@@ -45,7 +45,12 @@ logical_dep = [
   "ch07:thm:directed-loop-truncation-dichotomy",
   "ch09:def:cartesian-2ltt-cofibration-calculus",
   "ch09:prop:pure-kan-path-symmetry-cert",
-  "ch09:thm:bool-univalence-holonomy-cert"
+  "ch09:thm:bool-univalence-holonomy-cert",
+  "ch09:def:polynomial-anima-fixed-points",
+  "ch09:claim:gylterud-stenholm-veltri-predicative-mtypes",
+  "ch09:prop:wanima-wellfounded-separation-cert",
+  "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
+  "ch09:thm:nu-anima-quine-double-loop-cert"
 ]
 lean_dep = []
 curriculum = []

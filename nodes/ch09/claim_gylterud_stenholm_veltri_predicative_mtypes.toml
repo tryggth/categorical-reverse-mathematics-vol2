@@ -1,0 +1,52 @@
+id = "ch09:claim:gylterud-stenholm-veltri-predicative-mtypes"
+kind = "inline_claim"
+title = "Gylterud-Stenholm-Veltri Predicative M-Types vs. Impredicative Resizing for Powerset AFA"
+chapter = "ch09"
+section = "9.2"
+seq_order = 929
+axis = "2ltt_tcb"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["gylterud_stenholm_veltri2026", "gylterud2018", "ahrens_capriotti_spadotti2015"]
+
+[spec]
+statement = "By Gylterud, Stenholm, and Veltri (LMCS 22(2), June 2026; arXiv:2001.06696v8), building on Ahrens-Capriotti-Spadotti (TLCA 2015) and Gylterud (2018/2020), the univalent polynomial container terminal coalgebra nu P_{Anima,l} := M_{U^f_l} is constructed predicatively in U^f_{l+1} via sequential homotopy limits without propositional resizing, with identity equivalent to bisimulation; in particular, the 2-fold Quine loop at [q, q] retains faithful univalent automorphism structure (Omega(nu P_{Anima}, [q, q]) ~= Z/2Z). By contrast, forcing 0-truncated powerset AFA (nu P_0^U, where branching maps are restricted to embeddings / set-level subsets) requires impredicative propositional resizing, mirroring both the collapse of bisimulation simplicity and the third fixed-point obstacle of dualized V^0."
+
+[body]
+tex = """
+\\begin{inlineclaim}[Gylterud--Stenholm--Veltri Predicative $M$-Types vs.\\ Resizing for Powerset $\\mathsf{AFA}$]\\label{ch09:claim:gylterud-stenholm-veltri-predicative-mtypes}%
+\\uses{ch09:def:polynomial-anima-fixed-points}%
+In univalent foundations, Gylterud, Stenholm, and Veltri~\\cite[Thms.~4.12, 5.8]{gylterud_stenholm_veltri2026} (extending Ahrens--Capriotti--Spadotti~\\cite{ahrens_capriotti_spadotti2015} and Gylterud~\\cite{gylterud2018}) construct the terminal coalgebra {{sym:nu-anima}} ($\\nu\\mathcal{P}_{\\mathrm{Anima},\\ell}$) of the polynomial container {{sym:p-anima}} ($\\mathcal{P}_{\\mathrm{Anima},\\ell}$) in Definition~\\ref{ch09:def:polynomial-anima-fixed-points} as a predicative sequential homotopy limit inside ${{sym:univ-f}}_{\\ell+1}$, requiring \\emph{no} propositional resizing while identifying bisimulation equivalence with the path type on $\\nu\\mathcal{P}_{\\mathrm{Anima},\\ell}$. Consequently, multiset symmetries such as $\\Omega(\\nu\\mathcal{P}_{\\mathrm{Anima},0}, {{sym:quine-pair}}) \\simeq \\mathbb{Z}/2\\mathbb{Z}$ remain homotopically visible. By contrast, passing to the $0$-truncated powerset container $\\nu\\mathcal{P}_0^{\\mathcal{U}}$ (restricting branching maps to embeddings/subsets) requires impredicative propositional resizing and collapses non-trivial higher loop symmetries, paralleling the loss of bisimulation simplicity and the third fixed-point obstruction of dualized $V^0$.
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Postnikov / Coinductive Completeness", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gylterud_stenholm_veltri2026"
+locator = "LMCS 22(2), Sec. 4--5, Thm. 4.12 & Thm. 5.8 (arXiv:2001.06696v8)"
+purpose = "Predicative sequential-limit realization of univalent M-types in U_{l+1} vs. resizing for 0-truncated powerset AFA"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "ahrens_capriotti_spadotti2015"
+locator = "TLCA 2015, Thm. 4, pp. 21--28"
+purpose = "Homotopy-limit construction of coinductive W/M-types in HoTT"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gylterud2018"
+locator = "Sec. 3--4, pp. 8--16"
+purpose = "Multisets vs. iterative sets via embedding restrictions in HoTT"
+
+[edges]
+logical_dep = ["ch09:def:polynomial-anima-fixed-points"]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

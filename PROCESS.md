@@ -6,12 +6,12 @@ This document explains the machine-checked **single-network architecture** power
 
 All mathematical definitions, theorems, counterexamples, inline claims, prose blocks, summary tables, symbol registries, Volume I contracts, roadmap work items (`nodes/plan/*.toml`), and publication sinks (`nodes/pub/*.toml`) live as declarative TOML nodes compiled deterministically by `scripts/compile_db.py` into `build/vol2.duckdb` (`scripts/schema.sql`).
 
-Edges span **five orthogonal fibers** (currently `1108` total directed edges):
+Edges span **five orthogonal fibers** (currently `1150` total directed edges):
 
-1. **`logical_dep` (290 edges):** Mathematical and structural proof dependencies.
-2. **`lean_dep` (86 edges):** Formal Lean 4 module/declaration dependencies verified by the Hidden-Edge Gate.
-3. **`prose_paraphrase` (216 edges):** Spec-hash-locked paraphrasing links from formal/claim nodes into Cohort IV prose containers and `pub:doc:repo-frontdoor`.
-4. **`notation` (264 edges):** Automatic dependencies induced by `{{sym:...}}` and `{{ref:...}}` macros.
+1. **`logical_dep` (312 edges):** Mathematical and structural proof dependencies.
+2. **`lean_dep` (89 edges):** Formal Lean 4 module/declaration dependencies verified by the Hidden-Edge Gate.
+3. **`prose_paraphrase` (222 edges):** Spec-hash-locked paraphrasing links from formal/claim nodes into Cohort IV prose containers and `pub:doc:repo-frontdoor`.
+4. **`notation` (275 edges):** Automatic dependencies induced by `{{sym:...}}` and `{{ref:...}}` macros.
 5. **`curriculum` (252 edges):** Pedagogical dependencies used by `scripts/slice_course.py` to carve standalone Royal Octavo Course Packs.
 
 DuckDB enforces four structural SQL invariants on every compile:
@@ -86,7 +86,7 @@ flowchart LR
 
 ## 8. Cross-Volume Precision Guardrails & Portable Fence
 
-The Volume I repository (`../categorical-reverse-mathematics`, pinned HEAD `33af5dc9`) is **strictly read-only**, verified before and after local builds by `scripts/fence_check.py --verify` (and logged as `SKIPPED_REMOTE_CI` on GitHub Actions where the sibling Volume I clone is absent). Every Volume II slice enforces the five Volume I guardrails (`manifest/guardrails.toml`):
+The Volume I repository (`../categorical-reverse-mathematics`, pinned HEAD `aa6cef79`) is **strictly read-only**, verified before and after local builds by `scripts/fence_check.py --verify` (and logged as `SKIPPED_REMOTE_CI` on GitHub Actions where the sibling Volume I clone is absent). Every Volume II slice enforces the five Volume I guardrails (`manifest/guardrails.toml`):
 
 1. **`nom_not_iac` — Schanuel Nominal Topos Refutes Internal Choice** (Volume I anchor `rem:anchor-witnesses`): In Schanuel's nominal topos Nom = Cont(Sym(N)), LEM holds while IAC, AC_omega, and Proj_1 all fail: Nom |= LEM and Nom |/= IAC.
 2. **`ordinal_rank_base` — Ordinal-Rank Zero Base Clause** (Volume I anchor `HomotopyCRM.OrdinalRankCompleteness`): The base clause of ordinal rank completeness is rank(D) = 0 iff D is equivalent to its maximal subgroupoid D^simeq.

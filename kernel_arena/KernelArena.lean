@@ -2,7 +2,12 @@ import KernelArena.AST
 import KernelArena.SHA256
 import KernelArena.Cofib
 import KernelArena.Arena
+import KernelArena.DimSubst
 import KernelArena.ShiftSubst
+import KernelArena.ContainerWhnf
 import KernelArena.Whnf
+import KernelArena.DefEq
+import KernelArena.ContainerCheck
 import KernelArena.Check
 import KernelArena.Cert
+import KernelArena.SelfTestR2

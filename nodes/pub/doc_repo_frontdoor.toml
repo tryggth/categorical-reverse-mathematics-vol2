@@ -26,6 +26,7 @@ logical_dep = [
   "plan:ch06-large-doctrines-vopenka",
   "plan:ch07-inf-inf-calibration",
   "plan:tcb-rung1-cubical-kan",
+  "plan:tcb-rung2-nu-anima",
   "pub:web:observatory",
   "pub:pdf:monograph",
   "pub:pdf:claims-ledger",
@@ -233,3 +234,8 @@ scope_note = "Front-door summary of ETR_Ord vs. non-set-like ETR vs. Pi^1_1-CA /
 target_id = "ch07:thm:directed-loop-truncation-dichotomy"
 locked_spec_hash = "8738b79137f941183864af737b9a23fa11f1840620486316b8ed92e970a8e95e"
 scope_note = "Front-door summary of positive-degree directed loop commutation vs. pi_0 Grothendieck collapse"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:nu-anima-quine-double-loop-cert"
+locked_spec_hash = "819541389be8f4e45589ec2a6d24dedfcbb4380f4ec094a622da4023b2485b2c"
+scope_note = "Front-door summary of Sapphire nuP_Anima [q,q] Z/2Z double-loop certificate (KernelArena Rung 2)"

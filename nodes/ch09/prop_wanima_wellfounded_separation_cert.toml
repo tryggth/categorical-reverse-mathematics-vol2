@@ -1,0 +1,67 @@
+id = "ch09:prop:wanima-wellfounded-separation-cert"
+kind = "proposition"
+title = "Well-Founded WAnima Elimination Computation and Non-Degeneracy Separation (Emerald Certificate)"
+chapter = "ch09"
+section = "9.2"
+seq_order = 932
+axis = "2ltt_tcb"
+grounding_tier = "twoltt_ok"
+formal_pkg = "kernel_arena"
+stratum = "emerald"
+cert_path = "certs/tcb_r2_wanima_elim_compute.2ltt.json"
+cite_keys = ["gylterud2018"]
+
+[spec]
+cert_path = "certs/tcb_r2_wanima_elim_compute.2ltt.json"
+statement = "In KernelArena Rung 2 at universe depth k = 2 (Emerald stratum: inner_univalence_V = false, inner_coalgebra_nu = false, outer_strict_eq = false, smallness_replacement = true), forming empty_M := WSup 0 0^f EmptyElimF and [empty_M] := WSup 0 1^f (_. empty_M) in WAnima 0 yields an explicit SigmaF witness of: (a) definitional WElim iota-computation Path (_. WAnima 0) (WElim 0 (_. WAnima 0) (lam A f ih. WSup 0 A ih) [empty_M]) [empty_M] via reflexivity; and (b) non-degeneracy separation Pi^f (p : Path (_. WAnima 0) [empty_M] empty_M), 0^f via coercion along i. FstF (WDes 0 (p @ i)) applied to star^f."
+hypotheses = ["Rung 2 WAnima/WSup/WDes/WElim typing, iota-reduction, and EmptyElimF commuting conversion."]
+
+[spec.kernel_arena]
+decl_names = [
+  "HomotopyCRM.Vol2.cert_ch09_prop_wanima_wellfounded_separation_cert",
+  "HomotopyCRM.Vol2.check_ch09_prop_wanima_wellfounded_separation_cert"
+]
+expected_axioms = []
+cert_const_short = "cert_ch09_prop_wanima_wellfounded_separation_cert"
+check_thm_short = "check_ch09_prop_wanima_wellfounded_separation_cert"
+
+[body]
+tex = """
+\\begin{proposition}[Well-Founded {{sym:mu-anima}} Computation and Separation]\\label{ch09:prop:wanima-wellfounded-separation-cert}%
+\\uses{ch09:def:polynomial-anima-fixed-points,ch09:prop:pure-kan-path-symmetry-cert}%
+Inside \\texttt{KernelArena} Rung~2 at universe depth $k = 2$ (\\textbf{Emerald} stratum: \\texttt{smallness\\_replacement = true}, coalgebra and $\\mathsf{V}$-univalence flags disabled), define $\\emptyset_M := \\mathsf{WSup}\\,0\\,0^f\\,\\mathsf{EmptyElim}^f$ and $[\\emptyset_M] := \\mathsf{WSup}\\,0\\,1^f\\,(\\lambda^f \\_.\\,\\emptyset_M)$ in $\\mathsf{WAnima}\\,0$. Then the certificate \\texttt{wanima\\_wellfounded\\_elim\\_and\\_separation} inhabits the $\\Sigma^f$-bundle:
+\\begin{enumerate}[leftmargin=1.8em]
+  \\item \\textbf{$\\mathsf{WElim}$ $\\iota$-computation:} $\\langle i \\rangle\\,[\\emptyset_M] : \\mathsf{Path}_{\\_.\\,\\mathsf{WAnima}\\,0}\\bigl(\\mathsf{WElim}\\,0\\,(\\_.\\,\\mathsf{WAnima}\\,0)\\,(\\lambda^f A\\,f\\,\\mathrm{ih}.\\,\\mathsf{WSup}\\,0\\,A\\,\\mathrm{ih})\\,[\\emptyset_M],\\; [\\emptyset_M]\\bigr)$;
+  \\item \\textbf{Non-degeneracy separation:} $\\Pi^f(p : \\mathsf{Path}_{\\_.\\,\\mathsf{WAnima}\\,0}([\\emptyset_M], \\emptyset_M)),\\; 0^f$.
+\\end{enumerate}
+\\end{proposition}
+\\begin{proof}
+For part~(1), $\\mathsf{WElim}$ unfolds $[\\emptyset_M]$ to $\\mathsf{WSup}\\,0\\,1^f\\,(\\lambda^f\\_.\\,\\mathsf{WElim}\\,\\dots\\,\\emptyset_M)$, and under the $0^f$ leaf the commuting conversion on $\\mathsf{EmptyElim}^f$ reduces $\\mathsf{WElim}\\,\\dots\\,(\\mathsf{EmptyElim}^f(\\dots, a))$ definitionally to $\\mathsf{EmptyElim}^f(\\dots, a)$, validating reflexivity $\\langle i \\rangle\\,[\\emptyset_M]$. For part~(2), given $p : \\mathsf{Path}([\\emptyset_M], \\emptyset_M)$, $\\mathsf{WDes}\\,0\\,(p \\mathbin{@} i)$ projects via $\\mathrm{fst}^f$ to a line from $\\mathrm{fst}^f(\\mathsf{WDes}\\,0\\,[\\emptyset_M]) \\equiv 1^f$ at $i=0$ to $\\mathrm{fst}^f(\\mathsf{WDes}\\,0\\,\\emptyset_M) \\equiv 0^f$ at $i=1$, so ${{sym:kan-coe}}^{0\\to 1}_{i.\\,\\mathrm{fst}^f(\\mathsf{WDes}\\,0\\,(p \\mathbin{@} i))}(\\star^f) : 0^f$. Certificate \\texttt{certs/tcb\\_r2\\_wanima\\_elim\\_compute.2ltt.json} (34 DAG nodes) verifies in \\texttt{KernelArena} and via \\texttt{rfl} in \\texttt{HomotopyCRM.Vol2.CertChecks} with zero axioms \\cite{gylterud2018}.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by 2LTT certificate"
+blueprint_tier = "twoltt_ok"
+characterization_types = ["Inhabitation & Finiteness", "Topological Separation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "twoltt_cert"
+ref = "certs/tcb_r2_wanima_elim_compute.2ltt.json"
+purpose = "34-node Emerald Rung 2 certificate proving WElim iota-computation and [emptyset_M] != emptyset_M separation"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gylterud2018"
+locator = "Sec. 2--3, pp. 4--11"
+purpose = "Well-founded multiset constructors, destructors, and elimination principle"
+
+[edges]
+logical_dep = [
+  "ch09:def:polynomial-anima-fixed-points",
+  "ch09:prop:pure-kan-path-symmetry-cert"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

@@ -1,13 +1,13 @@
 # Volume II Project Roadmap — 14-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 8`).
+Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 9`).
 
 ## Progress Summary
 
 - **Total Slices:** `14` (Chapters 1–9 + 3 `KernelArena` 2LTT TCB Rungs)
-- **Verified (`VERIFIED`):** `10` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
+- **Verified (`VERIFIED`):** `11` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
 - **Active (`ACTIVE`):** `1` (lowest `seq_order` unverified slice)
-- **Planned (`PLANNED`):** `3`
+- **Planned (`PLANNED`):** `2`
 
 ## 14-Slice Master Schedule
 
@@ -23,8 +23,8 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 | 8 | `Ch. 5` (`plan:ch05-borel-unraveling`) | Chapter 5: Arboreal Comonads & Borel Unraveling | `VERIFIED` | `15/15` | `HomotopyCRM.Vol2.ArborealUnraveling`, `HomotopyCRM.Vol2.BorelDetResiduum`, `HomotopyCRM.Vol2.PotentialistOverspill` | — | [#6](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/6) |
 | 9 | `Ch. 6` (`plan:ch06-large-doctrines-vopenka`) | Chapter 6: Large Doctrines & Vopenka Localization Wall | `VERIFIED` | `16/16` | `HomotopyCRM.Vol2.SmallDoctrinalCompletions`, `HomotopyCRM.Vol2.TransfiniteClassDoctrines`, `HomotopyCRM.Vol2.VopenkaLocalizationWall` | — | [#7](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7) |
 | 10 | `Ch. 7` (`plan:ch07-inf-inf-calibration`) | Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder | `VERIFIED` | `17/17` | `HomotopyCRM.Vol2.BoundedRankStabilization`, `HomotopyCRM.Vol2.FourTierClassCalibration`, `HomotopyCRM.Vol2.DirectedCatSpCollapse` | `ordinal_rank_base`, `global_section_dc` | [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8) |
-| 11 | `TCB Rung 2` (`plan:tcb-rung2-nu-anima`) | TCB: KernelArena 2LTT | `ACTIVE` | `0/3` | `KernelArena.AST`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks` | — | [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9) |
-| 12 | `Ch. 8` (`plan:ch08-boffa-nu-anima`) | Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima | `PLANNED` | `0/3` | `HomotopyCRM.Vol2.BoffaNuAnima`, `HomotopyCRM.Vol2.NominalDecalage` | `nom_not_iac` | [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10) |
+| 11 | `TCB Rung 2` (`plan:tcb-rung2-nu-anima`) | TCB: KernelArena 2LTT | `VERIFIED` | `7/7` | `KernelArena.AST`, `KernelArena.ContainerWhnf`, `KernelArena.ContainerCheck`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks` | — | [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9) |
+| 12 | `Ch. 8` (`plan:ch08-boffa-nu-anima`) | Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima | `ACTIVE` | `0/3` | `HomotopyCRM.Vol2.BoffaNuAnima`, `HomotopyCRM.Vol2.NominalDecalage` | `nom_not_iac` | [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10) |
 | 13 | `TCB Rung 3` (`plan:tcb-rung3-presheaf-soundness`) | TCB: KernelArena 2LTT | `PLANNED` | `0/2` | `HomotopyCRM.Vol2.TwoLTTSoundness` | — | [#11](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/11) |
 | 14 | `Ch. 9` (`plan:ch09-cic-vs-2ltt-horizons`) | Chapter 9: CIC vs. 2LTT Obstructions & Volume II Horizons | `PLANNED` | `0/3` | `HomotopyCRM.Vol2.CICvsTwoLTTObstruction` | `nom_not_iac`, `ordinal_rank_base`, `ltt_eff_muchnik_meets`, `global_section_dc`, `cumulative_hierarchy_strict_inclusion` | [#12](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/12) |
 
@@ -111,15 +111,15 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 - **Scope:** Calibrate the 4-tier (infty,infty)-ladder and directed CatSp across GBC-KM, prove alpha = 0 GBC stabilization on Cat_{<= omega} under Guardrail 2 (rank(D) = 0 iff D ~= D^simeq) and step-total DC splitting under Guardrail 4, resolving Volume I Problem 16.
 
 ### 11. TCB Rung 2: Container Fixed Points WSup / NuCoalg & Quine Double-Loop Cert (`plan:tcb-rung2-nu-anima`)
-- **Status:** `ACTIVE` (`0/3` deliverables `CLEAN`) · Issue [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9)
+- **Status:** `VERIFIED` (`7/7` deliverables `CLEAN`) · Issue [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9)
 - **Milestone 10:** TCB: KernelArena 2LTT (`TCB Rung 2`)
-- **Target Modules:** `KernelArena.AST`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks`
-- **Deliverable Nodes:** `tcb:ast:wsup-mu-panima`, `tcb:ast:nucoalg-nu-panima`, `tcb:cert:quine-double-loop-zmod2`
+- **Target Modules:** `KernelArena.AST`, `KernelArena.ContainerWhnf`, `KernelArena.ContainerCheck`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks`
+- **Deliverable Nodes:** `sym:anima-containers`, `ch09:prose:ch09-tcb-r2-containers`, `ch09:def:polynomial-anima-fixed-points`, `ch09:claim:gylterud-stenholm-veltri-predicative-mtypes`, `ch09:prop:wanima-wellfounded-separation-cert`, `ch09:prop:nu-anima-boffa-twocycle-bisim-cert`, `ch09:thm:nu-anima-quine-double-loop-cert`
 - **Guardrails:** None
 - **Scope:** Extend KernelArena with polynomial container fixed points WSup (mu P_Anima) and NuCoalg (nu P_Anima) and verify the coalgebraic bisimulation path certificate certs/quine_double_loop_zmod2.2ltt.json. Queued guardrail/reference: Gylterud-Stenholm-Veltri (LMCS 22(2), 2026 / arXiv:2001.06696v8) separating predicative M-types from impredicative resizing for nu P_0^U.
 
 ### 12. Ch. 8 (Part IV): Aczel-Boffa Coalgebras, nuP_Anima Z/2Z Loops, & Nominal Decalage (Vol. I Prob. 17) (`plan:ch08-boffa-nu-anima`)
-- **Status:** `PLANNED` (`0/3` deliverables `CLEAN`) · Issue [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10)
+- **Status:** `ACTIVE` (`0/3` deliverables `CLEAN`) · Issue [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10)
 - **Milestone 8:** Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima (`Ch. 8`)
 - **Target Modules:** `HomotopyCRM.Vol2.BoffaNuAnima`, `HomotopyCRM.Vol2.NominalDecalage`
 - **Deliverable Nodes:** `ch08:thm:aczel-boffa-loop-zmod2`, `ch08:thm:decalage-q0-sym-cont`, `ch08:thm:vol1-problem17-boffa-resolution`

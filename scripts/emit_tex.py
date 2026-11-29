@@ -70,7 +70,7 @@ CHAPTER_HEADERS = {
     ],
     "ch09": [
         r"\part{Axis VII: Coalgebraic Hypersets, Univalent Multisets, and Higher Symmetry}\label{part:2ltt-tcb}",
-        r"\chapter{Cartesian Cubical 2LTT, \texorpdfstring{$\mathsf{V}$}{V}-Univalence, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~1}\label{ch:tcb-rung1-2ltt}",
+        r"\chapter{Cartesian Cubical 2LTT, \texorpdfstring{$\mathsf{V}$}{V}-Univalence, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rungs~1--2}\label{ch:tcb-rung1-2ltt}",
         "",
     ],
 }
@@ -196,6 +196,10 @@ SECTION_TITLES = {
         r"Cartesian Cubical 2LTT, Univalent Transport, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~1",
         "sec:tcb-rung1-2ltt",
     ),
+    "9.2": (
+        r"Polynomial Container Fixed Points (\texorpdfstring{$\mu\mathcal{P}_{\mathrm{Anima}}$}{mu P\_Anima}, \texorpdfstring{$\nu\mathcal{P}_{\mathrm{Anima}}$}{nu P\_Anima}) and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~2",
+        "sec:tcb-rung2-containers",
+    ),
 }
 
 
@@ -274,6 +278,7 @@ def tex_escape(s: str) -> str:
         "₂": r"\textsubscript{2}",
         "¹": r"\textsuperscript{1}",
         "μ": r"$\mu$",
+        "ν": r"$\nu$",
         "ě": r"\v{e}",
         "á": r"\'a",
         "ý": r"\'y",

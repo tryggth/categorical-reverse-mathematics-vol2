@@ -42,7 +42,10 @@ logical_dep = [
   "ch07:prose:ch07-inf-inf-calibration-roadmap",
   "ch07:tab:four-tier-class-calibration-ledger",
   "ch09:prose:ch09-tcb-r1-roadmap",
-  "ch09:thm:bool-univalence-holonomy-cert"
+  "ch09:thm:bool-univalence-holonomy-cert",
+  "plan:tcb-rung2-nu-anima",
+  "ch09:prose:ch09-tcb-r2-containers",
+  "ch09:thm:nu-anima-quine-double-loop-cert"
 ]
 lean_dep = []
 curriculum = [

@@ -7,9 +7,9 @@
 > **Live Royal Octavo PDFs:** [Monograph PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_monograph.pdf) · [4-Part Master Claims Ledger PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_claims_ledger.pdf) · [Ch. 1 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch01_probe_calibration.pdf) · [Ch. 2 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch02_class_set_kaleidoscope.pdf) · [Ch. 3 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch03_piset_transgression.pdf) · [Ch. 4 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch04_smallness_and_schemes.pdf) · [Ch. 5 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch05_borel_unraveling.pdf) · [Ch. 6 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf) · [Ch. 7 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch07_inf_inf_calibration.pdf)  
 > **Synced Engineering & Open-Problem Backlog:** [GitHub Issues](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues) · [Milestones](https://github.com/tryggth/categorical-reverse-mathematics-vol2/milestones)
 
-> **Glass-Box 5-Fiber Formalization & Monograph Network (`Phase 8`)**  
+> **Glass-Box 5-Fiber Formalization & Monograph Network (`Phase 9`)**  
 > **Author:** James F. Walters (Port Townsend, Washington) · **License:** CC BY 4.0 · **Working Title Locked:** `false`  
-> **Companion to Volume I:** `../categorical-reverse-mathematics (HEAD 33af5dc9)` · Zenodo Concept DOI [`10.5281/zenodo.24238086`](https://doi.org/10.5281/zenodo.24238086)
+> **Companion to Volume I:** `../categorical-reverse-mathematics (HEAD aa6cef79)` · Zenodo Concept DOI [`10.5281/zenodo.24238086`](https://doi.org/10.5281/zenodo.24238086)
 
 Volume II is developed as a **single-network, machine-checked mathematical and monograph architecture**. Every mathematical definition, theorem, counterexample, 2LTT certificate, LaTeX section, roadmap slice, and publication sink compiles into `build/vol2.duckdb` across five orthogonal fibers (`logical_dep`, `lean_dep`, `prose_paraphrase`, `notation`, `curriculum`) with zero cycles, disjoint 1-to-1 declaration ownership, and strict separation between **formal statement integrity (`spec_hash`)** and **proof/exposition edits (`body_hash`, `grounding_hash`)**.
 
@@ -54,12 +54,12 @@ flowchart LR
 
 ## Current Verification Telemetry
 
-- **Core Mathematical, Prose, & Symbol Nodes:** `133` (`133` CLEAN, `0` TAINTED across `1108` directed edges)
-- **14-Slice Blueprint (`nodes/plan/*.toml`):** `10 VERIFIED`, `1 ACTIVE`, `3 PLANNED` — active slice: `plan:tcb-rung2-nu-anima` (TCB Rung 2: Container Fixed Points WSup / NuCoalg & Quine Double-Loop Cert)
+- **Core Mathematical, Prose, & Symbol Nodes:** `140` (`140` CLEAN, `0` TAINTED across `1150` directed edges)
+- **14-Slice Blueprint (`nodes/plan/*.toml`):** `11 VERIFIED`, `1 ACTIVE`, `2 PLANNED` — active slice: `plan:ch08-boffa-nu-anima` (Ch. 8 (Part IV): Aczel-Boffa Coalgebras, nuP_Anima Z/2Z Loops, & Nominal Decalage (Vol. I Prob. 17))
 - **Publication Sinks (`nodes/pub/*.toml`):** `7` sinks (`main_docs`, `gh_pages`, `lean_export`, `gh_issues`) with `0` edges into core/plan nodes (`pub_target -> pub_target` endpoint links allowed)
-- **Two-Package TCB (`leanprover/lean4:v4.28.0`):** `607` disjoint Lean 4 declarations (`HomotopyCRMVol2` + `AuditEnv`) + `3` zero-`Mathlib` `KernelArena` 2LTT certificates (`0` cross-package `lean_dep` edges)
-- **Four-Color Stratum Spectrometer:** Emerald=72, Sapphire=1, Amber=1, Crimson=5, Prose/Symbol=54
-- **Four-Part Grounding Cohorts:** Cohort I=51, Cohort II=45, Cohort III=21, Cohort IV=16
+- **Two-Package TCB (`leanprover/lean4:v4.28.0`):** `613` disjoint Lean 4 declarations (`HomotopyCRMVol2` + `AuditEnv`) + `6` zero-`Mathlib` `KernelArena` 2LTT certificates (`0` cross-package `lean_dep` edges)
+- **Four-Color Stratum Spectrometer:** Emerald=73, Sapphire=3, Amber=1, Crimson=5, Prose/Symbol=58
+- **Four-Part Grounding Cohorts:** Cohort I=54, Cohort II=47, Cohort III=22, Cohort IV=17
 
 ## Headline Verified Nodes (Locked via `prose_paraphrase`)
 
@@ -105,6 +105,7 @@ flowchart LR
 | `ch07:thm:directed-loop-truncation-dichotomy` | Directed Loop-Truncation Commutation in Positive Degrees vs. pi_0 Grothendieck Collapse Wall | Emerald (Axiom-Free) | `lean_ok` | `8738b791` |
 | `ch09:prop:pure-kan-path-symmetry-cert` | Pure Kan Path Symmetry on Fibrant Booleans (KernelArena Rung 1) | Emerald (Axiom-Free) | `twoltt_ok` | `5c019cc2` |
 | `ch09:thm:bool-univalence-holonomy-cert` | Boolean Univalence Holonomy via Regularity-Safe V-Types (Sapphire Certificate) | Sapphire (Safe 2LTT) | `twoltt_ok` | `da782c71` |
+| `ch09:thm:nu-anima-quine-double-loop-cert` | Quine Double-Loop Z/2Z Univalence Holonomy and Internal Non-Triviality (Sapphire Certificate) | Sapphire (Safe 2LTT) | `twoltt_ok` | `81954138` |
 
 ## Quickstart & Local Verification
 
@@ -122,6 +123,9 @@ lake --dir kernel_arena exe kernel-arena --self-test
 lake --dir kernel_arena exe kernel-arena verify certs/ch01_bool_id_bootstrap.2ltt.json
 lake --dir kernel_arena exe kernel-arena verify certs/tcb_r1_path_sym_kan.2ltt.json
 lake --dir kernel_arena exe kernel-arena verify certs/tcb_r1_univ_bool_ua_not_holonomy.2ltt.json
+lake --dir kernel_arena exe kernel-arena verify certs/tcb_r2_wanima_elim_compute.2ltt.json
+lake --dir kernel_arena exe kernel-arena verify certs/tcb_r2_nu_boffa_twocycle_bisim_quine.2ltt.json
+lake --dir kernel_arena exe kernel-arena verify certs/quine_double_loop_zmod2.2ltt.json
 
 # 4. Build Mathlib Vol II modules and run AuditEnv axiom/stratum/hidden-edge checks
 (cd mathlib_vol2 && lake exe cache get && lake build HomotopyCRM audit_env && lake exe audit_env ../build/audit_nodes_manifest.json)

@@ -1,0 +1,65 @@
+id = "ch09:prose:ch09-tcb-r2-containers"
+kind = "prose_block"
+title = "Section 9.2 Roadmap: Polynomial Container Fixed Points and Quine Double-Loop Sapphire Certificate"
+chapter = "ch09"
+section = "9.2"
+seq_order = 924
+axis = "2ltt_tcb"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["gylterud_stenholm_veltri2026", "gylterud2018", "ahrens_capriotti_spadotti2015", "aczel1988"]
+
+[spec]
+statement = "Expository synthesis for Section 9.2 extending KernelArena to Rung 2 polynomial container fixed points WAnima (mu P_Anima) and NuAnima (nu P_Anima), coalgebraic bisimulation uniqueness NuUniq, and the flagship quine_double_loop_zmod2 Sapphire certificate."
+
+[body]
+tex = """
+Section~9.2 upgrades \\texttt{KernelArena} from Rung~1 (Theorem~\\ref{ch09:thm:bool-univalence-holonomy-cert}) to Rung~2 (slice \\texttt{plan:tcb-rung2-nu-anima}), equipping the zero-\\texttt{Mathlib} kernel with small-branching polynomial container fixed points {{sym:p-anima}} given by $\\mathcal{P}_{\\mathrm{Anima},\\ell}(X) := \\Sigma^f(A : {{sym:univ-f}}_\\ell),\\,(A \\to^f X)$ at universe step $\\ell \\mapsto \\ell + 1$ without sacrificing axiom-free \\texttt{rfl} evaluation.
+
+Concretely, Definition~\\ref{ch09:def:polynomial-anima-fixed-points} adjoins the well-founded initial algebra {{sym:mu-anima}} (\\texttt{WAnima}) and the non-well-founded terminal coalgebra {{sym:nu-anima}} (\\texttt{NuAnima}) together with demand-driven \\texttt{NuDes}/\\texttt{NuCorec} unfolding and the bisimulation uniqueness path builder \\texttt{NuUniq}. Inline Claim~\\ref{ch09:claim:gylterud-stenholm-veltri-predicative-mtypes} records the Gylterud--Stenholm--Veltri predicative $M$-type benchmark \\cite{gylterud_stenholm_veltri2026,gylterud2018,ahrens_capriotti_spadotti2015} separating predicative univalent multisets from impredicative $0$-truncated powerset $\\mathsf{AFA}$ \\cite{aczel1988}. Proposition~\\ref{ch09:prop:wanima-wellfounded-separation-cert} certifies \\texttt{WElim} $\\iota$-computation and $[\\emptyset_M] \\neq \\emptyset_M$ in the \\textbf{Emerald} stratum; Proposition~\\ref{ch09:prop:nu-anima-boffa-twocycle-bisim-cert} collapses Boffa's $2$-cycle twin coalgebra to the Quine atom via \\texttt{NuUniq} in the \\textbf{Sapphire} stratum; and Theorem~\\ref{ch09:thm:nu-anima-quine-double-loop-cert} verifies the flagship \\texttt{quine\\_double\\_loop\\_zmod2} certificate inhabiting a non-trivial $\\mathbb{Z}/2\\mathbb{Z}$ swap loop on {{sym:quine-pair}}.
+"""
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Framework Definition"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gylterud_stenholm_veltri2026"
+locator = "Sec. 1--4"
+purpose = "Context for predicative terminal coalgebras of polynomial universe containers in HoTT"
+
+[edges]
+logical_dep = [
+  "ch09:thm:bool-univalence-holonomy-cert"
+]
+lean_dep = []
+curriculum = []
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:def:polynomial-anima-fixed-points"
+locked_spec_hash = "07d290da5cf1a5a07ce4f0407ba3abbc4067d931cd02bf83202b8243c936b9ab"
+scope_note = "Specifies P_Anima, WAnima, NuAnima, NuCorec, and NuUniq typing and WHNF rules at step l -> l + 1"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:claim:gylterud-stenholm-veltri-predicative-mtypes"
+locked_spec_hash = "ba39ae43feb66a0b40d7aebb8c9f327f0c3665a4b9523f1e8f06356417fcab46"
+scope_note = "Summarizes Gylterud-Stenholm-Veltri predicative M-types vs. impredicative resizing for 0-truncated powerset AFA"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:prop:wanima-wellfounded-separation-cert"
+locked_spec_hash = "120535a7157c05d20e15364dd20f873899addf21274cb53b07b2d50939925f3a"
+scope_note = "Summarizes Emerald WAnima WElim iota-computation and [emptyset_M] != emptyset_M separation certificate"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:prop:nu-anima-boffa-twocycle-bisim-cert"
+locked_spec_hash = "3fd36701cc2aa1acd0794354dd29909177b2c573e9bd649cee9d09709fe903a6"
+scope_note = "Summarizes Sapphire NuUniq bisimulation path from Quine atom q to Boffa 2-cycle twin coalgebra"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:nu-anima-quine-double-loop-cert"
+locked_spec_hash = "819541389be8f4e45589ec2a6d24dedfcbb4380f4ec094a622da4023b2485b2c"
+scope_note = "Summarizes flagship Sapphire quine_double_loop_zmod2 loop inhabitation, Z/2Z holonomy, and swapPath != refl theorem"
