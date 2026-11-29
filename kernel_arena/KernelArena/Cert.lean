@@ -264,6 +264,15 @@ private def parseNodeOp (opStr : String) (args : Array Nat) : Except CheckError 
   | "VType", [r, a, b, f, g, sec, ret] => .ok (.vType r a b f g sec ret)
   | "VIn", [r, a, b] => .ok (.vIn r a b)
   | "VProj", [r, a, b, f, v] => .ok (.vProj r a b f v)
+  | "WAnima", [l] => .ok (.wAnima l)
+  | "WSup", [l, a, f] => .ok (.wSup l a f)
+  | "WDes", [l, w] => .ok (.wDes l w)
+  | "WElim", [l, m, st, w] => .ok (.wElim l m st w)
+  | "NuAnima", [l] => .ok (.nuAnima l)
+  | "NuIn", [l, a, f] => .ok (.nuIn l a f)
+  | "NuDes", [l, c] => .ok (.nuDes l c)
+  | "NuCorec", [l, s, sh, st, s0] => .ok (.nuCorec l s sh st s0)
+  | "NuUniq", [l, s, sh, st, h, hp, s0] => .ok (.nuUniq l s sh st h hp s0)
   | _, _ => .error (.eParseError s!"unknown or malformed NodeOp '{opStr}' with {args.size} args")
 
 private def parseNode (v : JsonVal) : Except CheckError ArenaNode := do

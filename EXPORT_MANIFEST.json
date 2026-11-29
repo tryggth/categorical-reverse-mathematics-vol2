@@ -31,10 +31,13 @@
   ],
   "cert_files": [
     "certs/ch01_bool_id_bootstrap.2ltt.json",
+    "certs/quine_double_loop_zmod2.2ltt.json",
     "certs/tcb_r1_path_sym_kan.2ltt.json",
-    "certs/tcb_r1_univ_bool_ua_not_holonomy.2ltt.json"
+    "certs/tcb_r1_univ_bool_ua_not_holonomy.2ltt.json",
+    "certs/tcb_r2_nu_boffa_twocycle_bisim_quine.2ltt.json",
+    "certs/tcb_r2_wanima_elim_compute.2ltt.json"
   ],
-  "formal_node_count": 60,
+  "formal_node_count": 63,
   "formal_nodes": [
     {
       "id": "ch01:def:essential-fiber-trident",
@@ -1505,6 +1508,54 @@
       "cert_path": "certs/tcb_r1_univ_bool_ua_not_holonomy.2ltt.json",
       "spec_hash": "da782c71fc6e1c3018b755f8f67685e020b81681636fafc353ce64630c7545ec",
       "body_hash": "d8519d14b86ad3d59e0cbe47724842429f1c9ad49159a93678610f84ff94894c"
+    },
+    {
+      "id": "ch09:prop:wanima-wellfounded-separation-cert",
+      "kind": "proposition",
+      "title": "Well-Founded WAnima Elimination Computation and Non-Degeneracy Separation (Emerald Certificate)",
+      "formal_pkg": "kernel_arena",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.CertChecks",
+      "decl_names": [
+        "HomotopyCRM.Vol2.cert_ch09_prop_wanima_wellfounded_separation_cert",
+        "HomotopyCRM.Vol2.check_ch09_prop_wanima_wellfounded_separation_cert"
+      ],
+      "expected_axioms": [],
+      "cert_path": "certs/tcb_r2_wanima_elim_compute.2ltt.json",
+      "spec_hash": "120535a7157c05d20e15364dd20f873899addf21274cb53b07b2d50939925f3a",
+      "body_hash": "fa4a1ddef6f78ea2b56dfa23bae79315644790d6cb9d6d07c8018195ab555a1e"
+    },
+    {
+      "id": "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
+      "kind": "proposition",
+      "title": "Boffa Two-Cycle Twin Coalgebra Bisimilarity to the Quine Atom via NuUniq (Sapphire Certificate)",
+      "formal_pkg": "kernel_arena",
+      "stratum": "sapphire",
+      "module": "HomotopyCRM.Vol2.CertChecks",
+      "decl_names": [
+        "HomotopyCRM.Vol2.cert_ch09_prop_nu_anima_boffa_twocycle_bisim_cert",
+        "HomotopyCRM.Vol2.check_ch09_prop_nu_anima_boffa_twocycle_bisim_cert"
+      ],
+      "expected_axioms": [],
+      "cert_path": "certs/tcb_r2_nu_boffa_twocycle_bisim_quine.2ltt.json",
+      "spec_hash": "3fd36701cc2aa1acd0794354dd29909177b2c573e9bd649cee9d09709fe903a6",
+      "body_hash": "973019102027aaa14e5a5e341fa5cbe129094cdbef86e0f1eed2c954a20961f1"
+    },
+    {
+      "id": "ch09:thm:nu-anima-quine-double-loop-cert",
+      "kind": "theorem",
+      "title": "Quine Double-Loop Z/2Z Univalence Holonomy and Internal Non-Triviality (Sapphire Certificate)",
+      "formal_pkg": "kernel_arena",
+      "stratum": "sapphire",
+      "module": "HomotopyCRM.Vol2.CertChecks",
+      "decl_names": [
+        "HomotopyCRM.Vol2.cert_ch09_thm_nu_anima_quine_double_loop_cert",
+        "HomotopyCRM.Vol2.check_ch09_thm_nu_anima_quine_double_loop_cert"
+      ],
+      "expected_axioms": [],
+      "cert_path": "certs/quine_double_loop_zmod2.2ltt.json",
+      "spec_hash": "819541389be8f4e45589ec2a6d24dedfcbb4380f4ec094a622da4023b2485b2c",
+      "body_hash": "c631a72b5321924c08bfec0bc652aabdf50450cb2aac512acfc053564f652307"
     }
   ]
 }

@@ -1,0 +1,273 @@
+{
+  "schema": "kernel-arena.2ltt.v1",
+  "decl_name": "TwoLTT.Rung2.wanima_wellfounded_elim_and_separation",
+  "universe_depth_k": 2,
+  "fuel_hint": 128,
+  "strata_flags": {
+    "inner_univalence_V": false,
+    "inner_coalgebra_nu": false,
+    "outer_strict_eq": false,
+    "smallness_replacement": true
+  },
+  "dim_contexts": [],
+  "nodes": [
+    {
+      "id": 0,
+      "op": "WAnima",
+      "args": [
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "op": "EmptyF"
+    },
+    {
+      "id": 2,
+      "op": "UnitF"
+    },
+    {
+      "id": 3,
+      "op": "StarF"
+    },
+    {
+      "id": 4,
+      "op": "Var",
+      "args": [
+        0
+      ]
+    },
+    {
+      "id": 5,
+      "op": "EmptyElimF",
+      "args": [
+        0,
+        4
+      ]
+    },
+    {
+      "id": 6,
+      "op": "LamF",
+      "args": [
+        1,
+        5
+      ]
+    },
+    {
+      "id": 7,
+      "op": "WSup",
+      "args": [
+        0,
+        1,
+        6
+      ]
+    },
+    {
+      "id": 8,
+      "op": "LamF",
+      "args": [
+        2,
+        7
+      ]
+    },
+    {
+      "id": 9,
+      "op": "WSup",
+      "args": [
+        0,
+        2,
+        8
+      ]
+    },
+    {
+      "id": 10,
+      "op": "UnivF",
+      "args": [
+        0
+      ]
+    },
+    {
+      "id": 11,
+      "op": "PiF",
+      "args": [
+        4,
+        0
+      ]
+    },
+    {
+      "id": 12,
+      "op": "Var",
+      "args": [
+        1
+      ]
+    },
+    {
+      "id": 13,
+      "op": "PiF",
+      "args": [
+        12,
+        0
+      ]
+    },
+    {
+      "id": 14,
+      "op": "Var",
+      "args": [
+        2
+      ]
+    },
+    {
+      "id": 15,
+      "op": "WSup",
+      "args": [
+        0,
+        14,
+        4
+      ]
+    },
+    {
+      "id": 16,
+      "op": "LamF",
+      "args": [
+        13,
+        15
+      ]
+    },
+    {
+      "id": 17,
+      "op": "LamF",
+      "args": [
+        11,
+        16
+      ]
+    },
+    {
+      "id": 18,
+      "op": "LamF",
+      "args": [
+        10,
+        17
+      ]
+    },
+    {
+      "id": 19,
+      "op": "WElim",
+      "args": [
+        0,
+        0,
+        18,
+        9
+      ]
+    },
+    {
+      "id": 20,
+      "op": "PathType",
+      "args": [
+        0,
+        19,
+        9
+      ]
+    },
+    {
+      "id": 21,
+      "op": "PathLam",
+      "args": [
+        9
+      ]
+    },
+    {
+      "id": 22,
+      "op": "PathType",
+      "args": [
+        0,
+        9,
+        7
+      ]
+    },
+    {
+      "id": 23,
+      "op": "PiF",
+      "args": [
+        22,
+        1
+      ]
+    },
+    {
+      "id": 24,
+      "op": "Dim0"
+    },
+    {
+      "id": 25,
+      "op": "Dim1"
+    },
+    {
+      "id": 26,
+      "op": "DimVar",
+      "args": [
+        0
+      ]
+    },
+    {
+      "id": 27,
+      "op": "PathApp",
+      "args": [
+        4,
+        9,
+        7,
+        26
+      ]
+    },
+    {
+      "id": 28,
+      "op": "WDes",
+      "args": [
+        0,
+        27
+      ]
+    },
+    {
+      "id": 29,
+      "op": "FstF",
+      "args": [
+        28
+      ]
+    },
+    {
+      "id": 30,
+      "op": "Coe",
+      "args": [
+        24,
+        25,
+        29,
+        3
+      ]
+    },
+    {
+      "id": 31,
+      "op": "LamF",
+      "args": [
+        22,
+        30
+      ]
+    },
+    {
+      "id": 32,
+      "op": "SigmaF",
+      "args": [
+        20,
+        23
+      ]
+    },
+    {
+      "id": 33,
+      "op": "PairF",
+      "args": [
+        21,
+        31
+      ]
+    }
+  ],
+  "goal_type_node": 32,
+  "proof_term_node": 33,
+  "sha256_arena": "19a94aefbdd07c0c11be7f1e6208de9d9827c05b3479eaffd479c58bf1811dda"
+}

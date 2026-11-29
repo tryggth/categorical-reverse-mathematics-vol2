@@ -16,6 +16,9 @@ lake --dir kernel_arena exe kernel-arena --self-test
 lake --dir kernel_arena exe kernel-arena verify certs/ch01_bool_id_bootstrap.2ltt.json
 lake --dir kernel_arena exe kernel-arena verify certs/tcb_r1_path_sym_kan.2ltt.json
 lake --dir kernel_arena exe kernel-arena verify certs/tcb_r1_univ_bool_ua_not_holonomy.2ltt.json
+lake --dir kernel_arena exe kernel-arena verify certs/tcb_r2_wanima_elim_compute.2ltt.json
+lake --dir kernel_arena exe kernel-arena verify certs/tcb_r2_nu_boffa_twocycle_bisim_quine.2ltt.json
+lake --dir kernel_arena exe kernel-arena verify certs/quine_double_loop_zmod2.2ltt.json
 
 # 2. Mathlib Vol II build & AuditEnv (Four-Color Stratum + Hidden-Edge Gate)
 cd mathlib_vol2

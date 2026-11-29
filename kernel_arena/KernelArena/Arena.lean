@@ -40,6 +40,12 @@ def nodeChildren : NodeOp → List Nat
   | .vType r a b f g sec ret => [r, a, b, f, g, sec, ret]
   | .vIn r a b => [r, a, b]
   | .vProj r a b f v => [r, a, b, f, v]
+  | .wAnima _ | .nuAnima _ => []
+  | .wSup _ a f | .nuIn _ a f => [a, f]
+  | .wDes _ w | .nuDes _ w => [w]
+  | .wElim _ m st w => [m, st, w]
+  | .nuCorec _ s sh st s0 => [s, sh, st, s0]
+  | .nuUniq _ s sh st h hp s0 => [s, sh, st, h, hp, s0]
 
 private def canonPairs : List (Nat × Nat) → String
   | [] => ""
@@ -98,6 +104,15 @@ def nodeOpCanon : NodeOp → String
   | .vType r a b f g sec ret => s!"VType:{r}:{a}:{b}:{f}:{g}:{sec}:{ret}"
   | .vIn r a b => s!"VIn:{r}:{a}:{b}"
   | .vProj r a b f v => s!"VProj:{r}:{a}:{b}:{f}:{v}"
+  | .wAnima l => s!"WAnima:{l}"
+  | .wSup l a f => s!"WSup:{l}:{a}:{f}"
+  | .wDes l w => s!"WDes:{l}:{w}"
+  | .wElim l m st w => s!"WElim:{l}:{m}:{st}:{w}"
+  | .nuAnima l => s!"NuAnima:{l}"
+  | .nuIn l a f => s!"NuIn:{l}:{a}:{f}"
+  | .nuDes l c => s!"NuDes:{l}:{c}"
+  | .nuCorec l s sh st s0 => s!"NuCorec:{l}:{s}:{sh}:{st}:{s0}"
+  | .nuUniq l s sh st h hp s0 => s!"NuUniq:{l}:{s}:{sh}:{st}:{h}:{hp}:{s0}"
 
 private def checkNodesTopoAux : List ArenaNode → Nat → Bool
   | [], _ => true
@@ -165,6 +180,15 @@ private def mergeStrataFlag (acc : StrataFlags) (op : NodeOp) : StrataFlags := b
   | reflS _ => exact { acc with outerStrictEq := true }
   | uipS _ _ _ _ _ => exact { acc with outerStrictEq := true }
   | smallnessReplacement _ => exact { acc with smallnessReplacement := true }
+  | wAnima _ => exact { acc with smallnessReplacement := true }
+  | wSup _ _ _ => exact { acc with smallnessReplacement := true }
+  | wDes _ _ => exact { acc with smallnessReplacement := true }
+  | wElim _ _ _ _ => exact { acc with smallnessReplacement := true }
+  | nuAnima _ => exact { acc with innerCoalgebraNu := true, smallnessReplacement := true }
+  | nuIn _ _ _ => exact { acc with innerCoalgebraNu := true, smallnessReplacement := true }
+  | nuDes _ _ => exact { acc with innerCoalgebraNu := true, smallnessReplacement := true }
+  | nuCorec _ _ _ _ _ => exact { acc with innerCoalgebraNu := true, smallnessReplacement := true }
+  | nuUniq _ _ _ _ _ _ _ => exact { acc with innerCoalgebraNu := true, smallnessReplacement := true }
   | _ => exact acc
 
 private def collectConeStrata : List ArenaNode → List Nat → StrataFlags → StrataFlags
@@ -239,6 +263,12 @@ private def decT4 (d : Array ArenaVal) (a b c e : Nat) (f : Term → Term → Te
 
 private def optBind {α β : Type} (x : Option α) (f : α → Option β) : Option β :=
   match x with | none => none | some a => f a
+
+private def decT6 (d : Array ArenaVal) (a b c e g h : Nat)
+    (f : Term → Term → Term → Term → Term → Term → Term) : Option ArenaVal :=
+  optBind (getTerm? d a) fun x => optBind (getTerm? d b) fun y =>
+  optBind (getTerm? d c) fun z => optBind (getTerm? d e) fun w =>
+  optBind (getTerm? d g) fun u => optBind (getTerm? d h) fun v => some (.term (f x y z w u v))
 
 private def decodeNode (d : Array ArenaVal) (op : NodeOp) : Option ArenaVal :=
   match op with
@@ -315,6 +345,15 @@ private def decodeNode (d : Array ArenaVal) (op : NodeOp) : Option ArenaVal :=
     optBind (getDim? d r) fun r1 => optBind (getTerm? d a) fun a' =>
     optBind (getTerm? d b) fun b' => optBind (getTerm? d f) fun f' =>
     optBind (getTerm? d v) fun v' => some (.term (.vProj r1 a' b' f' v'))
+  | .wAnima l => some (.term (.wAnima l))
+  | .wSup l a f => decT2 d a f (.wSup l)
+  | .wDes l w => decT1 d w (.wDes l)
+  | .wElim l m st w => decT3 d m st w (.wElim l)
+  | .nuAnima l => some (.term (.nuAnima l))
+  | .nuIn l a f => decT2 d a f (.nuIn l)
+  | .nuDes l c => decT1 d c (.nuDes l)
+  | .nuCorec l s sh st s0 => decT4 d s sh st s0 (.nuCorec l)
+  | .nuUniq l s sh st h hp s0 => decT6 d s sh st h hp s0 (.nuUniq l)
 
 private def decodeArenaAux (acc : Array ArenaVal) (idx : Nat) : List ArenaNode → Option (Array ArenaVal)
   | [] => some acc

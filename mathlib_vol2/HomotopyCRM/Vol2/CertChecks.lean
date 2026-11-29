@@ -11,18 +11,11 @@ def cert_ch01_rem_trident_mode3_2ltt_bootstrap : KernelArena.Cert where
   declName := "TwoLTT.Bootstrap.id_boolF"
   universeDepthK := 1
   fuelHint := 64
-  strataFlags := {
-    innerUnivalenceV := false
-    innerCoalgebraNu := false
-    outerStrictEq := false
-    smallnessReplacement := false
-  }
+  strataFlags := { innerUnivalenceV := false, innerCoalgebraNu := false, outerStrictEq := false, smallnessReplacement := false }
   dimContexts := []
   nodes := #[
-    { id := 0, op := .boolF },
-    { id := 1, op := .var 0 },
-    { id := 2, op := .piF 0 0 },
-    { id := 3, op := .lamF 0 1 }
+    { id := 0, op := .boolF }, { id := 1, op := .var 0 },
+    { id := 2, op := .piF 0 0 }, { id := 3, op := .lamF 0 1 }
   ]
   goalTypeNode := 2
   proofTermNode := 3
@@ -37,40 +30,61 @@ theorem check_ch01_rem_trident_mode3_2ltt_bootstrap :
 #print axioms check_ch01_rem_trident_mode3_2ltt_bootstrap
 -- END_NODE ch01:rem:trident-mode3-2ltt-bootstrap
 
+-- BEGIN_NODE ch09:prop:nu-anima-boffa-twocycle-bisim-cert [spec:3fd36701 body:97301910]
+def cert_ch09_prop_nu_anima_boffa_twocycle_bisim_cert : KernelArena.Cert where
+  schema := "kernel-arena.2ltt.v1"
+  declName := "TwoLTT.NuAnima.boffa_twocycle_bisim_quine"
+  universeDepthK := 2
+  fuelHint := 128
+  strataFlags := { innerUnivalenceV := false, innerCoalgebraNu := true, outerStrictEq := false, smallnessReplacement := true }
+  dimContexts := []
+  nodes := #[
+    { id := 0, op := .nuAnima 0 }, { id := 1, op := .unitF },
+    { id := 2, op := .starF }, { id := 3, op := .lamF 1 1 },
+    { id := 4, op := .lamF 1 2 }, { id := 5, op := .lamF 1 4 },
+    { id := 6, op := .nuCorec 0 1 3 5 2 }, { id := 7, op := .boolF },
+    { id := 8, op := .trueF }, { id := 9, op := .falseF },
+    { id := 10, op := .var 0 }, { id := 11, op := .boolElimF 7 9 8 10 },
+    { id := 12, op := .lamF 7 11 }, { id := 13, op := .lamF 7 1 },
+    { id := 14, op := .var 1 }, { id := 15, op := .appF 12 14 },
+    { id := 16, op := .lamF 1 15 }, { id := 17, op := .lamF 7 16 },
+    { id := 18, op := .nuCorec 0 7 13 17 8 }, { id := 19, op := .lamF 7 6 },
+    { id := 20, op := .lamF 1 6 }, { id := 21, op := .pairF 1 20 },
+    { id := 22, op := .pathLam 21 }, { id := 23, op := .lamF 7 22 },
+    { id := 24, op := .pathType 0 6 18 }, { id := 25, op := .nuUniq 0 7 13 17 19 23 8 }
+  ]
+  goalTypeNode := 24
+  proofTermNode := 25
+  sha256Arena := "01844da04d21b717a3b927c96e56385a8305a8a19ccfea40ac68ef54932fdb47"
+
+theorem check_ch09_prop_nu_anima_boffa_twocycle_bisim_cert :
+    KernelArena.Check.checkCert 128 cert_ch09_prop_nu_anima_boffa_twocycle_bisim_cert = true :=
+  rfl
+
+/-- info: 'HomotopyCRM.Vol2.check_ch09_prop_nu_anima_boffa_twocycle_bisim_cert' does not depend on any axioms -/
+#guard_msgs in
+#print axioms check_ch09_prop_nu_anima_boffa_twocycle_bisim_cert
+-- END_NODE ch09:prop:nu-anima-boffa-twocycle-bisim-cert
+
 -- BEGIN_NODE ch09:prop:pure-kan-path-symmetry-cert [spec:5c019cc2 body:ce39a117]
 def cert_ch09_prop_pure_kan_path_symmetry_cert : KernelArena.Cert where
   schema := "kernel-arena.2ltt.v1"
   declName := "TwoLTT.Rung1.boolF_path_sym"
   universeDepthK := 1
   fuelHint := 96
-  strataFlags := {
-    innerUnivalenceV := false
-    innerCoalgebraNu := false
-    outerStrictEq := false
-    smallnessReplacement := false
-  }
+  strataFlags := { innerUnivalenceV := false, innerCoalgebraNu := false, outerStrictEq := false, smallnessReplacement := false }
   dimContexts := []
   nodes := #[
-    { id := 0, op := .boolF },
-    { id := 1, op := .var 2 },
-    { id := 2, op := .var 1 },
-    { id := 3, op := .var 0 },
-    { id := 4, op := .pathType 0 2 3 },
-    { id := 5, op := .pathType 0 2 1 },
-    { id := 6, op := .piF 4 5 },
-    { id := 7, op := .piF 0 6 },
-    { id := 8, op := .piF 0 7 },
-    { id := 9, op := .dim0 },
-    { id := 10, op := .dim1 },
-    { id := 11, op := .dimVar 0 },
-    { id := 12, op := .cofEq 11 9 },
-    { id := 13, op := .cofEq 11 10 },
-    { id := 14, op := .pathApp 3 1 2 11 },
-    { id := 15, op := .hcom 9 10 0 1 [(12, 14), (13, 1)] },
-    { id := 16, op := .pathLam 15 },
-    { id := 17, op := .lamF 4 16 },
-    { id := 18, op := .lamF 0 17 },
-    { id := 19, op := .lamF 0 18 }
+    { id := 0, op := .boolF }, { id := 1, op := .var 2 },
+    { id := 2, op := .var 1 }, { id := 3, op := .var 0 },
+    { id := 4, op := .pathType 0 2 3 }, { id := 5, op := .pathType 0 2 1 },
+    { id := 6, op := .piF 4 5 }, { id := 7, op := .piF 0 6 },
+    { id := 8, op := .piF 0 7 }, { id := 9, op := .dim0 },
+    { id := 10, op := .dim1 }, { id := 11, op := .dimVar 0 },
+    { id := 12, op := .cofEq 11 9 }, { id := 13, op := .cofEq 11 10 },
+    { id := 14, op := .pathApp 3 1 2 11 }, { id := 15, op := .hcom 9 10 0 1 [(12, 14), (13, 1)] },
+    { id := 16, op := .pathLam 15 }, { id := 17, op := .lamF 4 16 },
+    { id := 18, op := .lamF 0 17 }, { id := 19, op := .lamF 0 18 }
   ]
   goalTypeNode := 8
   proofTermNode := 19
@@ -85,40 +99,65 @@ theorem check_ch09_prop_pure_kan_path_symmetry_cert :
 #print axioms check_ch09_prop_pure_kan_path_symmetry_cert
 -- END_NODE ch09:prop:pure-kan-path-symmetry-cert
 
+-- BEGIN_NODE ch09:prop:wanima-wellfounded-separation-cert [spec:120535a7 body:fa4a1dde]
+def cert_ch09_prop_wanima_wellfounded_separation_cert : KernelArena.Cert where
+  schema := "kernel-arena.2ltt.v1"
+  declName := "TwoLTT.Rung2.wanima_wellfounded_elim_and_separation"
+  universeDepthK := 2
+  fuelHint := 128
+  strataFlags := { innerUnivalenceV := false, innerCoalgebraNu := false, outerStrictEq := false, smallnessReplacement := true }
+  dimContexts := []
+  nodes := #[
+    { id := 0, op := .wAnima 0 }, { id := 1, op := .emptyF },
+    { id := 2, op := .unitF }, { id := 3, op := .starF },
+    { id := 4, op := .var 0 }, { id := 5, op := .emptyElimF 0 4 },
+    { id := 6, op := .lamF 1 5 }, { id := 7, op := .wSup 0 1 6 },
+    { id := 8, op := .lamF 2 7 }, { id := 9, op := .wSup 0 2 8 },
+    { id := 10, op := .univF 0 }, { id := 11, op := .piF 4 0 },
+    { id := 12, op := .var 1 }, { id := 13, op := .piF 12 0 },
+    { id := 14, op := .var 2 }, { id := 15, op := .wSup 0 14 4 },
+    { id := 16, op := .lamF 13 15 }, { id := 17, op := .lamF 11 16 },
+    { id := 18, op := .lamF 10 17 }, { id := 19, op := .wElim 0 0 18 9 },
+    { id := 20, op := .pathType 0 19 9 }, { id := 21, op := .pathLam 9 },
+    { id := 22, op := .pathType 0 9 7 }, { id := 23, op := .piF 22 1 },
+    { id := 24, op := .dim0 }, { id := 25, op := .dim1 },
+    { id := 26, op := .dimVar 0 }, { id := 27, op := .pathApp 4 9 7 26 },
+    { id := 28, op := .wDes 0 27 }, { id := 29, op := .fstF 28 },
+    { id := 30, op := .coe 24 25 29 3 }, { id := 31, op := .lamF 22 30 },
+    { id := 32, op := .sigmaF 20 23 }, { id := 33, op := .pairF 21 31 }
+  ]
+  goalTypeNode := 32
+  proofTermNode := 33
+  sha256Arena := "19a94aefbdd07c0c11be7f1e6208de9d9827c05b3479eaffd479c58bf1811dda"
+
+theorem check_ch09_prop_wanima_wellfounded_separation_cert :
+    KernelArena.Check.checkCert 128 cert_ch09_prop_wanima_wellfounded_separation_cert = true :=
+  rfl
+
+/-- info: 'HomotopyCRM.Vol2.check_ch09_prop_wanima_wellfounded_separation_cert' does not depend on any axioms -/
+#guard_msgs in
+#print axioms check_ch09_prop_wanima_wellfounded_separation_cert
+-- END_NODE ch09:prop:wanima-wellfounded-separation-cert
+
 -- BEGIN_NODE ch09:thm:bool-univalence-holonomy-cert [spec:da782c71 body:d8519d14]
 def cert_ch09_thm_bool_univalence_holonomy_cert : KernelArena.Cert where
   schema := "kernel-arena.2ltt.v1"
   declName := "TwoLTT.Rung1.boolF_ua_not_flips_false_to_true"
   universeDepthK := 2
   fuelHint := 96
-  strataFlags := {
-    innerUnivalenceV := true
-    innerCoalgebraNu := false
-    outerStrictEq := false
-    smallnessReplacement := false
-  }
+  strataFlags := { innerUnivalenceV := true, innerCoalgebraNu := false, outerStrictEq := false, smallnessReplacement := false }
   dimContexts := []
   nodes := #[
-    { id := 0, op := .boolF },
-    { id := 1, op := .trueF },
-    { id := 2, op := .falseF },
-    { id := 3, op := .var 0 },
-    { id := 4, op := .boolElimF 0 2 1 3 },
-    { id := 5, op := .lamF 0 4 },
-    { id := 6, op := .appF 5 3 },
-    { id := 7, op := .appF 5 6 },
-    { id := 8, op := .pathType 0 7 3 },
-    { id := 9, op := .pathLam 1 },
-    { id := 10, op := .pathLam 2 },
-    { id := 11, op := .boolElimF 8 9 10 3 },
-    { id := 12, op := .lamF 0 11 },
-    { id := 13, op := .dimVar 0 },
-    { id := 14, op := .vType 13 0 0 5 5 12 12 },
-    { id := 15, op := .pathLam 14 },
-    { id := 16, op := .pathApp 15 0 0 13 },
-    { id := 17, op := .dim0 },
-    { id := 18, op := .dim1 },
-    { id := 19, op := .coe 17 18 16 2 },
+    { id := 0, op := .boolF }, { id := 1, op := .trueF },
+    { id := 2, op := .falseF }, { id := 3, op := .var 0 },
+    { id := 4, op := .boolElimF 0 2 1 3 }, { id := 5, op := .lamF 0 4 },
+    { id := 6, op := .appF 5 3 }, { id := 7, op := .appF 5 6 },
+    { id := 8, op := .pathType 0 7 3 }, { id := 9, op := .pathLam 1 },
+    { id := 10, op := .pathLam 2 }, { id := 11, op := .boolElimF 8 9 10 3 },
+    { id := 12, op := .lamF 0 11 }, { id := 13, op := .dimVar 0 },
+    { id := 14, op := .vType 13 0 0 5 5 12 12 }, { id := 15, op := .pathLam 14 },
+    { id := 16, op := .pathApp 15 0 0 13 }, { id := 17, op := .dim0 },
+    { id := 18, op := .dim1 }, { id := 19, op := .coe 17 18 16 2 },
     { id := 20, op := .pathType 0 19 1 }
   ]
   goalTypeNode := 20
@@ -133,5 +172,55 @@ theorem check_ch09_thm_bool_univalence_holonomy_cert :
 #guard_msgs in
 #print axioms check_ch09_thm_bool_univalence_holonomy_cert
 -- END_NODE ch09:thm:bool-univalence-holonomy-cert
+
+-- BEGIN_NODE ch09:thm:nu-anima-quine-double-loop-cert [spec:81954138 body:c631a72b]
+def cert_ch09_thm_nu_anima_quine_double_loop_cert : KernelArena.Cert where
+  schema := "kernel-arena.2ltt.v1"
+  declName := "TwoLTT.NuAnima.quine_double_loop_zmod2"
+  universeDepthK := 2
+  fuelHint := 128
+  strataFlags := { innerUnivalenceV := true, innerCoalgebraNu := true, outerStrictEq := false, smallnessReplacement := true }
+  dimContexts := []
+  nodes := #[
+    { id := 0, op := .nuAnima 0 }, { id := 1, op := .unitF },
+    { id := 2, op := .starF }, { id := 3, op := .lamF 1 1 },
+    { id := 4, op := .lamF 1 2 }, { id := 5, op := .lamF 1 4 },
+    { id := 6, op := .nuCorec 0 1 3 5 2 }, { id := 7, op := .boolF },
+    { id := 8, op := .trueF }, { id := 9, op := .falseF },
+    { id := 10, op := .var 0 }, { id := 11, op := .boolElimF 7 9 8 10 },
+    { id := 12, op := .lamF 7 11 }, { id := 13, op := .appF 12 10 },
+    { id := 14, op := .appF 12 13 }, { id := 15, op := .pathType 7 14 10 },
+    { id := 16, op := .pathLam 8 }, { id := 17, op := .pathLam 9 },
+    { id := 18, op := .boolElimF 15 16 17 10 }, { id := 19, op := .lamF 7 18 },
+    { id := 20, op := .lamF 7 6 }, { id := 21, op := .nuIn 0 7 20 },
+    { id := 22, op := .dimVar 0 }, { id := 23, op := .dimVar 1 },
+    { id := 24, op := .dim0 }, { id := 25, op := .dim1 },
+    { id := 26, op := .vType 22 7 7 12 12 19 19 }, { id := 27, op := .lamF 26 6 },
+    { id := 28, op := .nuIn 0 26 27 }, { id := 29, op := .pathLam 28 },
+    { id := 30, op := .pathLam 21 }, { id := 31, op := .pathType 0 21 21 },
+    { id := 32, op := .pathApp 29 21 21 22 }, { id := 33, op := .nuDes 0 32 },
+    { id := 34, op := .fstF 33 }, { id := 35, op := .coe 24 25 34 9 },
+    { id := 36, op := .pathType 7 35 8 }, { id := 37, op := .pathType 31 29 30 },
+    { id := 38, op := .emptyF }, { id := 39, op := .piF 37 38 },
+    { id := 40, op := .pathApp 10 29 30 23 }, { id := 41, op := .pathApp 40 21 21 22 },
+    { id := 42, op := .nuDes 0 41 }, { id := 43, op := .fstF 42 },
+    { id := 44, op := .coe 24 25 43 9 }, { id := 45, op := .univF 0 },
+    { id := 46, op := .boolElimF 45 1 38 44 }, { id := 47, op := .coe 24 25 46 2 },
+    { id := 48, op := .lamF 37 47 }, { id := 49, op := .sigmaF 36 39 },
+    { id := 50, op := .sigmaF 31 49 }, { id := 51, op := .pairF 16 48 },
+    { id := 52, op := .pairF 29 51 }
+  ]
+  goalTypeNode := 50
+  proofTermNode := 52
+  sha256Arena := "6f51282bcc78a1416d1c4143e217b47815f67fa7ac61798e360aa74c9460adea"
+
+theorem check_ch09_thm_nu_anima_quine_double_loop_cert :
+    KernelArena.Check.checkCert 128 cert_ch09_thm_nu_anima_quine_double_loop_cert = true :=
+  rfl
+
+/-- info: 'HomotopyCRM.Vol2.check_ch09_thm_nu_anima_quine_double_loop_cert' does not depend on any axioms -/
+#guard_msgs in
+#print axioms check_ch09_thm_nu_anima_quine_double_loop_cert
+-- END_NODE ch09:thm:nu-anima-quine-double-loop-cert
 
 end HomotopyCRM.Vol2

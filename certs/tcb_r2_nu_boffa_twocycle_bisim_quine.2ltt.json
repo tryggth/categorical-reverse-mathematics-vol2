@@ -1,0 +1,216 @@
+{
+  "schema": "kernel-arena.2ltt.v1",
+  "decl_name": "TwoLTT.NuAnima.boffa_twocycle_bisim_quine",
+  "universe_depth_k": 2,
+  "fuel_hint": 128,
+  "strata_flags": {
+    "inner_univalence_V": false,
+    "inner_coalgebra_nu": true,
+    "outer_strict_eq": false,
+    "smallness_replacement": true
+  },
+  "dim_contexts": [],
+  "nodes": [
+    {
+      "id": 0,
+      "op": "NuAnima",
+      "args": [
+        0
+      ]
+    },
+    {
+      "id": 1,
+      "op": "UnitF"
+    },
+    {
+      "id": 2,
+      "op": "StarF"
+    },
+    {
+      "id": 3,
+      "op": "LamF",
+      "args": [
+        1,
+        1
+      ]
+    },
+    {
+      "id": 4,
+      "op": "LamF",
+      "args": [
+        1,
+        2
+      ]
+    },
+    {
+      "id": 5,
+      "op": "LamF",
+      "args": [
+        1,
+        4
+      ]
+    },
+    {
+      "id": 6,
+      "op": "NuCorec",
+      "args": [
+        0,
+        1,
+        3,
+        5,
+        2
+      ]
+    },
+    {
+      "id": 7,
+      "op": "BoolF"
+    },
+    {
+      "id": 8,
+      "op": "TrueF"
+    },
+    {
+      "id": 9,
+      "op": "FalseF"
+    },
+    {
+      "id": 10,
+      "op": "Var",
+      "args": [
+        0
+      ]
+    },
+    {
+      "id": 11,
+      "op": "BoolElimF",
+      "args": [
+        7,
+        9,
+        8,
+        10
+      ]
+    },
+    {
+      "id": 12,
+      "op": "LamF",
+      "args": [
+        7,
+        11
+      ]
+    },
+    {
+      "id": 13,
+      "op": "LamF",
+      "args": [
+        7,
+        1
+      ]
+    },
+    {
+      "id": 14,
+      "op": "Var",
+      "args": [
+        1
+      ]
+    },
+    {
+      "id": 15,
+      "op": "AppF",
+      "args": [
+        12,
+        14
+      ]
+    },
+    {
+      "id": 16,
+      "op": "LamF",
+      "args": [
+        1,
+        15
+      ]
+    },
+    {
+      "id": 17,
+      "op": "LamF",
+      "args": [
+        7,
+        16
+      ]
+    },
+    {
+      "id": 18,
+      "op": "NuCorec",
+      "args": [
+        0,
+        7,
+        13,
+        17,
+        8
+      ]
+    },
+    {
+      "id": 19,
+      "op": "LamF",
+      "args": [
+        7,
+        6
+      ]
+    },
+    {
+      "id": 20,
+      "op": "LamF",
+      "args": [
+        1,
+        6
+      ]
+    },
+    {
+      "id": 21,
+      "op": "PairF",
+      "args": [
+        1,
+        20
+      ]
+    },
+    {
+      "id": 22,
+      "op": "PathLam",
+      "args": [
+        21
+      ]
+    },
+    {
+      "id": 23,
+      "op": "LamF",
+      "args": [
+        7,
+        22
+      ]
+    },
+    {
+      "id": 24,
+      "op": "PathType",
+      "args": [
+        0,
+        6,
+        18
+      ]
+    },
+    {
+      "id": 25,
+      "op": "NuUniq",
+      "args": [
+        0,
+        7,
+        13,
+        17,
+        19,
+        23,
+        8
+      ]
+    }
+  ],
+  "goal_type_node": 24,
+  "proof_term_node": 25,
+  "sha256_arena": "01844da04d21b717a3b927c96e56385a8305a8a19ccfea40ac68ef54932fdb47"
+}

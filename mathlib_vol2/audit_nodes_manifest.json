@@ -1318,6 +1318,25 @@
       ]
     },
     {
+      "id": "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
+      "formal_pkg": "kernel_arena",
+      "stratum": "sapphire",
+      "decl_names": [
+        "HomotopyCRM.Vol2.cert_ch09_prop_nu_anima_boffa_twocycle_bisim_cert",
+        "HomotopyCRM.Vol2.check_ch09_prop_nu_anima_boffa_twocycle_bisim_cert"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch09:prop:nu-anima-boffa-twocycle-bisim-cert"
+      ],
+      "cert_strata_flags": {
+        "inner_univalence_V": false,
+        "inner_coalgebra_nu": true,
+        "outer_strict_eq": false,
+        "smallness_replacement": true
+      }
+    },
+    {
       "id": "ch09:prop:pure-kan-path-symmetry-cert",
       "formal_pkg": "kernel_arena",
       "stratum": "emerald",
@@ -1337,6 +1356,25 @@
       }
     },
     {
+      "id": "ch09:prop:wanima-wellfounded-separation-cert",
+      "formal_pkg": "kernel_arena",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.cert_ch09_prop_wanima_wellfounded_separation_cert",
+        "HomotopyCRM.Vol2.check_ch09_prop_wanima_wellfounded_separation_cert"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch09:prop:wanima-wellfounded-separation-cert"
+      ],
+      "cert_strata_flags": {
+        "inner_univalence_V": false,
+        "inner_coalgebra_nu": false,
+        "outer_strict_eq": false,
+        "smallness_replacement": true
+      }
+    },
+    {
       "id": "ch09:thm:bool-univalence-holonomy-cert",
       "formal_pkg": "kernel_arena",
       "stratum": "sapphire",
@@ -1353,6 +1391,25 @@
         "inner_coalgebra_nu": false,
         "outer_strict_eq": false,
         "smallness_replacement": false
+      }
+    },
+    {
+      "id": "ch09:thm:nu-anima-quine-double-loop-cert",
+      "formal_pkg": "kernel_arena",
+      "stratum": "sapphire",
+      "decl_names": [
+        "HomotopyCRM.Vol2.cert_ch09_thm_nu_anima_quine_double_loop_cert",
+        "HomotopyCRM.Vol2.check_ch09_thm_nu_anima_quine_double_loop_cert"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch09:thm:nu-anima-quine-double-loop-cert"
+      ],
+      "cert_strata_flags": {
+        "inner_univalence_V": true,
+        "inner_coalgebra_nu": true,
+        "outer_strict_eq": false,
+        "smallness_replacement": true
       }
     }
   ]

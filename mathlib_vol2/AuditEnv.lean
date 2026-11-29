@@ -79,7 +79,7 @@ private def assignStratum (axs : List String) : String :=
 
 private def assignKernelArenaStratum (cf : CertStrataFlags) : String :=
   if cf.innerUnivalenceV || cf.innerCoalgebraNu then "sapphire"
-  else if cf.outerStrictEq || cf.smallnessReplacement then "amber"
+  else if cf.outerStrictEq then "amber"
   else "emerald"
 
 private def findOwner? (declOwners : Array (String × String)) (constStr : String) :
