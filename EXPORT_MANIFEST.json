@@ -7,11 +7,14 @@
   "emitted_modules": [
     "HomotopyCRM.Vol2.ArborealUnraveling",
     "HomotopyCRM.Vol2.BorelDetResiduum",
+    "HomotopyCRM.Vol2.BoundedRankStabilization",
     "HomotopyCRM.Vol2.CertChecks",
     "HomotopyCRM.Vol2.ClassSetAdjunction",
+    "HomotopyCRM.Vol2.DirectedCatSpCollapse",
     "HomotopyCRM.Vol2.DoctrinalFlows",
     "HomotopyCRM.Vol2.EquivSplittingGC",
     "HomotopyCRM.Vol2.ForcingMembrane",
+    "HomotopyCRM.Vol2.FourTierClassCalibration",
     "HomotopyCRM.Vol2.MoritaInterleaving",
     "HomotopyCRM.Vol2.ObstructionTrident",
     "HomotopyCRM.Vol2.PiSetTransgression",
@@ -31,7 +34,7 @@
     "certs/tcb_r1_path_sym_kan.2ltt.json",
     "certs/tcb_r1_univ_bool_ua_not_holonomy.2ltt.json"
   ],
-  "formal_node_count": 54,
+  "formal_node_count": 60,
   "formal_nodes": [
     {
       "id": "ch01:def:essential-fiber-trident",
@@ -1340,6 +1343,136 @@
       "cert_path": null,
       "spec_hash": "d0d3be529bb3daecc756f22dfe81e9ff88abebe011a8687cba94d66d583f6e76",
       "body_hash": "edcb0cd1dfed8d7e37caa96c479c152193b9239f2ce90df6e79ba9a6451dc2d5"
+    },
+    {
+      "id": "ch07:def:guarded-hom-rank-system",
+      "kind": "definition",
+      "title": "Guardrail 2 Hom-Rank Calculus, Locally Finite-Dimensional Categories (Cat_{<= omega}), and Cell-Noetherianity",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.BoundedRankStabilization",
+      "decl_names": [
+        "HomotopyCRM.Vol2.GuardedHomRankSystem",
+        "HomotopyCRM.Vol2.IsIndEquiv",
+        "HomotopyCRM.Vol2.ReachableHom",
+        "HomotopyCRM.Vol2.IsGroupoidalZero",
+        "HomotopyCRM.Vol2.HasBoundedHomDepth",
+        "HomotopyCRM.Vol2.IsCatLeOmega",
+        "HomotopyCRM.Vol2.IsCellNoetherian",
+        "HomotopyCRM.Vol2.brp2RankZeroSystem",
+        "HomotopyCRM.Vol2.guarded_hom_rank_base_and_noetherian_split"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "eb97afb4fe58d3cf9ade3d82d9b7bebebbf80548b0b5759fce1146cddf75625a",
+      "body_hash": "5a4b9e0a8564f01ba30e4ef92eb0a532bc5fe6d9591c2daccaef1011605013e2"
+    },
+    {
+      "id": "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency",
+      "kind": "theorem",
+      "title": "Single-Pass Finite-Depth Stabilization of Cat_{<= omega} Inside GBC Without Ord-Length Recursion",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.BoundedRankStabilization",
+      "decl_names": [
+        "HomotopyCRM.Vol2.IsFinInv",
+        "HomotopyCRM.Vol2.IsOmegaInv",
+        "HomotopyCRM.Vol2.OmegaLocTower",
+        "HomotopyCRM.Vol2.cat_le_omega_gbc_zero_step_sufficiency"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "9af612e55743b9616672a39ce2fb763ecf7ea2c002836c1ddf492b4963a6b0a2",
+      "body_hash": "290283f2b27f4bfa1dc49a88c26d50a8b9c225c044b6a6c207b62f8c150418f5"
+    },
+    {
+      "id": "ch07:prop:rank-omega-plus-one-requires-transfinite-step",
+      "kind": "proposition",
+      "title": "Sharpness Beyond Cat_{<= omega}: Hub-Depth Escalation to Rank >= omega + 1 Blocks Finite-Depth Collapse",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.BoundedRankStabilization",
+      "decl_names": [
+        "HomotopyCRM.Vol2.HubState",
+        "HomotopyCRM.Vol2.hubEscalationSystem",
+        "HomotopyCRM.Vol2.hubApexArrow",
+        "HomotopyCRM.Vol2.rank_omega_plus_one_requires_transfinite_step"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "4a8c8406f10a4c09f6ab72c35529add558ce4134b058d6ca8ebc72f2343c598d",
+      "body_hash": "7ddf7b0d461a9b12ed9a8d7f981e1df7d82a2ed76cfdafe16b4e92e88326d259"
+    },
+    {
+      "id": "ch07:thm:coinductive-invertibility-dc-and-gc-split",
+      "kind": "theorem",
+      "title": "Guardrail 4 Coinductive Choice Splitting: DC-Stream Unfolding (ICaTT Tier 3) vs. NBG's Global Choice",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.FourTierClassCalibration",
+      "decl_names": [
+        "HomotopyCRM.Vol2.ProjLim",
+        "HomotopyCRM.Vol2.GammaProjLim",
+        "HomotopyCRM.Vol2.GammaIso",
+        "HomotopyCRM.Vol2.gammaProjLimEquiv",
+        "HomotopyCRM.Vol2.IsStepTotal",
+        "HomotopyCRM.Vol2.RelDC",
+        "HomotopyCRM.Vol2.CoindHomCoalg",
+        "HomotopyCRM.Vol2.HasCoindWitnessStream",
+        "HomotopyCRM.Vol2.ClassInvSystem",
+        "HomotopyCRM.Vol2.HasUniformInvSelector",
+        "HomotopyCRM.Vol2.HasClassEpiSplit",
+        "HomotopyCRM.Vol2.coinductive_invertibility_dc_and_gc_split"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "d7372c84b6317acea1593620c472fd559736cf922a70a2038b75d342ce410ecd",
+      "body_hash": "ffefb2d6913393db801cce13caf9a427d3f70f2c71c4dd0b1e502864899accf5"
+    },
+    {
+      "id": "ch07:thm:enr-iteration-etr-ord-vs-km-threshold",
+      "kind": "theorem",
+      "title": "Metatheoretic Thresholds of Enr-Iteration: ETR_Ord vs. Non-Set-Like ETR and Impredicative KM",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.FourTierClassCalibration",
+      "decl_names": [
+        "HomotopyCRM.Vol2.ClassTowerSpec",
+        "HomotopyCRM.Vol2.HasOrdTowerSolution",
+        "HomotopyCRM.Vol2.HasSetLikePrefixFamily",
+        "HomotopyCRM.Vol2.OrdPlusOrdLt",
+        "HomotopyCRM.Vol2.IsProperOrdSpine",
+        "HomotopyCRM.Vol2.IsSetLikeOrder",
+        "HomotopyCRM.Vol2.IsFinSmall",
+        "HomotopyCRM.Vol2.OneStepLargeKanClosure",
+        "HomotopyCRM.Vol2.enr_iteration_etr_ord_vs_km_threshold"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "6fac321f2105fce1b1089be4f04a9e7b0cef18f34209a0b40932ac2c9ea6711e",
+      "body_hash": "7b90c40016fe7118197ce7cb0a1e1b681cf2b2c876129293380ab6a219187ef8"
+    },
+    {
+      "id": "ch07:thm:directed-loop-truncation-dichotomy",
+      "kind": "theorem",
+      "title": "Directed Loop-Truncation Commutation in Positive Degrees vs. pi_0 Grothendieck Collapse Wall",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.DirectedCatSpCollapse",
+      "decl_names": [
+        "HomotopyCRM.Vol2.PointedCatTower",
+        "HomotopyCRM.Vol2.DirLoop",
+        "HomotopyCRM.Vol2.truncCell",
+        "HomotopyCRM.Vol2.TruncCat",
+        "HomotopyCRM.Vol2.bNatDeloop",
+        "HomotopyCRM.Vol2.AddGroupCarrier",
+        "HomotopyCRM.Vol2.natToInt",
+        "HomotopyCRM.Vol2.directed_loop_truncation_dichotomy"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "8738b79137f941183864af737b9a23fa11f1840620486316b8ed92e970a8e95e",
+      "body_hash": "ca2b640a191594d4979b1091ff7cb2a0c7b4136afd564c653cc8bf910cd268c2"
     },
     {
       "id": "ch09:prop:pure-kan-path-symmetry-cert",

@@ -1,9 +1,12 @@
 import HomotopyCRM.Vol2.ArborealUnraveling
 import HomotopyCRM.Vol2.BorelDetResiduum
+import HomotopyCRM.Vol2.BoundedRankStabilization
 import HomotopyCRM.Vol2.ClassSetAdjunction
+import HomotopyCRM.Vol2.DirectedCatSpCollapse
 import HomotopyCRM.Vol2.DoctrinalFlows
 import HomotopyCRM.Vol2.EquivSplittingGC
 import HomotopyCRM.Vol2.ForcingMembrane
+import HomotopyCRM.Vol2.FourTierClassCalibration
 import HomotopyCRM.Vol2.MoritaInterleaving
 import HomotopyCRM.Vol2.ObstructionTrident
 import HomotopyCRM.Vol2.PiSetTransgression
