@@ -1,13 +1,13 @@
 # Volume II Project Roadmap — 14-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 7`).
+Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 8`).
 
 ## Progress Summary
 
 - **Total Slices:** `14` (Chapters 1–9 + 3 `KernelArena` 2LTT TCB Rungs)
-- **Verified (`VERIFIED`):** `9` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
+- **Verified (`VERIFIED`):** `10` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
 - **Active (`ACTIVE`):** `1` (lowest `seq_order` unverified slice)
-- **Planned (`PLANNED`):** `4`
+- **Planned (`PLANNED`):** `3`
 
 ## 14-Slice Master Schedule
 
@@ -22,8 +22,8 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 | 7 | `Ch. 4` (`plan:ch04-smallness-and-schemes`) | Chapter 4: Smallness Valves & Scheme Residuum | `VERIFIED` | `18/18` | `HomotopyCRM.Vol2.SmallnessValves`, `HomotopyCRM.Vol2.PointillistContinua`, `HomotopyCRM.Vol2.SchemeResiduum` | `cumulative_hierarchy_strict_inclusion` | [#5](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/5) |
 | 8 | `Ch. 5` (`plan:ch05-borel-unraveling`) | Chapter 5: Arboreal Comonads & Borel Unraveling | `VERIFIED` | `15/15` | `HomotopyCRM.Vol2.ArborealUnraveling`, `HomotopyCRM.Vol2.BorelDetResiduum`, `HomotopyCRM.Vol2.PotentialistOverspill` | — | [#6](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/6) |
 | 9 | `Ch. 6` (`plan:ch06-large-doctrines-vopenka`) | Chapter 6: Large Doctrines & Vopenka Localization Wall | `VERIFIED` | `16/16` | `HomotopyCRM.Vol2.SmallDoctrinalCompletions`, `HomotopyCRM.Vol2.TransfiniteClassDoctrines`, `HomotopyCRM.Vol2.VopenkaLocalizationWall` | — | [#7](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7) |
-| 10 | `Ch. 7` (`plan:ch07-inf-inf-calibration`) | Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder | `ACTIVE` | `0/3` | `HomotopyCRM.Vol2.InfInfLadder`, `HomotopyCRM.Vol2.CatOmegaStabilization` | `ordinal_rank_base` | [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8) |
-| 11 | `TCB Rung 2` (`plan:tcb-rung2-nu-anima`) | TCB: KernelArena 2LTT | `PLANNED` | `0/3` | `KernelArena.AST`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks` | — | [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9) |
+| 10 | `Ch. 7` (`plan:ch07-inf-inf-calibration`) | Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder | `VERIFIED` | `17/17` | `HomotopyCRM.Vol2.BoundedRankStabilization`, `HomotopyCRM.Vol2.FourTierClassCalibration`, `HomotopyCRM.Vol2.DirectedCatSpCollapse` | `ordinal_rank_base`, `global_section_dc` | [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8) |
+| 11 | `TCB Rung 2` (`plan:tcb-rung2-nu-anima`) | TCB: KernelArena 2LTT | `ACTIVE` | `0/3` | `KernelArena.AST`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks` | — | [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9) |
 | 12 | `Ch. 8` (`plan:ch08-boffa-nu-anima`) | Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima | `PLANNED` | `0/3` | `HomotopyCRM.Vol2.BoffaNuAnima`, `HomotopyCRM.Vol2.NominalDecalage` | `nom_not_iac` | [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10) |
 | 13 | `TCB Rung 3` (`plan:tcb-rung3-presheaf-soundness`) | TCB: KernelArena 2LTT | `PLANNED` | `0/2` | `HomotopyCRM.Vol2.TwoLTTSoundness` | — | [#11](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/11) |
 | 14 | `Ch. 9` (`plan:ch09-cic-vs-2ltt-horizons`) | Chapter 9: CIC vs. 2LTT Obstructions & Volume II Horizons | `PLANNED` | `0/3` | `HomotopyCRM.Vol2.CICvsTwoLTTObstruction` | `nom_not_iac`, `ordinal_rank_base`, `ltt_eff_muchnik_meets`, `global_section_dc`, `cumulative_hierarchy_strict_inclusion` | [#12](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/12) |
@@ -103,15 +103,15 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 - **Scope:** Price large doctrines and 2-categories across the strict hierarchy GBC subsetneq NBG subsetneq ETR_Ord subsetneq KM up to the Casacuberta-Mathias-Rosicky / Vopenka Sigma_2 localization reflection wall. Queued 2025-2026 references: Di Liberti-Tarantino-Ye (arXiv:2607.02250), Di Liberti-Meadows (arXiv:2512.15613v2), and Chorny-Rosicky (arXiv:1110.0605v2).
 
 ### 10. Ch. 7 (Part III): Class Calibration of 4-Tier (infty,infty)-Ladder (Vol. I Prob. 16) (`plan:ch07-inf-inf-calibration`)
-- **Status:** `ACTIVE` (`0/3` deliverables `CLEAN`) · Issue [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8)
+- **Status:** `VERIFIED` (`17/17` deliverables `CLEAN`) · Issue [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8)
 - **Milestone 7:** Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder (`Ch. 7`)
-- **Target Modules:** `HomotopyCRM.Vol2.InfInfLadder`, `HomotopyCRM.Vol2.CatOmegaStabilization`
-- **Deliverable Nodes:** `ch07:def:four-tier-inf-inf-ladder`, `ch07:thm:alpha0-gbc-stabilization-cat-omega`, `ch07:thm:vol1-problem16-inf-inf-calibration`
-- **Guardrails:** `ordinal_rank_base`
-- **Scope:** Calibrate the 4-tier (infty,infty)-ladder via class theories and prove alpha = 0 GBC stabilization on Cat_{<= omega} under Guardrail 2 (rank(D) = 0 iff D ~= D^simeq), resolving Volume I Problem 16.
+- **Target Modules:** `HomotopyCRM.Vol2.BoundedRankStabilization`, `HomotopyCRM.Vol2.FourTierClassCalibration`, `HomotopyCRM.Vol2.DirectedCatSpCollapse`
+- **Deliverable Nodes:** `vol1:prob:open-16-inf-inf-ladder`, `vol1:thm:ordinal-rank-completeness`, `vol1:thm:step-product-counterexample`, `sym:inf-inf-ladder`, `ch07:prose:ch07-inf-inf-calibration-roadmap`, `ch07:def:guarded-hom-rank-system`, `ch07:thm:cat-le-omega-gbc-zero-step-sufficiency`, `ch07:prop:rank-omega-plus-one-requires-transfinite-step`, `ch07:claim:orw-gepner-heine-four-tier-ladder`, `ch07:claim:goldthorpe-initial-enr-and-henry-erratum`, `ch07:thm:coinductive-invertibility-dc-and-gc-split`, `ch07:thm:enr-iteration-etr-ord-vs-km-threshold`, `ch07:rem:problem-16-resolution-audit`, `ch07:thm:directed-loop-truncation-dichotomy`, `ch07:claim:heine-geiss-masuda-bpq-catsp-collapse`, `ch07:prob:directed-catsp-goodwillie-class-calibration`, `ch07:tab:four-tier-class-calibration-ledger`
+- **Guardrails:** `ordinal_rank_base`, `global_section_dc`
+- **Scope:** Calibrate the 4-tier (infty,infty)-ladder and directed CatSp across GBC-KM, prove alpha = 0 GBC stabilization on Cat_{<= omega} under Guardrail 2 (rank(D) = 0 iff D ~= D^simeq) and step-total DC splitting under Guardrail 4, resolving Volume I Problem 16.
 
 ### 11. TCB Rung 2: Container Fixed Points WSup / NuCoalg & Quine Double-Loop Cert (`plan:tcb-rung2-nu-anima`)
-- **Status:** `PLANNED` (`0/3` deliverables `CLEAN`) · Issue [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9)
+- **Status:** `ACTIVE` (`0/3` deliverables `CLEAN`) · Issue [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9)
 - **Milestone 10:** TCB: KernelArena 2LTT (`TCB Rung 2`)
 - **Target Modules:** `KernelArena.AST`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks`
 - **Deliverable Nodes:** `tcb:ast:wsup-mu-panima`, `tcb:ast:nucoalg-nu-panima`, `tcb:cert:quine-double-loop-zmod2`

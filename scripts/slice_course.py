@@ -62,6 +62,14 @@ COURSE_PACKS: dict[str, dict[str, str]] = {
         "section_title": r"Curriculum Cone and Large-Doctrines / Vop\v{e}nka Calibration Ledger",
         "extra_note": r" (sliced directly from Table~6.1 across \S\S 6.1--6.4)",
     },
+    "ch07:tab:four-tier-class-calibration-ledger": {
+        "stem": "course_pack_ch07_inf_inf_calibration",
+        "subtitle": r"Standalone Course Pack: Chapter~7 Four-Tier \texorpdfstring{$(\infty,\infty)$}{(infinity,infinity)}-Ladder, Class Calibration, \& \texorpdfstring{$\mathbf{CatSp}$}{CatSp}",
+        "chapter_title": r"Metatheoretic Calibration of the Four-Tier \texorpdfstring{$(\infty,\infty)$}{(infinity,infinity)}-Localization Ladder and \texorpdfstring{$\mathbf{CatSp}$}{CatSp} (Standalone Course Pack)",
+        "chapter_label": "ch:course-ch07-inf-inf-calibration",
+        "section_title": r"Curriculum Cone and Four-Tier \texorpdfstring{$(\infty,\infty)$}{(infinity,infinity)}-Ladder / \texorpdfstring{$\mathbf{CatSp}$}{CatSp} Calibration Ledger",
+        "extra_note": r" (sliced directly from Table~7.1 across \S\S 7.1--7.4)",
+    },
 }
 
 

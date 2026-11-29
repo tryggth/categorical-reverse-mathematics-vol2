@@ -1,0 +1,52 @@
+id = "vol1:thm:ordinal-rank-completeness"
+kind = "vol1_external"
+title = "Ordinal-Rank Completeness, ORW Question 5.58 at alpha = 0, and Locally Finite-Dimensional Hom-Depth (Volume I)"
+chapter = "ch07"
+section = "7.1"
+seq_order = 702
+axis = "inf_inf_calibration"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["orw2026", "henry_loubaton2025"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/categorical_reverse_mathematics.tex:2070"
+vol1_label = "thm:ordinal-rank-completeness"
+vol1_lean_symbol = "HomotopyCRM/OrdinalRankCompleteness.lean: orw_question558_stabilizes_at_zero, theorem9A_ordinal_rank_completeness, apexArrow_isOmegaInv (with prop:cat-le-omega-lfd at line 2089)"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+Within WeakCat_infty, under the Guardrail 2 base clause rank(D) = 0 iff D ~= D^simeq (inductive equivalences equal all cells across Hom_D), every locally finite-dimensional category C in Cat_{<= omega} (all 1-hom spaces Hom_C(x,y) have finite inductive rank n(x,y) < omega) admits single-pass finite-depth resolution of omega-invertible arrows and answers ORW Question 5.58 at alpha = 0 without Ord-length transfinite tower iteration, whereas ranks >= omega + 1 (such as OmegaTowerState.apex and ORW's wedge W) unlock new omega-invertible limit arrows strictly after step 0 and exit Cat_{<= omega} and Cat^Noeth.
+"""
+
+[body]
+tex = """
+\\begin{theorem}[Volume~I Grounding Contract: Ordinal-Rank Completeness --- \\texttt{thm:ordinal-rank-completeness}]\\label{vol1:thm:ordinal-rank-completeness}%
+Pinned read-only to Volume~I (\\texttt{thm:ordinal-rank-completeness}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:2070}, and \\texttt{prop:cat-le-omega-lfd}, line~2089; Lean~4 \\texttt{HomotopyCRM/OrdinalRankCompleteness.lean}: \\texttt{orw\\_question558\\_stabilizes\\_at\\_zero}, \\texttt{theorem9A\\_ordinal\\_rank\\_completeness}, \\texttt{apexArrow\\_isOmegaInv}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{orw2026,henry_loubaton2025}. Under the strict base convention $\\mathrm{rank}(\\mathcal{D}) = 0 \\iff \\mathcal{D} \\simeq \\mathcal{D}^{\\simeq}$, every locally finite-dimensional category $\\mathcal{C} \\in \\mathrm{Cat}_{\\le \\omega}$ resolves $W_\\omega$ in a single finite-depth pass ($\\alpha = 0$ stabilization for ORW Question~5.58), while $\\mathrm{rank} \\ge \\omega + 1$ states (e.g.\\ \\texttt{OmegaTowerState.apex} and ORW's wedge $W$) unlock limit $\\omega$-invertible arrows beyond finite depth and separate $\\mathrm{Cat}_{\\le \\omega}$ from $\\mathrm{Cat}^{\\mathrm{Noeth}}_{(\\infty,\\infty)}$.
+\\end{theorem}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Postnikov / Coinductive Completeness", "Topological Separation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "thm:ordinal-rank-completeness"
+locator = "docs/categorical_reverse_mathematics.tex:2070"
+purpose = "Pinned Volume I Theorem on ordinal-rank completeness and alpha = 0 stabilization of ORW Question 5.58"
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "prop:cat-le-omega-lfd"
+locator = "docs/categorical_reverse_mathematics.tex:2089"
+purpose = "Pinned Volume I Proposition decoupling bounded directed hom-depth Cat_{<= omega} from cell-Noetherianity and omega-filtered colimits"

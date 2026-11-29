@@ -1,0 +1,220 @@
+id = "ch07:prop:rank-omega-plus-one-requires-transfinite-step"
+kind = "proposition"
+title = "Sharpness Beyond Cat_{<= omega}: Hub-Depth Escalation to Rank >= omega + 1 Blocks Finite-Depth Collapse"
+chapter = "ch07"
+section = "7.1"
+seq_order = 724
+axis = "inf_inf_calibration"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["orw2026"]
+
+[spec]
+statement = "There exists an explicit GuardedHomRankSystem hubEscalationSystem (modeling Volume I's OmegaTowerState.apex and the Ozornova-Rovelli-Walde wedge W = colim_d W(d) of hom-rank >= omega + 1, under Guardrail 2) carrying a distinguished 1-arrow hubApexArrow : Obj (hom false true) in HubState.apex such that: (1) hubApexArrow is omega-invertible (IsOmegaInv hubEscalationSystem hubApexArrow); (2) hubApexArrow is not inductively invertible (not IsIndEquiv hubEscalationSystem hubApexArrow); (3) HubState.apex exits Cat_{<= omega}; and (4) the intermediate endomorphism hub HubState.hubEndo violates HasBoundedHomDepth N for every finite depth N < omega, proving sharpness of the Cat_{<= omega} hypothesis in Theorem ch07:thm:cat-le-omega-gbc-zero-step-sufficiency."
+hypotheses = [
+  "Constructed canonically inside hubEscalationSystem : GuardedHomRankSystem with 0 axioms"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.BoundedRankStabilization"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol2.HubState",
+  "HomotopyCRM.Vol2.hubEscalationSystem",
+  "HomotopyCRM.Vol2.hubApexArrow",
+  "HomotopyCRM.Vol2.rank_omega_plus_one_requires_transfinite_step"
+]
+expected_axioms = []
+lean_signature = """
+/-- Concrete states modeling `OmegaTowerState.apex` and ORW's wedge `W` of rank `>= omega + 1`. -/
+inductive HubState : Type
+  | pt | empty | natDisc | chain (d : Nat) | hubEndo | apex
+
+private def hubObj : HubState → Type
+  | .pt => Unit | .empty => Empty | .natDisc => Nat
+  | .chain _ => Bool | .hubEndo => Option Nat | .apex => Bool
+
+private def hubHom : ∀ {s : HubState}, hubObj s → hubObj s → HubState
+  | .pt, _, _ => .pt | .empty, x, _ => Empty.elim x | .natDisc, _, _ => .pt
+  | .chain 0, false, false => .pt | .chain 0, false, true => .pt
+  | .chain 0, true, false => .empty | .chain 0, true, true => .pt
+  | .chain (_ + 1), false, false => .pt | .chain (_ + 1), false, true => .pt
+  | .chain (_ + 1), true, false => .pt | .chain (d + 1), true, true => .chain d
+  | .hubEndo, none, none => .pt | .hubEndo, none, some _ => .pt
+  | .hubEndo, some _, none => .pt | .hubEndo, some d, some _ => .chain d
+  | .apex, false, false => .pt | .apex, false, true => .pt
+  | .apex, true, false => .natDisc | .apex, true, true => .hubEndo
+
+private def hubId : ∀ {s : HubState} (x : hubObj s), hubObj (hubHom x x)
+  | .pt, () => () | .empty, x => Empty.elim x | .natDisc, _ => ()
+  | .chain 0, false => () | .chain 0, true => ()
+  | .chain (_ + 1), false => () | .chain (_ + 1), true => true
+  | .hubEndo, none => () | .hubEndo, some _ => true
+  | .apex, false => () | .apex, true => none
+
+private def hubComp : ∀ {s : HubState} {x y z : hubObj s},
+    hubObj (hubHom x y) → hubObj (hubHom y z) → hubObj (hubHom x z)
+  | .pt, _, _, _, _, _ => () | .empty, x, _, _, _, _ => Empty.elim x | .natDisc, _, _, _, _, _ => ()
+  | .chain 0, false, false, false, _, _ => () | .chain 0, false, false, true, _, _ => ()
+  | .chain 0, false, true, true, _, _ => () | .chain 0, true, true, true, _, _ => ()
+  | .chain 0, true, false, _, f, _ => Empty.elim f
+  | .chain 0, false, true, false, _, g => Empty.elim g
+  | .chain 0, true, true, false, _, g => Empty.elim g
+  | .chain (_ + 1), false, _, false, _, _ => () | .chain (_ + 1), false, _, true, _, _ => ()
+  | .chain (_ + 1), true, _, false, _, _ => () | .chain (_ + 1), true, false, true, _, _ => false
+  | .chain (_ + 1), true, true, true, a, b => a && b
+  | .hubEndo, none, _, none, _, _ => () | .hubEndo, none, _, some _, _, _ => ()
+  | .hubEndo, some _, _, none, _, _ => () | .hubEndo, some _, none, some _, _, _ => false
+  | .hubEndo, some _, some _, some _, a, b => a && b
+  | .apex, false, _, false, _, _ => () | .apex, false, _, true, _, _ => ()
+  | .apex, true, false, false, d, _ => d | .apex, true, true, false, none, d => d
+  | .apex, true, true, false, some k, _ => k | .apex, true, false, true, d, _ => some d
+  | .apex, true, true, true, none, b => b | .apex, true, true, true, some d, _ => some d
+
+private def hubHasInfTower : HubState → Prop
+  | .pt => False | .empty => False | .natDisc => False | .chain _ => False
+  | .hubEndo => True | .apex => True
+
+/-- Unbounded hub-escalation system of hom-rank `>= omega + 1` (obeying Guardrail 2). -/
+def hubEscalationSystem : GuardedHomRankSystem where
+  State := HubState; Obj := hubObj; hom := hubHom; idMor := hubId; compMor := hubComp
+  id_comp_id {s} x := by
+    cases s with
+    | pt => rfl | empty => exact Empty.elim x | natDisc => rfl
+    | chain d => cases d <;> cases x <;> rfl
+    | hubEndo => cases x <;> rfl | apex => cases x <;> rfl
+  HasInfCellTower := hubHasInfTower
+
+/-- Distinguished omega-invertible limit apex arrow blocked from inductive equivalence. -/
+def hubApexArrow :
+    hubEscalationSystem.Obj (hubEscalationSystem.hom (s := HubState.apex) false true) := ()
+
+private def hubChainArrow (d : Nat) :
+    hubEscalationSystem.Obj (hubEscalationSystem.hom (s := HubState.chain d) false true) :=
+  match d with | 0 => () | _ + 1 => ()
+
+private theorem hubChainArrow_isFinInv : ∀ d : Nat, IsFinInv hubEscalationSystem d (hubChainArrow d)
+  | 0 => trivial
+  | d + 1 => ⟨(), hubEscalationSystem.idMor (s := HubState.pt) (), hubChainArrow d,
+      isIndEquiv_isFinInv d (IsIndEquiv.id (G := hubEscalationSystem) (s := HubState.pt) ()),
+      hubChainArrow_isFinInv d⟩
+
+private theorem hubApexArrow_isOmegaInv : IsOmegaInv hubEscalationSystem hubApexArrow := by
+  intro k
+  cases k with
+  | zero => trivial
+  | succ m =>
+    refine ⟨m, hubEscalationSystem.idMor (s := HubState.pt) (), (),
+      isIndEquiv_isFinInv m (IsIndEquiv.id (G := hubEscalationSystem) (s := HubState.pt) ()), ?_⟩
+    cases m with
+    | zero => trivial
+    | succ r =>
+      refine ⟨(), hubChainArrow (r + 1), hubEscalationSystem.idMor (s := HubState.pt) (),
+        isFinInv_mono (Nat.le_succ r) (hubChainArrow_isFinInv (r + 1)),
+        isIndEquiv_isFinInv r (IsIndEquiv.id (G := hubEscalationSystem) (s := HubState.pt) ())⟩
+
+private def HubNotBadArrow :
+    ∀ {s : hubEscalationSystem.State} {x y : hubEscalationSystem.Obj s},
+      hubEscalationSystem.Obj (hubEscalationSystem.hom x y) → Prop
+  | .pt, _, _, _ => True | .empty, x, _, _ => Empty.elim x | .natDisc, _, _, _ => True
+  | .chain _, false, false, _ => True | .chain _, false, true, _ => False
+  | .chain _, true, false, _ => True | .chain _, true, true, _ => True
+  | .hubEndo, none, none, _ => True | .hubEndo, none, some _, _ => True
+  | .hubEndo, some _, none, _ => False | .hubEndo, some _, some _, _ => True
+  | .apex, false, false, _ => True | .apex, false, true, _ => False
+  | .apex, true, false, _ => True | .apex, true, true, _ => True
+
+private theorem isIndEquiv_hubNotBad {s : hubEscalationSystem.State}
+    {x y : hubEscalationSystem.Obj s} {f : hubEscalationSystem.Obj (hubEscalationSystem.hom x y)}
+    (hf : IsIndEquiv hubEscalationSystem f) : HubNotBadArrow f :=
+  IsIndEquiv.rec (motive := fun {s} {x y} f _ ↦ HubNotBadArrow (s := s) (x := x) (y := y) f)
+    (fun {s} x ↦ by
+      cases s with
+      | pt | natDisc => trivial | empty => exact Empty.elim x
+      | chain _ | hubEndo | apex => cases x <;> trivial)
+    (fun {s} {x y} _ g _ _ _ _ _ ihε ↦ by
+      cases s with
+      | pt | natDisc => trivial | empty => exact Empty.elim x
+      | chain d =>
+        cases x <;> cases y <;> try trivial
+        cases d with | zero => exact Empty.elim g | succ _ => exact ihε
+      | hubEndo => cases x <;> cases y <;> trivial
+      | apex => cases x <;> cases y <;> trivial)
+    hf
+
+/-- **Sharpness Above Rank omega (Emerald, Axiom-Free):** constructs an `IsOmegaInv` arrow
+    of hom-rank `>= omega + 1` that is not inductively invertible and exits `Cat_{<= omega}`. -/
+theorem rank_omega_plus_one_requires_transfinite_step :
+    IsOmegaInv hubEscalationSystem hubApexArrow ∧
+    ¬ IsIndEquiv hubEscalationSystem hubApexArrow ∧
+    ¬ IsCatLeOmega hubEscalationSystem HubState.apex ∧
+    (∀ N : Nat, ¬ HasBoundedHomDepth hubEscalationSystem N HubState.hubEndo) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.rank_omega_plus_one_requires_transfinite_step' does not depend on any axioms -/\n#guard_msgs in\n#print axioms rank_omega_plus_one_requires_transfinite_step"
+]
+
+[body]
+lean_body = """
+  have hNotEq : ¬ IsIndEquiv hubEscalationSystem hubApexArrow := fun h ↦ isIndEquiv_hubNotBad h
+  have hNotLe : ¬ IsCatLeOmega hubEscalationSystem HubState.apex := by
+    intro hLe
+    let constTower : OmegaLocTower hubEscalationSystem := ⟨fun _ ↦ .apex, fun _ _ ↦ rfl⟩
+    obtain ⟨d, hd⟩ := (cat_le_omega_gbc_zero_step_sufficiency
+      hubEscalationSystem constTower).2.1 .apex hLe false true
+    exact hNotEq ((hd hubApexArrow).2.mp ((hd hubApexArrow).1.mp hubApexArrow_isOmegaInv))
+  have hNotFin : ∀ N : Nat, ¬ HasBoundedHomDepth hubEscalationSystem N HubState.hubEndo := by
+    intro N hN
+    cases N with
+    | zero =>
+      have hEq : IsIndEquiv hubEscalationSystem (hubChainArrow 0) :=
+        hN (ReachableHom.step ReachableHom.refl (some 0) (some 0)) (hubChainArrow 0)
+      exact isIndEquiv_hubNotBad hEq
+    | succ k =>
+      have hChainDepth : HasBoundedHomDepth hubEscalationSystem k (HubState.chain k) :=
+        hN (some k) (some k)
+      have hEq : IsIndEquiv hubEscalationSystem (hubChainArrow k) :=
+        isFinInv_implies_isIndEquiv_of_depth k hChainDepth
+          (hubChainArrow k) (hubChainArrow_isFinInv k)
+      exact isIndEquiv_hubNotBad hEq
+  exact ⟨hubApexArrow_isOmegaInv, hNotEq, hNotLe, hNotFin⟩
+"""
+tex = """
+\\begin{proposition}[Sharpness Beyond {{sym:cat-le-omega}}: Rank-$(\\omega + 1)$ Hub Escalation Blocks Single-Pass Collapse]\\label{ch07:prop:rank-omega-plus-one-requires-transfinite-step}%
+\\uses{ch07:thm:cat-le-omega-gbc-zero-step-sufficiency}%
+There exists a \\texttt{GuardedHomRankSystem} (\\texttt{hubEscalationSystem}, modeling Volume~I's \\texttt{OmegaTowerState.apex} and Ozornova--Rovelli--Walde's wedge $W = \\varinjlim_{d \\in \\mathbb{N}} W(d)$ of hom-rank $\\ge \\omega + 1$ under Guardrail~2~\\cite[\\S 5]{orw2026}) with an object pair $(\\mathrm{false}, \\mathrm{true})$ in $\\mathrm{HubState.apex}$ whose hom-state fibers over the discrete endomorphism hub $\\mathrm{HubState.hubEndo}$ (indexed by $d \\in \\mathbb{N}$ chains of hom-depth $d$), carrying an arrow \\texttt{hubApexArrow} such that:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\texttt{hubApexArrow} satisfies $d$-step finite invertibility for every $d < \\omega$ (so \\texttt{IsOmegaInv} holds via $\\mathrm{hom}(\\mathrm{true}, \\mathrm{false}) = \\mathbb{N}$ supplying arbitrarily deep weak inverses into $\\mathrm{chain}(d)$);
+  \\item \\texttt{hubApexArrow} is not inductively invertible ($\\neg\\mathrm{IsIndEquiv}$), because no $\\mathrm{IsIndEquiv}$ arrow inhabits $\\mathrm{chain}(d)(\\mathrm{false}, \\mathrm{true})$ or $\\mathrm{apex}(\\mathrm{false}, \\mathrm{true})$; and
+  \\item $\\mathrm{HubState.apex} \\notin {{sym:cat-le-omega}}$ and $\\mathrm{HubState.hubEndo}$ fails \\texttt{HasBoundedHomDepth} $N$ for every $N < \\omega$, establishing exact sharpness of the ${{sym:cat-le-omega}}$ hypothesis in Theorem~\\ref{ch07:thm:cat-le-omega-gbc-zero-step-sufficiency} (unlike rank-$1$ $2$-categorical examples, which collapse already at finite hom-depth and never model rank-$\\omega$ escalation).
+\\end{enumerate}
+\\end{proposition}
+\\begin{proof}
+Construct \\texttt{HubState} inductively with terminal point \\texttt{pt}, empty state \\texttt{empty}, discrete index \\texttt{natDisc}, bounded $d$-chains \\texttt{chain d} (reaching \\texttt{empty} after $d$ steps on $(\\mathrm{true}, \\mathrm{false})$), unbounded endomorphism hub \\texttt{hubEndo} ($\\mathrm{hom}(\\mathrm{some}\\,d, \\mathrm{some}\\,d') = \\mathrm{chain}(d)$), and $\\mathrm{apex}$ ($\\mathrm{hom}(\\mathrm{true}, \\mathrm{false}) = \\mathbb{N}$, $\\mathrm{hom}(\\mathrm{true}, \\mathrm{true}) = \\mathrm{hubEndo}$). Explicit structural induction on \\texttt{IsFinInv} proves \\texttt{hubChainArrow d} is $d$-invertible and \\texttt{hubApexArrow} is $\\omega$-invertible. Conversely, the invariant \\texttt{HubNotBadArrow} preserved by \\texttt{IsIndEquiv.rec} refutes \\texttt{IsIndEquiv} on \\texttt{hubApexArrow} and on every \\texttt{hubChainArrow d}. Applying Theorem~\\ref{ch07:thm:cat-le-omega-gbc-zero-step-sufficiency} to the constant apex tower shows $\\mathrm{apex} \\notin {{sym:cat-le-omega}}$, while for any $N = k + 1$ boundedness at \\texttt{hubEndo} evaluates at $(\\mathrm{some}\\,k, \\mathrm{some}\\,k)$ to contradict $\\neg\\mathrm{IsIndEquiv}(\\mathrm{hubChainArrow}\\,k)$.
+\\end{proof}
+"""
+
+[edges]
+logical_dep = ["ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"]
+lean_dep = ["ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"]
+curriculum = ["ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Counterexample / Disproof", "Postnikov / Coinductive Completeness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.rank_omega_plus_one_requires_transfinite_step"
+purpose = "Axiom-free Emerald sharpness construction at rank >= omega + 1 (ORW wedge W / apex)"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "orw2026"
+locator = "arXiv:2603.11005v2, §5"
+purpose = "ORW wedge W exiting finite hom-rank and forcing non-zero localization stage beyond step 0"

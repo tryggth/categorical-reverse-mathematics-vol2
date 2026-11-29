@@ -1,0 +1,60 @@
+id = "sym:inf-inf-ladder"
+kind = "symbol"
+title = "Four-Tier (infty,infty)-Localization Ladder and Directed CatSp Notation Registry"
+chapter = "ch07"
+section = "7.1"
+seq_order = 704
+axis = "inf_inf_calibration"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+[[spec.exports]]
+key = "cat-l"
+latex = "\\ensuremath{\\mathrm{Cat}^L_{(\\infty,\\infty)}}"
+description = "Tier 1 Postnikov-complete weak (infty,infty)-categories C ~= RL(C)"
+
+[[spec.exports]]
+key = "cat-omega"
+latex = "\\ensuremath{\\mathrm{Cat}^\\omega_{(\\infty,\\infty)}}"
+description = "Tier 2 Street-Verity omega-complete (infty,infty)-categories (local wrt W_omega)"
+
+[[spec.exports]]
+key = "cat-coind"
+latex = "\\ensuremath{\\mathrm{Cat}^{\\mathrm{coind}}_{(\\infty,\\infty)}}"
+description = "Tier 3 coinductively complete / ICaTT E_1-local (infty,infty)-categories"
+
+[[spec.exports]]
+key = "cat-r"
+latex = "\\ensuremath{\\mathrm{Cat}^R_{(\\infty,\\infty)}}"
+description = "Tier 4 right-truncation inductive limit lim_n Cat_{(infty,n)}"
+
+[[spec.exports]]
+key = "cat-le-omega"
+latex = "\\ensuremath{\\mathrm{Cat}_{\\le \\omega}}"
+description = "Locally finite-dimensional (infty,infty)-categories with bounded hom-depth < omega"
+
+[[spec.exports]]
+key = "catsp"
+latex = "\\ensuremath{\\mathbf{CatSp}}"
+description = "Directed categorical spectra stabilized with respect to directed suspension/loops"
+
+[[spec.exports]]
+key = "omega-dir"
+latex = "\\ensuremath{\\Omega^{\\mathrm{dir}}}"
+description = "Directed loop functor (delooping shift on pointed (infty,infty)-categories)"
+
+[body]
+tex = """
+\\begin{remark}[Notation Registry: Four-Tier $(\\infty,\\infty)$-Ladder and $\\mathbf{CatSp}$]\\label{sym:inf-inf-ladder}%
+This registry exports the closed-world Chapter~7 macros for the four-tier $(\\infty,\\infty)$-localization ladder {{sym:cat-l}}, {{sym:cat-omega}}, {{sym:cat-coind}}, {{sym:cat-r}}, the locally finite-dimensional class {{sym:cat-le-omega}}, directed categorical spectra {{sym:catsp}}, and the directed loop functor {{sym:omega-dir}}.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

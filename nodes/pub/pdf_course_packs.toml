@@ -1,6 +1,6 @@
 id = "pub:pdf:course-packs"
 kind = "pub_target"
-title = "Publication Sink: Standalone Chapter Course Pack PDFs (Ch. 1–Ch. 6)"
+title = "Publication Sink: Standalone Chapter Course Pack PDFs (Ch. 1–Ch. 7)"
 chapter = "ch00"
 section = "PUB.5"
 seq_order = 905
@@ -25,7 +25,9 @@ outputs = [
   "build/tex/course_pack_ch05_borel_unraveling.pdf",
   "build/gh_pages/pdfs/course_pack_ch05_borel_unraveling.pdf",
   "build/tex/course_pack_ch06_large_doctrines_vopenka.pdf",
-  "build/gh_pages/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf"
+  "build/gh_pages/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf",
+  "build/tex/course_pack_ch07_inf_inf_calibration.pdf",
+  "build/gh_pages/pdfs/course_pack_ch07_inf_inf_calibration.pdf"
 ]
 
 [edges]
@@ -37,6 +39,7 @@ curriculum = [
   "ch03:tab:piset-four-quadrant-ledger",
   "ch04:tab:ast-valves-and-scheme-solvents",
   "ch05:tab:borel-unraveling-and-overspill-ledger",
-  "ch06:tab:large-doctrines-vopenka-ledger"
+  "ch06:tab:large-doctrines-vopenka-ledger",
+  "ch07:tab:four-tier-class-calibration-ledger"
 ]
 prose_paraphrase = []

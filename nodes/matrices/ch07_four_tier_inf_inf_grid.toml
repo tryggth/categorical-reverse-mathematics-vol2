@@ -1,0 +1,116 @@
+grid_id = "ch07_four_tier_inf_inf_grid"
+title = "Chapter 7 Four-Tier (infty,infty)-Localization Ladder & CatSp Touchstone Grid"
+chapter = "ch07"
+
+[[probes]]
+id = "SimplyConn_Anima"
+label = "Simply-Connected Rank-0 Anima (rank = 0 and pi_1 = 0)"
+
+[[probes]]
+id = "Cat_Noeth"
+label = "Cell-Noetherian Termination (Cell_infty ~= empty, Adamek SymMon_infty fixed point)"
+
+[[probes]]
+id = "Cat_L_Postnikov"
+label = "Tier 1 Postnikov Completeness (C in Cat^L_(infty,infty), C ~= RL(C))"
+
+[[probes]]
+id = "Cat_Le_Omega"
+label = "Locally Finite-Dimensional Hom-Rank (C in Cat_{<= omega}, alpha = 0 GBC drop)"
+
+[[probes]]
+id = "Cat_Omega_Tier2"
+label = "Tier 2 Street-Verity omega-Completeness (C in Cat^omega_(infty,infty))"
+
+[[probes]]
+id = "Cat_Coind_Tier3"
+label = "Tier 3 Coinductive Completeness / ICaTT E_1-Localness (C in Cat^coind_(infty,infty))"
+
+[[probes]]
+id = "Cat_R_Inductive"
+label = "Tier 4 Right-Truncation Inductive Limit (C in Cat^R_(infty,infty), Goldthorpe initial algebra)"
+
+[[touchstones]]
+id = "S2_Sphere"
+label = "2-Sphere Anima S^2 in Cat^L \\ Cat^Noeth (rank 0, non-Noetherian infinite Whitehead/James cells)"
+k_ast = 2
+sat = ["SimplyConn_Anima", "Cat_L_Postnikov", "Cat_Le_Omega", "Cat_Omega_Tier2", "Cat_Coind_Tier3", "Cat_R_Inductive"]
+
+[[touchstones]]
+id = "BRP2_Anima"
+label = "Projective Plane Anima B(RP^2) in (Cat_{<= omega} cap Cat^L) \\ Cat^Noeth (rank 0, pi_1 = Z/2Z)"
+k_ast = 2
+sat = ["Cat_L_Postnikov", "Cat_Le_Omega", "Cat_Omega_Tier2", "Cat_Coind_Tier3", "Cat_R_Inductive"]
+
+[[touchstones]]
+id = "StepProd_Q"
+label = "Step-Product Phantom Q in (Cat_{<= omega} cap Cat^Noeth cap Cat^omega) \\ Cat^L (refuting Conjecture C1)"
+k_ast = 3
+sat = ["Cat_Noeth", "Cat_Le_Omega", "Cat_Omega_Tier2", "Cat_Coind_Tier3", "Cat_R_Inductive"]
+
+[[touchstones]]
+id = "ORW_Wedge_W"
+label = "ORW Wedge W in Cat^omega \\ (Cat_{<= omega} cup Cat^L) (rank >= omega + 1, apex unlocks at step omega)"
+k_ast = 3
+sat = ["Cat_Omega_Tier2", "Cat_Coind_Tier3", "Cat_R_Inductive"]
+
+[[touchstones]]
+id = "HL_Eomega"
+label = "Henry-Loubaton Counterexample E^(omega) in Cat^coind \\ Cat^omega (unbounded walking equivalence tower)"
+k_ast = 3
+sat = ["Cat_Coind_Tier3", "Cat_R_Inductive"]
+
+[[touchstones]]
+id = "Cob_Inf"
+label = "Higher Cobordism Category Cob_infty in Cat^R \\ Cat^coind (non-invertible E_1 witnesses / non-coinductive duals)"
+k_ast = 2
+sat = ["Cat_R_Inductive"]
+
+[[implications]]
+id = "imp_cat_r_to_coind"
+premises = ["Cat_R_Inductive"]
+conclusion = "Cat_Coind_Tier3"
+candidates = ["SimplyConn_Anima", "Cat_Noeth", "Cat_L_Postnikov", "Cat_Le_Omega", "Cat_Omega_Tier2"]
+description = "Tier 4 vs. Tier 3 gap: Cob_infty in Cat^R \\ Cat^coind separates inductive enrichment from coinductive ICaTT E_1-localness"
+
+[[implications]]
+id = "imp_coind_to_omega"
+premises = ["Cat_Coind_Tier3"]
+conclusion = "Cat_Omega_Tier2"
+candidates = ["SimplyConn_Anima", "Cat_Noeth", "Cat_L_Postnikov", "Cat_Le_Omega", "Cat_R_Inductive"]
+description = "Tier 3 vs. Tier 2 gap: Henry-Loubaton E^(omega) is coinductively complete without Street-Verity omega-completeness"
+
+[[implications]]
+id = "imp_omega_to_le_omega"
+premises = ["Cat_Omega_Tier2"]
+conclusion = "Cat_Le_Omega"
+candidates = ["SimplyConn_Anima", "Cat_Noeth", "Cat_L_Postnikov", "Cat_Coind_Tier3", "Cat_R_Inductive"]
+description = "Rank-omega sharpness: ORW wedge W in Cat^omega has unbounded hom-depth >= omega + 1 (cut outside Cat_{<= omega})"
+
+[[implications]]
+id = "imp_le_omega_to_cat_l"
+premises = ["Cat_Le_Omega"]
+conclusion = "Cat_L_Postnikov"
+candidates = ["SimplyConn_Anima", "Cat_Noeth", "Cat_Omega_Tier2", "Cat_Coind_Tier3", "Cat_R_Inductive"]
+description = "Disproof of Conjecture C1: step-product phantom Q lies in Cat_{<= omega} cap Cat^omega (GBC alpha=0) without Postnikov completeness"
+
+[[implications]]
+id = "imp_omega_to_cat_l"
+premises = ["Cat_Omega_Tier2"]
+conclusion = "Cat_L_Postnikov"
+candidates = ["SimplyConn_Anima", "Cat_Noeth", "Cat_Le_Omega", "Cat_Coind_Tier3", "Cat_R_Inductive"]
+description = "Tier 2 vs. Tier 1 gap: both step-product phantom Q and ORW wedge W witness Cat^omega != Cat^L"
+
+[[implications]]
+id = "imp_cat_l_to_noeth"
+premises = ["Cat_L_Postnikov"]
+conclusion = "Cat_Noeth"
+candidates = ["SimplyConn_Anima", "Cat_Le_Omega", "Cat_Omega_Tier2", "Cat_Coind_Tier3", "Cat_R_Inductive"]
+description = "Postnikov vs. cell-Noetherian split: S^2 and B(RP^2) are Postnikov-complete animae with infinite hom-cell towers"
+
+[[implications]]
+id = "imp_cat_l_to_simply_conn"
+premises = ["Cat_L_Postnikov"]
+conclusion = "SimplyConn_Anima"
+candidates = ["Cat_Noeth", "Cat_Le_Omega", "Cat_Omega_Tier2", "Cat_Coind_Tier3", "Cat_R_Inductive"]
+description = "Fundamental-group separation within rank-0 animae: B(RP^2) has pi_1 = Z/2Z != 0 unlike S^2"

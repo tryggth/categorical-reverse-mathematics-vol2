@@ -526,7 +526,7 @@ def main() -> int:
         )
         return 0 if overall_ok else 1
 
-    # Full / Publish mode: emit TeX + compile all 8 Royal Octavo PDFs
+    # Full / Publish mode: emit TeX + compile all 9 Royal Octavo PDFs
     manifest, guardrails, nodes_meta, symbols, receipts = load_context()
     emit_monograph(manifest, guardrails, nodes_meta, symbols)
     emit_claims_ledger(manifest, guardrails, nodes_meta, receipts, audit_json)
@@ -536,6 +536,7 @@ def main() -> int:
     emit_course_pack("ch04:tab:ast-valves-and-scheme-solvents")
     emit_course_pack("ch05:tab:borel-unraveling-and-overspill-ledger")
     emit_course_pack("ch06:tab:large-doctrines-vopenka-ledger")
+    emit_course_pack("ch07:tab:four-tier-class-calibration-ledger")
 
     pdfs = {
         "crm_vol2_monograph": compile_pdf("crm_vol2_monograph", "monograph.tex.map.json", run_index=True),
@@ -568,6 +569,11 @@ def main() -> int:
         "course_pack_ch06_large_doctrines_vopenka": compile_pdf(
             "course_pack_ch06_large_doctrines_vopenka",
             "course_pack_ch06_large_doctrines_vopenka.tex.map.json",
+            run_index=False,
+        ),
+        "course_pack_ch07_inf_inf_calibration": compile_pdf(
+            "course_pack_ch07_inf_inf_calibration",
+            "course_pack_ch07_inf_inf_calibration.tex.map.json",
             run_index=False,
         ),
     }

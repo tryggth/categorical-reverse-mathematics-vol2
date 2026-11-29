@@ -1,12 +1,12 @@
 {
   "schema": "vol2.publication_lock.v1",
-  "updated_at_utc": "2026-11-28T23:22:11.790988+00:00",
+  "updated_at_utc": "2026-11-29T04:09:39.866225+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
-  "lean_export_commit": "7ff1fa0b5297ee1544da93729884b9a0029a39f4",
+  "lean_export_commit": "1a57629e88b43c1d891d7fbca0df98f8636903e8",
   "pub_targets": {
     "pub:branch:lean-export": {
-      "cone_hash": "f5f70f9448bbd14418b292cc7a9bec80a13589f949303f0b32e5d45de9d68646",
+      "cone_hash": "364f2cdafd452157d8bffda3f27ed4ff00c4bb3e59168f86afd0992f8c845fcf",
       "channel": "lean_export",
       "sensitivity": "lean_only",
       "outputs": [
@@ -14,10 +14,10 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
+      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "889cbd63077903727405bb5654e55a95873c20156a71a61b8bc05757c2bdbe11",
+      "cone_hash": "cb644c43c8ba0318e601b6bf8b6815408f693473bc102fc08f95f0ed2676e3bc",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
@@ -27,10 +27,10 @@
         "CITATION.cff"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
+      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
     },
     "pub:gh:issues-board": {
-      "cone_hash": "e95bdeb467528cd3ddbae6a0bca18d6664299fb116ebcf1f7284117bc7862dca",
+      "cone_hash": "533cb04f937540357ec3255f5e6b6ad89b4c78357f4cf8a8b3634fb76ebf96e8",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
       "outputs": [
@@ -38,10 +38,10 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
+      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
     },
     "pub:pdf:claims-ledger": {
-      "cone_hash": "3055f50a622fd6229c50ec95bc0be93974f93b79a47ecb3099084e67b32079ac",
+      "cone_hash": "49d21306b93633fa3b240de4a161df45488efd47c6b236ca5335c8636658e3ed",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -51,10 +51,10 @@
       "published_paths": [
         "pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
+      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
     },
     "pub:pdf:course-packs": {
-      "cone_hash": "bfd40f35000723dc6269fa156ce019c93dd295e203eafa79a012e2d1dc1cbc6b",
+      "cone_hash": "e8696b8bf187841a34ddd330fe2b54fa74959326aec2bd13bb765664670c84df",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -69,7 +69,9 @@
         "build/tex/course_pack_ch05_borel_unraveling.pdf",
         "build/gh_pages/pdfs/course_pack_ch05_borel_unraveling.pdf",
         "build/tex/course_pack_ch06_large_doctrines_vopenka.pdf",
-        "build/gh_pages/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf"
+        "build/gh_pages/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf",
+        "build/tex/course_pack_ch07_inf_inf_calibration.pdf",
+        "build/gh_pages/pdfs/course_pack_ch07_inf_inf_calibration.pdf"
       ],
       "published_paths": [
         "pdfs/course_pack_ch01_probe_calibration.pdf",
@@ -77,12 +79,13 @@
         "pdfs/course_pack_ch03_piset_transgression.pdf",
         "pdfs/course_pack_ch04_smallness_and_schemes.pdf",
         "pdfs/course_pack_ch05_borel_unraveling.pdf",
-        "pdfs/course_pack_ch06_large_doctrines_vopenka.pdf"
+        "pdfs/course_pack_ch06_large_doctrines_vopenka.pdf",
+        "pdfs/course_pack_ch07_inf_inf_calibration.pdf"
       ],
-      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
+      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
     },
     "pub:pdf:monograph": {
-      "cone_hash": "65b0e2e3b183d3a91def400f5731e8b94a260991b412123fe5aae5a2ec044e08",
+      "cone_hash": "f26ae53d94c329b4f206ac25c226722deed1cf65d91db2e14cea6e627af8f142",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -92,10 +95,10 @@
       "published_paths": [
         "pdfs/crm_vol2_monograph.pdf"
       ],
-      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
+      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "ae8d6244c7e8fc5e4b103ac16e3e6254693e7908b9c4b334e6e5f32a1bc206d0",
+      "cone_hash": "822d56a3b06726c3275e9ad1ff7cf6346ee4d07dd6509093a5ee3f7fdb727c5f",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -111,7 +114,7 @@
         "data/network.json",
         "badges/observatory.svg"
       ],
-      "locked_at_utc": "2026-11-28T23:22:11.790988+00:00"
+      "locked_at_utc": "2026-11-29T04:09:39.866225+00:00"
     }
   },
   "milestones": {
@@ -127,16 +130,6 @@
     "TCB: KernelArena 2LTT": 10
   },
   "issues": {
-    "plan:ch07-inf-inf-calibration": {
-      "number": 8,
-      "title": "[Ch. 7] Ch. 7 (Part III): Class Calibration of 4-Tier (infty,infty)-Ladder (Vol. I Prob. 16)",
-      "state": "OPEN",
-      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8",
-      "milestone": "Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder",
-      "labels": [
-        "slice:active"
-      ]
-    },
     "plan:tcb-rung2-nu-anima": {
       "number": 9,
       "title": "[TCB Rung 2] TCB Rung 2: Container Fixed Points WSup / NuCoalg & Quine Double-Loop Cert",
@@ -144,7 +137,7 @@
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9",
       "milestone": "TCB: KernelArena 2LTT",
       "labels": [
-        "slice:planned",
+        "slice:active",
         "tcb:kernel-arena"
       ]
     },
@@ -209,6 +202,16 @@
         "horizon:open-problem"
       ]
     },
+    "ch07:prob:directed-catsp-goodwillie-class-calibration": {
+      "number": 16,
+      "title": "[Open Problem] Open Problem 7.1: Class-Theoretic Calibration of Directed Excisive Goodwillie Towers in CatSp Without pi_{<=0} Group-Completion Collapse",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/16",
+      "milestone": "",
+      "labels": [
+        "horizon:open-problem"
+      ]
+    },
     "plan:ch01-p1b": {
       "number": 1,
       "title": "[Phase 1B] Phase 1B: Ch. 1 \u00a7\u00a71.4\u20131.5 Zero-Giraud Axioms, Currencies, & Morita Interleaving",
@@ -265,6 +268,16 @@
       "state": "CLOSED",
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7",
       "milestone": "Chapter 6: Large Doctrines & Vopenka Localization Wall",
+      "labels": [
+        "slice:verified"
+      ]
+    },
+    "plan:ch07-inf-inf-calibration": {
+      "number": 8,
+      "title": "[Ch. 7] Ch. 7 (Part III): Class Calibration of 4-Tier (infty,infty)-Ladder (Vol. I Prob. 16)",
+      "state": "CLOSED",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8",
+      "milestone": "Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder",
       "labels": [
         "slice:verified"
       ]

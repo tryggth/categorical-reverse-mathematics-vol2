@@ -1,0 +1,46 @@
+id = "vol1:prob:open-16-inf-inf-ladder"
+kind = "vol1_external"
+title = "Volume I Open Problem 16: Class-Theoretic Calibration of the Four-Tier (infty,infty)-Localization Ladder"
+chapter = "ch07"
+section = "7.1"
+seq_order = 701
+axis = "inf_inf_calibration"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["orw2026", "gepner_heine2026", "goldthorpe2023", "gitman2020", "williams2018"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/categorical_reverse_mathematics.tex:3122"
+vol1_label = "prob:open-16"
+vol1_lean_symbol = "Volume I prob:open-16 (docs/categorical_reverse_mathematics.tex:3122)"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+Calibrate across GBC subsetneq NBG subsetneq ETR subsetneq KM which axioms are necessary and sufficient to realize Ozornova-Rovelli-Walde and Gepner-Heine's four-tier (infty,infty)-localization ladder Cat^L subsetneq Cat^omega subsetneq Cat^coind subsetneq Cat^R over a class-anima base (C, S), determining whether Cat_{<= omega} collapses at alpha = 0 without Ord-length transfinite recursion and where Goldthorpe's initial-algebra Enr-iteration exits first-order ETR_Ord toward full ETR and impredicative Pi^1_1-CA / KM.
+"""
+
+[body]
+tex = """
+\\begin{problem}[Volume~I Grounding Contract: Open Problem~16 --- \\texttt{prob:open-16}]\\label{vol1:prob:open-16-inf-inf-ladder}%
+Pinned read-only to Volume~I (\\texttt{prob:open-16}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:3122}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{orw2026,gepner_heine2026,goldthorpe2023,gitman2020,williams2018}. Determine the exact second-order class-theoretic thresholds along $\\mathsf{GBC} \\subsetneq \\mathsf{NBG} \\subsetneq \\mathsf{NBG}+\\mathsf{ETR}_{\\mathrm{Ord}} \\subsetneq \\mathsf{NBG}+\\mathsf{ETR} \\subsetneq \\mathsf{KM}$ governing: (1)~Postnikov and $\\omega$-invertible stabilization on locally finite-dimensional $(\\infty,\\infty)$-categories $\\mathrm{Cat}_{\\le \\omega}$; (2)~coinductive invertibility streams in $\\mathrm{Cat}^{\\mathrm{coind}}_{(\\infty,\\infty)}$; and (3)~transfinite $\\mathrm{Enr}$-iteration constructing the initial-algebra right-truncation limit $\\mathrm{Cat}^R_{(\\infty,\\infty)}$.
+\\end{problem}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "prob:open-16"
+locator = "docs/categorical_reverse_mathematics.tex:3122"
+purpose = "Pinned Volume I Open Problem 16 posed as the Part III closing calibration target for Chapter 7"

@@ -1,0 +1,117 @@
+id = "ch07:prose:ch07-inf-inf-calibration-roadmap"
+kind = "prose_block"
+title = "Chapter 7 Roadmap and Part III Closing Synthesis: Four-Tier (infty,infty)-Ladder and CatSp"
+chapter = "ch07"
+section = "7.1"
+seq_order = 705
+axis = "inf_inf_calibration"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["orw2026", "gepner_heine2026", "goldthorpe2023", "henry_loubaton2025", "bcm2026", "gitman2020", "heine2026", "geiss2026", "masuda2026", "barratt_priddy1972"]
+
+[body]
+tex = """
+Chapter~7 closes Part~III by delivering the complete second-order class-theoretic calibration of Volume~I Open Problem~16 ({{ref:vol1:prob:open-16-inf-inf-ladder}}) over the elementarily presented class-anima universe $(\\mathcal{C}, \\mathcal{S})$. Anchored read-only to Volume~I's ordinal-rank completeness ({{ref:vol1:thm:ordinal-rank-completeness}}) and gaunt step-product phantom ({{ref:vol1:thm:step-product-counterexample}})~\\cite{orw2026,gepner_heine2026}, Section~7.1 formalizes the rank-calculus schema under \\textbf{Guardrail~2} (explicit base clause $\\mathrm{rank}(\\mathcal{D}) = 0 \\iff \\mathcal{D} \\simeq \\mathcal{D}^{\\simeq}$ prior to hom-depth recursion): Definition~\\ref{ch07:def:guarded-hom-rank-system} isolates locally finite-dimensional categories {{sym:cat-le-omega}} from cell-Noetherianity (witnessed by $\\mathbf{B}(\\mathbb{R}P^2)$), Theorem~\\ref{ch07:thm:cat-le-omega-gbc-zero-step-sufficiency} proves inside axiom-free {{sym:gbc}} that bounded hom-depth stabilizes $W_\\omega$ in a single finite pass at $\\alpha = 0$ (pricing $\\mathcal{Q} \\in ({{sym:cat-le-omega}} \\cap {{sym:cat-omega}}) \\setminus {{sym:cat-l}}$ in Zero-Oracle Gauge Cost), and Proposition~\\ref{ch07:prop:rank-omega-plus-one-requires-transfinite-step} constructs an explicit rank-$(\\omega + 1)$ hub escalation system proving sharpness above {{sym:cat-le-omega}}.
+
+Sections~7.2--7.3 integrate the full four-tier localization ladder ${{sym:cat-l}} \\subsetneq {{sym:cat-omega}} \\subsetneq {{sym:cat-coind}} \\subsetneq {{sym:cat-r}}$: Claim~\\ref{ch07:claim:orw-gepner-heine-four-tier-ladder} records the canonical Touchstone gaps $S^2$, $\\mathcal{Q}$, $W$, $E^{(\\omega)}$, and $\\mathrm{Cob}_\\infty$ alongside $\\mathbf{ICaTT}$'s $\\mathcal{E}_1$ Tier-3 cutoff~\\cite{henry_loubaton2025,bcm2026}, while Claim~\\ref{ch07:claim:goldthorpe-initial-enr-and-henry-erratum} pairs Goldthorpe's initial $\\mathrm{Enr}$-algebra construction of ${{sym:cat-r}}$ with Simon Henry's erratum retracting terminal-coalgebra equivalences~\\cite{goldthorpe2023}. Enforcing \\textbf{Guardrail~4}, Theorem~\\ref{ch07:thm:coinductive-invertibility-dc-and-gc-split} separates step-total $\\mathsf{DC}$ coinductive stream unwinding from {{sym:nbg}} Global Choice, Theorem~\\ref{ch07:thm:enr-iteration-etr-ord-vs-km-threshold} establishes the sharp climb through {{sym:etr-ord}}, non-set-like $\\mathsf{ETR}$ ($\\mathrm{Ord} \\oplus \\mathrm{Ord}$), and impredicative $\\Pi^1_1\\text{-}\\mathsf{CA} \\subsetneq {{sym:km}}$~\\cite{gitman2020}, and Remark~\\ref{ch07:rem:problem-16-resolution-audit} audits the $6 \\times 7$ hypergraph matrix. Finally, Section~7.4 turns to directed stabilization in {{sym:catsp}}~\\cite{heine2026,geiss2026,masuda2026}: Theorem~\\ref{ch07:thm:directed-loop-truncation-dichotomy} separates positive-degree {{sym:omega-dir}}-truncation commutation from the $\\mathbb{N} \\not\\simeq_+ \\mathbb{Z}$ $\\pi_0$-collapse cliff, Claim~\\ref{ch07:claim:heine-geiss-masuda-bpq-catsp-collapse} prices the Barratt--Priddy--Quillen sphere collapse and Wall $4$-manifold stabilization gap in Inverted Clamping Cost~\\cite{barratt_priddy1972}, Table~\\ref{ch07:tab:four-tier-class-calibration-ledger} synthesizes the complete matrix, and Open Problem~7.1 (Problem~\\ref{ch07:prob:directed-catsp-goodwillie-class-calibration}) opens the directed Goodwillie horizon.
+"""
+
+[edges]
+logical_dep = [
+  "vol1:prob:open-16-inf-inf-ladder",
+  "vol1:thm:ordinal-rank-completeness",
+  "vol1:thm:step-product-counterexample"
+]
+lean_dep = []
+curriculum = [
+  "vol1:prob:open-16-inf-inf-ladder",
+  "vol1:thm:ordinal-rank-completeness",
+  "vol1:thm:step-product-counterexample"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:prob:open-16-inf-inf-ladder"
+locked_spec_hash = "b7b60f874bc7c2267797dfbddde56e44c7b6009f425251fb1a6534e3729f356c"
+scope_note = "Ch. 7 roadmap anchor to Volume I Open Problem 16"
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:thm:ordinal-rank-completeness"
+locked_spec_hash = "adca3e464c6baea291f7988da229ce699cdf2f1b82c984b6ffde929e618d9c55"
+scope_note = "Ch. 7 roadmap anchor to Volume I ordinal-rank completeness"
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:thm:step-product-counterexample"
+locked_spec_hash = "832aae75b47ba2107ac90dee2b3976ab4b1821e34399b9cd523b69c18044dd7b"
+scope_note = "Ch. 7 roadmap anchor to Volume I step-product phantom Q"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:def:guarded-hom-rank-system"
+locked_spec_hash = "eb97afb4fe58d3cf9ade3d82d9b7bebebbf80548b0b5759fce1146cddf75625a"
+scope_note = "Ch. 7 roadmap summary of Guardrail 2 hom-rank system and B(RP^2) separation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"
+locked_spec_hash = "9af612e55743b9616672a39ce2fb763ecf7ea2c002836c1ddf492b4963a6b0a2"
+scope_note = "Ch. 7 roadmap summary of GBC alpha = 0 single-pass collapse on Cat_{<= omega}"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:prop:rank-omega-plus-one-requires-transfinite-step"
+locked_spec_hash = "4a8c8406f10a4c09f6ab72c35529add558ce4134b058d6ca8ebc72f2343c598d"
+scope_note = "Ch. 7 roadmap summary of rank-(omega+1) hub escalation sharpness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:claim:orw-gepner-heine-four-tier-ladder"
+locked_spec_hash = "894d1eb7f3fdd72ef7f53054e33ae832eb6b8fa4aba648558fa2b73387318819"
+scope_note = "Ch. 7 roadmap summary of ORW-Gepner-Heine four-tier ladder and ICaTT E_1 cutoff"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:claim:goldthorpe-initial-enr-and-henry-erratum"
+locked_spec_hash = "0262496e804fb30cd46cc8bd2a3257d0d1de2646a54a1d7ce0aeedbdc6f7d431"
+scope_note = "Ch. 7 roadmap summary of Goldthorpe initial Enr-algebra and Henry erratum"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:coinductive-invertibility-dc-and-gc-split"
+locked_spec_hash = "d7372c84b6317acea1593620c472fd559736cf922a70a2038b75d342ce410ecd"
+scope_note = "Ch. 7 roadmap summary of Guardrail 4 coinductive DC stream vs. NBG GC splitting"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:enr-iteration-etr-ord-vs-km-threshold"
+locked_spec_hash = "6fac321f2105fce1b1089be4f04a9e7b0cef18f34209a0b40932ac2c9ea6711e"
+scope_note = "Ch. 7 roadmap summary of ETR_Ord vs. non-set-like ETR vs. Pi^1_1-CA/KM thresholds"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:rem:problem-16-resolution-audit"
+locked_spec_hash = "128c12e47c4df87ebf12dfd9f53fa8c35d40bfb0a82fb7648f28a1d5abb430e8"
+scope_note = "Ch. 7 roadmap summary of Problem 16 resolution and 6x7 hypergraph audit"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:directed-loop-truncation-dichotomy"
+locked_spec_hash = "8738b79137f941183864af737b9a23fa11f1840620486316b8ed92e970a8e95e"
+scope_note = "Ch. 7 roadmap summary of directed loop-truncation commutation and N !~=+ Z wall"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:claim:heine-geiss-masuda-bpq-catsp-collapse"
+locked_spec_hash = "8637b6ceda57f2999188f20146bf7331bf8c194cf45c4b9794a20c0bd6b4eb83"
+scope_note = "Ch. 7 roadmap summary of CatSp four tiers and BPQ / 4-manifold collapse cost"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:prob:directed-catsp-goodwillie-class-calibration"
+locked_spec_hash = "855aebd3b663a9d5b970251a59f278e98c854f8c97c2d1e881ef235194deccd9"
+scope_note = "Ch. 7 roadmap summary of Open Problem 7.1 directed Goodwillie towers in CatSp"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"
+purpose = "Chapter 7 roadmap synthesis of GBC alpha = 0 collapse on Cat_{<= omega}"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch07:thm:enr-iteration-etr-ord-vs-km-threshold"
+purpose = "Chapter 7 roadmap synthesis of four-tier Enr iteration across ETR_Ord, ETR, and KM"

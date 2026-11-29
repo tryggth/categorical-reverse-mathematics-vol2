@@ -1,0 +1,75 @@
+id = "ch07:claim:heine-geiss-masuda-bpq-catsp-collapse"
+kind = "inline_claim"
+title = "Directed Categorical Spectra CatSp Across the Four Tiers and Barratt-Priddy-Quillen Collapse Cost"
+chapter = "ch07"
+section = "7.4"
+seq_order = 778
+axis = "inf_inf_calibration"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["heine2026", "geiss2026", "masuda2026", "barratt_priddy1972", "quillen1971_plus"]
+
+[spec]
+statement = "Across the four-tier stabilization CatSp^L subsetneq CatSp^omega subsetneq CatSp^coind subsetneq CatSp^R (Heine 2026, arXiv:2605.05195v2; Geiss 2026, arXiv:2610.38949; Masuda 2026, arXiv:2605.03114v2), directed suspension-loop stabilization preserves all directed cell orientations and commutes with positive truncations n >= 1, whereas applying pi_{<= 0} group completion incurs strict Inverted Clamping Cost: it sends the finite-rank Noetherian delooping B^infty(FinSet^simeq) in CatSp^L via the Barratt-Priddy-Quillen theorem (Barratt-Priddy 1972, Quillen 1971) to the topological sphere spectrum S_top (rendering #P-hard stable homotopy stems pi_*^s(S_top)), and collapses Wall's oriented stable diffeomorphism invariants of B^infty(M_4^#) in CatSp^R prior to group completion, while square-zero monoid algebras transport all four strict inclusions from Cat_{(infty,infty)} into CatSp."
+
+[body]
+tex = """
+\\begin{inlineclaim}[Directed {{sym:catsp}} Four-Tier Stabilization and Barratt--Priddy--Quillen Collapse]\\label{ch07:claim:heine-geiss-masuda-bpq-catsp-collapse}%
+\\uses{ch07:thm:directed-loop-truncation-dichotomy,ch07:claim:orw-gepner-heine-four-tier-ladder}%
+Combining Heine's stable homotopy theory of higher categories~\\cite{heine2026}, Gei{\\ss}'s oriented Freudenthal suspension theorem~\\cite{geiss2026}, Masuda's algebra of categorical spectra~\\cite{masuda2026}, and the classical Barratt--Priddy--Quillen theorem~\\cite{barratt_priddy1972,quillen1971_plus}, directed spectrum stabilization preserves the strict four-tier stratification
+\\[
+  {{sym:catsp}}^L \\subsetneq {{sym:catsp}}^\\omega \\subsetneq {{sym:catsp}}^{\\mathrm{coind}} \\subsetneq {{sym:catsp}}^R
+\\]
+(with strictness transported across all four tiers via square-zero Eilenberg--MacLane/monoid objects over Claim~\\ref{ch07:claim:orw-gepner-heine-four-tier-ladder}). Inside {{sym:catsp}}, directed deloopings remain strictly finer than topological spectra at every stage before $\\pi_{\\le 0}$-collapse (Theorem~\\ref{ch07:thm:directed-loop-truncation-dichotomy}):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Noetherian Source of Stable Stems:} On the finite-rank Noetherian delooping $\\mathbf{B}^\\infty(\\mathbf{FinSet}^{\\simeq}) \\in {{sym:catsp}}^L$, $\\pi_{\\le 0}$ group completion triggers Barratt--Priddy--Quillen collapse onto the topological sphere spectrum $\\mathbb{S}_{\\mathrm{top}}$, converting a low-cost directed monoidal tower into $\\#\\mathsf{P}$-hard stable homotopy stems $\\pi_*^s(\\mathbb{S}_{\\mathrm{top}})$.
+  \\item \\textbf{$4$-Manifold Stabilization vs.\\ Wall Collapse:} On the cobordism-enriched delooping $\\mathbf{B}^\\infty(\\mathcal{M}_4^{\\sharp}) \\in {{sym:catsp}}^R$, directed stabilization retains orientation and manifold gluing data invisible after $\\pi_{\\le 0}$ stabilizes away $S^2 \\times S^2$-connected sums, pricing the passage ${{sym:catsp}} \\xrightarrow{\\pi_{\\le 0}} \\mathbf{Sp}$ directly in \\textbf{Inverted Clamping Cost}.
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[edges]
+logical_dep = [
+  "ch07:thm:directed-loop-truncation-dichotomy",
+  "ch07:claim:orw-gepner-heine-four-tier-ladder"
+]
+lean_dep = []
+curriculum = ["ch07:thm:directed-loop-truncation-dichotomy"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Homotopy Type / Classifying Space", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "heine2026"
+locator = "arXiv:2605.05195v2, Thms. A–D & §§2–5"
+purpose = "Foundation of directed categorical spectra CatSp and its four-tier stratification"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "geiss2026"
+locator = "arXiv:2610.38949, §§1–4"
+purpose = "Oriented Freudenthal suspension stabilizing finite-dimensional directed cell towers"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "masuda2026"
+locator = "arXiv:2605.03114v2, §§1–4"
+purpose = "Square-zero monoids transporting four-tier strictness across CatSp^L..CatSp^R"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "barratt_priddy1972"
+locator = "Comment. Math. Helv. 47, pp. 1–14"
+purpose = "Group completion B^infty(FinSet^simeq) -> S_top pricing Inverted Clamping Cost"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "quillen1971_plus"
+locator = "Actes ICM Nice 1970, Tome 2, pp. 47–51"
+purpose = "Plus-construction realization of stable homotopy stems under pi_{<=0} inversion"

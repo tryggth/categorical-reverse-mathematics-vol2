@@ -14,16 +14,31 @@ milestone = "Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder"
 milestone_num = 7
 slice_code = "Ch. 7"
 target_modules = [
-  "HomotopyCRM.Vol2.InfInfLadder",
-  "HomotopyCRM.Vol2.CatOmegaStabilization"
+  "HomotopyCRM.Vol2.BoundedRankStabilization",
+  "HomotopyCRM.Vol2.FourTierClassCalibration",
+  "HomotopyCRM.Vol2.DirectedCatSpCollapse"
 ]
 deliverable_nodes = [
-  "ch07:def:four-tier-inf-inf-ladder",
-  "ch07:thm:alpha0-gbc-stabilization-cat-omega",
-  "ch07:thm:vol1-problem16-inf-inf-calibration"
+  "vol1:prob:open-16-inf-inf-ladder",
+  "vol1:thm:ordinal-rank-completeness",
+  "vol1:thm:step-product-counterexample",
+  "sym:inf-inf-ladder",
+  "ch07:prose:ch07-inf-inf-calibration-roadmap",
+  "ch07:def:guarded-hom-rank-system",
+  "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency",
+  "ch07:prop:rank-omega-plus-one-requires-transfinite-step",
+  "ch07:claim:orw-gepner-heine-four-tier-ladder",
+  "ch07:claim:goldthorpe-initial-enr-and-henry-erratum",
+  "ch07:thm:coinductive-invertibility-dc-and-gc-split",
+  "ch07:thm:enr-iteration-etr-ord-vs-km-threshold",
+  "ch07:rem:problem-16-resolution-audit",
+  "ch07:thm:directed-loop-truncation-dichotomy",
+  "ch07:claim:heine-geiss-masuda-bpq-catsp-collapse",
+  "ch07:prob:directed-catsp-goodwillie-class-calibration",
+  "ch07:tab:four-tier-class-calibration-ledger"
 ]
-guardrails = ["ordinal_rank_base"]
-summary = "Calibrate the 4-tier (infty,infty)-ladder via class theories and prove alpha = 0 GBC stabilization on Cat_{<= omega} under Guardrail 2 (rank(D) = 0 iff D ~= D^simeq), resolving Volume I Problem 16."
+guardrails = ["ordinal_rank_base", "global_section_dc"]
+summary = "Calibrate the 4-tier (infty,infty)-ladder and directed CatSp across GBC-KM, prove alpha = 0 GBC stabilization on Cat_{<= omega} under Guardrail 2 (rank(D) = 0 iff D ~= D^simeq) and step-total DC splitting under Guardrail 4, resolving Volume I Problem 16."
 
 [edges]
 logical_dep = ["plan:ch06-large-doctrines-vopenka"]

@@ -1,0 +1,46 @@
+id = "vol1:thm:step-product-counterexample"
+kind = "vol1_external"
+title = "Gaunt Noetherian Rank-omega Step-Product Counterexample Q Disproving Conjecture C1 (Volume I)"
+chapter = "ch07"
+section = "7.1"
+seq_order = 703
+axis = "inf_inf_calibration"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["orw2026", "gepner_haugseng2015"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/categorical_reverse_mathematics.tex:2129"
+vol1_label = "thm:step-product-counterexample"
+vol1_lean_symbol = "HomotopyCRM/StepProductPhantom.lean: stepProductQ_omega_completeness, theorem12D_stepProductQ_phantom_not_realized"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+The gaunt locally finite-dimensional cell-Noetherian step-product category Q <= prod_{k >= 1} A_k is Street-Verity omega-complete (Q in Cat^omega cap Cat_{<= omega} cap Cat^Noeth) yet fails Postnikov completeness (Q not in Cat^L), exhibiting a compatible Postnikov phantom sequence X_bullet in RL(Q) \\ Q whose realization cannot occur inside Q; hence Cat_{<= omega} cap Cat^omega strictly exceeds Cat^L (refuting Conjecture C1).
+"""
+
+[body]
+tex = """
+\\begin{theorem}[Volume~I Grounding Contract: Step-Product Counterexample $\\mathcal{Q}$ --- \\texttt{thm:step-product-counterexample}]\\label{vol1:thm:step-product-counterexample}%
+Pinned read-only to Volume~I (\\texttt{thm:step-product-counterexample}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:2129}; Lean~4 \\texttt{HomotopyCRM/StepProductPhantom.lean}: \\texttt{stepProductQ\\_omega\\_completeness}, \\texttt{theorem12D\\_stepProductQ\\_phantom\\_not\\_realized}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{orw2026,gepner_haugseng2015}. The gaunt step-product $\\mathcal{Q} \\subseteq \\prod_{k \\ge 1} \\mathcal{A}_k$ satisfies $\\mathcal{Q} \\in (\\mathrm{Cat}_{\\le \\omega} \\cap \\mathrm{Cat}^{\\mathrm{Noeth}} \\cap \\mathrm{Cat}^\\omega_{(\\infty,\\infty)}) \\setminus \\mathrm{Cat}^L_{(\\infty,\\infty)}$, generating an unrealized Postnikov phantom $X_\\bullet \\in RL(\\mathcal{Q}) \\setminus \\mathcal{Q}$ and disproving Conjecture~C1.
+\\end{theorem}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Counterexample / Disproof", "Postnikov / Coinductive Completeness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "thm:step-product-counterexample"
+locator = "docs/categorical_reverse_mathematics.tex:2129"
+purpose = "Pinned Volume I counterexample Q in (Cat_{<= omega} cap Cat^omega) \\ Cat^L refuting Conjecture C1"

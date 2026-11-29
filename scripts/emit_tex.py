@@ -64,6 +64,10 @@ CHAPTER_HEADERS = {
         r"\chapter{Large Doctrines, Transfinite Class Recursion, and the Vop\v{e}nka Localization Wall}\label{ch:large-doctrines-vopenka}",
         "",
     ],
+    "ch07": [
+        r"\chapter{Metatheoretic Calibration of the Four-Tier \texorpdfstring{$(\infty,\infty)$}{(infinity,infinity)}-Localization Ladder and \texorpdfstring{$\mathbf{CatSp}$}{CatSp}}\label{ch:inf-inf-calibration}",
+        "",
+    ],
     "ch09": [
         r"\part{Axis VII: Coalgebraic Hypersets, Univalent Multisets, and Higher Symmetry}\label{part:2ltt-tcb}",
         r"\chapter{Cartesian Cubical 2LTT, \texorpdfstring{$\mathsf{V}$}{V}-Univalence, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~1}\label{ch:tcb-rung1-2ltt}",
@@ -172,6 +176,22 @@ SECTION_TITLES = {
         r"Meta-Barriers to Global \texorpdfstring{$\mathrm{Res}$}{Res}, \texorpdfstring{$\mathbf{Mot}^{\mathrm{loc}}$}{Mot\textasciicircum loc}, and the Vop\v{e}nka Localization Wall",
         "sec:meta-barriers-vopenka-wall",
     ),
+    "7.1": (
+        r"Guardrail~2 Hom-Rank Calculus and Single-Pass \texorpdfstring{$\mathsf{GBC}$}{GBC} Stabilization on \texorpdfstring{$\mathrm{Cat}_{\le \omega}$}{Cat_{<= omega}}",
+        "sec:guarded-rank-cat-le-omega",
+    ),
+    "7.2": (
+        r"The Four-Tier \texorpdfstring{$(\infty,\infty)$}{(infinity,infinity)}-Ladder, Goldthorpe--Henry Erratum, and Guardrail~4 Coinductive Choice",
+        "sec:four-tier-coinductive-dc-gc",
+    ),
+    "7.3": (
+        r"Transfinite \texorpdfstring{$\mathrm{Enr}$}{Enr}-Iteration Thresholds Across \texorpdfstring{$\mathsf{ETR}_{\mathrm{Ord}}$}{ETR_Ord}, \texorpdfstring{$\mathsf{ETR}$}{ETR}, and \texorpdfstring{$\mathsf{KM}$}{KM}",
+        "sec:enr-etr-ord-km-thresholds",
+    ),
+    "7.4": (
+        r"Directed Categorical Spectra \texorpdfstring{$\mathbf{CatSp}$}{CatSp} and the \texorpdfstring{$\pi_{\le 0}$}{pi_{<=0}} Group-Completion Collapse Wall",
+        "sec:directed-catsp-collapse",
+    ),
     "9.1": (
         r"Cartesian Cubical 2LTT, Univalent Transport, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~1",
         "sec:tcb-rung1-2ltt",
@@ -257,6 +277,10 @@ def tex_escape(s: str) -> str:
         "ě": r"\v{e}",
         "á": r"\'a",
         "ý": r"\'y",
+        "⊕": r"$\oplus$",
+        "ß": r"\ss{}",
+        "é": r"\'e",
+        "ó": r"\'o",
         "⟨": r"$\langle$",
         "⟩": r"$\rangle$",
         "§": r"\S{}",

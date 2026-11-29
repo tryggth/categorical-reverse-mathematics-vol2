@@ -1,0 +1,186 @@
+id = "ch07:thm:coinductive-invertibility-dc-and-gc-split"
+kind = "theorem"
+title = "Guardrail 4 Coinductive Choice Splitting: DC-Stream Unfolding (ICaTT Tier 3) vs. NBG's Global Choice"
+chapter = "ch07"
+section = "7.2"
+seq_order = 742
+axis = "inf_inf_calibration"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["bcm2026", "finster_mimram2017", "felgner1971", "makkai1996"]
+
+[spec]
+statement = "Complying strictly with Guardrail 4: (1) Global sections commute functorially and tautologically with countable projective limits ((Unit -> ProjLim X p) ~= GammaProjLim X p for every tower (X, p)), proving that naive Gamma(lim X_n) ~= lim Gamma(X_n) never captures Dependent Choice (DC); (2) Over any CoindHomCoalg C (modeling coinductive invertibility coalgebras in Tier 3 Cat^coind and ICaTT's walking equivalence E_1), external relational Dependent Choice RelDC phrased via step-total relations IsStepTotal R (epic first projection pr_1 : R ->> X) is constructively equivalent to extracting infinite coinductive witness streams HasCoindWitnessStream C c_0 for all CoindHomCoalg systems; and (3) Uniform witness selection across a class-sized invertibility family ClassInvSystem (HasUniformInvSelector I.ClassObj) is equivalent to Global Class Epimorphism Splitting (HasClassEpiSplit I.ClassObj, i.e. NBG = GBC + GC)."
+hypotheses = [
+  "C : CoindHomCoalg with Cell, Step, IsCoindCell, and step-total unfolding coind_unfold",
+  "I : ClassInvSystem with ClassObj, InvWitness, and pointwise_inhabited"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.FourTierClassCalibration"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol2.ProjLim",
+  "HomotopyCRM.Vol2.GammaProjLim",
+  "HomotopyCRM.Vol2.GammaIso",
+  "HomotopyCRM.Vol2.gammaProjLimEquiv",
+  "HomotopyCRM.Vol2.IsStepTotal",
+  "HomotopyCRM.Vol2.RelDC",
+  "HomotopyCRM.Vol2.CoindHomCoalg",
+  "HomotopyCRM.Vol2.HasCoindWitnessStream",
+  "HomotopyCRM.Vol2.ClassInvSystem",
+  "HomotopyCRM.Vol2.HasUniformInvSelector",
+  "HomotopyCRM.Vol2.HasClassEpiSplit",
+  "HomotopyCRM.Vol2.coinductive_invertibility_dc_and_gc_split"
+]
+expected_axioms = []
+lean_signature = """
+/-- Countable projective limit of a discrete tower `(X, p)`. -/
+def ProjLim (X : Nat → Type) (p : ∀ n, X (n + 1) → X n) : Type :=
+  { s : ∀ n, X n // ∀ n, p n (s (n + 1)) = s n }
+
+/-- Projective limit of global sections `Unit → X n`. -/
+def GammaProjLim (X : Nat → Type) (p : ∀ n, X (n + 1) → X n) : Type :=
+  { f : ∀ n, Unit → X n // ∀ n (u : Unit), p n (f (n + 1) u) = f n u }
+
+/-- Axiom-free explicit bijection without `propext` or `Quot.sound`. -/
+structure GammaIso (α β : Type) : Type where
+  toFun : α → β
+  invFun : β → α
+  left_inv : ∀ x, invFun (toFun x) = x
+  right_inv : ∀ y, toFun (invFun y) = y
+
+/-- **Guardrail 4 Gauge Check:** `Γ(lim X_n) ≃ lim Γ(X_n)` holds tautologically without DC. -/
+def gammaProjLimEquiv (X : Nat → Type) (p : ∀ n, X (n + 1) → X n) :
+    GammaIso (Unit → ProjLim X p) (GammaProjLim X p) where
+  toFun g := ⟨fun n u ↦ (g u).1 n, fun n u ↦ (g u).2 n⟩
+  invFun h := fun u ↦ ⟨fun n ↦ h.1 n u, fun n ↦ h.2 n u⟩
+  left_inv _ := rfl
+  right_inv _ := rfl
+
+/-- Guardrail 4 step-totality: epic first projection `pr_1 : R ->> X`. -/
+def IsStepTotal {X : Type} (R : X → X → Prop) : Prop :=
+  ∀ x : X, ∃ y : X, R x y
+
+/-- Relational Dependent Choice (`DC`) for step-total relations `R` on `X`. -/
+def RelDC (X : Type) : Prop :=
+  ∀ R : X → X → Prop, IsStepTotal R →
+    ∀ x₀ : X, ∃ s : Nat → X, s 0 = x₀ ∧ ∀ n : Nat, R (s n) (s (n + 1))
+
+/-- Coalgebra of coinductively invertible higher cells (modeling `ICaTT` `E_1` unwinding). -/
+structure CoindHomCoalg : Type 1 where
+  Cell : Type
+  Step : Cell → Cell → Prop
+  IsCoindCell : Cell → Prop
+  coind_unfold : ∀ c : Cell, IsCoindCell c → ∃ c' : Cell, IsCoindCell c' ∧ Step c c'
+
+/-- Infinite coinductive witness stream in `C` seeded at `c₀`. -/
+def HasCoindWitnessStream (C : CoindHomCoalg) (c₀ : C.Cell) : Prop :=
+  ∃ s : Nat → C.Cell, s 0 = c₀ ∧ (∀ n, C.IsCoindCell (s n)) ∧ ∀ n, C.Step (s n) (s (n + 1))
+
+/-- Class-sized family of pointwise-inhabited invertibility witness fibers (`W_coind`). -/
+structure ClassInvSystem : Type 1 where
+  ClassObj : Type
+  InvWitness : ClassObj → Type
+  pointwise_inhabited : ∀ c : ClassObj, Nonempty (InvWitness c)
+
+/-- Uniform global selector choosing a witness on every class object `c`. -/
+def HasUniformInvSelector (Obj : Type) : Prop :=
+  ∀ (InvWitness : Obj → Type),
+    (∀ c : Obj, Nonempty (InvWitness c)) → Nonempty (∀ c : Obj, InvWitness c)
+
+/-- Global Choice (`GC`) phrased as splitting of all surjective class maps `E ->> Obj`. -/
+def HasClassEpiSplit (Obj : Type) : Prop :=
+  ∀ (E : Type) (p : E → Obj),
+    (∀ c : Obj, ∃ e : E, p e = c) → ∃ s : Obj → E, ∀ c : Obj, p (s c) = c
+
+/-- **Coinductive Invertibility `DC` and `GC` Calibration (Emerald, Axiom-Free):**
+    (1) `Gamma(lim X_n) ~= lim Gamma(X_n)` is tautological;
+    (2)-(3) `RelDC` is equivalent to uniform `HasCoindWitnessStream` unfolding;
+    (4)-(5) Uniform invertibility selection over a class is equivalent to Global Choice `GC`. -/
+theorem coinductive_invertibility_dc_and_gc_split
+    (C : CoindHomCoalg) (I : ClassInvSystem) :
+    (∀ (X : Nat → Type) (p : ∀ n, X (n + 1) → X n),
+      Nonempty (GammaIso (Unit → ProjLim X p) (GammaProjLim X p))) ∧
+    (RelDC { c : C.Cell // C.IsCoindCell c } →
+      ∀ c₀ : C.Cell, C.IsCoindCell c₀ → HasCoindWitnessStream C c₀) ∧
+    (∀ (X : Type),
+      (∀ (D : CoindHomCoalg), D.Cell = X → ∀ c₀, D.IsCoindCell c₀ →
+        HasCoindWitnessStream D c₀) → RelDC X) ∧
+    (HasUniformInvSelector I.ClassObj ↔ HasClassEpiSplit I.ClassObj) ∧
+    (HasClassEpiSplit I.ClassObj → Nonempty (∀ c : I.ClassObj, I.InvWitness c)) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.coinductive_invertibility_dc_and_gc_split' does not depend on any axioms -/\n#guard_msgs in\n#print axioms coinductive_invertibility_dc_and_gc_split"
+]
+
+[body]
+lean_body = """
+  have hGcIff : HasUniformInvSelector I.ClassObj ↔ HasClassEpiSplit I.ClassObj := by
+    constructor
+    · intro hSel E p hSurj
+      obtain ⟨sec⟩ := hSel (fun c ↦ { e : E // p e = c })
+        (fun c ↦ let ⟨e, he⟩ := hSurj c; ⟨⟨e, he⟩⟩)
+      exact ⟨fun c ↦ (sec c).1, fun c ↦ (sec c).2⟩
+    · intro hSplit InvW hInhab
+      obtain ⟨s, hs⟩ := hSplit (Sigma InvW) Sigma.fst
+        (fun c ↦ let ⟨w⟩ := hInhab c; ⟨⟨c, w⟩, rfl⟩)
+      exact ⟨fun c ↦ hs c ▸ (s c).2⟩
+  refine ⟨fun X p ↦ ⟨gammaProjLimEquiv X p⟩, ?_, ?_, hGcIff,
+    fun hSplit ↦ (hGcIff.mpr hSplit) I.InvWitness I.pointwise_inhabited⟩
+  · intro hDC c₀ hc₀
+    let R : { c : C.Cell // C.IsCoindCell c } → { c : C.Cell // C.IsCoindCell c } → Prop :=
+      fun a b ↦ C.Step a.1 b.1
+    have hTot : IsStepTotal R := fun ⟨c, hc⟩ ↦
+      let ⟨c', hc', hStep⟩ := C.coind_unfold c hc
+      ⟨⟨c', hc'⟩, hStep⟩
+    obtain ⟨s, hs0, hsStep⟩ := hDC R hTot ⟨c₀, hc₀⟩
+    exact ⟨fun n ↦ (s n).1, congrArg Subtype.val hs0, fun n ↦ (s n).2, hsStep⟩
+  · intro X hStream R hTot x₀
+    let D : CoindHomCoalg :=
+      ⟨X, R, fun _ ↦ True, fun x _ ↦ let ⟨y, hy⟩ := hTot x; ⟨y, trivial, hy⟩⟩
+    obtain ⟨s, hs0, _, hsStep⟩ := hStream D rfl x₀ trivial
+    exact ⟨s, hs0, hsStep⟩
+"""
+tex = """
+\\begin{theorem}[Guardrail~4 Coinductive Choice Splitting: $\\mathsf{DC}$ Streams vs.\\ $\\mathsf{NBG}$ Global Choice]\\label{ch07:thm:coinductive-invertibility-dc-and-gc-split}%
+\\uses{ch07:claim:orw-gepner-heine-four-tier-ladder,ch03:thm:anafunctor-vs-functorial-gc-splitting}%
+Let $C = (\\mathrm{Cell}, \\mathrm{Step}, \\mathrm{IsCoindCell}, \\mathrm{coind\\_unfold})$ be a coinductive invertibility coalgebra (modeling the countable witness trees of $\\mathbf{ICaTT}$'s walking equivalence $\\mathcal{E}_1$ at Tier~3 ${{sym:cat-coind}}$~\\cite{bcm2026,finster_mimram2017}) and let $I = (\\mathrm{ClassObj}, \\mathrm{InvWitness})$ be a class-sized family of pointwise-inhabited invertibility witnesses. Following \\textbf{Guardrail~4}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Tautologicality of $\\Gamma(\\varprojlim X_n) \\simeq \\varprojlim \\Gamma(X_n)$:} Global sections commute definitionally with sequential projective limits in type theory and topos theory alike (\\texttt{gammaProjLimEquiv} is axiom-free), so Dependent Choice ($\\mathsf{DC}$) cannot be phrased via $\\Gamma$-limit commutation.
+  \\item \\textbf{Coinductive Stream Equivalence with Step-Total $\\mathsf{DC}$:} Formulated faithfully as $\\mathrm{RelDC}$ over step-total relations $\\mathrm{pr}_1 : R \\twoheadrightarrow X$, $\\mathsf{DC}$ is necessary and sufficient to unwind arbitrary finite coinductive states $c_0$ into infinite coinductive invertibility streams (staying $\\mathcal{L}_\\in$-conservative inside {{sym:gbc}} $+$ $\\mathsf{DC}$ via set-sized inverse-system cuts, whereas class-wide presentation of $\\mathcal{E}_1$ witnesses still operates locally over small cell contexts).
+  \\item \\textbf{Global Witness Functors Require {{sym:nbg}} Global Choice:} Selecting a uniform function assigning weak-inverse data across an entire proper class $I.\\mathrm{ClassObj}$ simultaneously (functorial coinductive presentation without anafunctor spans, cf.\\ Theorem~\\ref{ch03:thm:anafunctor-vs-functorial-gc-splitting}) is bi-definably equivalent to Global Choice ($\\mathsf{GC}$, climbing from {{sym:gbc}} to $\\mathsf{NBG} = {{sym:gbc}} + \\mathsf{GC}$~\\cite{felgner1971,makkai1996}), remaining $\\mathcal{L}_\\in$-conservative over $\\mathsf{ZFC}$ in well-founded bases.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+For~(1), explicit projection and currying build \\texttt{GammaIso} with definitional left and right inverses. For~(2), given $C$ with $\\mathrm{coind\\_unfold}$ and $\\mathrm{RelDC}$ on $\\{c \\mid \\mathrm{IsCoindCell}(c)\\}$, the step relation $R(a, b) := \\mathrm{Step}(a.\\mathrm{val}, b.\\mathrm{val})$ is step-total and unwinds directly into a stream; conversely, any step-total relation $R$ on $X$ defines a coalgebra $D$ with $\\mathrm{IsCoindCell} \\equiv \\top$ whose streams yield $\\mathrm{RelDC}(X)$. For~(3), uniform witness selectors split surjective class projections $p : E \\twoheadrightarrow \\mathrm{ClassObj}$ along fibers $\\{e \\mid p(e) = c\\}$, while splitting the canonical projection $\\Sigma_c\\,\\mathrm{InvWitness}(c) \\twoheadrightarrow \\mathrm{ClassObj}$ furnishes a global uniform witness functor.
+\\end{proof}
+"""
+
+[edges]
+logical_dep = [
+  "ch07:claim:orw-gepner-heine-four-tier-ladder",
+  "ch03:thm:anafunctor-vs-functorial-gc-splitting"
+]
+lean_dep = []
+curriculum = ["ch07:claim:goldthorpe-initial-enr-and-henry-erratum"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Choice Calibration", "Postnikov / Coinductive Completeness", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.coinductive_invertibility_dc_and_gc_split"
+purpose = "Axiom-free Guardrail 4 calibration splitting tautological Gamma-limits, step-total RelDC streams, and NBG GC"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "bcm2026"
+locator = "arXiv:2602.16602, §6, Thm. 6.5"
+purpose = "ICaTT walking-equivalence E_1 coinductive stream invertibility matching Tier 3 Cat^coind"

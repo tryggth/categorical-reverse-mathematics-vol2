@@ -33,6 +33,8 @@ logical_dep = [
   "ch05:tab:borel-unraveling-and-overspill-ledger",
   "ch06:prose:part3-ch06-roadmap",
   "ch06:tab:large-doctrines-vopenka-ledger",
+  "ch07:prose:ch07-inf-inf-calibration-roadmap",
+  "ch07:tab:four-tier-class-calibration-ledger",
   "ch09:prose:ch09-tcb-r1-roadmap",
   "ch09:thm:bool-univalence-holonomy-cert"
 ]

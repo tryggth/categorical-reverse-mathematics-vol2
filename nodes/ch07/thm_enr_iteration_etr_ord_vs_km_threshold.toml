@@ -1,0 +1,216 @@
+id = "ch07:thm:enr-iteration-etr-ord-vs-km-threshold"
+kind = "theorem"
+title = "Metatheoretic Thresholds of Enr-Iteration: ETR_Ord vs. Non-Set-Like ETR and Impredicative KM"
+chapter = "ch07"
+section = "7.3"
+seq_order = 752
+axis = "inf_inf_calibration"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["gitman2020", "williams2018", "goldthorpe2023", "simpson2009"]
+
+[spec]
+statement = "Calibrating transfinite Enr-iteration along Goldthorpe's Tier 4 construction Cat^R = mu Enr: (1) ClassTowerSpec recursion along a set-like Ord spine (where every initial segment {beta | beta < alpha} is a set family seg alpha) is constructively equivalent to global solutions X : Ord -> StageVal (matching NBG + ETR_Ord, which already crosses Con(ZFC) at ETR_omega via Tarskian truth predicates while remaining strictly predicative and below Con(NBG + ETR_Ord) proved by full ETR); (2) Concatenating two proper Ord spines into OrdPlusOrdLt yields initial segments strictly larger than any small set J (witnessed concretely by IsSetLikeOrder Nat.lt IsFinSmall vs. not IsSetLikeOrder (OrdPlusOrdLt Nat.lt) IsFinSmall), marking the strict jump ETR_Ord subsetneq ETR; and (3) Importing HomotopyCRM.Vol2.TransfiniteClassDoctrines, one-step unrestricted large Kan/enrichment closure OneStepLargeKanClosure is equivalent over discrete systems to Pi^1_1-CA and fails predicatively (entering impredicative KM)."
+hypotheses = [
+  "T : ClassTowerSpec with Ord, lt, succ, lt_succ, StageVal, and extensional stepOp",
+  "S : BoolClassSystem from HomotopyCRM.Vol2.TransfiniteClassDoctrines"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.FourTierClassCalibration"
+imports = ["HomotopyCRM.Vol2.TransfiniteClassDoctrines"]
+decl_names = [
+  "HomotopyCRM.Vol2.ClassTowerSpec",
+  "HomotopyCRM.Vol2.HasOrdTowerSolution",
+  "HomotopyCRM.Vol2.HasSetLikePrefixFamily",
+  "HomotopyCRM.Vol2.OrdPlusOrdLt",
+  "HomotopyCRM.Vol2.IsProperOrdSpine",
+  "HomotopyCRM.Vol2.IsSetLikeOrder",
+  "HomotopyCRM.Vol2.IsFinSmall",
+  "HomotopyCRM.Vol2.OneStepLargeKanClosure",
+  "HomotopyCRM.Vol2.enr_iteration_etr_ord_vs_km_threshold"
+]
+expected_axioms = []
+lean_signature = """
+/-- First-order recursive class tower along a successor-equipped well-ordering spine `Ord`. -/
+structure ClassTowerSpec : Type 1 where
+  Ord : Type
+  lt : Ord → Ord → Prop
+  succ : Ord → Ord
+  lt_succ : ∀ α : Ord, lt α (succ α)
+  StageVal : Type
+  stepOp : ∀ α : Ord, ({ β : Ord // lt β α } → StageVal) → StageVal
+  stepOp_ext : ∀ α f g, (∀ δ, f δ = g δ) → stepOp α f = stepOp α g
+
+/-- Global solution `X : Ord → StageVal` to a transfinite class tower recursion. -/
+def HasOrdTowerSolution (T : ClassTowerSpec) : Prop :=
+  ∃ X : T.Ord → T.StageVal, ∀ α : T.Ord, X α = T.stepOp α (fun β ↦ X β.1)
+
+/-- Coherent family of set-like prefix approximations (capturing `ETR_Ord` recursions). -/
+def HasSetLikePrefixFamily (T : ClassTowerSpec) : Prop :=
+  ∃ seg : ∀ α : T.Ord, { β : T.Ord // T.lt β α } → T.StageVal,
+    (∀ α (β : { δ // T.lt δ α }), seg α β = T.stepOp β.1 (fun δ ↦ seg β.1 δ)) ∧
+    (∀ α₁ α₂ β (h₁ : T.lt β α₁) (h₂ : T.lt β α₂), seg α₁ ⟨β, h₁⟩ = seg α₂ ⟨β, h₂⟩)
+
+/-- Disjoint sum order `Ord + Ord`, modeling non-set-like class well-orderings (`ETR` > `ETR_Ord`). -/
+def OrdPlusOrdLt {Ord : Type} (lt : Ord → Ord → Prop) : Sum Ord Ord → Sum Ord Ord → Prop
+  | .inl α, .inl β => lt α β
+  | .inl _, .inr _ => True
+  | .inr _, .inl _ => False
+  | .inr α, .inr β => lt α β
+
+/-- No small set `J` maps cofinally onto `Ord` (`Ord` is a proper spine above `IsSmall` sets). -/
+def IsProperOrdSpine (Ord : Type) (IsSmall : Type → Prop) : Prop :=
+  ∀ J : Type, IsSmall J → ∀ φ : J → Ord, ∃ α : Ord, ∀ j : J, φ j ≠ α
+
+/-- Every proper initial segment of `(W, lt)` is `IsSmall`-sized (`Ord`-length set-likeness). -/
+def IsSetLikeOrder {W : Type} (lt : W → W → Prop) (IsSmall : Type → Prop) : Prop :=
+  ∀ w : W, IsSmall { v : W // lt v w }
+
+/-- Cardinal finiteness model of small initial sets (`Nat` vs. `Nat + Nat`). -/
+def IsFinSmall (J : Type) : Prop :=
+  ∃ n : Nat, ∃ f : Fin n → J, ∀ j : J, ∃ k : Fin n, f k = j
+
+/-- Unrestricted one-step large Kan/enrichment intersection over `BoolClassSystem`. -/
+def OneStepLargeKanClosure (S : BoolClassSystem) : Prop :=
+  HasPointwiseLargeRan S
+
+private def calMax : Nat → Nat → Nat
+  | 0, b => b | a, 0 => a | a + 1, b + 1 => calMax a b + 1
+
+private theorem le_calMax_left : ∀ a b : Nat, a ≤ calMax a b
+  | 0, _ => Nat.zero_le _ | a + 1, 0 => Nat.le_refl (a + 1)
+  | a + 1, b + 1 => Nat.succ_le_succ (le_calMax_left a b)
+
+private theorem le_calMax_right : ∀ a b : Nat, b ≤ calMax a b
+  | 0, b => Nat.le_refl b | _ + 1, 0 => Nat.zero_le _
+  | a + 1, b + 1 => Nat.succ_le_succ (le_calMax_right a b)
+
+private def calFinMax : ∀ n : Nat, (Fin n → Nat) → Nat
+  | 0, _ => 0
+  | n + 1, f => calMax (f ⟨n, Nat.lt_succ_self n⟩)
+      (calFinMax n (fun k ↦ f ⟨k.1, Nat.lt_succ_of_lt k.2⟩))
+
+private theorem le_calFinMax : ∀ (n : Nat) (f : Fin n → Nat) (k : Fin n), f k ≤ calFinMax n f
+  | 0, _, k => Fin.elim0 k
+  | n + 1, f, ⟨i, hi⟩ => by
+    dsimp only [calFinMax]
+    cases Nat.lt_or_eq_of_le (Nat.lt_succ_iff.mp hi) with
+    | inl hlt =>
+      exact Nat.le_trans (le_calFinMax n (fun k ↦ f ⟨k.1, Nat.lt_succ_of_lt k.2⟩) ⟨i, hlt⟩)
+        (le_calMax_right _ _)
+    | inr heq => subst heq; exact le_calMax_left _ _
+
+private theorem nat_isProperOrdSpine : IsProperOrdSpine Nat IsFinSmall := by
+  intro J ⟨n, f, hf⟩ φ
+  let M : Nat := calFinMax n (fun k ↦ φ (f k))
+  refine ⟨M + 1, fun j hEq ↦ ?_⟩
+  obtain ⟨k, hk⟩ := hf j
+  have hLe : φ j ≤ M := by
+    have hEqJ : φ j = φ (f k) := congrArg φ hk.symm
+    rw [hEqJ]; exact le_calFinMax n (fun k ↦ φ (f k)) k
+  have hM : M + 1 ≤ M := by rw [← hEq]; exact hLe
+  exact Nat.not_le_of_gt (Nat.lt_succ_self M) hM
+
+/-- **ETR_Ord, ETR, and KM Large-Kan Thresholds (Emerald, Axiom-Free):**
+    (1) Coherent set-like prefix families (`ETR_Ord`) are equivalent to `Ord` tower solutions;
+    (2)-(3) Non-set-like `Ord + Ord` exceeds every small set (`ETR > ETR_Ord`);
+    (4) One-step unrestricted large Kan/enrichment steps reach `Pi^1_1-CA` / `KM` and fail predicatively. -/
+theorem enr_iteration_etr_ord_vs_km_threshold
+    (T : ClassTowerSpec) (S : BoolClassSystem) :
+    (HasOrdTowerSolution T ↔ HasSetLikePrefixFamily T) ∧
+    (∀ (Ord : Type) (lt : Ord → Ord → Prop) (IsSmall : Type → Prop) (w₀ : Ord),
+      IsProperOrdSpine Ord IsSmall →
+      ∀ J : Type, IsSmall J →
+      ∀ ψ : J → { v : Sum Ord Ord // OrdPlusOrdLt lt v (.inr w₀) },
+        ∃ v : { v : Sum Ord Ord // OrdPlusOrdLt lt v (.inr w₀) }, ∀ j : J, ψ j ≠ v) ∧
+    (IsSetLikeOrder Nat.lt IsFinSmall ∧ ¬ IsSetLikeOrder (OrdPlusOrdLt Nat.lt) IsFinSmall) ∧
+    ((IsDiscreteEnriched S → (OneStepLargeKanClosure S ↔ HasPi11Comp S)) ∧
+      ¬ OneStepLargeKanClosure predicativeBoolSystem) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.enr_iteration_etr_ord_vs_km_threshold' does not depend on any axioms -/\n#guard_msgs in\n#print axioms enr_iteration_etr_ord_vs_km_threshold"
+]
+
+[body]
+lean_body = """
+  have hPostOrd : ∀ (Ord : Type) (lt : Ord → Ord → Prop) (IsSmall : Type → Prop) (w₀ : Ord),
+      IsProperOrdSpine Ord IsSmall →
+      ∀ J : Type, IsSmall J →
+      ∀ ψ : J → { v : Sum Ord Ord // OrdPlusOrdLt lt v (.inr w₀) },
+        ∃ v : { v : Sum Ord Ord // OrdPlusOrdLt lt v (.inr w₀) }, ∀ j : J, ψ j ≠ v := by
+    intro Ord lt IsSmall w₀ hProp J hSmall ψ
+    let φ : J → Ord := fun j ↦ match (ψ j).1 with | .inl α => α | .inr _ => w₀
+    obtain ⟨α, hα⟩ := hProp J hSmall φ
+    refine ⟨⟨.inl α, trivial⟩, fun j hEq ↦ ?_⟩
+    have h1 : (ψ j).1 = .inl α := congrArg Subtype.val hEq
+    have h2 : φ j = α := by dsimp only [φ]; rw [h1]
+    exact hα j h2
+  have hKan := large_kan_impredicative_comprehension_barrier S
+  refine ⟨⟨fun ⟨X, hX⟩ ↦ ⟨fun _ β ↦ X β.1, fun _ β ↦ hX β.1, fun _ _ _ _ _ ↦ rfl⟩,
+      fun ⟨seg, hRec, hCoh⟩ ↦ ?_⟩,
+    hPostOrd,
+    ⟨fun n ↦ ⟨n, fun k ↦ ⟨k.1, k.2⟩, fun ⟨m, hm⟩ ↦ ⟨⟨m, hm⟩, rfl⟩⟩,
+     fun hSetLike ↦ ?_⟩,
+    ⟨fun hDisc ↦ (hKan.2.2.2.1 hDisc).1, hKan.2.2.2.2.2.2.2⟩⟩
+  · refine ⟨fun α ↦ seg (T.succ α) ⟨α, T.lt_succ α⟩, fun α ↦ ?_⟩
+    exact (hRec (T.succ α) ⟨α, T.lt_succ α⟩).trans
+      (T.stepOp_ext α (fun δ ↦ seg α δ) (fun δ ↦ seg (T.succ δ.1) ⟨δ.1, T.lt_succ δ.1⟩)
+        (fun δ ↦ hCoh α (T.succ δ.1) δ.1 δ.2 (T.lt_succ δ.1)))
+  · obtain ⟨n, f, hf⟩ := hSetLike (.inr 0)
+    have hFin : IsFinSmall (Fin n) := ⟨n, fun k ↦ k, fun k ↦ ⟨k, rfl⟩⟩
+    obtain ⟨v, hv⟩ := hPostOrd Nat Nat.lt IsFinSmall 0 nat_isProperOrdSpine (Fin n) hFin f
+    obtain ⟨k, hk⟩ := hf v
+    exact hv k hk
+"""
+tex = """
+\\begin{theorem}[Metatheoretic Thresholds of $\\mathrm{Enr}$-Iteration: $\\mathsf{ETR}_{\\mathrm{Ord}}$, Non-Set-Like $\\mathsf{ETR}$, and Impredicative $\\mathsf{KM}$]\\label{ch07:thm:enr-iteration-etr-ord-vs-km-threshold}%
+\\uses{ch02:claim:gitman-etr-ord-fujimoto-contrast,ch06:thm:adamek-chain-initial-algebra-calibration,ch06:thm:large-kan-impredicative-comprehension-barrier,ch07:claim:goldthorpe-initial-enr-and-henry-erratum,ch07:thm:coinductive-invertibility-dc-and-gc-split}%
+Calibrating Goldthorpe's iterated enrichment hierarchy $\\mathrm{Cat}^R_{(\\infty,\\infty)} = \\mu\\mathrm{Enr}$ (Claim~\\ref{ch07:claim:goldthorpe-initial-enr-and-henry-erratum}~\\cite{goldthorpe2023}) against the Gitman--Hamkins--Williams--Fujimoto second-order class spectrum (Claim~\\ref{ch02:claim:gitman-etr-ord-fujimoto-contrast}~\\cite{gitman2020,williams2018,simpson2009}):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{$\\mathrm{Ord}$-Indexed Tower Solutions Matching $\\mathsf{ETR}_{\\mathrm{Ord}}$:} Constructing a global tower solution $X : \\mathrm{Ord} \\to \\mathrm{StageVal}$ for a $\\mathrm{ClassTowerSpec}$ (capturing the first-order transfinite $\\mathrm{Enr}^\\alpha$ approximations along the ordinal spine $\\mathrm{Ord}$) is equivalent to a coherent family of set-like prefix approximations $\\mathrm{HasSetLikePrefixFamily}$. In metamathematical strength, {{sym:gbc}} $\\subsetneq$ {{sym:nbg}} remain $\\mathcal{L}_\\in$-conservative over $\\mathsf{ZFC}$ (below $\\mathrm{Con}(\\mathsf{ZFC})$), whereas $\\mathsf{NBG} + \\mathsf{ETR}_{\\mathrm{Ord}}$ already proves $\\mathrm{Con}(\\mathsf{ZFC})$ at $\\mathsf{ETR}_\\omega$ via Tarskian truth predicates (conservative only over its first-order trace $T^* := \\mathrm{Th}_{\\mathcal{L}_\\in}(\\mathsf{NBG} + \\mathsf{ETR}_{\\mathrm{Ord}})$) while remaining strictly predicative and strictly below $\\mathrm{Con}(\\mathsf{NBG} + \\mathsf{ETR}_{\\mathrm{Ord}})$.
+  \\item \\textbf{Non-Set-Like Iteration Exceeds $\\mathsf{ETR}_{\\mathrm{Ord}}$ ($\\mathsf{ETR} \\supsetneq \\mathsf{ETR}_{\\mathrm{Ord}}$):} Concatenating two proper $\\mathrm{Ord}$-spines into $\\mathrm{Ord} \\oplus \\mathrm{Ord}$ defeats set-likeness at $\\mathrm{inr}(0)$ (realized concretely over finite small sets as $\\mathrm{IsSetLikeOrder}(\\mathbb{N}) \\wedge \\neg\\mathrm{IsSetLikeOrder}(\\mathbb{N} \\oplus \\mathbb{N})$); thus non-set-like transfinite recursions (whose internal consistency schema reaches $\\mathrm{Con}(\\mathsf{NBG} + \\mathsf{ETR}_{\\mathrm{Ord}})$) strictly separate full $\\mathsf{ETR}$ from $\\mathsf{ETR}_{\\mathrm{Ord}}$.
+  \\item \\textbf{One-Step Large Enrichment Hits Impredicative $\\Pi^1_1\\text{-}\\mathsf{CA} \\subsetneq \\mathsf{KM}$:} Evaluating unrestricted single-step large $\\mathrm{Ran}$ / enrichment intersections $\\mathrm{OneStepLargeKanClosure}$ over discrete enriched class systems collapses bi-definably to $\\Pi^1_1$-comprehension and fails in predicative \\texttt{predicativeBoolSystem} (via Theorem~\\ref{ch06:thm:large-kan-impredicative-comprehension-barrier}), forcing the leap from predicative $\\mathsf{ETR}$ to impredicative Kelley--Morse set theory ($\\mathsf{KM}$).
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+For~(1), a global solution $X$ restricts cleanly to $T.\\mathrm{lt}$-prefixes $\\mathrm{seg}\\,\\alpha\\,\\beta := X(\\beta.\\mathrm{val})$; conversely, a coherent prefix family evaluates at the successor stage $T.\\mathrm{succ}(\\alpha)$ via $X(\\alpha) := \\mathrm{seg}\\,(T.\\mathrm{succ}\\,\\alpha)\\,\\alpha$ and lifts extensionality through $T.\\mathrm{stepOp\\_ext}$. For~(2), any small map $\\psi : J \\to \\{v \\mid v <_{\\oplus} \\mathrm{inr}(w_0)\\}$ induces $\\varphi : J \\to \\mathrm{Ord}$ missing some $\\alpha \\in \\mathrm{Ord}$ by properness, so $\\mathrm{inl}(\\alpha)$ escapes the image of $\\psi$; instantiating on $\\mathbb{N}$ via bounded \\texttt{calFinMax} yields the explicit $\\mathrm{Ord} \\oplus \\mathrm{Ord}$ non-set-like separation. For~(3), Theorem~\\ref{ch06:thm:large-kan-impredicative-comprehension-barrier} transfers directly from \\texttt{HomotopyCRM.Vol2.TransfiniteClassDoctrines} to calibrate one-step unrestricted large enrichment closure against $\\Pi^1_1\\text{-}\\mathsf{CA}$ and impredicative $\\mathsf{KM}$.
+\\end{proof}
+"""
+
+[edges]
+logical_dep = [
+  "ch02:claim:gitman-etr-ord-fujimoto-contrast",
+  "ch06:thm:adamek-chain-initial-algebra-calibration",
+  "ch06:thm:large-kan-impredicative-comprehension-barrier",
+  "ch07:claim:goldthorpe-initial-enr-and-henry-erratum",
+  "ch07:thm:coinductive-invertibility-dc-and-gc-split"
+]
+lean_dep = ["ch06:thm:large-kan-impredicative-comprehension-barrier"]
+curriculum = ["ch07:thm:coinductive-invertibility-dc-and-gc-split"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Choice Calibration", "Conservation / Solvency", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.enr_iteration_etr_ord_vs_km_threshold"
+purpose = "Axiom-free Emerald proof separating ETR_Ord, non-set-like ETR (Ord + Ord), and impredicative Pi^1_1-CA / KM"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gitman2020"
+locator = "Adv. Math. 366:107079, §§1–4"
+purpose = "ETR_Ord conservativity over first-order trace, Con(ZFC) at ETR_omega, and strict ETR > ETR_Ord jump"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "goldthorpe2023"
+locator = "IMRN 2023(22), Thm. 3.3.5"
+purpose = "Transfinite Enr-iteration constructing Cat^R_{(infty,infty)} = mu Enr"

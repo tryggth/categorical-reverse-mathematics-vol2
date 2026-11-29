@@ -24,6 +24,7 @@ logical_dep = [
   "plan:ch04-smallness-and-schemes",
   "plan:ch05-borel-unraveling",
   "plan:ch06-large-doctrines-vopenka",
+  "plan:ch07-inf-inf-calibration",
   "plan:tcb-rung1-cubical-kan",
   "pub:web:observatory",
   "pub:pdf:monograph",
@@ -212,3 +213,23 @@ scope_note = "Front-door summary of Emerald {0,1}-enriched large Kan extension a
 target_id = "ch06:thm:orthogonality-reflector-vopenka-equivalence"
 locked_spec_hash = "d0d3be529bb3daecc756f22dfe81e9ff88abebe011a8687cba94d66d583f6e76"
 scope_note = "Front-door summary of Emerald small-orthogonality safety, Vopenka core, and Clause (3) vindication"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"
+locked_spec_hash = "9af612e55743b9616672a39ce2fb763ecf7ea2c002836c1ddf492b4963a6b0a2"
+scope_note = "Front-door summary of single-pass GBC stabilization on Cat_{<= omega} and Zero-Oracle pricing of Q"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:coinductive-invertibility-dc-and-gc-split"
+locked_spec_hash = "d7372c84b6317acea1593620c472fd559736cf922a70a2038b75d342ce410ecd"
+scope_note = "Front-door summary of Guardrail 4 step-total DC stream unfolding vs. NBG GC selector"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:enr-iteration-etr-ord-vs-km-threshold"
+locked_spec_hash = "6fac321f2105fce1b1089be4f04a9e7b0cef18f34209a0b40932ac2c9ea6711e"
+scope_note = "Front-door summary of ETR_Ord vs. non-set-like ETR vs. Pi^1_1-CA / KM thresholds for Enr"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:directed-loop-truncation-dichotomy"
+locked_spec_hash = "8738b79137f941183864af737b9a23fa11f1840620486316b8ed92e970a8e95e"
+scope_note = "Front-door summary of positive-degree directed loop commutation vs. pi_0 Grothendieck collapse"

@@ -1,0 +1,55 @@
+id = "ch07:rem:problem-16-resolution-audit"
+kind = "remark"
+title = "Resolution Audit for Volume I Open Problem 16 and Coherence of the Four-Tier Hypergraph"
+chapter = "ch07"
+section = "7.3"
+seq_order = 760
+axis = "inf_inf_calibration"
+grounding_tier = "prose_proof"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["orw2026", "gepner_heine2026", "goldthorpe2023", "gitman2020", "henry_loubaton2025", "bcm2026"]
+
+[spec]
+statement = "Synthesizes the complete class-theoretic resolution of Volume I Open Problem 16 (prob:open-16) across GBC subsetneq NBG subsetneq NBG+ETR_Ord subsetneq NBG+ETR subsetneq KM and audits the Chapter 7 hypergraph grid ch07_four_tier_inf_inf_grid (7 probes x 6 Touchstones S^2, B(RP^2), Q, W, E^(omega), Cob_infty; 7 implications; unseparated_pairs = 0), pricing each localization tier in the four CRM Operational Currencies."
+
+[body]
+tex = """
+\\begin{remark}[Resolution Audit of Volume~I Open Problem~16 and Hypergraph Coherence]\\label{ch07:rem:problem-16-resolution-audit}%
+\\uses{vol1:prob:open-16-inf-inf-ladder,ch07:thm:cat-le-omega-gbc-zero-step-sufficiency,ch07:prop:rank-omega-plus-one-requires-transfinite-step,ch07:thm:coinductive-invertibility-dc-and-gc-split,ch07:thm:enr-iteration-etr-ord-vs-km-threshold}%
+Combining Theorems~\\ref{ch07:thm:cat-le-omega-gbc-zero-step-sufficiency}, \\ref{ch07:thm:coinductive-invertibility-dc-and-gc-split}, and~\\ref{ch07:thm:enr-iteration-etr-ord-vs-km-threshold} with Proposition~\\ref{ch07:prop:rank-omega-plus-one-requires-transfinite-step} resolves Volume~I Open Problem~16 (Problem~\\ref{vol1:prob:open-16-inf-inf-ladder})~\\cite{orw2026,gepner_heine2026,goldthorpe2023,gitman2020,henry_loubaton2025,bcm2026} along two sharp structural frontiers:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Tier-by-Tier Second-Order Class Calibration:} Locally finite-dimensional stabilization on ${{sym:cat-le-omega}}$ collapses at $\\alpha = 0$ inside choiceless {{sym:gbc}} (bounded $\\mathbb{N}$-recursion with anafunctorial localization), pricing the step-product phantom $\\mathcal{Q} \\in ({{sym:cat-le-omega}} \\cap {{sym:cat-omega}}) \\setminus {{sym:cat-l}}$ strictly in \\textbf{Zero-Oracle Gauge Coherence Cost}; coinductive witness extraction in ${{sym:cat-coind}}$ splits between step-total $\\mathsf{DC}$ stream unwinding (Guardrail~4) and class-wide functorial presentation at {{sym:nbg}} ($+\\mathsf{GC}$); and transfinite $\\mathrm{Enr}$-iteration constructing ${{sym:cat-r}} = \\mu\\mathrm{Enr}$ ascends cleanly from set-like $\\mathrm{Ord}$-recursions (${{sym:etr-ord}}$, crossing $\\mathrm{Con}(\\mathsf{ZFC})$ at $\\mathsf{ETR}_\\omega$) through non-set-like $\\mathrm{Ord} \\oplus \\mathrm{Ord}$ recursions (full $\\mathsf{ETR}$) to the impredicative $\\Pi^1_1\\text{-}\\mathsf{CA} \\subsetneq {{sym:km}}$ boundary of unrestricted one-step large $\\mathrm{Ran}$ / enrichment closure.
+  \\item \\textbf{Six-Touchstone Incidence Grid Audit:} The incidence matrix \\texttt{ch07\\_four\\_tier\\_inf\\_inf\\_grid} separates all seven probes (\\texttt{SimplyConn\\_Anima}, \\texttt{Cat\\_Noeth}, \\texttt{Cat\\_L\\_Postnikov}, \\texttt{Cat\\_Le\\_Omega}, \\texttt{Cat\\_Omega\\_Tier2}, \\texttt{Cat\\_Coind\\_Tier3}, \\texttt{Cat\\_R\\_Inductive}) against the six canonical Touchstones $S^2$, $\\mathbf{B}(\\mathbb{R}P^2)$, $\\mathcal{Q}$, $W$, $E^{(\\omega)}$, and $\\mathrm{Cob}_\\infty$ with zero unseparated pairs (\\texttt{unseparated\\_pairs = 0}), locking every strict inclusion from $\\mathrm{Cat}^{\\mathrm{Noeth}}$ through ${{sym:cat-r}}$.
+\\end{enumerate}
+\\end{remark}
+"""
+
+[edges]
+logical_dep = [
+  "vol1:prob:open-16-inf-inf-ladder",
+  "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency",
+  "ch07:prop:rank-omega-plus-one-requires-transfinite-step",
+  "ch07:thm:coinductive-invertibility-dc-and-gc-split",
+  "ch07:thm:enr-iteration-etr-ord-vs-km-threshold"
+]
+lean_dep = []
+curriculum = ["ch07:thm:enr-iteration-etr-ord-vs-km-threshold"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "English language proof in monograph"
+blueprint_tier = "none"
+characterization_types = ["Conservation / Solvency", "Postnikov / Coinductive Completeness"]
+witness_scope = "Coherent 6x7 four-tier (infty,infty)-ladder hypergraph calibration (unseparated_pairs = 0)"
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "prob:open-16"
+locator = "docs/categorical_reverse_mathematics.tex:3122"
+purpose = "Pinned Volume I Open Problem 16 resolved across the GBC-to-KM spectrum and hypergraph ledger"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"
+purpose = "Synthesis of Emerald single-pass GBC stabilization on Cat_{<= omega}"

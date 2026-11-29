@@ -1,0 +1,147 @@
+id = "ch07:tab:four-tier-class-calibration-ledger"
+kind = "summary_table"
+title = "Table 7.1: Metatheoretic Calibration of the Four-Tier (infty,infty)-Ladder, Enr-Iteration, and Directed CatSp Across GBC-KM"
+chapter = "ch07"
+section = "7.4"
+seq_order = 792
+axis = "inf_inf_calibration"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["orw2026", "gepner_heine2026", "goldthorpe2023", "henry_loubaton2025", "bcm2026", "gitman2020", "williams2018", "heine2026", "geiss2026", "masuda2026", "barratt_priddy1972", "quillen1971_plus"]
+
+[body]
+tex = """
+\\begin{table}[htbp]
+\\centering
+\\scriptsize
+\\setlength{\\tabcolsep}{2.2pt}
+\\renewcommand{\\arraystretch}{1.14}
+\\begin{tabularx}{\\textwidth}{@{}P{0.15\\textwidth}P{0.15\\textwidth}P{0.19\\textwidth}P{0.17\\textwidth}YY@{}}
+\\toprule
+\\textbf{Tier / Doctrine} & \\textbf{Class Strength} & \\textbf{Canonical Touchstone} & \\textbf{Active Operational Currency} & \\textbf{Critical Mechanism / Guardrail} & \\textbf{Key Reference} \\\\
+\\midrule
+${{sym:cat-le-omega}} \\cap {{sym:cat-omega}}$ & Choiceless {{sym:gbc}} ($\\alpha = 0$) & $\\mathcal{Q} \\in ({{sym:cat-le-omega}} \\cap {{sym:cat-omega}}) \\setminus {{sym:cat-l}}$; $\\mathbf{B}(\\mathbb{R}P^2)$, $S^2$ & Zero-Oracle Gauge Coherence Cost & Bounded $\\mathbb{N}$-depth cutout of $W_\\omega$; Guardrail~2 ($\\mathrm{rank}=0 \\iff \\mathcal{D} \\simeq \\mathcal{D}^{\\simeq}$) & {{ref:vol1:thm:ordinal-rank-completeness}}, {{ref:vol1:thm:step-product-counterexample}}, {{ref:ch07:def:guarded-hom-rank-system}}, {{ref:ch07:thm:cat-le-omega-gbc-zero-step-sufficiency}} \\\\
+Rank $\\ge \\omega + 1$ ($W_\\omega$ step $> 0$) & Beyond finite $\\mathbb{N}$-pass & ORW wedge $W \\in {{sym:cat-omega}} \\setminus ({{sym:cat-le-omega}} \\cup {{sym:cat-l}})$ & Rank-Compression / Gauge Transition & Unbounded hub escalation \\texttt{hubEndo} $\\to$ \\texttt{apex} blocks $\\alpha = 0$ collapse~\\cite{orw2026} & {{ref:ch07:prop:rank-omega-plus-one-requires-transfinite-step}}, {{ref:ch07:claim:orw-gepner-heine-four-tier-ladder}} \\\\
+Tier~3 ${{sym:cat-coind}}$ ($\\mathbf{ICaTT}$ $\\mathcal{E}_1$) & {{sym:gbc}} $+$ step-total $\\mathsf{DC}$ / {{sym:nbg}} ($\\mathsf{GC}$) & Henry--Loubaton $E^{(\\omega)} \\in {{sym:cat-coind}} \\setminus {{sym:cat-omega}}$ & Oracle Cost (choiceless vs.\\ global selector) & Guardrail~4 step-total $\\mathrm{RelDC}$ streams vs.\\ $\\mathsf{NBG}$ functorial selector~\\cite{henry_loubaton2025,bcm2026} & {{ref:ch07:thm:coinductive-invertibility-dc-and-gc-split}}, {{ref:ch07:claim:orw-gepner-heine-four-tier-ladder}} \\\\
+Tier~4 ${{sym:cat-r}} = \\mu\\mathrm{Enr}$ ($\\mathrm{SymMon}_\\infty$) & {{sym:nbg}} $+$ {{sym:etr-ord}} $\\subsetneq \\mathsf{ETR}$ & $\\mathrm{Cob}_\\infty \\in {{sym:cat-r}} \\setminus {{sym:cat-coind}}$; $\\mathrm{Cat}^{\\mathrm{Noeth}}$ & Oracle Cost & $\\mathrm{Ord}$-spines (${{sym:etr-ord}} > \\mathrm{Con}(\\mathsf{ZFC})$ at $\\mathsf{ETR}_\\omega$) vs.\\ $\\mathrm{Ord} \\oplus \\mathrm{Ord}$ ($\\mathsf{ETR}$); Henry erratum~\\cite{goldthorpe2023,gitman2020,williams2018} & {{ref:ch07:claim:goldthorpe-initial-enr-and-henry-erratum}}, {{ref:ch07:thm:enr-iteration-etr-ord-vs-km-threshold}} \\\\
+Unrestricted Large Kan $1$-Step & Impredicative $\\Pi^1_1\\text{-}\\mathsf{CA} \\subsetneq {{sym:km}}$ & Large $\\mathrm{Ran}$ / discrete enrichment intersection & Rank-Compression + Impredicative Oracle & Exits predicative $\\mathsf{ETR}$ into $\\Pi^1_1$-comprehension / Kelley--Morse~\\cite{gepner_heine2026} & {{ref:ch07:thm:enr-iteration-etr-ord-vs-km-threshold}}, {{ref:ch07:rem:problem-16-resolution-audit}} \\\\
+Directed ${{sym:catsp}}^L \\subsetneq \\cdots \\subsetneq {{sym:catsp}}^R$ & Tiers $1$--$4$ before $\\pi_{\\le 0}$ inversion & $\\mathbf{B}^\\infty(\\mathbf{FinSet}^{\\simeq}) \\mapsto \\mathbb{S}_{\\mathrm{top}}$; $\\mathbf{B}^\\infty(\\mathcal{M}_4^{\\sharp})$ & Inverted Clamping Cost & ${{sym:omega-dir}} \\tau_{\\le n+1} = \\tau_{\\le n} {{sym:omega-dir}}$; $\\mathbb{N} \\not\\simeq_+ \\mathbb{Z}$ BPQ/Wall cliff~\\cite{heine2026,geiss2026,masuda2026,barratt_priddy1972,quillen1971_plus} & {{ref:ch07:thm:directed-loop-truncation-dichotomy}}, {{ref:ch07:claim:heine-geiss-masuda-bpq-catsp-collapse}}, {{ref:ch07:prob:directed-catsp-goodwillie-class-calibration}} \\\\
+\\bottomrule
+\\end{tabularx}
+\\caption{Part~III closing ledger calibrating the four-tier $(\\infty,\\infty)$-localization ladder, Goldthorpe's $\\mathrm{Enr}$-iteration, Simon Henry's erratum, and directed categorical spectra ${{sym:catsp}}$ across ${{sym:gbc}} \\subsetneq {{sym:nbg}} \\subsetneq {{sym:etr-ord}} \\subsetneq \\mathsf{ETR} \\subsetneq {{sym:km}}$ and all four CRM Operational Currencies.}
+\\label{ch07:tab:four-tier-class-calibration-ledger}
+\\end{table}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "vol1:prob:open-16-inf-inf-ladder",
+  "vol1:thm:ordinal-rank-completeness",
+  "vol1:thm:step-product-counterexample",
+  "ch07:prose:ch07-inf-inf-calibration-roadmap",
+  "ch07:def:guarded-hom-rank-system",
+  "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency",
+  "ch07:prop:rank-omega-plus-one-requires-transfinite-step",
+  "ch07:claim:orw-gepner-heine-four-tier-ladder",
+  "ch07:claim:goldthorpe-initial-enr-and-henry-erratum",
+  "ch07:thm:coinductive-invertibility-dc-and-gc-split",
+  "ch07:thm:enr-iteration-etr-ord-vs-km-threshold",
+  "ch07:rem:problem-16-resolution-audit",
+  "ch07:thm:directed-loop-truncation-dichotomy",
+  "ch07:claim:heine-geiss-masuda-bpq-catsp-collapse",
+  "ch07:prob:directed-catsp-goodwillie-class-calibration"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:prob:open-16-inf-inf-ladder"
+locked_spec_hash = "b7b60f874bc7c2267797dfbddde56e44c7b6009f425251fb1a6534e3729f356c"
+scope_note = "Table 7.1 Part III closing calibration of Volume I Open Problem 16"
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:thm:ordinal-rank-completeness"
+locked_spec_hash = "adca3e464c6baea291f7988da229ce699cdf2f1b82c984b6ffde929e618d9c55"
+scope_note = "Table 7.1 row 1: Volume I ordinal-rank completeness on Cat_{<= omega}"
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:thm:step-product-counterexample"
+locked_spec_hash = "832aae75b47ba2107ac90dee2b3976ab4b1821e34399b9cd523b69c18044dd7b"
+scope_note = "Table 7.1 row 1: Volume I step-product phantom Q separating Cat^omega and Cat^L"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:def:guarded-hom-rank-system"
+locked_spec_hash = "eb97afb4fe58d3cf9ade3d82d9b7bebebbf80548b0b5759fce1146cddf75625a"
+scope_note = "Table 7.1 row 1: Guardrail 2 hom-rank base clause and B(RP^2) decoupling"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"
+locked_spec_hash = "9af612e55743b9616672a39ce2fb763ecf7ea2c002836c1ddf492b4963a6b0a2"
+scope_note = "Table 7.1 row 1: GBC alpha = 0 single-pass collapse on Cat_{<= omega} and Zero-Oracle Gauge Cost"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:prop:rank-omega-plus-one-requires-transfinite-step"
+locked_spec_hash = "4a8c8406f10a4c09f6ab72c35529add558ce4134b058d6ca8ebc72f2343c598d"
+scope_note = "Table 7.1 row 2: rank-(omega+1) hub escalation and ORW wedge W sharpness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:claim:orw-gepner-heine-four-tier-ladder"
+locked_spec_hash = "894d1eb7f3fdd72ef7f53054e33ae832eb6b8fa4aba648558fa2b73387318819"
+scope_note = "Table 7.1 rows 2-3: ORW-Gepner-Heine four tiers and ICaTT E_1 cutoff"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:claim:goldthorpe-initial-enr-and-henry-erratum"
+locked_spec_hash = "0262496e804fb30cd46cc8bd2a3257d0d1de2646a54a1d7ce0aeedbdc6f7d431"
+scope_note = "Table 7.1 row 4: Goldthorpe initial Enr-algebra for Cat^R and Simon Henry erratum"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:coinductive-invertibility-dc-and-gc-split"
+locked_spec_hash = "d7372c84b6317acea1593620c472fd559736cf922a70a2038b75d342ce410ecd"
+scope_note = "Table 7.1 row 3: Guardrail 4 step-total DC streams vs. NBG GC selector"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:enr-iteration-etr-ord-vs-km-threshold"
+locked_spec_hash = "6fac321f2105fce1b1089be4f04a9e7b0cef18f34209a0b40932ac2c9ea6711e"
+scope_note = "Table 7.1 rows 4-5: ETR_Ord vs. ETR (Ord+Ord) vs. Pi^1_1-CA / KM thresholds"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:rem:problem-16-resolution-audit"
+locked_spec_hash = "128c12e47c4df87ebf12dfd9f53fa8c35d40bfb0a82fb7648f28a1d5abb430e8"
+scope_note = "Table 7.1 row 5: Problem 16 resolution and 6x7 hypergraph coherence"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:directed-loop-truncation-dichotomy"
+locked_spec_hash = "8738b79137f941183864af737b9a23fa11f1840620486316b8ed92e970a8e95e"
+scope_note = "Table 7.1 row 6: directed Omega^dir commutation vs. pi_0 Grothendieck collapse"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:claim:heine-geiss-masuda-bpq-catsp-collapse"
+locked_spec_hash = "8637b6ceda57f2999188f20146bf7331bf8c194cf45c4b9794a20c0bd6b4eb83"
+scope_note = "Table 7.1 row 6: CatSp four tiers and BPQ / 4-manifold Inverted Clamping Cost"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:prob:directed-catsp-goodwillie-class-calibration"
+locked_spec_hash = "855aebd3b663a9d5b970251a59f278e98c854f8c97c2d1e881ef235194deccd9"
+scope_note = "Table 7.1 row 6: Open Problem 7.1 directed Goodwillie class calibration in CatSp"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Choice Calibration", "Postnikov / Coinductive Completeness", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"
+purpose = "Table 7.1 summary of GBC alpha = 0 collapse on Cat_{<= omega}"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch07:thm:enr-iteration-etr-ord-vs-km-threshold"
+purpose = "Table 7.1 summary of ETR_Ord, ETR, and KM thresholds"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch07:thm:directed-loop-truncation-dichotomy"
+purpose = "Table 7.1 summary of directed CatSp vs. pi_0 group-completion cliff"

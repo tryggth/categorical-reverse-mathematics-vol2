@@ -1,0 +1,49 @@
+id = "ch07:claim:goldthorpe-initial-enr-and-henry-erratum"
+kind = "inline_claim"
+title = "Goldthorpe's Initial Enr-Algebra Realization of Cat^R, Noetherian Stabilization, and Simon Henry's Erratum"
+chapter = "ch07"
+section = "7.2"
+seq_order = 735
+axis = "inf_inf_calibration"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["goldthorpe2023", "gepner_haugseng2015"]
+
+[spec]
+statement = "Under Gepner-Haugseng's iterative enrichment functor Enr on presentably symmetric monoidal infinity-categories SymMon^Pres_infty (Adv. Math. 279, pp. 575-716), Goldthorpe (IMRN 2023(22), Thm. 3.3.5 & Thm. 3.2.6; arXiv:2307.00442v5 & arXiv:2403.06926v4) realizes the inductive right-truncation limit Cat^R_{(infty,infty)} := lim_kappa Cat_{(infty,n)} as the initial algebra of Enr, whereas on SymMon_infty the Adamek chain stabilizes at Cat^Noeth_{(infty,infty)} := SymMon_infty-fixed point with empty Cell_infty. Crucially, Simon Henry's published erratum withdraws Goldthorpe's earlier claim identifying a terminal coalgebra on omega-categories equipped with weakly coinductive equivalences: pi_{<= 0}(C) = |C| does not reconstruct the core anima C^simeq."
+
+[body]
+tex = """
+\\begin{inlineclaim}[Goldthorpe's Initial $\\mathrm{Enr}$-Algebra for {{sym:cat-r}} and Simon Henry's Erratum]\\label{ch07:claim:goldthorpe-initial-enr-and-henry-erratum}%
+\\uses{ch07:claim:orw-gepner-heine-four-tier-ladder,ch06:thm:adamek-chain-initial-algebra-calibration}%
+Built over Gepner--Haugseng's enriched $\\infty$-category endofunctor $\\mathrm{Enr}(\\mathcal{V}) = \\mathrm{Cat}^{\\mathcal{V}}_{\\infty}$~\\cite[pp.~575--716]{gepner_haugseng2015}, Goldthorpe~\\cite[Thms.~3.2.6, 3.3.5]{goldthorpe2023} proves that the Tier~4 inductive limit ${{sym:cat-r}} := \\varprojlim_n \\mathrm{Cat}_{(\\infty, n)}$ is realized as the initial $\\mathrm{Enr}$-algebra $\\mu\\mathrm{Enr}$ on presentably symmetric monoidal $\\infty$-categories $\\mathrm{SymMon}^{\\mathrm{Pres}}_\\infty$, whereas the accessible $\\mathrm{SymMon}_\\infty$-fixed point stabilizes on cell-Noetherian categories $\\mathrm{Cat}^{\\mathrm{Noeth}}_{(\\infty,\\infty)}$ (Theorem~\\ref{ch06:thm:adamek-chain-initial-algebra-calibration}). Simultaneously, we enforce Simon Henry's erratum recorded in~\\cite{goldthorpe2023}: earlier terminal-coalgebra claims ($\\nu\\mathrm{Enr}$) on $\\omega$-categories equipped with weakly coinductive equivalences are withdrawn because $\\pi_{\\le 0}(\\mathcal{C}) = |\\mathcal{C}| \\not\\simeq \\mathcal{C}^{\\simeq}$ fails to determine coinductive cores internally.
+\\end{inlineclaim}
+"""
+
+[edges]
+logical_dep = [
+  "ch07:claim:orw-gepner-heine-four-tier-ladder",
+  "ch06:thm:adamek-chain-initial-algebra-calibration"
+]
+lean_dep = []
+curriculum = ["ch07:claim:orw-gepner-heine-four-tier-ladder"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Categorical Equivalence", "Postnikov / Coinductive Completeness", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "goldthorpe2023"
+locator = "IMRN 2023(22), Thm. 3.3.5, Thm. 3.2.6, & arXiv:2307.00442v5 / arXiv:2403.06926v4"
+purpose = "Initial Enr-algebra for Cat^R vs Noetherian SymMon_infty stabilization and Simon Henry erratum"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gepner_haugseng2015"
+locator = "Adv. Math. 279, pp. 575–716"
+purpose = "Foundation of iterated Enr(V) enrichment on symmetric monoidal infinity-categories"

@@ -30,7 +30,7 @@ TOMOGRAPHY_PATH = REPO_ROOT / "logs" / "tomography_report.json"
 TRANSVERSAL_PATH = BUILD_DIR / "transversal_tomography.json"
 
 PDF_FILES = [
-    ("crm_vol2_monograph.pdf", "Royal Octavo Monograph", "Overture + Part I (Chs. 2–3) + Part II (Chs. 4–5) + Part III (Ch. 6) + Part IV §9.1 monograph draft with Four-Color Stratum badges, proofs, and cross-volume guardrails."),
+    ("crm_vol2_monograph.pdf", "Royal Octavo Monograph", "Overture + Part I (Chs. 2–3) + Part II (Chs. 4–5) + Part III (Chs. 6–7) + Part IV §9.1 monograph draft with Four-Color Stratum badges, proofs, and cross-volume guardrails."),
     ("crm_vol2_claims_ledger.pdf", "4-Part Master Claims & Grounding Ledger", "Complete Cohorts I–IV audit ledger, paraphrase lock matrix, and disjoint declaration ownership census."),
     ("course_pack_ch01_probe_calibration.pdf", "Standalone Ch. 1 Course Pack", "Curriculum-cone extract terminating at Table 1.1 (Epistemic Probe Regimes), excluding out-of-slice nodes."),
     ("course_pack_ch02_class_set_kaleidoscope.pdf", "Standalone Ch. 2 Course Pack", "Curriculum-cone extract terminating at Table 2.1 (Vertical Class Spectrum) across §§2.1–2.4."),
@@ -38,6 +38,7 @@ PDF_FILES = [
     ("course_pack_ch04_smallness_and_schemes.pdf", "Standalone Ch. 4 Course Pack", "Curriculum-cone extract terminating at Table 4.1 (AST Valves & Scheme Solvents) across §§4.1–4.4."),
     ("course_pack_ch05_borel_unraveling.pdf", "Standalone Ch. 5 Course Pack", "Curriculum-cone extract terminating at Table 5.1 (Arboreal Unraveling & Potentialist Overspill) across §§5.1–5.4."),
     ("course_pack_ch06_large_doctrines_vopenka.pdf", "Standalone Ch. 6 Course Pack", "Curriculum-cone extract terminating at Table 6.1 (Large Doctrines & Vopěnka Localization Wall) across §§6.1–6.4."),
+    ("course_pack_ch07_inf_inf_calibration.pdf", "Standalone Ch. 7 Course Pack", "Curriculum-cone extract terminating at Table 7.1 (Four-Tier (∞,∞)-Ladder & CatSp) across §§7.1–7.4."),
 ]
 
 
