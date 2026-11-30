@@ -1318,6 +1318,201 @@
       ]
     },
     {
+      "id": "ch08:prop:apg-bisimulation-quotient-afa-gate",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "decl_names": [
+        "HomotopyCRM.Vol2.PointedGraph.bisimSetoid",
+        "HomotopyCRM.Vol2.AFAQuot",
+        "HomotopyCRM.Vol2.AFAQuot.mk",
+        "HomotopyCRM.Vol2.emptyGraph",
+        "HomotopyCRM.Vol2.doubleQuineGraph",
+        "HomotopyCRM.Vol2.apg_bisimulation_quotient_afa_gate"
+      ],
+      "expected_axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "allowed_ancestors": [
+        "ch08:prop:apg-bisimulation-quotient-afa-gate",
+        "ch08:thm:wellfounded-initial-vs-terminal-bisimulation"
+      ]
+    },
+    {
+      "id": "ch08:prop:guardrail1-discrete-a5-iac-separation",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.Five",
+        "HomotopyCRM.Vol2.Five.toNat",
+        "HomotopyCRM.Vol2.Tuple5",
+        "HomotopyCRM.Vol2.apply5",
+        "HomotopyCRM.Vol2.comp5",
+        "HomotopyCRM.Vol2.id5",
+        "HomotopyCRM.Vol2.inv5",
+        "HomotopyCRM.Vol2.isEvenPerm5",
+        "HomotopyCRM.Vol2.a5GenS",
+        "HomotopyCRM.Vol2.a5GenT",
+        "HomotopyCRM.Vol2.a5Table",
+        "HomotopyCRM.Vol2.a5List",
+        "HomotopyCRM.Vol2.A5",
+        "HomotopyCRM.Vol2.a5One",
+        "HomotopyCRM.Vol2.a5GenS_mem",
+        "HomotopyCRM.Vol2.a5GenT_mem",
+        "HomotopyCRM.Vol2.a5Mul",
+        "HomotopyCRM.Vol2.a5Inv",
+        "HomotopyCRM.Vol2.a5_mul_assoc",
+        "HomotopyCRM.Vol2.a5_one_mul",
+        "HomotopyCRM.Vol2.a5_mul_one",
+        "HomotopyCRM.Vol2.a5_inv_mul",
+        "HomotopyCRM.Vol2.a5_mul_inv",
+        "HomotopyCRM.Vol2.a5GenS_comm",
+        "HomotopyCRM.Vol2.a5GenT_comm",
+        "HomotopyCRM.Vol2.a5GenS_ne_one",
+        "HomotopyCRM.Vol2.a5_generated_by_st",
+        "HomotopyCRM.Vol2.guardrail1_discrete_a5_iac_separation"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch08:prop:guardrail1-discrete-a5-iac-separation"
+      ]
+    },
+    {
+      "id": "ch08:prop:perfect-kernel-abelianization-scotoma",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.GrpData",
+        "HomotopyCRM.Vol2.GrpHom",
+        "HomotopyCRM.Vol2.grpComm",
+        "HomotopyCRM.Vol2.InCommSub",
+        "HomotopyCRM.Vol2.a5GrpData",
+        "HomotopyCRM.Vol2.perfect_kernel_abelianization_scotoma"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch08:prop:guardrail1-discrete-a5-iac-separation",
+        "ch08:prop:perfect-kernel-abelianization-scotoma"
+      ]
+    },
+    {
+      "id": "ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.WMultiset",
+        "HomotopyCRM.Vol2.emptyW",
+        "HomotopyCRM.Vol2.singleEmptyW",
+        "HomotopyCRM.Vol2.doubleEmptyW",
+        "HomotopyCRM.Vol2.MultisetEquiv",
+        "HomotopyCRM.Vol2.WExtEq",
+        "HomotopyCRM.Vol2.MultisetRootAut",
+        "HomotopyCRM.Vol2.IsIterativeSet",
+        "HomotopyCRM.Vol2.doubleEmptySwap",
+        "HomotopyCRM.Vol2.gylterud_hereditary_minus1_vs_multiset_multiplicity"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity"
+      ]
+    },
+    {
+      "id": "ch08:thm:nu-anima-rieger-bernays-decalage",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.equivComp",
+        "HomotopyCRM.Vol2.AnimaUnroll",
+        "HomotopyCRM.Vol2.quineUnroll",
+        "HomotopyCRM.Vol2.doubleQuineUnroll",
+        "HomotopyCRM.Vol2.binaryLoopUnroll",
+        "HomotopyCRM.Vol2.UnrollIso",
+        "HomotopyCRM.Vol2.UnrollAut",
+        "HomotopyCRM.Vol2.UnrollIsoEq",
+        "HomotopyCRM.Vol2.boolSwapEquiv",
+        "HomotopyCRM.Vol2.quineAutId",
+        "HomotopyCRM.Vol2.doubleToBool",
+        "HomotopyCRM.Vol2.doubleOfBool",
+        "HomotopyCRM.Vol2.bin2ToTriple",
+        "HomotopyCRM.Vol2.bin2OfTriple",
+        "HomotopyCRM.Vol2.boolTripleEquivFin8",
+        "HomotopyCRM.Vol2.FramingFiber2",
+        "HomotopyCRM.Vol2.OrderedTwinFiber",
+        "HomotopyCRM.Vol2.decalageTo",
+        "HomotopyCRM.Vol2.decalageOf",
+        "HomotopyCRM.Vol2.actFraming2",
+        "HomotopyCRM.Vol2.actOrderedTwin",
+        "HomotopyCRM.Vol2.orderedTwinSwap",
+        "HomotopyCRM.Vol2.FramingFiber1",
+        "HomotopyCRM.Vol2.suppOfMap",
+        "HomotopyCRM.Vol2.nu_anima_rieger_bernays_decalage"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch08:thm:nu-anima-rieger-bernays-decalage"
+      ]
+    },
+    {
+      "id": "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.NatFinset",
+        "HomotopyCRM.Vol2.NatFinset.card",
+        "HomotopyCRM.Vol2.NatFinset.empty",
+        "HomotopyCRM.Vol2.NatFinset.singleton",
+        "HomotopyCRM.Vol2.NatFinset.imagePerm",
+        "HomotopyCRM.Vol2.NatFinset.symmDiff",
+        "HomotopyCRM.Vol2.natSwap",
+        "HomotopyCRM.Vol2.FixSupport",
+        "HomotopyCRM.Vol2.OrderedTwin",
+        "HomotopyCRM.Vol2.UnorderedTwin",
+        "HomotopyCRM.Vol2.twinProj",
+        "HomotopyCRM.Vol2.twinSwap",
+        "HomotopyCRM.Vol2.actOrdered",
+        "HomotopyCRM.Vol2.actUnordered",
+        "HomotopyCRM.Vol2.isOdd",
+        "HomotopyCRM.Vol2.EvenFinset",
+        "HomotopyCRM.Vol2.OddFinset",
+        "HomotopyCRM.Vol2.evenOddVAdd",
+        "HomotopyCRM.Vol2.oddVSub",
+        "HomotopyCRM.Vol2.actEven",
+        "HomotopyCRM.Vol2.actOdd",
+        "HomotopyCRM.Vol2.atomOddSection",
+        "HomotopyCRM.Vol2.rieger_bernays_slice_twin_vs_global_scotoma"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma"
+      ]
+    },
+    {
+      "id": "ch08:thm:wellfounded-initial-vs-terminal-bisimulation",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.PointedGraph",
+        "HomotopyCRM.Vol2.IsBisimRel",
+        "HomotopyCRM.Vol2.Bisim",
+        "HomotopyCRM.Vol2.IsWellFoundedGraph",
+        "HomotopyCRM.Vol2.PointedGraphIso",
+        "HomotopyCRM.Vol2.bisim_refl",
+        "HomotopyCRM.Vol2.bisim_symm",
+        "HomotopyCRM.Vol2.bisim_trans",
+        "HomotopyCRM.Vol2.quineGraph",
+        "HomotopyCRM.Vol2.boffaTwoCycleGraph",
+        "HomotopyCRM.Vol2.SmallClassFamily",
+        "HomotopyCRM.Vol2.ReachStep",
+        "HomotopyCRM.Vol2.ReachableFromRoot",
+        "HomotopyCRM.Vol2.natChainGraph",
+        "HomotopyCRM.Vol2.wellfounded_initial_vs_terminal_bisimulation"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch08:thm:wellfounded-initial-vs-terminal-bisimulation"
+      ]
+    },
+    {
       "id": "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
       "formal_pkg": "kernel_arena",
       "stratum": "sapphire",

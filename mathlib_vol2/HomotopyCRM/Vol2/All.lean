@@ -1,7 +1,9 @@
+import HomotopyCRM.Vol2.AnimaDecalage
 import HomotopyCRM.Vol2.ArborealUnraveling
 import HomotopyCRM.Vol2.BorelDetResiduum
 import HomotopyCRM.Vol2.BoundedRankStabilization
 import HomotopyCRM.Vol2.ClassSetAdjunction
+import HomotopyCRM.Vol2.CoalgebraicHypersets
 import HomotopyCRM.Vol2.DirectedCatSpCollapse
 import HomotopyCRM.Vol2.DoctrinalFlows
 import HomotopyCRM.Vol2.EquivSplittingGC
@@ -13,6 +15,7 @@ import HomotopyCRM.Vol2.PiSetTransgression
 import HomotopyCRM.Vol2.PointillistContinua
 import HomotopyCRM.Vol2.PotentialistOverspill
 import HomotopyCRM.Vol2.ProbeSuite
+import HomotopyCRM.Vol2.RiegerBernaysTorsors
 import HomotopyCRM.Vol2.SchemeResiduum
 import HomotopyCRM.Vol2.SmallDoctrinalCompletions
 import HomotopyCRM.Vol2.SmallnessValves
