@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="372" height="28" role="img" aria-label="Glass-Box Observatory: 159/159 CLEAN · Phase 10">
-  <title>Glass-Box Observatory: 159/159 CLEAN · Phase 10</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="372" height="28" role="img" aria-label="Glass-Box Observatory: 168/168 CLEAN · Phase 11">
+  <title>Glass-Box Observatory: 168/168 CLEAN · Phase 11</title>
   <linearGradient id="obs-sheen" x2="0" y2="100%">
     <stop offset="0" stop-color="#ffffff" stop-opacity=".12"/>
     <stop offset="1" stop-opacity=".12"/>
@@ -15,7 +15,7 @@
   <g fill="#ffffff" text-anchor="middle" font-family="Verdana,Geneva,DejaVu Sans,sans-serif" text-rendering="geometricPrecision" font-size="10.5" font-weight="700">
     <text x="88.0" y="18.5" fill="#010101" fill-opacity=".35">GLASS-BOX OBSERVATORY</text>
     <text x="88.0" y="17.5" fill="#f8fafc">GLASS-BOX OBSERVATORY</text>
-    <text x="274.0" y="18.5" fill="#010101" fill-opacity=".35">159/159 CLEAN · Phase 10</text>
-    <text x="274.0" y="17.5" fill="#ffffff">159/159 CLEAN · Phase 10</text>
+    <text x="274.0" y="18.5" fill="#010101" fill-opacity=".35">168/168 CLEAN · Phase 11</text>
+    <text x="274.0" y="17.5" fill="#ffffff">168/168 CLEAN · Phase 11</text>
   </g>
 </svg>
