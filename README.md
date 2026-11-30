@@ -7,7 +7,7 @@
 > **Live Royal Octavo PDFs:** [Monograph PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_monograph.pdf) · [4-Part Master Claims Ledger PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_claims_ledger.pdf) · [Ch. 1 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch01_probe_calibration.pdf) · [Ch. 2 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch02_class_set_kaleidoscope.pdf) · [Ch. 3 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch03_piset_transgression.pdf) · [Ch. 4 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch04_smallness_and_schemes.pdf) · [Ch. 5 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch05_borel_unraveling.pdf) · [Ch. 6 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf) · [Ch. 7 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch07_inf_inf_calibration.pdf) · [Ch. 8 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch08_boffa_nu_anima.pdf)  
 > **Synced Engineering & Open-Problem Backlog:** [GitHub Issues](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues) · [Milestones](https://github.com/tryggth/categorical-reverse-mathematics-vol2/milestones)
 
-> **Glass-Box 5-Fiber Formalization & Monograph Network (`Phase 10`)**  
+> **Glass-Box 5-Fiber Formalization & Monograph Network (`Phase 11`)**  
 > **Author:** James F. Walters (Port Townsend, Washington) · **License:** CC BY 4.0 · **Working Title Locked:** `false`  
 > **Companion to Volume I:** `../categorical-reverse-mathematics (HEAD aa6cef79)` · Zenodo Concept DOI [`10.5281/zenodo.24238086`](https://doi.org/10.5281/zenodo.24238086)
 
@@ -55,12 +55,12 @@ flowchart LR
 
 ## Current Verification Telemetry
 
-- **Core Mathematical, Prose, & Symbol Nodes:** `159` (`159` CLEAN, `0` TAINTED across `1314` directed edges)
-- **14-Slice Blueprint (`nodes/plan/*.toml`):** `12 VERIFIED`, `1 ACTIVE`, `1 PLANNED` — active slice: `plan:tcb-rung3-presheaf-soundness` (TCB Rung 3: TwoLTTSoundness.lean Presheaf Semantics & Loop Non-Collapse)
+- **Core Mathematical, Prose, & Symbol Nodes:** `168` (`168` CLEAN, `0` TAINTED across `1383` directed edges)
+- **14-Slice Blueprint (`nodes/plan/*.toml`):** `13 VERIFIED`, `1 ACTIVE`, `0 PLANNED` — active slice: `plan:ch09-cic-vs-2ltt-horizons` (Ch. 9 (Part IV): Four-Layer CIC vs. 2LTT Obstruction, Proof Tomography, & Horizons)
 - **Publication Sinks (`nodes/pub/*.toml`):** `7` sinks (`main_docs`, `gh_pages`, `lean_export`, `gh_issues`) with `0` edges into core/plan nodes (`pub_target -> pub_target` endpoint links allowed)
-- **Two-Package TCB (`leanprover/lean4:v4.28.0`):** `726` disjoint Lean 4 declarations (`HomotopyCRMVol2` + `AuditEnv`) + `6` zero-`Mathlib` `KernelArena` 2LTT certificates (`0` cross-package `lean_dep` edges)
-- **Four-Color Stratum Spectrometer:** Emerald=83, Sapphire=3, Amber=2, Crimson=5, Prose/Symbol=66
-- **Four-Part Grounding Cohorts:** Cohort I=61, Cohort II=54, Cohort III=25, Cohort IV=19
+- **Two-Package TCB (`leanprover/lean4:v4.28.0`):** `820` disjoint Lean 4 declarations (`HomotopyCRMVol2` + `AuditEnv`) + `6` zero-`Mathlib` `KernelArena` 2LTT certificates (`0` `mathlib_vol2 -> kernel_arena` `lean_dep` edges)
+- **Four-Color Stratum Spectrometer:** Emerald=85, Sapphire=3, Amber=7, Crimson=5, Prose/Symbol=68
+- **Four-Part Grounding Cohorts:** Cohort I=67, Cohort II=56, Cohort III=25, Cohort IV=20
 
 ## Headline Verified Nodes (Locked via `prose_paraphrase`)
 
@@ -114,6 +114,9 @@ flowchart LR
 | `ch09:prop:pure-kan-path-symmetry-cert` | Pure Kan Path Symmetry on Fibrant Booleans (KernelArena Rung 1) | Emerald (Axiom-Free) | `twoltt_ok` | `5c019cc2` |
 | `ch09:thm:bool-univalence-holonomy-cert` | Boolean Univalence Holonomy via Regularity-Safe V-Types (Sapphire Certificate) | Sapphire (Safe 2LTT) | `twoltt_ok` | `da782c71` |
 | `ch09:thm:nu-anima-quine-double-loop-cert` | Quine Double-Loop Z/2Z Univalence Holonomy and Internal Non-Triviality (Sapphire Certificate) | Sapphire (Safe 2LTT) | `twoltt_ok` | `81954138` |
+| `ch09:thm:cofib-solver-presheaf-soundness` | Presheaf Soundness of KernelArena's Partition-Refinement Cofibration Solver | Emerald (Axiom-Free) | `lean_ok` | `23ca8e25` |
+| `ch09:thm:cset-nu-anima-loop-zmod2` | Predicative nu P_Anima Container Presheaf in cSet and Exact Loop Group Isomorphism Omega(nu P_Anima, [q, q]) = Z/2Z | Amber (`propext` / `Quot.sound`) | `lean_ok` | `b820673e` |
+| `ch09:thm:verified-cert-suite-presheaf-bridge` | End-to-End Presheaf Soundness Bridge for the Verified KernelArena Certificate Suite | Amber (`propext` / `Quot.sound`) | `lean_ok` | `1ba7ed71` |
 
 ## Quickstart & Local Verification
 

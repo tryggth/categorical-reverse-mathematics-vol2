@@ -71,7 +71,14 @@ lean_dep = [
   "ch09:thm:bool-univalence-holonomy-cert",
   "ch09:prop:wanima-wellfounded-separation-cert",
   "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
-  "ch09:thm:nu-anima-quine-double-loop-cert"
+  "ch09:thm:nu-anima-quine-double-loop-cert",
+  "ch09:thm:cofib-solver-presheaf-soundness",
+  "ch09:def:cart-cube-presheaf-kan-model",
+  "ch09:thm:cset-2ltt-univalence-and-consistency",
+  "ch09:thm:cset-nu-anima-loop-zmod2",
+  "ch09:thm:fuel-step-soundness-and-arena-consistency",
+  "ch09:thm:verified-cert-suite-presheaf-bridge",
+  "ch09:thm:hofmann-streicher-universe-holster"
 ]
 curriculum = []
 prose_paraphrase = []

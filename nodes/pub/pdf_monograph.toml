@@ -40,7 +40,10 @@ logical_dep = [
   "ch09:prose:ch09-tcb-r1-roadmap",
   "ch09:thm:bool-univalence-holonomy-cert",
   "ch09:prose:ch09-tcb-r2-containers",
-  "ch09:thm:nu-anima-quine-double-loop-cert"
+  "ch09:thm:nu-anima-quine-double-loop-cert",
+  "ch09:prose:ch09-tcb-r3-soundness-roadmap",
+  "ch09:thm:verified-cert-suite-presheaf-bridge",
+  "ch09:thm:hofmann-streicher-universe-holster"
 ]
 lean_dep = []
 curriculum = []

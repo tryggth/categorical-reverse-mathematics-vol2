@@ -308,7 +308,7 @@ def render_readme(ctx: dict[str, Any]) -> str:
         f"- **14-Slice Blueprint (`nodes/plan/*.toml`):** `{wi_counts.get('VERIFIED', 0)} VERIFIED`, `{wi_counts.get('ACTIVE', 0)} ACTIVE`, `{wi_counts.get('PLANNED', 0)} PLANNED`"
         + (f" — active slice: `{active_wi['id']}` ({active_wi['title']})" if active_wi else ""),
         f"- **Publication Sinks (`nodes/pub/*.toml`):** `{len(ctx['pub_targets'])}` sinks (`main_docs`, `gh_pages`, `lean_export`, `gh_issues`) with `0` edges into core/plan nodes (`pub_target -> pub_target` endpoint links allowed)",
-        f"- **Two-Package TCB (`{m['lean_toolchain']}`):** `{lean_decls}` disjoint Lean 4 declarations (`HomotopyCRMVol2` + `AuditEnv`) + `{certs_count}` zero-`Mathlib` `KernelArena` 2LTT certificates (`0` cross-package `lean_dep` edges)",
+        f"- **Two-Package TCB (`{m['lean_toolchain']}`):** `{lean_decls}` disjoint Lean 4 declarations (`HomotopyCRMVol2` + `AuditEnv`) + `{certs_count}` zero-`Mathlib` `KernelArena` 2LTT certificates (`0` `mathlib_vol2 -> kernel_arena` `lean_dep` edges)",
         (
             f"- **Four-Color Stratum Spectrometer:** "
             f"Emerald={stratum_counts.get('emerald', 0)}, "
@@ -395,7 +395,7 @@ def render_process(ctx: dict[str, Any]) -> str:
         "DuckDB enforces four structural SQL invariants on every compile:",
         "- **Per-Fiber & Structural-Union Acyclicity:** Terminating `WITH RECURSIVE` CTE cycle checks across each fiber individually and across their union.",
         "- **Pinned Volume I Boundary:** Every `vol1_external` contract has in-degree `0`.",
-        "- **Two-Package TCB Isolation:** Zero `lean_dep` edges may cross between `mathlib_vol2` and `kernel_arena`.",
+        "- **Two-Package TCB Isolation:** Zero `mathlib_vol2 -> kernel_arena` `lean_dep` edges are permitted (keeping `kernel_arena` strictly zero-`Mathlib`, while permitting one-way `kernel_arena -> mathlib_vol2` soundness bridges via `HomotopyCRM.Vol2.CertChecks`).",
         "- **Publication Sink Discipline:** No edge from a `pub_target` may target a non-`pub_target` node (`0` core pollution, `0` cycles); acyclic `pub_target -> pub_target` endpoint-provider edges are permitted so `pub:doc:repo-frontdoor` tracks published `gh-pages` endpoints.",
         "",
         "## 2. Two-Hash Taint Isolation (`spec_hash`, `body_hash`, `grounding_hash`) & `harvest_body.py`",

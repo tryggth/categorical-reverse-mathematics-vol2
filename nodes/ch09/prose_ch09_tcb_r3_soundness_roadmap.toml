@@ -1,0 +1,86 @@
+id = "ch09:prose:ch09-tcb-r3-soundness-roadmap"
+kind = "prose_block"
+title = "Section 9.3 Roadmap: Cartesian Cubical Presheaf Soundness, Gödel's Holster Rule, and Omega(nuP_Anima, [q, q]) = Z/2Z"
+chapter = "ch09"
+section = "9.3"
+seq_order = 942
+axis = "2ltt_tcb"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["bezem_coquand_huber2014", "cchm2018", "hofmann_streicher1997", "abcfhl2021", "orton_pitts2018", "acks2023"]
+
+[spec]
+statement = "Expository synthesis for Section 9.3 closing TCB Rung 3: explains Semantic Presheaf Soundness in cSet = PSh(Box_cart) versus Tait-Gluing Canonicity, Gödel's Holster Rule (u -> u + k + 1), and why Lean's outer [propext, Quot.sound] operates strictly as a meta-theoretic ally on cSet without collapsing inner 1-cube paths, wired via locked prose_paraphrase edges to all seven formal Section 9.3 nodes."
+
+[body]
+tex = """
+Section~9.3 completes TCB Rung~3 (slice \\texttt{plan:tcb-rung3-presheaf-soundness}) by interpreting the frozen zero-\\texttt{Mathlib} \\texttt{KernelArena} calculus (Rungs~1--2) inside the Cartesian cubical presheaf category {{sym:cset}} $= {{sym:psh-cart}}$~\\cite{bezem_coquand_huber2014,cchm2018,abcfhl2021,orton_pitts2018}. Three architectural distinctions govern this soundness bridge:
+\\begin{itemize}[leftmargin=1.6em]
+  \\item \\textbf{Semantic Presheaf Soundness vs.\\ Tait-Gluing Canonicity:} Rather than mechanizing a full computability-gluing canonicity proof for every open syntactic term, Section~9.3 constructs an explicit denotational model in {{sym:cset}} verifying cofibration entailment soundness, logical consistency ({{sym:sem-l}}$0^f${{sym:sem-r}} and {{sym:sem-l}}$0^s${{sym:sem-r}} have empty global sections), outer $\\mathsf{UIP}^s$ coexisting with non-trivial inner {{sym:vtype}}-univalence, fuel-inductive WHNF/checker soundness, and non-collapse of the Quine double-loop group $\\Omega({{sym:sem-l}}{{sym:nu-anima}}{{sym:sem-r}}, [q, q]) \\cong \\mathbb{Z}/2\\mathbb{Z}$.
+  \\item \\textbf{G\\\"odel's Holster Rule ($u \\mapsto u + k + 1$):} By G\\\"odel's second incompleteness theorem and Tarski's undefinability of truth, Lean's predicative universe hierarchy cannot internalize a single global truth predicate for all universes at once; instead, each fixed finite ceiling $k$ of \\texttt{KernelArena} universe levels lifts via Hofmann--Streicher presheaf universes~\\cite{hofmann_streicher1997} into $\\mathsf{Type}\\,(u + k + 1)$ (Theorem~\\ref{ch09:thm:hofmann-streicher-universe-holster}).
+  \\item \\textbf{Meta-Theoretic Ally Principle (Outer \\texttt{[propext, Quot.sound]}):} Inside two-level type theory~\\cite{acks2023}, Lean~4 serves strictly as the \\emph{outer} strict meta-theory over {{sym:cset}}. Using \\texttt{Quot.sound} (and \\texttt{propext} for outer path-component quotients $\\pi_0$) with \\emph{zero} \\texttt{Classical.choice} equates outer presheaf morphisms while leaving inner $1$-cube paths genuinely non-degenerate ($\\mathtt{semUaNot} \\neq \\sigma_0^*(\\mathtt{boolCode}_0)$ and $\\mathtt{semSwapPath} \\neq \\sigma_0^*(\\mathtt{quinePairCSet})$).
+\\end{itemize}
+
+The formal proof decomposes cleanly across four surgical modules under \\texttt{HomotopyCRM/Vol2/}: Theorem~\\ref{ch09:thm:cofib-solver-presheaf-soundness} proves axiom-free \\textbf{Emerald} soundness of \\texttt{KernelArena.Cofib} over Boolean cube valuations; Definition~\\ref{ch09:def:cart-cube-presheaf-kan-model} and Theorem~\\ref{ch09:thm:cset-2ltt-univalence-and-consistency} build {{sym:cset}}, establish logical consistency, and separate outer $\\mathsf{UIP}^s$ from inner {{sym:vtype}}-univalence; Theorem~\\ref{ch09:thm:cset-nu-anima-loop-zmod2} constructs the predicative terminal coalgebra presheaf {{sym:sem-l}}{{sym:nu-anima}}{{sym:sem-r}} and proves $\\Omega({{sym:sem-l}}{{sym:nu-anima}}{{sym:sem-r}}, {{sym:quine-pair}}) \\cong \\mathbb{Z}/2\\mathbb{Z}$ in the choice-free \\textbf{Amber} stratum; Theorem~\\ref{ch09:thm:fuel-step-soundness-and-arena-consistency} proves \\textbf{Emerald} fuel-step soundness and \\texttt{EmptyF} arena consistency; Theorem~\\ref{ch09:thm:verified-cert-suite-presheaf-bridge} interprets all six frozen \\texttt{certs/*.2ltt.json} DAG certificates bottom-up into {{sym:cset}}; and Theorem~\\ref{ch09:thm:hofmann-streicher-universe-holster} calibrates the Hofmann--Streicher universe-lifting ladder $u \\mapsto u + k + 1$ together with an axiom-free Cantor diagonal obstruction.
+"""
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Framework Definition"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "abcfhl2021"
+locator = "Sec. 5--6, pp. 456--475"
+purpose = "Cartesian cubical presheaf semantics for univalence and higher inductive/coinductive types"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "hofmann_streicher1997"
+locator = "Sec. 1--3"
+purpose = "Lifting Grothendieck universes into presheaf categories along universe step u -> u + k + 1"
+
+[edges]
+logical_dep = [
+  "ch09:thm:nu-anima-quine-double-loop-cert"
+]
+lean_dep = []
+curriculum = []
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:cofib-solver-presheaf-soundness"
+locked_spec_hash = "23ca8e255982afb98da8e09ceb0cef92b961cad1153927c89a71da13a779ae68"
+scope_note = "Summarizes Emerald soundness of KernelArena.Cofib dimension equality, DNF entailment, and 0 != 1 non-degeneracy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:def:cart-cube-presheaf-kan-model"
+locked_spec_hash = "7bf4685fa5d76a107e087f8e57e127d83f11691f6e1fdfc4147bfe84b2d620cd"
+scope_note = "Summarizes Box_cart, CSet, IsCartKan, EqSCSet, LiftFtoSCSet, and UfGrpdCSet.{u} model definitions"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:cset-2ltt-univalence-and-consistency"
+locked_spec_hash = "4d3b0050f0a47b796d6d5bafe3d69fe053b63b78b422fc5f6b36b1b993294a75"
+scope_note = "Summarizes EmptyCSet/LiftFtoSCSet emptiness, outer UIP^s, and inner V-univalence loop semUaNot != refl"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:cset-nu-anima-loop-zmod2"
+locked_spec_hash = "b820673e29f2dfb3bb360dfe266d57ba5627ef3b5e8ed995a3ac0bbc60de9e5b"
+scope_note = "Summarizes predicative NuAnimaCSet, Boffa bisimulation path, semSwapPath != refl, and Pi0LoopNuAnima = Z/2Z"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:fuel-step-soundness-and-arena-consistency"
+locked_spec_hash = "c9b9ce0b1d0bc399f2333b50f9271d21a8e651923dbbf5e17d84073441ebf1a0"
+scope_note = "Summarizes Emerald iterFuel soundness, well-typed closed EmptyF rejection, and arena consistency"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:verified-cert-suite-presheaf-bridge"
+locked_spec_hash = "1ba7ed71110fb2dba4a25b52a847633e824a5bcf0a51d1d59f6302fc93c67b1c"
+scope_note = "Summarizes bottom-up DAG presheaf bridge for all 6 frozen certs/*.2ltt.json certificates"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:hofmann-streicher-universe-holster"
+locked_spec_hash = "8d17a6ae76b7d407c389b3aa2f36c7c3a779c0fa1fdc33109f578e2a4d106dbe"
+scope_note = "Summarizes Gödel's Holster Rule u -> u + k + 1, Hofmann-Streicher lifting, and axiom-free Cantor obstruction"

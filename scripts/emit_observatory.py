@@ -30,7 +30,7 @@ TOMOGRAPHY_PATH = REPO_ROOT / "logs" / "tomography_report.json"
 TRANSVERSAL_PATH = BUILD_DIR / "transversal_tomography.json"
 
 PDF_FILES = [
-    ("crm_vol2_monograph.pdf", "Royal Octavo Monograph", "Overture + Part I (Chs. 2–3) + Part II (Chs. 4–5) + Part III (Chs. 6–7) + Part IV (Ch. 8 & Ch. 9 §§9.1–9.2) monograph draft with Four-Color Stratum badges, proofs, and cross-volume guardrails."),
+    ("crm_vol2_monograph.pdf", "Royal Octavo Monograph", "Overture + Part I (Chs. 2–3) + Part II (Chs. 4–5) + Part III (Chs. 6–7) + Part IV (Ch. 8 & Ch. 9 §§9.1–9.3) monograph draft with Four-Color Stratum badges, proofs, and cross-volume guardrails."),
     ("crm_vol2_claims_ledger.pdf", "4-Part Master Claims & Grounding Ledger", "Complete Cohorts I–IV audit ledger, paraphrase lock matrix, and disjoint declaration ownership census."),
     ("course_pack_ch01_probe_calibration.pdf", "Standalone Ch. 1 Course Pack", "Curriculum-cone extract terminating at Table 1.1 (Epistemic Probe Regimes), excluding out-of-slice nodes."),
     ("course_pack_ch02_class_set_kaleidoscope.pdf", "Standalone Ch. 2 Course Pack", "Curriculum-cone extract terminating at Table 2.1 (Vertical Class Spectrum) across §§2.1–2.4."),

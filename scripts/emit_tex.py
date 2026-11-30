@@ -74,7 +74,7 @@ CHAPTER_HEADERS = {
         "",
     ],
     "ch09": [
-        r"\chapter{Cartesian Cubical 2LTT, \texorpdfstring{$\mathsf{V}$}{V}-Univalence, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rungs~1--2}\label{ch:tcb-rung1-2ltt}",
+        r"\chapter{Cartesian Cubical 2LTT, \texorpdfstring{$\mathsf{V}$}{V}-Univalence, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rungs~1--3}\label{ch:tcb-rung1-2ltt}",
         "",
     ],
 }
@@ -220,6 +220,10 @@ SECTION_TITLES = {
         r"Polynomial Container Fixed Points (\texorpdfstring{$\mu\mathcal{P}_{\mathrm{Anima}}$}{mu P\_Anima}, \texorpdfstring{$\nu\mathcal{P}_{\mathrm{Anima}}$}{nu P\_Anima}) and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~2",
         "sec:tcb-rung2-containers",
     ),
+    "9.3": (
+        r"Cartesian Cubical Presheaf Soundness in \texorpdfstring{$\mathbf{cSet}$}{cSet}, Logical Consistency, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~3",
+        "sec:tcb-rung3-cset-soundness",
+    ),
 }
 
 
@@ -309,6 +313,10 @@ def tex_escape(s: str) -> str:
         "⟨": r"$\langle$",
         "⟩": r"$\rangle$",
         "§": r"\S{}",
+        "□": r"$\square$",
+        "⟦": r"$\llbracket$",
+        "⟧": r"$\rrbracket$",
+        "𝕀": r"$\mathbb{I}$",
         "–": "--",
         "—": "---",
     }

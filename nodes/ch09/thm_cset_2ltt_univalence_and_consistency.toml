@@ -1,0 +1,114 @@
+id = "ch09:thm:cset-2ltt-univalence-and-consistency"
+kind = "theorem"
+title = "Logical Consistency of cSet and Coexistence of Outer UIP with Non-Trivial V-Univalence"
+chapter = "ch09"
+section = "9.3"
+seq_order = 948
+axis = "2ltt_tcb"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "amber"
+cite_keys = ["abcfhl2021", "acks2023", "cchm2018", "voevodsky_hts2013"]
+
+[spec]
+statement = "Inside CartCubeModel.lean with zero Classical.choice (stratum Amber, Quot.sound only): (1) Logical Consistency of cSet: both EmptyCSet.{u} ([[0^f]]) and LiftFtoSCSet EmptyCSet.{u} ([[0^s]]) have empty 0-cube global sections (IsEmpty (EmptyCSet.{u}.obj 0) and IsEmpty ((LiftFtoSCSet EmptyCSet.{u}).obj 0)); (2) Outer UIP Coexisting with Inner Non-Trivial V-Univalence: outer strict equality EqSCSet A satisfies UIP at every cube stage m for every presheaf A : CSet.{u}, while UfGrpdCSet.{0} hosts the glued 1-cube loop semUaNot satisfying map cubeFace0 semUaNot = boolCode 0 = map cubeFace1 semUaNot, 0 -> 1 coercion coe01 semUaNot false = true and coe01 semUaNot true = false, and strict non-degeneracy semUaNot != UfGrpdCSet.map cubeDegen0 (boolCode 0)."
+hypotheses = [
+  "CartCubeModel definitions CSet, EmptyCSet, LiftFtoSCSet, EqSCSet, UfGrpdCSet, and semUaNot"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.CartCubeModel"
+imports = [
+  "Mathlib.Logic.Equiv.Defs",
+  "Mathlib.Logic.IsEmpty.Defs"
+]
+decl_names = [
+  "HomotopyCRM.Vol2.cset_2ltt_univalence_and_consistency"
+]
+expected_axioms = ["Quot.sound"]
+lean_signature = """
+private def HasNoFixedPt1 (C : UfGrpdCell.{0} 1) : Prop :=
+  ∀ x : C.carrier (fun _ => false), ¬ HEq (UfGrpdCell.coe01 C x) x
+
+/-- **Logical Consistency of `cSet` & Coexistence of Outer UIP with Non-Trivial `V`-Univalence
+    (Amber: `Quot.sound` only, ZERO `Classical.choice`):** -/
+theorem cset_2ltt_univalence_and_consistency.{u} :
+    (IsEmpty (EmptyCSet.{u}.obj 0) ∧ IsEmpty ((LiftFtoSCSet EmptyCSet.{u}).obj 0)) ∧
+    (∀ (A : CSet.{u}) (m : Nat) (p q : (EqSCSet A).obj m),
+      p.lhs = q.lhs → p.rhs = q.rhs → p = q) ∧
+    (UfGrpdCSet.{0}.map cubeFace0 semUaNot = boolCode 0 ∧
+     UfGrpdCSet.{0}.map cubeFace1 semUaNot = boolCode 0 ∧
+     UfGrpdCell.coe01 semUaNot false = true ∧
+     UfGrpdCell.coe01 semUaNot true = false ∧
+     semUaNot ≠ UfGrpdCSet.{0}.map cubeDegen0 (boolCode 0)) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.cset_2ltt_univalence_and_consistency' depends on axioms: [Quot.sound] -/\n#guard_msgs in\n#print axioms cset_2ltt_univalence_and_consistency"
+]
+
+[body]
+lean_body = """
+  refine ⟨⟨⟨PEmpty.elim⟩, ⟨PEmpty.elim⟩⟩, fun A m p q h1 h2 => ?_, rfl, rfl, rfl, rfl, ?_⟩
+  · cases p with | mk a₁ b₁ e₁ =>
+    cases q with | mk a₂ b₂ e₂ =>
+    dsimp only at h1 h2; subst h1; subst h2; rfl
+  · intro hEq
+    have hNoFix : HasNoFixedPt1 semUaNot := fun x hx => by
+      cases x <;> exact Bool.noConfusion (eq_of_heq hx)
+    rw [hEq] at hNoFix
+    exact hNoFix false HEq.rfl
+"""
+tex = """
+\\begin{theorem}[Logical Consistency of {{sym:cset}} and Coexistence of Outer UIP with Non-Trivial {{sym:vtype}}-Univalence]\\label{ch09:thm:cset-2ltt-univalence-and-consistency}%
+\\uses{ch09:def:cart-cube-presheaf-kan-model,ch09:thm:bool-univalence-holonomy-cert}%
+Over the Cartesian cubical presheaf model {{sym:cset}} (Definition~\\ref{ch09:def:cart-cube-presheaf-kan-model}), constructively without \\texttt{Classical.choice} (stratum \\textbf{Amber}, using only \\texttt{Quot.sound} via \\texttt{funext}):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Logical Consistency:} Both the inner fibrant empty presheaf {{sym:sem-l}}$0^f${{sym:sem-r}} $= \\mathtt{EmptyCSet}$ and the lifted outer strict empty presheaf {{sym:sem-l}}$0^s${{sym:sem-r}} $= \\mathtt{LiftFtoSCSet}\\,\\mathtt{EmptyCSet}$ have empty $0$-cube global sections ($\\mathtt{IsEmpty}$).
+  \\item \\textbf{Outer UIP Coexisting with Inner {{sym:vtype}}-Univalence:} For every presheaf $A \\in {{sym:cset}}$ and every cube dimension $m \\in \\mathbb{N}$, outer strict equality $\\mathtt{EqSCSet}\\,A$ satisfies Uniqueness of Identity Proofs ($\\mathsf{UIP}^s$), while the inner groupoid classifier $\\mathtt{UfGrpdCSet}$ simultaneously hosts the glued $1$-cube loop $\\mathtt{semUaNot} \\in \\mathtt{UfGrpdCSet}_1$ satisfying
+  \\[
+    \\delta_0^*(\\mathtt{semUaNot}) = \\mathtt{boolCode}_0 = \\delta_1^*(\\mathtt{semUaNot}),
+    \\qquad
+    \\mathtt{coe}_{0\\to 1}(\\mathtt{semUaNot})(\\mathsf{false}) = \\mathsf{true},
+  \\]
+  and strict non-degeneracy $\\mathtt{semUaNot} \\neq \\sigma_0^*(\\mathtt{boolCode}_0)$~\\cite{abcfhl2021,acks2023,cchm2018,voevodsky_hts2013}.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+Part~(1) eliminates $0$-cubes of \\texttt{EmptyCSet} and its lift directly via \\texttt{PEmpty.elim}. For Part~(2), outer UIP follows by structural induction on \\texttt{EqSPt} since Lean's propositional equality on cube cells is proof-irrelevant. On $\\mathtt{UfGrpdCSet}_1$, restricting $\\mathtt{semUaNot}$ along $\\delta_0$ or $\\delta_1$ evaluates the equality guard on identical endpoints and reduces definitionally to $\\mathtt{boolCode}_0$, while $0 \\to 1$ transport applies \\texttt{Bool.not}. Finally, the fixed-point-free invariant $\\mathtt{HasNoFixedPt1}(C) := \\forall x,\\, \\neg(\\mathtt{coe}_{0\\to 1}(C)(x) \\asymp x)$ holds on $\\mathtt{semUaNot}$ but fails at $\\mathsf{false}$ on the constant loop $\\sigma_0^*(\\mathtt{boolCode}_0)$, establishing $\\mathtt{semUaNot} \\neq \\sigma_0^*(\\mathtt{boolCode}_0)$ without choice.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Homotopy Type / Classifying Space", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.cset_2ltt_univalence_and_consistency"
+purpose = "Choice-free Amber verification of EmptyCSet/LiftFtoSCSet global-section emptiness, outer UIP, and non-trivial V-univalent loop semUaNot != refl"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "acks2023"
+locator = "Sec. 2.1--2.4, pp. 692--705"
+purpose = "Two-level coexistence of strict outer UIP with univalent inner fibrant universes"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "cchm2018"
+locator = "Sec. 6--7, pp. 5:18--5:27"
+purpose = "Univalence glueing and non-trivial Boolean negation path in cubical presheaves"
+
+[edges]
+logical_dep = [
+  "ch09:def:cart-cube-presheaf-kan-model",
+  "ch09:thm:bool-univalence-holonomy-cert"
+]
+lean_dep = [
+  "ch09:def:cart-cube-presheaf-kan-model"
+]
+curriculum = []
+prose_paraphrase = []

@@ -1,0 +1,265 @@
+id = "ch09:thm:fuel-step-soundness-and-arena-consistency"
+kind = "theorem"
+title = "Fuel-Sound Reduction Principle, Topological Arena Monotonicity, and Canonical Empty-Type Rejection"
+chapter = "ch09"
+section = "9.3"
+seq_order = 952
+axis = "2ltt_tcb"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["abcfhl2021", "acks2023", "bezem_coquand_huber2014"]
+
+[spec]
+statement = "Strictly in the Emerald stratum (0 axioms), directly importing KernelArena (AST, Arena, Whnf, DefEq, Check, Cert): (1) Fuel-Sound Reduction Principle & Arena Monotonicity: for any single-step reducer step preserving a reflexive-transitive semantic relation SemRel, fuel-bounded iteration iterFuel step fuel preserves SemRel for all fuel : Nat without requiring strong normalization; furthermore, appending a fresh node to a topological Arena preserves every existing lookup idx < nodes.size; (2) Executable Rejection of Canonical Empty-Type Proof Certificates: defining the 30 canonical introduction and type-former heads isCanonicalIntro : KernelArena.Term -> Bool, for all fuel, k : Nat and every canonical term t, KernelArena.Check.checkGoalAndProof fuel k t .emptyF != .ok () and KernelArena.Check.checkGoalAndProof fuel k t (.liftFtoS .emptyF) != .ok (), hence every certificate targeting EmptyF (0^f) or LiftFtoS EmptyF (0^s) with a canonical proof node satisfies checkCert fuel c = false for all fuel : Nat (instantiated on concrete emptyF_canonCert and emptyS_canonCert)."
+hypotheses = [
+  "Frozen Rung 2 KernelArena evaluator (AST, Arena, Whnf, DefEq, Check, Cert)",
+  "Zero axioms (Emerald constructive core)"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.TwoLTTSoundness"
+imports = [
+  "KernelArena.AST",
+  "KernelArena.Arena",
+  "KernelArena.Whnf",
+  "KernelArena.DefEq",
+  "KernelArena.Check",
+  "KernelArena.Cert"
+]
+decl_names = [
+  "HomotopyCRM.Vol2.iterFuel",
+  "HomotopyCRM.Vol2.iterFuel_sound",
+  "HomotopyCRM.Vol2.arena_push_getElem?",
+  "HomotopyCRM.Vol2.isCanonicalIntro",
+  "HomotopyCRM.Vol2.emptyF_canonCert",
+  "HomotopyCRM.Vol2.emptyS_canonCert",
+  "HomotopyCRM.Vol2.fuel_step_soundness_and_arena_consistency"
+]
+expected_axioms = []
+lean_signature = """
+/-- Generic fuel-bounded reduction iterator returning `none` if fuel expires. -/
+def iterFuel {α : Type} (step : α → Option α) : Nat → α → Option α
+  | 0, _ => none
+  | fuel + 1, a => match step a with | none => some a | some a' => iterFuel step fuel a'
+
+/-- Fuel-soundness principle: preserving a reflexive-transitive relation needs no termination. -/
+theorem iterFuel_sound {α : Type} (step : α → Option α) (SemRel : α → α → Prop)
+    (hRefl : ∀ x, SemRel x x) (hTrans : ∀ {x y z}, SemRel x y → SemRel y z → SemRel x z)
+    (hStep : ∀ x y, step x = some y → SemRel x y) :
+    ∀ (fuel : Nat) (a v : α), iterFuel step fuel a = some v → SemRel a v
+  | 0, _, _, h => by cases h
+  | fuel + 1, a, v, h => by
+    dsimp only [iterFuel] at h
+    cases hs : step a with
+    | none => rw [hs] at h; cases h; exact hRefl a
+    | some a' =>
+      rw [hs] at h
+      exact hTrans (hStep a a' hs) (iterFuel_sound step SemRel hRefl hTrans hStep fuel a' v h)
+
+private theorem list_len_concat {α : Type} (x : α) :
+    ∀ l : List α, (l.concat x).length = l.length + 1
+  | [] => rfl | _ :: xs => congrArg Nat.succ (list_len_concat x xs)
+
+private theorem list_getElem_concat_lt {α : Type} (x : α) :
+    ∀ (l : List α) (i : Nat) (h1 : i < l.length) (h2 : i < (l.concat x).length),
+      (l.concat x)[i]'h2 = l[i]'h1
+  | [], _, h1, _ => (Nat.not_lt_zero _ h1).elim
+  | _ :: _, 0, _, _ => rfl
+  | _ :: xs, i + 1, h1, h2 =>
+    list_getElem_concat_lt x xs i (Nat.lt_of_succ_lt_succ h1) (Nat.lt_of_succ_lt_succ h2)
+
+/-- Appending a fresh node to a topological `KernelArena` array preserves all lookups `< size`. -/
+theorem arena_push_getElem? (nodes : Array KernelArena.ArenaNode) (n : KernelArena.ArenaNode)
+    (idx : Nat) (h : idx < nodes.size) : (nodes.push n)[idx]? = nodes[idx]? := by
+  cases nodes with | mk l =>
+  have h2 : idx < (Array.mk l |>.push n).size := by
+    change idx < (l.concat n).length; rw [list_len_concat n l]; exact Nat.lt_succ_of_lt h
+  rw [Array.getElem?_eq_getElem h2, Array.getElem?_eq_getElem h]
+  exact congrArg some (list_getElem_concat_lt n l idx h h2)
+
+/-- Canonical introduction and type-former heads in `KernelArena.Term` (zero-axiom `cases`). -/
+def isCanonicalIntro (t : KernelArena.Term) : Bool := by
+  cases t with
+  | lamF _ _ | lamS _ _ | pairF _ _ | pairS _ _ | pathLam _
+  | univS _ | univF _ | boolS | unitS | boolF | emptyF | unitF
+  | trueF | falseF | starS | starF | wAnima _ | nuAnima _
+  | piF _ _ | piS _ _ | sigmaF _ _ | sigmaS _ _ | liftFtoS _
+  | eqS _ _ _ | reflS _ | pathType _ _ _
+  | wSup _ _ _ | nuIn _ _ _ | nuCorec _ _ _ _ _ | nuUniq _ _ _ _ _ _ _ => exact true
+  | _ => exact false
+
+private def isNonEmptyHead (t : KernelArena.Term) : Bool := by
+  cases t with
+  | univS _ | univF _ | boolF | boolS | unitF | unitS | piF _ _ | piS _ _
+  | sigmaF _ _ | sigmaS _ _ | eqS _ _ _ | wAnima _ | nuAnima _ | pathType _ _ _ => exact true
+  | _ => exact false
+
+private theorem nonEmptyHead_not_defEq_empty (u : KernelArena.Term) (hu : isNonEmptyHead u = true) :
+    ∀ fuel : Nat,
+      KernelArena.Whnf.isDefEq fuel 0 .top u .emptyF = false ∧
+      KernelArena.Whnf.isDefEq fuel 0 .top u (.liftFtoS .emptyF) = false
+  | 0 => ⟨rfl, rfl⟩
+  | 1 => by cases u <;> first | exact Bool.noConfusion hu | exact ⟨rfl, rfl⟩
+  | _ + 2 => by cases u <;> first | exact Bool.noConfusion hu | exact ⟨rfl, rfl⟩
+
+private theorem ex_bind_ok {α β : Type} {x : Except KernelArena.CheckError α}
+    {f : α → Except KernelArena.CheckError β} {u : β}
+    (h : (match x with | Except.error e => Except.error e | Except.ok a => f a) = Except.ok u) :
+    ∃ a, x = Except.ok a ∧ f a = Except.ok u := by
+  cases x with | error _ => cases h | ok a => exact ⟨a, rfl, h⟩
+
+private theorem ite_lt_ok {a b : Nat} {t u : KernelArena.Term} {e : KernelArena.CheckError}
+    (h : (if a < b then Except.ok t else Except.error e) = Except.ok u) : t = u := by
+  revert h; dsimp only [ite]; cases Nat.decLt a b
+  · intro h; cases h
+  · intro h; cases h; rfl
+
+private theorem infer_canon_head : ∀ (fuel k : Nat) (t u : KernelArena.Term),
+    isCanonicalIntro t = true → KernelArena.Check.infer fuel k 0 .top [] t = .ok u →
+    isNonEmptyHead u = true
+  | 0, _, _, _, _, h => by cases h
+  | f + 1, k, t, u, ht, h => by
+    cases t with
+    | univS l | univF l =>
+      dsimp only [KernelArena.Check.infer] at h; rw [← ite_lt_ok h]; rfl
+    | boolS | unitS | boolF | emptyF | unitF | trueF | falseF | starS | starF =>
+      dsimp only [KernelArena.Check.infer] at h; rw [← ite_lt_ok h]; rfl
+    | wAnima l | nuAnima l =>
+      rcases ex_bind_ok h with ⟨_, _, h⟩; cases h; rfl
+    | liftFtoS _ | nuCorec _ _ _ _ _ =>
+      rcases ex_bind_ok h with ⟨_, _, h⟩; cases h; rfl
+    | piF _ _ | piS _ _ | sigmaF _ _ | sigmaS _ _ | reflS _ =>
+      rcases ex_bind_ok h with ⟨_, _, h⟩; rcases ex_bind_ok h with ⟨_, _, h⟩; cases h; rfl
+    | eqS _ _ _ | pathType _ _ _ | wSup _ _ _ | nuIn _ _ _ | nuUniq _ _ _ _ _ _ _ =>
+      rcases ex_bind_ok h with ⟨_, _, h⟩; rcases ex_bind_ok h with ⟨_, _, h⟩
+      rcases ex_bind_ok h with ⟨_, _, h⟩; cases h; rfl
+    | lamF _ _ | lamS _ _ =>
+      rcases ex_bind_ok h with ⟨_, _, h⟩; rcases ex_bind_ok h with ⟨_, _, h⟩
+      rcases ex_bind_ok h with ⟨_, _, h⟩; cases h; rfl
+    | pairF _ _ | pairS _ _ =>
+      rcases ex_bind_ok h with ⟨_, _, h⟩; rcases ex_bind_ok h with ⟨_, _, h⟩
+      rcases ex_bind_ok h with ⟨_, _, h⟩; rcases ex_bind_ok h with ⟨_, _, h⟩; cases h; rfl
+    | pathLam _ =>
+      rcases ex_bind_ok h with ⟨_, _, h⟩; rcases ex_bind_ok h with ⟨_, _, h⟩; cases h; rfl
+    | _ => exact Bool.noConfusion ht
+
+private theorem check_canon_empty_ne (fuel k : Nat) (t ty : KernelArena.Term)
+    (ht : isCanonicalIntro t = true) (hty : ty = .emptyF ∨ ty = .liftFtoS .emptyF) :
+    KernelArena.Check.check fuel k 0 .top [] t ty ≠ .ok () := by
+  intro h; cases fuel with
+  | zero => cases h
+  | succ f =>
+    rcases hty with rfl | rfl <;> cases t with
+    | lamF _ _ | lamS _ _ | pairF _ _ | pairS _ _ | pathLam _ => cases f <;> cases h
+    | vIn _ _ _ => exact Bool.noConfusion ht
+    | _ =>
+      rcases ex_bind_ok h with ⟨u, hInf, hDef⟩
+      have hF := nonEmptyHead_not_defEq_empty u (infer_canon_head f k _ u ht hInf) f
+      first | (rw [hF.1] at hDef; cases hDef) | (rw [hF.2] at hDef; cases hDef)
+
+private theorem checkGoal_canon_empty_ne (fuel k : Nat) (t ty : KernelArena.Term)
+    (ht : isCanonicalIntro t = true) (hty : ty = .emptyF ∨ ty = .liftFtoS .emptyF) :
+    KernelArena.Check.checkGoalAndProof fuel k t ty ≠ .ok () := by
+  intro h
+  rcases ex_bind_ok h with ⟨_, _, h⟩; rcases ex_bind_ok h with ⟨_, _, h⟩
+  exact check_canon_empty_ne fuel k t ty ht hty h
+
+/-- Concrete canonical test certificate targeting `EmptyF` (`0^f`). -/
+def emptyF_canonCert : KernelArena.Cert where
+  schema := "kernel-arena.2ltt.v1"; declName := "TwoLTT.EmptyF.canon_reject"
+  universeDepthK := 2; fuelHint := 64; strataFlags := {}; dimContexts := []
+  nodes := #[{ id := 0, op := .emptyF }, { id := 1, op := .starF }]
+  goalTypeNode := 0; proofTermNode := 1; sha256Arena := ""
+
+/-- Concrete canonical test certificate targeting `LiftFtoS EmptyF` (`0^s`). -/
+def emptyS_canonCert : KernelArena.Cert where
+  schema := "kernel-arena.2ltt.v1"; declName := "TwoLTT.EmptyS.canon_reject"
+  universeDepthK := 2; fuelHint := 64; strataFlags := {}; dimContexts := []
+  nodes := #[{ id := 0, op := .emptyF }, { id := 1, op := .liftFtoS 0 }, { id := 2, op := .starS }]
+  goalTypeNode := 1; proofTermNode := 2; sha256Arena := ""
+
+/-- **Fuel-Step Soundness, Arena Monotonicity, & Empty-Type Rejection (Emerald, 0 axioms):** -/
+theorem fuel_step_soundness_and_arena_consistency :
+    (∀ (nodes : Array KernelArena.ArenaNode) (n : KernelArena.ArenaNode) (idx : Nat),
+      idx < nodes.size → (nodes.push n)[idx]? = nodes[idx]?) ∧
+    (∀ (fuel k : Nat) (t : KernelArena.Term), isCanonicalIntro t = true →
+      KernelArena.Check.checkGoalAndProof fuel k t .emptyF ≠ .ok () ∧
+      KernelArena.Check.checkGoalAndProof fuel k t (.liftFtoS .emptyF) ≠ .ok ()) ∧
+    (∀ fuel : Nat,
+      KernelArena.Check.checkCert fuel emptyF_canonCert = false ∧
+      KernelArena.Check.checkCert fuel emptyS_canonCert = false) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.iterFuel_sound' does not depend on any axioms -/\n#guard_msgs in\n#print axioms iterFuel_sound",
+  "/-- info: 'HomotopyCRM.Vol2.fuel_step_soundness_and_arena_consistency' does not depend on any axioms -/\n#guard_msgs in\n#print axioms fuel_step_soundness_and_arena_consistency"
+]
+
+[body]
+lean_body = """
+  refine ⟨arena_push_getElem?, fun fuel k t ht =>
+    ⟨checkGoal_canon_empty_ne fuel k t .emptyF ht (Or.inl rfl),
+     checkGoal_canon_empty_ne fuel k t (.liftFtoS .emptyF) ht (Or.inr rfl)⟩, fun fuel => ⟨?_, ?_⟩⟩
+  · change (match KernelArena.Check.checkGoalAndProof fuel 2 .starF .emptyF with
+      | .ok () => true | .error _ => false) = false
+    cases h : KernelArena.Check.checkGoalAndProof fuel 2 .starF .emptyF with
+    | error _ => rfl
+    | ok u =>
+      cases u
+      exact (checkGoal_canon_empty_ne fuel 2 .starF .emptyF rfl (Or.inl rfl) h).elim
+  · change (match KernelArena.Check.checkGoalAndProof fuel 2 .starS (.liftFtoS .emptyF) with
+      | .ok () => true | .error _ => false) = false
+    cases h : KernelArena.Check.checkGoalAndProof fuel 2 .starS (.liftFtoS .emptyF) with
+    | error _ => rfl
+    | ok u =>
+      cases u
+      exact (checkGoal_canon_empty_ne fuel 2 .starS (.liftFtoS .emptyF) rfl (Or.inr rfl) h).elim
+"""
+tex = """
+\\begin{theorem}[Fuel-Sound Reduction, Topological Arena Monotonicity, and Canonical Empty-Type Rejection]\\label{ch09:thm:fuel-step-soundness-and-arena-consistency}%
+\\uses{ch09:thm:cofib-solver-presheaf-soundness,ch09:def:cart-cube-presheaf-kan-model,ch09:thm:cset-2ltt-univalence-and-consistency}%
+Directly over the frozen zero-\\texttt{Mathlib} \\texttt{KernelArena} kernel, strictly within the \\textbf{Emerald} stratum ($0$ axioms):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Fuel-Sound Reduction Principle:} For any single-step reducer $\\mathtt{step} : \\alpha \\to \\mathsf{Option}\\,\\alpha$ preserving a reflexive-transitive semantic relation $\\mathsf{SemRel}$, the fuel-bounded iterator $\\mathtt{iterFuel}\\,\\mathtt{step}\\,\\mathtt{fuel}$ preserves $\\mathsf{SemRel}$ for every $\\mathtt{fuel} \\in \\mathbb{N}$ without invoking strong normalization~\\cite{abcfhl2021,acks2023}.
+  \\item \\textbf{Topological Arena Monotonicity:} Appending a fresh node $n$ to any topological DAG array $\\mathtt{nodes}$ ($\\mathtt{childIdx} < \\mathtt{nodeIdx}$) leaves every existing slot lookup $\\mathtt{idx} < |\\mathtt{nodes}|$ invariant.
+  \\item \\textbf{Executable Canonical Empty-Type Rejection:} For every $\\mathtt{fuel}, k \\in \\mathbb{N}$ and every term $t$ headed by any of the $30$ canonical introduction or type-former constructors ($\\mathtt{isCanonicalIntro}\\,t = \\mathsf{true}$),
+  \\[
+    \\mathtt{checkGoalAndProof}\\,\\mathtt{fuel}\\,k\\,t\\,\\mathbf{0}^f \\neq \\mathsf{ok}\\,(),
+    \\qquad
+    \\mathtt{checkGoalAndProof}\\,\\mathtt{fuel}\\,k\\,t\\,(\\mathrm{Lift}^{f\\to s}\\,\\mathbf{0}^f) \\neq \\mathsf{ok}\\,(),
+  \\]
+  and concrete canonical certificates targeting $\\mathbf{0}^f$ or $\\mathbf{0}^s$ evaluate $\\mathtt{checkCert}\\,\\mathtt{fuel}\\,c = \\mathsf{false}$ uniformly for all $\\mathtt{fuel} \\in \\mathbb{N}$~\\cite{bezem_coquand_huber2014}.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+Part~(1) proceeds by structural induction on $\\mathtt{fuel}$ via reflexivity on normal forms and transitivity across each $\\mathtt{step}$ transition. Part~(2) reduces to list-prefix indexing invariance under single-element append. For Part~(3), check-mode canonicals ($\\lambda^f, \\lambda^s, \\langle\\cdot,\\cdot\\rangle^f, \\langle\\cdot,\\cdot\\rangle^s, \\mathtt{pathLam}$) immediately fail expected-type head matching against WHNF $\\mathbf{0}^f$ or $\\mathrm{Lift}^{f\\to s}\\,\\mathbf{0}^f$, while every infer-mode canonical infers a non-empty WHNF head whose definitional equality check against $\\mathbf{0}^f$ and $\\mathrm{Lift}^{f\\to s}\\,\\mathbf{0}^f$ evaluates to $\\mathsf{false}$ for every $\\mathtt{fuel} \\in \\mathbb{N}$.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Metamathematical Principle", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.fuel_step_soundness_and_arena_consistency"
+purpose = "Zero-axiom Emerald proof of fuel-sound reduction, arena monotonicity, and universal canonical empty-type rejection over frozen KernelArena"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "abcfhl2021"
+locator = "Sec. 2--4"
+purpose = "Cartesian cubical type theory operational semantics and canonical-form separation"
+
+[edges]
+logical_dep = [
+  "ch09:thm:cofib-solver-presheaf-soundness",
+  "ch09:def:cart-cube-presheaf-kan-model",
+  "ch09:thm:cset-2ltt-univalence-and-consistency"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

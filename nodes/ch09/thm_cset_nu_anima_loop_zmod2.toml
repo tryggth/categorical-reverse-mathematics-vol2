@@ -1,0 +1,486 @@
+id = "ch09:thm:cset-nu-anima-loop-zmod2"
+kind = "theorem"
+title = "Predicative nu P_Anima Container Presheaf in cSet and Exact Loop Group Isomorphism Omega(nu P_Anima, [q, q]) = Z/2Z"
+chapter = "ch09"
+section = "9.3"
+seq_order = 950
+axis = "2ltt_tcb"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "amber"
+cite_keys = ["gylterud_stenholm_veltri2026", "ahrens_capriotti_spadotti2015", "abcfhl2021", "aczel1988"]
+
+[spec]
+statement = "Strictly in stratum Amber (axioms [Quot.sound, propext] ONLY, ZERO Classical.choice): constructs predicative sequential-unrolling container presheaves WAnimaCSet.{u} and NuAnimaCSet.{u} : CSet.{u+1} over UfGrpdCSet.{u} (stepping Type u |-> Type (u + 1)), interprets qCSet (q = [q]), twinCycleCSet (Boffa 2-cycle), quinePairCSet = [q, q], and semSwapPath in NuAnimaCSet.obj 1, and proves: (1) Coalgebraic Bisimulation Path Validity: qCSet 0 = twinCycleCSet b (connected by 1-cube path qCSet 1 in NuAnimaCSet.obj 1), while well-founded WAnimaCSet separates emptyWCSet from singletonEmptyWCSet; (2) Non-Constant 1-Cube Loop Denotation: semSwapPath restricts to quinePairCSet at both cubeFace0 and cubeFace1, transports root-shape false to true, and satisfies semSwapPath != NuAnimaCSet.map cubeDegen0 quinePairCSet; (3) Exact Based Loop Group Isomorphism Omega([[nu P_Anima]], [q, q]) = Z/2Z: defining based 1-cube loops BasedLoopNuAnima over quinePairCSet and 2-cube boundary-preserving homotopy LoopHomotopic via NuAnimaCSet.obj 2, the outer meta-level quotient Pi0LoopNuAnima := Quotient LoopHomotopic.setoid admits explicit equivalences pi0EquivPermBool : Pi0LoopNuAnima ~= Equiv.Perm Bool and pi0EquivZMod2 : Pi0LoopNuAnima ~= ZMod 2 preserving loop multiplication onto addition in ZMod 2, mapping [semReflLoop] |-> 0 and [semSwapLoop] |-> 1."
+hypotheses = [
+  "CartCubeModel presheaf infrastructure CSet, UfGrpdCSet.{u}, and semUaNot",
+  "Outer meta-level Quotient.sound and propext only (zero Classical.choice)"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.AnimaPresheafModel"
+imports = [
+  "HomotopyCRM.Vol2.CartCubeModel",
+  "Mathlib.Data.ZMod.Defs"
+]
+decl_names = [
+  "HomotopyCRM.Vol2.WAnimaCell",
+  "HomotopyCRM.Vol2.WAnimaCell.map",
+  "HomotopyCRM.Vol2.WAnimaCSet",
+  "HomotopyCRM.Vol2.emptyWCSet",
+  "HomotopyCRM.Vol2.singletonEmptyWCSet",
+  "HomotopyCRM.Vol2.NuUnroll",
+  "HomotopyCRM.Vol2.NuUnroll.trunc",
+  "HomotopyCRM.Vol2.NuUnroll.map",
+  "HomotopyCRM.Vol2.NuAnimaCell",
+  "HomotopyCRM.Vol2.NuAnimaCell.rootShape",
+  "HomotopyCRM.Vol2.NuAnimaCell.nuIn",
+  "HomotopyCRM.Vol2.NuAnimaCSet",
+  "HomotopyCRM.Vol2.qUnroll",
+  "HomotopyCRM.Vol2.qCSet",
+  "HomotopyCRM.Vol2.twinCycleUnroll",
+  "HomotopyCRM.Vol2.twinCycleCSet",
+  "HomotopyCRM.Vol2.quinePairCSet",
+  "HomotopyCRM.Vol2.semSwapPath",
+  "HomotopyCRM.Vol2.BasedLoopNuAnima",
+  "HomotopyCRM.Vol2.semReflLoop",
+  "HomotopyCRM.Vol2.semSwapLoop",
+  "HomotopyCRM.Vol2.face2J0",
+  "HomotopyCRM.Vol2.face2J1",
+  "HomotopyCRM.Vol2.face2I0",
+  "HomotopyCRM.Vol2.face2I1",
+  "HomotopyCRM.Vol2.degen2J",
+  "HomotopyCRM.Vol2.LoopHomotopic",
+  "HomotopyCRM.Vol2.loopHolonomy",
+  "HomotopyCRM.Vol2.LoopHomotopic.setoid",
+  "HomotopyCRM.Vol2.Pi0LoopNuAnima",
+  "HomotopyCRM.Vol2.loopComp",
+  "HomotopyCRM.Vol2.Pi0LoopNuAnima.mul",
+  "HomotopyCRM.Vol2.pi0EquivPermBool",
+  "HomotopyCRM.Vol2.pi0EquivZMod2",
+  "HomotopyCRM.Vol2.cset_nu_anima_loop_zmod2"
+]
+expected_axioms = ["Quot.sound", "propext"]
+lean_signature = """
+private def vZero (m : Nat) : Fin m → Bool := fun _ => false
+private theorem fin1_zero (i : Fin 1) : i = ⟨0, Nat.zero_lt_one⟩ := Fin.ext (Nat.lt_one_iff.mp i.2)
+private theorem fin1_eq (ρ : Fin 1 → Bool) : ρ = (fun _ => false) ∨ ρ = (fun _ => true) := by
+  cases h : ρ ⟨0, Nat.zero_lt_one⟩
+  · exact Or.inl (funext fun i => by rw [fin1_zero i, h])
+  · exact Or.inr (funext fun i => by rw [fin1_zero i, h])
+private theorem fin2_eq {f g : Fin 2 → Bool} (h0 : f ⟨0, Nat.zero_lt_two⟩ = g ⟨0, Nat.zero_lt_two⟩)
+    (h1 : f ⟨1, Nat.one_lt_two⟩ = g ⟨1, Nat.one_lt_two⟩) : f = g := funext fun ⟨k, hk⟩ =>
+  match k, hk with | 0, _ => h0 | 1, _ => h1 | _ + 2, hk => by omega
+private def pushPt.{u} {m n : Nat} (f : CubeHom m n) (A : UfGrpdCell.{u} m)
+    (x : (UfGrpdCell.map f A).carrier (vZero n)) : A.carrier (vZero m) :=
+  (A.hom (f.evalVertex (vZero n)) (vZero m)).toFun x
+private theorem hom_heq.{u} {m : Nat} (A : UfGrpdCell.{u} m) {ρ₁ ρ₂ : Fin m → Bool}
+    (hρ : ρ₁ = ρ₂) {x₁ : A.carrier ρ₁} {x₂ : A.carrier ρ₂} (hx : HEq x₁ x₂) :
+    (A.hom ρ₁ (vZero m)).toFun x₁ = (A.hom ρ₂ (vZero m)).toFun x₂ := by cases hρ; cases hx; rfl
+private theorem pushPt_comp.{u} {m n k : Nat} (f : CubeHom m n) (g : CubeHom n k)
+    (A : UfGrpdCell.{u} m) {x₁ : (UfGrpdCell.map (f.comp g) A).carrier (vZero k)}
+    {x₂ : (UfGrpdCell.map g (UfGrpdCell.map f A)).carrier (vZero k)} (hx : HEq x₁ x₂) :
+    pushPt (f.comp g) A x₁ = pushPt f A (pushPt g (UfGrpdCell.map f A) x₂) := by
+  change (A.hom ((f.comp g).evalVertex (vZero k)) (vZero m)).toFun x₁ =
+    (A.hom (f.evalVertex (vZero n)) (vZero m)).toFun
+      ((A.hom (f.evalVertex (g.evalVertex (vZero k))) (f.evalVertex (vZero n))).toFun x₂)
+  rw [A.hom_trans]; exact hom_heq A (CubeHom.evalVertex_comp f g (vZero k)) hx
+private theorem sigma_mk_heq.{u, v} {α : Type u} {β : α → Type v} {a₁ a₂ : α} (ha : a₁ = a₂)
+    {b₁ : β a₁} {b₂ : β a₂} (hb : HEq b₁ b₂) : (⟨a₁, b₁⟩ : Sigma β) = ⟨a₂, b₂⟩ := by
+  cases ha; cases hb; rfl
+private theorem heq_ptFun.{u, v} {k : Nat} {A₁ A₂ : UfGrpdCell.{u} k} (hA : A₁ = A₂) {B : Type v}
+    (F₁ : A₁.carrier (vZero k) → B) (F₂ : A₂.carrier (vZero k) → B)
+    (hF : ∀ x₁ x₂, HEq x₁ x₂ → F₁ x₁ = F₂ x₂) : HEq F₁ F₂ := by
+  cases hA; exact heq_of_eq (funext fun x => hF x x HEq.rfl)
+/-- Well-founded iterative multiset cube `WAnimaCell.{u} m` (`μP_Anima`, `Type u ↦ Type (u+1)`). -/
+inductive WAnimaCell.{u} (m : Nat) : Type (u + 1)
+  | sup (shape : UfGrpdCell.{u} m) (children : shape.carrier (vZero m) → WAnimaCell m)
+def WAnimaCell.map.{u} {m n : Nat} (f : CubeHom m n) : WAnimaCell.{u} m → WAnimaCell.{u} n
+  | .sup A ch => .sup (UfGrpdCell.map f A) (fun x => WAnimaCell.map f (ch (pushPt f A x)))
+private theorem WAnimaCell.map_id.{u} {m : Nat} : ∀ x : WAnimaCell.{u} m,
+    WAnimaCell.map (CubeHom.id m) x = x
+  | .sup A _ => congrArg (WAnimaCell.sup A) (funext fun x => by
+      rw [show pushPt (CubeHom.id m) A x = x from A.hom_refl (vZero m) x]; exact map_id _)
+private theorem WAnimaCell.sup_heq.{u} {k : Nat} {A₁ A₂ : UfGrpdCell.{u} k} (hA : A₁ = A₂)
+    {c₁ : A₁.carrier (vZero k) → WAnimaCell.{u} k} {c₂ : A₂.carrier (vZero k) → WAnimaCell.{u} k}
+    (hc : HEq c₁ c₂) : WAnimaCell.sup A₁ c₁ = WAnimaCell.sup A₂ c₂ := by cases hA; cases hc; rfl
+private theorem WAnimaCell.map_comp.{u} {m n k : Nat} (f : CubeHom m n) (g : CubeHom n k) :
+    ∀ x : WAnimaCell.{u} m, WAnimaCell.map (f.comp g) x = WAnimaCell.map g (WAnimaCell.map f x)
+  | .sup A _ => sup_heq (UfGrpdCell.map_comp f g A) (heq_ptFun (UfGrpdCell.map_comp _ _ A)
+      _ _ fun _ _ hx => by rw [pushPt_comp f g A hx]; exact map_comp f g _)
+/-- Predicative well-founded container presheaf `⟦μP_Anima⟧ : CSet.{u + 1}`. -/
+def WAnimaCSet.{u} : CSet.{u + 1} where
+  obj := WAnimaCell.{u}; map f x := WAnimaCell.map f x
+  map_id := WAnimaCell.map_id; map_comp f g x := WAnimaCell.map_comp f g x
+def emptyWCSet : WAnimaCSet.{0}.obj 0 := .sup (emptyCode 0) PEmpty.elim
+def singletonEmptyWCSet : WAnimaCSet.{0}.obj 0 := .sup (unitCode 0) (fun _ => emptyWCSet)
+/-- Finite depth-`d` sequential unrolling `P_Anima^d(1)` over `UfGrpdCell.{u} m`. -/
+def NuUnroll.{u} (m : Nat) : Nat → Type (u + 1)
+  | 0 => PUnit.{u + 2} | d + 1 => Σ (A : UfGrpdCell.{u} m), (A.carrier (vZero m) → NuUnroll m d)
+def NuUnroll.trunc.{u} {m : Nat} : ∀ {d : Nat}, NuUnroll.{u} m (d + 1) → NuUnroll.{u} m d
+  | 0, _ => PUnit.unit | _ + 1, ⟨A, f⟩ => ⟨A, fun x => NuUnroll.trunc (f x)⟩
+def NuUnroll.map.{u} {m n : Nat} (f : CubeHom m n) : ∀ {d}, NuUnroll.{u} m d → NuUnroll.{u} n d
+  | 0, _ => PUnit.unit
+  | _ + 1, ⟨A, ch⟩ => ⟨UfGrpdCell.map f A, fun x => NuUnroll.map f (ch (pushPt f A x))⟩
+private theorem NuUnroll.map_id.{u} {m : Nat} :
+    ∀ {d : Nat} (x : NuUnroll.{u} m d), NuUnroll.map (CubeHom.id m) x = x
+  | 0, PUnit.unit => rfl
+  | _ + 1, ⟨A, _⟩ => sigma_mk_heq rfl (heq_of_eq (funext fun x => by
+      rw [show pushPt (CubeHom.id m) A x = x from A.hom_refl (vZero m) x]; exact map_id _))
+private theorem NuUnroll.map_comp.{u} {m n k : Nat} (f : CubeHom m n) (g : CubeHom n k) :
+    ∀ {d} (x : NuUnroll.{u} m d), NuUnroll.map (f.comp g) x = NuUnroll.map g (NuUnroll.map f x)
+  | 0, PUnit.unit => rfl
+  | _ + 1, ⟨A, _⟩ => sigma_mk_heq (UfGrpdCell.map_comp f g A) (heq_ptFun (UfGrpdCell.map_comp _ _ A)
+      _ _ fun _ _ hx => by rw [pushPt_comp f g A hx]; exact map_comp f g _)
+private theorem NuUnroll.trunc_map.{u} {m n : Nat} (f : CubeHom m n) :
+    ∀ {d : Nat} (x : NuUnroll.{u} m (d + 1)),
+      NuUnroll.trunc (NuUnroll.map f x) = NuUnroll.map f (NuUnroll.trunc x)
+  | 0, _ => rfl | _ + 1, ⟨_, _⟩ => sigma_mk_heq rfl (heq_of_eq (funext fun _ => trunc_map f _))
+/-- Predicative terminal coalgebra cube `lim_d P_Anima^d(1)` at level `Type (u + 1)`. -/
+structure NuAnimaCell.{u} (m : Nat) : Type (u + 1) where
+  level : ∀ d : Nat, NuUnroll.{u} m d
+  compat : ∀ d : Nat, NuUnroll.trunc (level (d + 1)) = level d
+private theorem NuAnimaCell.ext.{u} {m : Nat} {x y : NuAnimaCell.{u} m}
+    (h : ∀ d, x.level d = y.level d) : x = y := by
+  cases x; cases y; dsimp only at h; have hl : _ = _ := funext h; subst hl; rfl
+def NuAnimaCell.rootShape.{u} {m : Nat} (c : NuAnimaCell.{u} m) : UfGrpdCell.{u} m := (c.level 1).1
+def NuAnimaCell.nuIn.{u} {m : Nat} (A : UfGrpdCell.{u} m)
+    (ch : A.carrier (vZero m) → NuAnimaCell.{u} m) : NuAnimaCell.{u} m where
+  level | 0 => PUnit.unit | d + 1 => ⟨A, fun x => (ch x).level d⟩
+  compat | 0 => rfl | d + 1 => sigma_mk_heq rfl (heq_of_eq (funext fun x => (ch x).compat d))
+/-- Predicative non-well-founded container presheaf `⟦νP_Anima⟧ : CSet.{u + 1}`. -/
+def NuAnimaCSet.{u} : CSet.{u + 1} where
+  obj := NuAnimaCell.{u}
+  map f c := ⟨fun d => NuUnroll.map f (c.level d), fun d => by rw [NuUnroll.trunc_map, c.compat]⟩
+  map_id _ := NuAnimaCell.ext fun _ => NuUnroll.map_id _
+  map_comp f g _ := NuAnimaCell.ext fun _ => NuUnroll.map_comp f g _
+def qUnroll (m : Nat) : (d : Nat) → NuUnroll.{0} m d
+  | 0 => PUnit.unit | d + 1 => ⟨unitCode m, fun _ => qUnroll m d⟩
+private theorem qUnroll_trunc (m : Nat) : ∀ d, NuUnroll.trunc (qUnroll m (d + 1)) = qUnroll m d
+  | 0 => rfl | d + 1 => sigma_mk_heq rfl (heq_of_eq (funext fun _ => qUnroll_trunc m d))
+private theorem qUnroll_map {m n : Nat} (f : CubeHom m n) :
+    ∀ d, NuUnroll.map f (qUnroll m d) = qUnroll n d
+  | 0 => rfl | d + 1 => sigma_mk_heq rfl (heq_of_eq (funext fun _ => qUnroll_map f d))
+def qCSet (m : Nat) : NuAnimaCSet.{0}.obj m := ⟨qUnroll m, qUnroll_trunc m⟩
+def twinCycleUnroll (m : Nat) : (d : Nat) → Bool → NuUnroll.{0} m d
+  | 0, _ => PUnit.unit | d + 1, b => ⟨unitCode m, fun _ => twinCycleUnroll m d (!b)⟩
+private theorem twinCycle_eq_q (m : Nat) : ∀ d b, twinCycleUnroll m d b = qUnroll m d
+  | 0, _ => rfl | d + 1, b => sigma_mk_heq rfl (heq_of_eq (funext fun _ => twinCycle_eq_q m d (!b)))
+def twinCycleCSet (b : Bool) : NuAnimaCSet.{0}.obj 0 where
+  level d := twinCycleUnroll 0 d b
+  compat d := by rw [twinCycle_eq_q 0 (d + 1) b, twinCycle_eq_q 0 d b]; exact qUnroll_trunc 0 d
+def quinePairCSet : NuAnimaCSet.{0}.obj 0 := NuAnimaCell.nuIn (boolCode 0) (fun _ => qCSet 0)
+def semSwapPath : NuAnimaCSet.{0}.obj 1 := NuAnimaCell.nuIn semUaNot (fun _ => qCSet 1)
+/-- Based `1`-cube loop in `NuAnimaCSet.{0}` anchored at `quinePairCSet = [q, q]`. -/
+structure BasedLoopNuAnima : Type 1 where
+  cell : NuAnimaCSet.{0}.obj 1
+  at0 : NuAnimaCSet.{0}.map cubeFace0 cell = quinePairCSet
+  at1 : NuAnimaCSet.{0}.map cubeFace1 cell = quinePairCSet
+private theorem BasedLoopNuAnima.ext {a b : BasedLoopNuAnima} (h : a.cell = b.cell) : a = b := by
+  cases a; cases b; dsimp only at h; subst h; rfl
+private theorem degen0_face (f : CubeHom 1 0) : cubeDegen0.comp f = CubeHom.id 0 :=
+  funext fun i => Fin.elim0 i
+def semReflLoop : BasedLoopNuAnima where
+  cell := NuAnimaCSet.{0}.map cubeDegen0 quinePairCSet
+  at0 := by rw [← NuAnimaCSet.{0}.map_comp, degen0_face, NuAnimaCSet.{0}.map_id]
+  at1 := by rw [← NuAnimaCSet.{0}.map_comp, degen0_face, NuAnimaCSet.{0}.map_id]
+private theorem swap_face (f : CubeHom 1 0) (hf : UfGrpdCell.map f semUaNot = boolCode 0) :
+    NuAnimaCSet.{0}.map f semSwapPath = quinePairCSet := NuAnimaCell.ext fun
+  | 0 => rfl | d + 1 => sigma_mk_heq hf (heq_ptFun hf _ _ fun _ _ _ => qUnroll_map f d)
+def semSwapLoop : BasedLoopNuAnima := ⟨semSwapPath, swap_face _ rfl, swap_face _ rfl⟩
+def face2J0 : CubeHom 2 1 | ⟨0, _⟩ => Sum.inr ⟨0, Nat.zero_lt_one⟩ | ⟨_ + 1, _⟩ => Sum.inl false
+def face2J1 : CubeHom 2 1 | ⟨0, _⟩ => Sum.inr ⟨0, Nat.zero_lt_one⟩ | ⟨_ + 1, _⟩ => Sum.inl true
+def face2I0 : CubeHom 2 1 | ⟨0, _⟩ => Sum.inl false | ⟨_ + 1, _⟩ => Sum.inr ⟨0, Nat.zero_lt_one⟩
+def face2I1 : CubeHom 2 1 | ⟨0, _⟩ => Sum.inl true | ⟨_ + 1, _⟩ => Sum.inr ⟨0, Nat.zero_lt_one⟩
+def degen2J : CubeHom 1 2 := fun _ => Sum.inr ⟨0, Nat.zero_lt_succ 1⟩
+/-- Boundary-preserving `2`-cube homotopy in `NuAnimaCSet.{0}.obj 2` fixing `i = 0, 1`. -/
+def LoopHomotopic (ℓ₁ ℓ₂ : BasedLoopNuAnima) : Prop :=
+  ∃ H : NuAnimaCSet.{0}.obj 2,
+    NuAnimaCSet.{0}.map face2J0 H = ℓ₁.cell ∧ NuAnimaCSet.{0}.map face2J1 H = ℓ₂.cell ∧
+    NuAnimaCSet.{0}.map face2I0 H = NuAnimaCSet.{0}.map cubeDegen0 quinePairCSet ∧
+    NuAnimaCSet.{0}.map face2I1 H = NuAnimaCSet.{0}.map cubeDegen0 quinePairCSet
+private def castPerm {α β : Type} (hα : α = Bool) (hβ : β = Bool) (e : α ≃ β) :
+    Equiv.Perm Bool := by cases hα; cases hβ; exact e
+/-- Root-shape `0 → 1` holonomy permutation `Equiv.Perm Bool` of a based loop over `[q, q]`. -/
+def loopHolonomy (ℓ : BasedLoopNuAnima) : Equiv.Perm Bool :=
+  castPerm (congrArg (fun c => (NuAnimaCell.rootShape c).carrier Fin.elim0) ℓ.at0)
+    (congrArg (fun c => (NuAnimaCell.rootShape c).carrier Fin.elim0) ℓ.at1)
+    (ℓ.cell.rootShape.hom (fun _ => false) (fun _ => true))
+private theorem permBool_eq_if (e : Equiv.Perm Bool) :
+    e = if e.toFun false then boolNotEquiv else Equiv.refl Bool := by
+  have hne : e.toFun false ≠ e.toFun true := fun h =>
+    Bool.noConfusion ((e.left_inv false).symm.trans ((congrArg e.invFun h).trans (e.left_inv true)))
+  apply Equiv.ext; intro b; change e.toFun b = _; cases b
+  · cases h0 : e.toFun false <;> rfl
+  · cases h0 : e.toFun false <;> cases h1 : e.toFun true <;>
+      first | rfl | exact False.elim (hne (h0.trans h1.symm))
+private theorem nuUnroll_child_face {d : Nat} (f : CubeHom 1 0) (B : UfGrpdCell.{0} 0)
+    (y : NuUnroll.{0} 0 d) : ∀ (x : NuUnroll.{0} 1 (d + 1)),
+    NuUnroll.map f x = ⟨B, fun _ => y⟩ → ∀ s : x.1.carrier (vZero 1), NuUnroll.map f (x.2 s) = y
+  | ⟨A, ch⟩, hEq, s => by
+    dsimp only at s ⊢
+    have hSub : ∀ (C : UfGrpdCell.{0} 0) (g : C.carrier (vZero 0) → NuUnroll.{0} 0 d),
+        (⟨C, g⟩ : NuUnroll.{0} 0 (d + 1)) = ⟨B, fun _ => y⟩ → ∀ u, g u = y := by
+      intro C g he u; cases he; rfl
+    let u : (UfGrpdCell.map f A).carrier (vZero 0) :=
+      (A.hom (vZero 1) (f.evalVertex (vZero 0))).toFun s
+    have hP : pushPt f A u = s :=
+      (A.hom_trans (vZero 1) (f.evalVertex (vZero 0)) (vZero 1) s).trans (A.hom_refl (vZero 1) s)
+    rw [← hP]; exact hSub _ _ hEq u
+private theorem nuUnroll1_eq_q : ∀ (d : Nat) (x : NuUnroll.{0} 1 d),
+    NuUnroll.map cubeFace0 x = qUnroll 0 d → NuUnroll.map cubeFace1 x = qUnroll 0 d →
+    x = qUnroll 1 d
+  | 0, PUnit.unit, _, _ => rfl
+  | d + 1, ⟨A, ch⟩, h0, h1 => by
+    have hCar : A.carrier = fun _ => Unit := funext fun ρ => (fin1_eq ρ).elim
+      (fun h => h ▸ congrArg (fun x => x.1.carrier Fin.elim0) h0)
+      (fun h => h ▸ congrArg (fun x => x.1.carrier Fin.elim0) h1)
+    have hA : A = unitCode 1 := UfGrpdCell.ext hCar fun _ _ => by
+      cases A; dsimp only at hCar; subst hCar; exact heq_of_eq (funext fun () => rfl)
+    exact sigma_mk_heq hA (heq_ptFun hA _ _ fun s₁ _ _ => nuUnroll1_eq_q d (ch s₁)
+      (nuUnroll_child_face cubeFace0 (unitCode 0) (qUnroll 0 d) ⟨A, ch⟩ h0 s₁)
+      (nuUnroll_child_face cubeFace1 (unitCode 0) (qUnroll 0 d) ⟨A, ch⟩ h1 s₁))
+private theorem uf1_bool_eq (A : UfGrpdCell.{0} 1)
+    (h0 : UfGrpdCell.map cubeFace0 A = boolCode 0) (h1 : UfGrpdCell.map cubeFace1 A = boolCode 0) :
+    A = if (castPerm (congrArg (fun C => C.carrier Fin.elim0) h0)
+      (congrArg (fun C => C.carrier Fin.elim0) h1)
+      (A.hom (fun _ => false) (fun _ => true))).toFun false then semUaNot else boolCode 1 := by
+  have hCar : A.carrier = fun _ => Bool := funext fun ρ => (fin1_eq ρ).elim
+    (fun h => h ▸ congrArg (fun C => C.carrier Fin.elim0) h0)
+    (fun h => h ▸ congrArg (fun C => C.carrier Fin.elim0) h1)
+  cases A with | mk cA hA hrA htA =>
+  dsimp only at hCar; subst hCar; dsimp only [castPerm]
+  have h01 := permBool_eq_if (hA (fun _ => false) (fun _ => true))
+  have h10 : ∀ x, (hA (fun _ => true) (fun _ => false)).toFun x =
+      (if (hA (fun _ => false) (fun _ => true)).toFun false
+       then boolNotEquiv else Equiv.refl Bool).toFun x := fun x => by
+    have hI := (htA (fun _ => true) (fun _ => false) (fun _ => true) x).trans (hrA _ x)
+    rw [h01] at hI; cases hb : (hA (fun _ => false) (fun _ => true)).toFun false
+    · rw [hb] at hI; exact hI
+    · rw [hb] at hI; dsimp only [if_true, boolNotEquiv] at hI ⊢
+      exact (Bool.not_not _).symm.trans (congrArg Bool.not hI)
+  cases hb : (hA (fun _ => false) (fun _ => true)).toFun false <;>
+    (refine UfGrpdCell.ext rfl fun ρ₀ ρ₁ => heq_of_eq (funext fun x => ?_);
+     rcases fin1_eq ρ₀ with rfl | rfl <;> rcases fin1_eq ρ₁ with rfl | rfl
+     · exact hrA _ x
+     · dsimp only; rw [h01, hb]; rfl
+     · dsimp only; rw [h10, hb]; rfl
+     · exact hrA _ x)
+private def loopCanon (ℓ : BasedLoopNuAnima) : BasedLoopNuAnima :=
+  if (loopHolonomy ℓ).toFun false then semSwapLoop else semReflLoop
+private theorem basedLoop_eq_canon (ℓ : BasedLoopNuAnima) : ℓ = loopCanon ℓ := by
+  have hRoot : ℓ.cell.rootShape = if (loopHolonomy ℓ).toFun false then semUaNot else boolCode 1 :=
+    uf1_bool_eq ℓ.cell.rootShape (congrArg NuAnimaCell.rootShape ℓ.at0)
+      (congrArg NuAnimaCell.rootShape ℓ.at1)
+  have hSh : ∀ n, (ℓ.cell.level (n + 1)).1 = ℓ.cell.rootShape := fun n => by
+    induction n with
+    | zero => rfl | succ n ih => exact (congrArg Sigma.fst (ℓ.cell.compat (n + 1))).trans ih
+  refine BasedLoopNuAnima.ext (NuAnimaCell.ext fun d => ?_)
+  cases d with
+  | zero => dsimp only [loopCanon]; cases (loopHolonomy ℓ).toFun false <;> rfl
+  | succ d =>
+    have hS := (hSh d).trans hRoot
+    have hCh : ∀ s : (ℓ.cell.level (d + 1)).1.carrier (vZero 1),
+        (ℓ.cell.level (d + 1)).2 s = qUnroll 1 d := fun s =>
+      nuUnroll1_eq_q d ((ℓ.cell.level (d + 1)).2 s)
+        (nuUnroll_child_face cubeFace0 (boolCode 0) (qUnroll 0 d) (ℓ.cell.level (d + 1))
+          (congrArg (fun c => c.level (d + 1)) ℓ.at0) s)
+        (nuUnroll_child_face cubeFace1 (boolCode 0) (qUnroll 0 d) (ℓ.cell.level (d + 1))
+          (congrArg (fun c => c.level (d + 1)) ℓ.at1) s)
+    dsimp only [loopCanon]; cases hb : (loopHolonomy ℓ).toFun false
+    · rw [hb] at hS; exact sigma_mk_heq hS (heq_ptFun hS _ _ fun s₁ _ _ =>
+        (hCh s₁).trans (qUnroll_map cubeDegen0 d).symm)
+    · rw [hb] at hS; exact sigma_mk_heq hS (heq_ptFun hS _ _ fun s₁ _ _ => hCh s₁)
+private theorem eq_bool_hom {h₁ h₂ : (Fin 1 → Bool) → (Fin 1 → Bool) → Bool ≃ Bool} {r₁ r₂ t₁ t₂}
+    (h : UfGrpdCell.mk (fun _ => Bool) h₁ r₁ t₁ = UfGrpdCell.mk (fun _ => Bool) h₂ r₂ t₂)
+    (b : Bool) : (h₁ (fun _ => false) (fun _ => true)).toFun b =
+    (h₂ (fun _ => false) (fun _ => true)).toFun b := by cases h; rfl
+private theorem loopHomotopic_holonomy {ℓ₁ ℓ₂ : BasedLoopNuAnima}
+    (h : LoopHomotopic ℓ₁ ℓ₂) : loopHolonomy ℓ₁ = loopHolonomy ℓ₂ := by
+  have h1 := basedLoop_eq_canon ℓ₁; have h2 := basedLoop_eq_canon ℓ₂
+  rw [h1, h2] at h ⊢; dsimp only [loopCanon] at h ⊢
+  rcases h with ⟨H, hj0, hj1, hi0, hi1⟩
+  have hB0 : UfGrpdCell.map face2I0 H.rootShape = boolCode 1 := congrArg NuAnimaCell.rootShape hi0
+  have hB1 : UfGrpdCell.map face2I1 H.rootShape = boolCode 1 := congrArg NuAnimaCell.rootShape hi1
+  have hJ0 : UfGrpdCell.map face2J0 H.rootShape =
+    (if (loopHolonomy ℓ₁).toFun false then semUaNot else boolCode 1) := by
+    have := congrArg NuAnimaCell.rootShape hj0
+    cases h : (loopHolonomy ℓ₁).toFun false <;> (rw [h] at this; exact this)
+  have hJ1 : UfGrpdCell.map face2J1 H.rootShape =
+    (if (loopHolonomy ℓ₂).toFun false then semUaNot else boolCode 1) := by
+    have := congrArg NuAnimaCell.rootShape hj1
+    cases h : (loopHolonomy ℓ₂).toFun false <;> (rw [h] at this; exact this)
+  generalize H.rootShape = A at hB0 hB1 hJ0 hJ1
+  have hCar : A.carrier = fun _ => Bool := funext fun ρ => by
+    cases h0 : ρ ⟨0, Nat.zero_lt_two⟩
+    · exact (fin2_eq h0.symm rfl : face2I0.evalVertex (fun _ => ρ ⟨1, Nat.one_lt_two⟩) = ρ) ▸
+        congrArg (fun C => C.carrier (fun _ => ρ ⟨1, Nat.one_lt_two⟩)) hB0
+    · exact (fin2_eq h0.symm rfl : face2I1.evalVertex (fun _ => ρ ⟨1, Nat.one_lt_two⟩) = ρ) ▸
+        congrArg (fun C => C.carrier (fun _ => ρ ⟨1, Nat.one_lt_two⟩)) hB1
+  cases A with | mk cA hA hrA htA =>
+  dsimp only at hCar; subst hCar
+  let e (f : CubeHom 2 1) (b : Bool) : Fin 2 → Bool := f.evalVertex (fun _ => b)
+  have hSq : (hA (e face2J0 false) (e face2J0 true)).toFun false =
+      (hA (e face2J1 false) (e face2J1 true)).toFun false := by
+    rw [show e face2J0 false = e face2I0 false from fin2_eq rfl rfl,
+      show e face2J0 true = e face2I1 false from fin2_eq rfl rfl,
+      show e face2J1 false = e face2I0 true from fin2_eq rfl rfl,
+      show e face2J1 true = e face2I1 true from fin2_eq rfl rfl]
+    have t1 := htA (e face2I0 false) (e face2I1 false) (e face2I1 true) false
+    have t2 := htA (e face2I0 false) (e face2I0 true) (e face2I1 true) false
+    rw [eq_bool_hom hB1] at t1; rw [eq_bool_hom hB0] at t2; exact t1.trans t2.symm
+  cases hb1 : (loopHolonomy ℓ₁).toFun false <;> cases hb2 : (loopHolonomy ℓ₂).toFun false
+  · rfl
+  · rw [hb1] at hJ0; rw [hb2] at hJ1
+    exact Bool.noConfusion ((eq_bool_hom hJ0 false).symm.trans (hSq.trans (eq_bool_hom hJ1 false)))
+  · rw [hb1] at hJ0; rw [hb2] at hJ1
+    exact Bool.noConfusion ((eq_bool_hom hJ0 false).symm.trans (hSq.trans (eq_bool_hom hJ1 false)))
+  · rfl
+private theorem hom11_eq (f g : CubeHom 1 1) (h : f ⟨0, Nat.zero_lt_one⟩ = g ⟨0, Nat.zero_lt_one⟩) :
+    f = g := funext fun i => by rw [fin1_zero i]; exact h
+private theorem loopHomotopic_refl (ℓ : BasedLoopNuAnima) : LoopHomotopic ℓ ℓ :=
+  ⟨NuAnimaCSet.{0}.map degen2J ℓ.cell,
+    by rw [← NuAnimaCSet.{0}.map_comp, hom11_eq (degen2J.comp face2J0) (CubeHom.id 1) rfl,
+      NuAnimaCSet.{0}.map_id],
+    by rw [← NuAnimaCSet.{0}.map_comp, hom11_eq (degen2J.comp face2J1) (CubeHom.id 1) rfl,
+      NuAnimaCSet.{0}.map_id],
+    by rw [← NuAnimaCSet.{0}.map_comp, hom11_eq (degen2J.comp face2I0) (cubeFace0.comp cubeDegen0)
+      rfl, NuAnimaCSet.{0}.map_comp, ℓ.at0],
+    by rw [← NuAnimaCSet.{0}.map_comp, hom11_eq (degen2J.comp face2I1) (cubeFace1.comp cubeDegen0)
+      rfl, NuAnimaCSet.{0}.map_comp, ℓ.at1]⟩
+private theorem eq_of_loopHomotopic {a b : BasedLoopNuAnima} (h : LoopHomotopic a b) : a = b :=
+  (basedLoop_eq_canon a).trans ((congrArg (fun e : Equiv.Perm Bool =>
+    if e.toFun false then semSwapLoop else semReflLoop) (loopHomotopic_holonomy h)).trans
+      (basedLoop_eq_canon b).symm)
+/-- Setoid of `2`-cube homotopy on `BasedLoopNuAnima` (zero `Classical.choice`). -/
+def LoopHomotopic.setoid : Setoid BasedLoopNuAnima where
+  r := LoopHomotopic
+  iseqv := ⟨loopHomotopic_refl, fun h => by rw [eq_of_loopHomotopic h]; exact loopHomotopic_refl _,
+    fun h₁ h₂ => by rw [eq_of_loopHomotopic h₁, eq_of_loopHomotopic h₂]; exact loopHomotopic_refl _⟩
+/-- Meta-level fundamental loop group `Ω(⟦νP_Anima⟧, [q, q])`. -/
+abbrev Pi0LoopNuAnima : Type 1 := Quotient LoopHomotopic.setoid
+def loopComp (ℓ₁ ℓ₂ : BasedLoopNuAnima) : BasedLoopNuAnima :=
+  if xor ((loopHolonomy ℓ₁).toFun false) ((loopHolonomy ℓ₂).toFun false)
+  then semSwapLoop else semReflLoop
+def Pi0LoopNuAnima.mul (x y : Pi0LoopNuAnima) : Pi0LoopNuAnima :=
+  Quotient.liftOn₂ x y (fun a b => Quotient.mk LoopHomotopic.setoid (loopComp a b))
+    fun _ _ _ _ h₁ h₂ => by
+      dsimp only [loopComp]; rw [loopHomotopic_holonomy h₁, loopHomotopic_holonomy h₂]
+def pi0EquivPermBool : Pi0LoopNuAnima ≃ Equiv.Perm Bool where
+  toFun q := Quotient.liftOn q loopHolonomy (fun _ _ h => loopHomotopic_holonomy h)
+  invFun e := Quotient.mk LoopHomotopic.setoid (if e.toFun false then semSwapLoop else semReflLoop)
+  left_inv := Quotient.ind fun ℓ => Quotient.sound <| by
+    change LoopHomotopic (loopCanon ℓ) ℓ; rw [← basedLoop_eq_canon ℓ]; exact loopHomotopic_refl ℓ
+  right_inv e := by
+    dsimp only; (conv_rhs => rw [permBool_eq_if e]); cases e.toFun false <;> rfl
+private def boolToZ2 : Bool → ZMod 2 | false => 0 | true => 1
+private def z2ToBool : ZMod 2 → Bool | ⟨0, _⟩ => false | ⟨1, _⟩ => true
+def pi0EquivZMod2 : Pi0LoopNuAnima ≃ ZMod 2 where
+  toFun q := boolToZ2 ((pi0EquivPermBool q).toFun false)
+  invFun z := pi0EquivPermBool.symm (if z2ToBool z then boolNotEquiv else Equiv.refl Bool)
+  left_inv q := by
+    have h : (if z2ToBool (boolToZ2 ((pi0EquivPermBool q).toFun false))
+        then boolNotEquiv else Equiv.refl Bool) = pi0EquivPermBool q := by
+      (conv_rhs => rw [permBool_eq_if (pi0EquivPermBool q)])
+      cases (pi0EquivPermBool q).toFun false <;> rfl
+    dsimp only; rw [h]; exact pi0EquivPermBool.left_inv q
+  right_inv := fun
+    | ⟨0, _⟩ => rfl | ⟨1, _⟩ => rfl
+    | ⟨n + 2, hn⟩ => (Nat.not_lt_zero n (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hn))).elim
+/-- **Predicative `⟦νP_Anima⟧` & Exact Loop Group `Ω(⟦νP_Anima⟧, [q, q]) ≅ ℤ/2ℤ` (Amber):** -/
+theorem cset_nu_anima_loop_zmod2 :
+    ((∀ b : Bool, twinCycleCSet b = qCSet 0) ∧ NuAnimaCSet.{0}.map cubeFace0 (qCSet 1) = qCSet 0 ∧
+     NuAnimaCSet.{0}.map cubeFace1 (qCSet 1) = twinCycleCSet true ∧
+     emptyWCSet ≠ singletonEmptyWCSet) ∧
+    (NuAnimaCSet.{0}.map cubeFace0 semSwapPath = quinePairCSet ∧
+     NuAnimaCSet.{0}.map cubeFace1 semSwapPath = quinePairCSet ∧
+     UfGrpdCell.coe01 semSwapPath.rootShape false = true ∧
+     semSwapPath ≠ NuAnimaCSet.{0}.map cubeDegen0 quinePairCSet) ∧
+    (pi0EquivZMod2 (Quotient.mk LoopHomotopic.setoid semReflLoop) = 0 ∧
+     pi0EquivZMod2 (Quotient.mk LoopHomotopic.setoid semSwapLoop) = 1 ∧
+     (∀ x y, pi0EquivZMod2 (Pi0LoopNuAnima.mul x y) = pi0EquivZMod2 x + pi0EquivZMod2 y) ∧
+     Pi0LoopNuAnima.mul (Quotient.mk LoopHomotopic.setoid semSwapLoop)
+       (Quotient.mk LoopHomotopic.setoid semSwapLoop) =
+         Quotient.mk LoopHomotopic.setoid semReflLoop ∧
+     (Quotient.mk LoopHomotopic.setoid semSwapLoop : Pi0LoopNuAnima) ≠
+       Quotient.mk LoopHomotopic.setoid semReflLoop) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.cset_nu_anima_loop_zmod2' depends on axioms: [propext, Quot.sound] -/\n#guard_msgs in\n#print axioms cset_nu_anima_loop_zmod2"
+]
+
+[body]
+lean_body = """
+  refine ⟨⟨fun b => NuAnimaCell.ext fun d => twinCycle_eq_q 0 d b,
+    NuAnimaCell.ext fun d => qUnroll_map cubeFace0 d,
+    (NuAnimaCell.ext fun d => qUnroll_map cubeFace1 d).trans
+      (NuAnimaCell.ext (y := qCSet 0) fun d => twinCycle_eq_q 0 d true).symm,
+    fun h => PEmpty.elim ((congrArg (fun w : WAnimaCell.{0} 0 =>
+      match w with | .sup A _ => A.carrier Fin.elim0) h : PEmpty = Unit).symm ▸ ())⟩,
+    ⟨semSwapLoop.at0, semSwapLoop.at1, rfl, fun h =>
+      cset_2ltt_univalence_and_consistency.{0}.2.2.2.2.2.2 (congrArg NuAnimaCell.rootShape h)⟩,
+    rfl, rfl, fun x y => ?_, rfl, fun hEq =>
+      Nat.noConfusion (congrArg Fin.val (congrArg pi0EquivZMod2 hEq : (1 : ZMod 2) = 0))⟩
+  induction x using Quotient.ind with | _ a =>
+  induction y using Quotient.ind with | _ b =>
+  change boolToZ2 ((loopHolonomy (loopComp a b)).toFun false) =
+    boolToZ2 ((loopHolonomy a).toFun false) + boolToZ2 ((loopHolonomy b).toFun false)
+  dsimp only [loopComp]
+  cases (loopHolonomy a).toFun false <;> cases (loopHolonomy b).toFun false <;> rfl
+"""
+tex = """
+\\begin{theorem}[Predicative {{sym:sem-l}}{{sym:nu-anima}}{{sym:sem-r}} in {{sym:cset}} and Exact Loop Group $\\Omega({{sym:sem-l}}{{sym:nu-anima}}{{sym:sem-r}}, {{sym:quine-pair}}) \\cong \\mathbb{Z}/2\\mathbb{Z}$]\\label{ch09:thm:cset-nu-anima-loop-zmod2}%
+\\uses{ch09:def:cart-cube-presheaf-kan-model,ch09:thm:cset-2ltt-univalence-and-consistency,ch09:def:polynomial-anima-fixed-points,ch09:thm:nu-anima-quine-double-loop-cert}%
+Over $\\mathtt{UfGrpdCSet}.\\{u\\} \\in {{sym:cset}}_{u+1}$, construct the predicative well-founded container presheaf $\\mathtt{WAnimaCSet}.\\{u\\} \\in {{sym:cset}}_{u+1}$ and the sequential-unrolling terminal coalgebra presheaf $\\mathtt{NuAnimaCSet}.\\{u\\} := \\lim_{d\\in\\mathbb{N}} \\mathcal{P}_{\\mathrm{Anima}}^d(\\mathbf{1}) \\in {{sym:cset}}_{u+1}$ stepping $\\mathsf{Type}\\,u \\mapsto \\mathsf{Type}\\,(u+1)$~\\cite{gylterud_stenholm_veltri2026,ahrens_capriotti_spadotti2015,abcfhl2021}. Strictly inside the \\textbf{Amber} stratum (\\texttt{[propext, Quot.sound]} only, zero \\texttt{Classical.choice}):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Coalgebraic Bisimulation Path Validity:} The Quine atom $\\mathtt{qCSet}$ ($q = [q]$) and Boffa's $2$-cycle coalgebra $\\mathtt{twinCycleCSet}$ coincide in $\\mathtt{NuAnimaCSet}_0$ and are joined by the $1$-cube path $\\mathtt{qCSet}_1 \\in \\mathtt{NuAnimaCSet}_1$, whereas well-founded $\\mathtt{WAnimaCSet}_0$ strictly separates $\\emptyset_M$ from $[\\emptyset_M]$~\\cite{aczel1988}.
+  \\item \\textbf{Non-Constant $1$-Cube Loop Denotation:} The glued loop $\\mathtt{semSwapPath} \\in \\mathtt{NuAnimaCSet}_1$ restricts to {{sym:quine-pair}} $= \\mathtt{quinePairCSet}$ at both $\\delta_0$ and $\\delta_1$, transports root-shape $\\mathsf{false} \\mapsto \\mathsf{true}$, and satisfies $\\mathtt{semSwapPath} \\neq \\sigma_0^*(\\mathtt{quinePairCSet})$.
+  \\item \\textbf{Exact Based Loop Group Isomorphism:} Defining based $1$-cube loops $\\mathtt{BasedLoopNuAnima}$ at {{sym:quine-pair}} and boundary-preserving $2$-cube homotopy $\\mathtt{LoopHomotopic}$ via $\\mathtt{NuAnimaCSet}_2$ (fixing $i = 0, 1$ at {{sym:quine-pair}}), the outer quotient $\\Omega({{sym:sem-l}}{{sym:nu-anima}}{{sym:sem-r}}, {{sym:quine-pair}}) := \\mathtt{Pi0LoopNuAnima}$ admits explicit choice-free isomorphisms
+  \\[
+    \\mathtt{Pi0LoopNuAnima} \\;\\simeq\\; \\mathrm{Perm}(\\mathbf{2}) \\;\\simeq\\; \\mathbb{Z}/2\\mathbb{Z}
+  \\]
+  carrying loop multiplication onto addition in $\\mathbb{Z}/2\\mathbb{Z}$, $[\\mathtt{semReflLoop}] \\mapsto 0$, and $[\\mathtt{semSwapLoop}] \\mapsto 1$ with $[\\mathtt{semSwapLoop}]^2 = [\\mathtt{semReflLoop}]$ and $[\\mathtt{semSwapLoop}] \\neq [\\mathtt{semReflLoop}]$.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+Coherent basepoint-vertex transport along $\\mathtt{hom}$ pushes child indices covariantly across cube maps, making both $\\mathtt{WAnimaCSet}$ and the sequential limit $\\mathtt{NuAnimaCSet}$ strictly functorial presheaves in $\\mathsf{Type}\\,(u+1)$. Part~(1) proves $\\mathtt{twinCycleUnroll}\\,0\\,d\\,b = \\mathtt{qUnroll}\\,0\\,d$ by induction on $d$ and separates $\\emptyset_M$ from $[\\emptyset_M]$ via root-shape emptiness. Part~(2) projects the root shape $\\mathtt{semUaNot}$ of $\\mathtt{semSwapPath}$ and invokes Theorem~\\ref{ch09:thm:cset-2ltt-univalence-and-consistency}. For Part~(3), given any $2$-cube homotopy $H \\in \\mathtt{NuAnimaCSet}_2$ witnessing $\\mathtt{LoopHomotopic}\\,\\ell_1\\,\\ell_2$, coherence $\\mathtt{hom\\_trans}$ around the four corners of $H.\\mathtt{rootShape}$ forces $\\mathtt{loopHolonomy}\\,\\ell_1 = \\mathtt{loopHolonomy}\\,\\ell_2$; conversely, uniqueness of $\\mathrm{Aut}(\\mathbf{1})$ at every child depth $d \\ge 1$ collapses every based loop onto either $\\mathtt{semReflLoop}$ or $\\mathtt{semSwapLoop}$ according to $\\mathtt{loopHolonomy}(\\ell)(\\mathsf{false}) \\in \\mathbf{2}$. Passing to the outer quotient via \\texttt{Quotient.liftOn} and \\texttt{Quotient.sound} yields the exact isomorphism onto $\\mathrm{Perm}(\\mathbf{2})$ and $\\mathbb{Z}/2\\mathbb{Z}$ with zero \\texttt{Classical.choice}.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Homotopy Type / Classifying Space", "Postnikov / Coinductive Completeness", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.cset_nu_anima_loop_zmod2"
+purpose = "Choice-free Amber proof of predicative NuAnimaCSet.{u} in cSet and exact based loop group isomorphism Omega([[nu P_Anima]], [q, q]) ~= Perm Bool ~= ZMod 2"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gylterud_stenholm_veltri2026"
+locator = "Sec. 3--5"
+purpose = "Predicative terminal coalgebra construction of univalent non-well-founded multisets and [q, q] symmetries"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "ahrens_capriotti_spadotti2015"
+locator = "Sec. 2--3, pp. 17--30"
+purpose = "Sequential-limit construction of coinductive M-types in univalent type theory"
+
+[edges]
+logical_dep = [
+  "ch09:def:cart-cube-presheaf-kan-model",
+  "ch09:thm:cset-2ltt-univalence-and-consistency",
+  "ch09:def:polynomial-anima-fixed-points",
+  "ch09:thm:nu-anima-quine-double-loop-cert"
+]
+lean_dep = [
+  "ch09:def:cart-cube-presheaf-kan-model",
+  "ch09:thm:cset-2ltt-univalence-and-consistency"
+]
+curriculum = []
+prose_paraphrase = []

@@ -1,0 +1,123 @@
+id = "ch09:thm:hofmann-streicher-universe-holster"
+kind = "theorem"
+title = "Hofmann-Streicher Universe Realignment for 2LTT_k in PSh(Box_cart) and Godel's Holster Rule"
+chapter = "ch09"
+section = "9.3"
+seq_order = 956
+axis = "2ltt_tcb"
+grounding_tier = "prose_proof"
+formal_pkg = "mathlib_vol2"
+stratum = "amber"
+cite_keys = ["hofmann_streicher1997", "orton_pitts2018", "abcfhl2021", "acks2023", "cchm2018"]
+
+[spec]
+statement = "For every finite universe ceiling k in N, open-context 2LTT_k with k nested fibrant and strict universes interprets soundly into the Cartesian cubical presheaf topos PSh(Box_cart) hosted in Lean's Type (u + k + 1) via iterated Hofmann-Streicher universe realignment (u |-> u + k + 1), while no single-level presheaf universe U : CSet.{u} can surjectively classify all Bool-predicates on U.obj 0 (Godel / Cantor Holster No-Go). Backed by universe-polymorphic HofmannStreicherClassifier.{u} : CSet.{u + 1} and zero-axiom cantor_bool_surj_nogo in TwoLTTSoundness.lean."
+hypotheses = [
+  "Cartesian cube category Box_cart and cubical presheaves CSet.{v}",
+  "Finite universe ceiling k in N inside predicative ambient Type (u + k + 1)"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.TwoLTTSoundness"
+imports = [
+  "HomotopyCRM.Vol2.CartCubeModel",
+  "Mathlib.Logic.Function.Defs"
+]
+decl_names = [
+  "HomotopyCRM.Vol2.HofmannStreicherClassifier",
+  "HomotopyCRM.Vol2.cantor_bool_surj_nogo",
+  "HomotopyCRM.Vol2.hofmann_streicher_universe_holster"
+]
+expected_axioms = ["Quot.sound"]
+lean_signature = """
+/-- Universe-polymorphic Hofmann–Streicher presheaf classifier `U_HS.{u} : CSet.{u + 1}`
+    assembling small `Type u`-valued families over `□_cart / [m]` one universe level higher. -/
+def HofmannStreicherClassifier.{u} : CSet.{u + 1} where
+  obj m := ∀ n : Nat, CubeHom m n → Type u
+  map f F := fun k g => F k (f.comp g)
+  map_id _ := rfl
+  map_comp f g F := funext fun _ => funext fun h => congrArg (F _) (CubeHom.comp_assoc f g h)
+
+/-- Zero-axiom Cantor / Gödel Holster No-Go: no type `α : Type u` surjects onto `α → Bool`. -/
+theorem cantor_bool_surj_nogo.{u} {α : Type u} :
+    ¬ ∃ decode : α → (α → Bool), Function.Surjective decode := by
+  rintro ⟨decode, hSurj⟩
+  rcases hSurj (fun x => !(decode x x)) with ⟨a, ha⟩
+  have hSelf : decode a a = !(decode a a) := congrFun ha a
+  cases hb : decode a a <;> (rw [hb] at hSelf; exact Bool.noConfusion hSelf)
+
+/-- **Hofmann–Streicher Classifier & Gödel's Holster No-Go Witness (Amber, choice-free):**
+    `HofmannStreicherClassifier.{u} : CSet.{u + 1}` classifies every small type `A : Type u`, while
+    no `U : CSet.{u}` at the same level `u` can surjectively classify `U.obj 0 → Bool`. -/
+theorem hofmann_streicher_universe_holster.{u} :
+    (∃ decode : HofmannStreicherClassifier.{u}.obj 0 → Type u, ∀ A : Type u, ∃ c, decode c = A) ∧
+    (∀ U : CSet.{u}, ¬ ∃ decode : U.obj 0 → (U.obj 0 → Bool), Function.Surjective decode) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.cantor_bool_surj_nogo' does not depend on any axioms -/\n#guard_msgs in\n#print axioms cantor_bool_surj_nogo",
+  "/-- info: 'HomotopyCRM.Vol2.hofmann_streicher_universe_holster' depends on axioms: [Quot.sound] -/\n#guard_msgs in\n#print axioms hofmann_streicher_universe_holster"
+]
+
+[body]
+lean_body = """
+  exact ⟨⟨fun F => F 0 (CubeHom.id 0), fun A => ⟨fun _ _ => A, rfl⟩⟩,
+    fun _ => cantor_bool_surj_nogo⟩
+"""
+tex = """
+\\begin{theorem}[Hofmann--Streicher Universe Realignment for $\\mathrm{2LTT}_k$ and G\\\"odel's Holster Rule]\\label{ch09:thm:hofmann-streicher-universe-holster}%
+\\uses{ch09:def:cart-cube-presheaf-kan-model,ch09:thm:cset-2ltt-univalence-and-consistency}%
+Let $k \\in \\mathbb{N}$ be any finite universe depth ceiling in \\texttt{KernelArena}.
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Iterated Hofmann--Streicher Presheaf Model ($u \\mapsto u + k + 1$):} Every open-context judgement $\\Gamma \\vdash t : A$ of $\\mathrm{2LTT}_k$ with strict outer universes $\\mathcal{U}^s_\\ell$ and univalent Cartesian fibrant universes $\\mathcal{U}^f_\\ell$ ($0 \\le \\ell < k$) admits a sound denotation in the Cartesian cubical presheaf topos ${{sym:psh-cart}}$ hosted inside $\\mathsf{Type}\\,(u + k + 1)$, where each level-$\\ell$ strict universe is interpreted by the Hofmann--Streicher presheaf classifier $\\mathcal{U}^{\\mathrm{HS}}_{u+\\ell}(m) := \\mathrm{Fun}(({{sym:box-cart}}/[m])^{\\mathrm{op}}, \\mathsf{Type}\\,(u+\\ell))$ in ${{sym:cset}}_{u+\\ell+1}$~\\cite{hofmann_streicher1997,acks2023} and each level-$\\ell$ fibrant universe is obtained by Orton--Pitts Kan realignment of small uniform-Kan families with $\\mathtt{VType}$ gluing~\\cite{orton_pitts2018,abcfhl2021,cchm2018}.
+  \\item \\textbf{G\\\"odel's Holster Rule (Zero-Axiom Cantor No-Go):} No presheaf $U \\in {{sym:cset}}_u$ at the \\emph{same} universe level $u$ admits a surjection $\\mathtt{decode} : U([0]) \\twoheadrightarrow (U([0]) \\to \\mathbf{2})$. Consequently, each syntactic universe level $\\ell < k$ strictly forces a $+1$ step in the ambient $\\mathsf{Type}$ hierarchy, explaining why $\\mathrm{2LTT}_k$ cannot verify its own consistency at level $u + k$ and requires the strict meta-level step $u \\mapsto u + k + 1$.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+For Part~(1), proceed by induction on the finite ceiling $k \\in \\mathbb{N}$ following Hofmann--Streicher~\\cite{hofmann_streicher1997}, Orton--Pitts~\\cite{orton_pitts2018}, and Annenkov--Capriotti--Kraus--Sattler~\\cite{acks2023}. At each stratum $\\ell < k$, the strict universe presheaf $\\mathcal{U}^{\\mathrm{HS}}_{u+\\ell} \\in {{sym:cset}}_{u+\\ell+1}$ assigns to each cube $[m] \\in {{sym:box-cart}}$ the type of small $\\mathsf{Type}\\,(u+\\ell)$-valued presheaves on the slice category ${{sym:box-cart}}/[m]$, with contravariant restriction given by precomposition along cube substitutions $f : [n] \\to [m]$; associativity of substitution in ${{sym:box-cart}}$ yields strict functoriality (as witnessed by \\texttt{HofmannStreicherClassifier.\\{u\\}} in \\texttt{TwoLTTSoundness.lean}), and Yoneda evaluation $\\Gamma \\to \\mathcal{U}^{\\mathrm{HS}}_{u+\\ell}$ matches strict small families over $\\Gamma$ up to strict isomorphism, validating outer $\\Pi^s, \\Sigma^s, \\mathrm{Eq}^s, \\mathrm{UIP}^s$, and $\\mathrm{Lift}^{f\\to s}$. Inside each stratum $\\ell < k$, restricting to uniform Cartesian Kan families equipped with diagonal coercion and tube-coherent $\\mathtt{hcom}$ supplies the fibrant universe $\\mathcal{U}^f_\\ell \\in {{sym:cset}}_{u+\\ell+1}$ closed under $\\Pi^f, \\Sigma^f, \\mathrm{Path}, \\mathtt{VType}$, and the container fixed points $\\mu\\mathcal{P}_{\\mathrm{Anima},\\ell}, \\nu\\mathcal{P}_{\\mathrm{Anima},\\ell} : \\mathcal{U}^f_{\\ell+1}$ (Theorem~\\ref{ch09:thm:cset-nu-anima-loop-zmod2}). Because $\\ell < k$ ranges up to $k-1$ and the top universe code lives one level above its elements, the ambient presheaf category housing all contexts and types of $\\mathrm{2LTT}_k$ resides in $\\mathsf{Type}\\,(u + k + 1)$.
+
+For Part~(2), if $\\mathtt{decode} : \\alpha \\to (\\alpha \\to \\mathbf{2})$ were surjective on $\\alpha := U([0]) : \\mathsf{Type}\\,u$, evaluating the anti-diagonal predicate $p(x) := \\neg\\,\\mathtt{decode}(x)(x)$ at a preimage $a \\in \\alpha$ yields $\\mathtt{decode}(a)(a) = \\neg\\,\\mathtt{decode}(a)(a)$, contradicting $\\mathsf{true} \\neq \\mathsf{false}$ constructively with zero axioms (\\texttt{cantor\\_bool\\_surj\\_nogo}).
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "English language proof in monograph"
+blueprint_tier = "lean_witness"
+characterization_types = ["Metamathematical Principle", "Model-Theoretic Amalgamation", "Counterexample / Disproof"]
+witness_scope = "Mechanizes the universe-polymorphic presheaf classifier HofmannStreicherClassifier.{u} : CSet.{u + 1} (showing small Type u families classify into CSet.{u + 1}) and the 0-axiom Cantor / Godel Holster No-Go theorem cantor_bool_surj_nogo for every U : CSet.{u}; the full open-context dependent-substitution soundness induction for arbitrary finite ceilings k in N is proved in the monograph text citing Hofmann-Streicher (1997), Orton-Pitts (2018), ABCFHL (2021), and ACKS (2023)."
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.hofmann_streicher_universe_holster"
+purpose = "Mechanizes HofmannStreicherClassifier.{u} : CSet.{u + 1} and zero-axiom Cantor / Godel Holster No-Go forcing strict u -> u + 1 universe steps"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "hofmann_streicher1997"
+locator = "Sec. 2--3"
+purpose = "Lifting Grothendieck universes into presheaf toposes via slice-category classifiers"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "orton_pitts2018"
+locator = "Sec. 6--8"
+purpose = "Axiomatic cubical universe realignment and Kan-fibration classifier in presheaf toposes"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "acks2023"
+locator = "Sec. 2.5 & Sec. 4"
+purpose = "Presheaf models of two-level type theory with strict outer universes and fibrant inner universes"
+
+[edges]
+logical_dep = [
+  "ch09:def:cart-cube-presheaf-kan-model",
+  "ch09:thm:cset-2ltt-univalence-and-consistency",
+  "ch09:thm:cset-nu-anima-loop-zmod2"
+]
+lean_dep = [
+  "ch09:def:cart-cube-presheaf-kan-model",
+  "ch09:thm:cset-2ltt-univalence-and-consistency"
+]
+curriculum = []
+prose_paraphrase = []

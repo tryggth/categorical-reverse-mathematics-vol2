@@ -14,11 +14,21 @@ milestone = "TCB: KernelArena 2LTT"
 milestone_num = 10
 slice_code = "TCB Rung 3"
 target_modules = [
+  "HomotopyCRM.Vol2.CofibSoundness",
+  "HomotopyCRM.Vol2.CartCubeModel",
+  "HomotopyCRM.Vol2.AnimaPresheafModel",
   "HomotopyCRM.Vol2.TwoLTTSoundness"
 ]
 deliverable_nodes = [
-  "tcb:thm:psh-box-cart-soundness",
-  "tcb:thm:quine-loop-non-collapse"
+  "sym:cset-soundness",
+  "ch09:prose:ch09-tcb-r3-soundness-roadmap",
+  "ch09:thm:cofib-solver-presheaf-soundness",
+  "ch09:def:cart-cube-presheaf-kan-model",
+  "ch09:thm:cset-2ltt-univalence-and-consistency",
+  "ch09:thm:cset-nu-anima-loop-zmod2",
+  "ch09:thm:fuel-step-soundness-and-arena-consistency",
+  "ch09:thm:verified-cert-suite-presheaf-bridge",
+  "ch09:thm:hofmann-streicher-universe-holster"
 ]
 guardrails = []
 summary = "Mechanize TwoLTTSoundness.lean proving semantic soundness of the KernelArena 2LTT calculus inside PSh(Box_cart) at Type (u + k + 1) and establishing non-collapse of the Quine double-loop invariant."

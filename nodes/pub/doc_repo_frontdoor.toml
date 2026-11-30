@@ -27,6 +27,7 @@ logical_dep = [
   "plan:ch07-inf-inf-calibration",
   "plan:tcb-rung1-cubical-kan",
   "plan:tcb-rung2-nu-anima",
+  "plan:tcb-rung3-presheaf-soundness",
   "plan:ch08-boffa-nu-anima",
   "pub:web:observatory",
   "pub:pdf:monograph",
@@ -275,3 +276,18 @@ scope_note = "Front-door summary of Emerald perfect-kernel abelianization blindn
 target_id = "ch09:thm:nu-anima-quine-double-loop-cert"
 locked_spec_hash = "819541389be8f4e45589ec2a6d24dedfcbb4380f4ec094a622da4023b2485b2c"
 scope_note = "Front-door summary of Sapphire nuP_Anima [q,q] Z/2Z double-loop certificate (KernelArena Rung 2)"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:cofib-solver-presheaf-soundness"
+locked_spec_hash = "23ca8e255982afb98da8e09ceb0cef92b961cad1153927c89a71da13a779ae68"
+scope_note = "Front-door summary of Emerald KernelArena.Cofib soundness over Boolean cube valuations (TCB Rung 3)"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:cset-nu-anima-loop-zmod2"
+locked_spec_hash = "b820673e29f2dfb3bb360dfe266d57ba5627ef3b5e8ed995a3ac0bbc60de9e5b"
+scope_note = "Front-door summary of Amber cSet non-collapse Omega(nuP_Anima, [q,q]) = Z/2Z without Classical.choice"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:verified-cert-suite-presheaf-bridge"
+locked_spec_hash = "1ba7ed71110fb2dba4a25b52a847633e824a5bcf0a51d1d59f6302fc93c67b1c"
+scope_note = "Front-door summary of Amber bottom-up DAG presheaf bridge for all 6 KernelArena 2LTT certificates"

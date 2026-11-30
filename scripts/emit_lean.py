@@ -81,6 +81,12 @@ def emit_mathlib_modules(con: duckdb.DuckDBPyConnection) -> list[str]:
     lean_edges = con.execute(
         "SELECT src_id, dst_id FROM edges WHERE fiber = 'lean_dep'"
     ).fetchall()
+    ka_ids = {
+        r[0]
+        for r in con.execute(
+            "SELECT id FROM nodes WHERE formal_pkg = 'kernel_arena'"
+        ).fetchall()
+    }
 
     by_module: dict[str, list[dict[str, Any]]] = {}
     hashes: dict[str, tuple[str, str, str]] = {}
@@ -101,11 +107,16 @@ def emit_mathlib_modules(con: duckdb.DuckDBPyConnection) -> list[str]:
 
         imports: list[str] = []
         seen_imp: set[str] = set()
+        mod_node_ids = {n["id"] for n in ordered}
+        uses_ka_cert = any(src in ka_ids and dst in mod_node_ids for src, dst in lean_edges)
         for n in ordered:
             for imp in n["spec"]["mathlib"].get("imports", []):
                 if imp not in seen_imp:
                     seen_imp.add(imp)
                     imports.append(imp)
+        if uses_ka_cert and "HomotopyCRM.Vol2.CertChecks" not in seen_imp:
+            seen_imp.add("HomotopyCRM.Vol2.CertChecks")
+            imports.append("HomotopyCRM.Vol2.CertChecks")
 
         lines: list[str] = [
             "/-",

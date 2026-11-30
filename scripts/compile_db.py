@@ -863,7 +863,8 @@ def compile_network() -> dict[str, Any]:
         """
     ).fetchall()
 
-    # Gate (c): Two-Package TCB SQL gate (0 lean_dep edges between mathlib_vol2 and kernel_arena)
+    # Gate (c): Two-Package TCB SQL gate (0 mathlib_vol2 -> kernel_arena lean_dep edges;
+    # one-way kernel_arena -> mathlib_vol2 soundness bridges via CertChecks are permitted)
     tcb_violations = con.execute(
         """
         SELECT e.src_id, e.dst_id, src.formal_pkg, dst.formal_pkg
@@ -871,10 +872,8 @@ def compile_network() -> dict[str, Any]:
         JOIN nodes src ON e.src_id = src.id
         JOIN nodes dst ON e.dst_id = dst.id
         WHERE e.fiber = 'lean_dep'
-          AND (
-            (src.formal_pkg = 'mathlib_vol2' AND dst.formal_pkg = 'kernel_arena')
-            OR (src.formal_pkg = 'kernel_arena' AND dst.formal_pkg = 'mathlib_vol2')
-          )
+          AND src.formal_pkg = 'mathlib_vol2'
+          AND dst.formal_pkg = 'kernel_arena'
         """
     ).fetchall()
 
