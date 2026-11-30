@@ -32,9 +32,9 @@ def resolve_vol1_bib_path() -> Path:
     manifest: dict[str, Any] = {}
     if MANIFEST_PATH.exists():
         manifest = tomllib.loads(MANIFEST_PATH.read_text(encoding="utf-8"))
-    raw = os.environ.get("CRM_VOL1_ROOT", manifest.get("vol1_root_default", "../categorical-reverse-mathematics"))
+    raw = str(manifest.get("vol1_pin_dir", "build/vol1_pin"))
     p = Path(raw)
-    root = p if p.is_absolute() else (REPO_ROOT / p).resolve()
+    root = p.resolve() if p.is_absolute() else (REPO_ROOT / p).resolve()
     return root / "references.bib"
 
 SYM_RE = re.compile(r"\{\{sym:([A-Za-z0-9_.:-]+)\}\}")

@@ -1,6 +1,6 @@
 {
   "schema": "vol2.publication_lock.v1",
-  "updated_at_utc": "2026-11-29T05:22:05.209468+00:00",
+  "updated_at_utc": "2026-11-30T13:58:15.147594+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
   "lean_export_commit": "3d17b831bfdf079ba2f9aaa56ce2238b15dfe831",
@@ -14,7 +14,7 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
+      "locked_at_utc": "2026-11-30T13:58:15.147594+00:00"
     },
     "pub:doc:repo-frontdoor": {
       "cone_hash": "135d27d4a3e71a716ded08dfd3b537046a52707fd9cb9fae181be787f8c49cd1",
@@ -27,7 +27,7 @@
         "CITATION.cff"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
+      "locked_at_utc": "2026-11-30T13:58:15.147594+00:00"
     },
     "pub:gh:issues-board": {
       "cone_hash": "d2b3cf1eb948dc2b1086c12b1eaf2130b2e85edceb62b25710a90179fa340c8e",
@@ -38,7 +38,7 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
+      "locked_at_utc": "2026-11-30T13:58:15.147594+00:00"
     },
     "pub:pdf:claims-ledger": {
       "cone_hash": "3a9eae02614aefb4df862861a6dda2747ca5e21c37bf2750b14e4c07b5ddf6e9",
@@ -51,7 +51,7 @@
       "published_paths": [
         "pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
+      "locked_at_utc": "2026-11-30T13:58:15.147594+00:00"
     },
     "pub:pdf:course-packs": {
       "cone_hash": "e8696b8bf187841a34ddd330fe2b54fa74959326aec2bd13bb765664670c84df",
@@ -82,7 +82,7 @@
         "pdfs/course_pack_ch06_large_doctrines_vopenka.pdf",
         "pdfs/course_pack_ch07_inf_inf_calibration.pdf"
       ],
-      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
+      "locked_at_utc": "2026-11-30T13:58:15.147594+00:00"
     },
     "pub:pdf:monograph": {
       "cone_hash": "3e015ded89fb4e6195a6ada839a0a6ee0d8bd4e52c8096a2dc0c31712255119a",
@@ -95,7 +95,7 @@
       "published_paths": [
         "pdfs/crm_vol2_monograph.pdf"
       ],
-      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
+      "locked_at_utc": "2026-11-30T13:58:15.147594+00:00"
     },
     "pub:web:observatory": {
       "cone_hash": "a0340110858ad75f1df5fd6e80f6e2fac0d0fdf61a1ae91ff51e4a91eb76facb",
@@ -114,7 +114,7 @@
         "data/network.json",
         "badges/observatory.svg"
       ],
-      "locked_at_utc": "2026-11-29T05:22:05.209468+00:00"
+      "locked_at_utc": "2026-11-30T13:58:15.147594+00:00"
     }
   },
   "milestones": {
