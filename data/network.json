@@ -30,7 +30,7 @@
       "ACTIVE": 1
     },
     "pub_targets_total": 7,
-    "pub_targets_clean": 7,
+    "pub_targets_clean": 4,
     "total_edges": 1383,
     "edges_by_fiber": {
       "curriculum": 294,
@@ -1365,12 +1365,11 @@
       "issue": {
         "number": 11,
         "title": "[TCB Rung 3] TCB Rung 3: TwoLTTSoundness.lean Presheaf Semantics & Loop Non-Collapse",
-        "state": "OPEN",
+        "state": "CLOSED",
         "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/11",
         "milestone": "TCB: KernelArena 2LTT",
         "labels": [
-          "slice:active",
-          "tcb:kernel-arena"
+          "slice:verified"
         ]
       }
     },
@@ -1438,7 +1437,7 @@
         "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/12",
         "milestone": "Chapter 9: CIC vs. 2LTT Obstructions & Volume II Horizons",
         "labels": [
-          "slice:planned"
+          "slice:active"
         ]
       }
     },
@@ -9919,8 +9918,8 @@
       "spec_hash": "fccb83a028d798902b9bf10c894daee46757aa15e2fe4219a01a6c106e381210",
       "body_hash": "6e864faf974a4055f08aa74b00c13a74789946a33ab199716f636d718b6f6b0f",
       "grounding_hash": "0ac689f7c498f3dbee304dbd36dd54f8fa5b52560f085a74807cc568ea00a21f",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/doc_repo_frontdoor.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -9967,8 +9966,8 @@
       "spec_hash": "f466917e90791cfede2140c38e2ce6b720b79cc15b745abf005b51359c71c408",
       "body_hash": "6e864faf974a4055f08aa74b00c13a74789946a33ab199716f636d718b6f6b0f",
       "grounding_hash": "0ac689f7c498f3dbee304dbd36dd54f8fa5b52560f085a74807cc568ea00a21f",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/web_observatory.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -10110,8 +10109,8 @@
       "spec_hash": "0b6eaa566942ecafdac0c7f0e4dd44a3a7df8c928e459acb0e58e55f453b3e18",
       "body_hash": "6e864faf974a4055f08aa74b00c13a74789946a33ab199716f636d718b6f6b0f",
       "grounding_hash": "0ac689f7c498f3dbee304dbd36dd54f8fa5b52560f085a74807cc568ea00a21f",
-      "taint_status": "CLEAN",
-      "taint_reason": "",
+      "taint_status": "ARTIFACT_DIRTY",
+      "taint_reason": "CONE_HASH_CHANGED",
       "file_path": "nodes/pub/pdf_claims_ledger.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -21842,12 +21841,11 @@
       "issue": {
         "number": 11,
         "title": "[TCB Rung 3] TCB Rung 3: TwoLTTSoundness.lean Presheaf Semantics & Loop Non-Collapse",
-        "state": "OPEN",
+        "state": "CLOSED",
         "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/11",
         "milestone": "TCB: KernelArena 2LTT",
         "labels": [
-          "slice:active",
-          "tcb:kernel-arena"
+          "slice:verified"
         ]
       }
     },
@@ -21884,7 +21882,7 @@
         "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/12",
         "milestone": "Chapter 9: CIC vs. 2LTT Obstructions & Volume II Horizons",
         "labels": [
-          "slice:planned"
+          "slice:active"
         ]
       }
     }
@@ -21901,10 +21899,10 @@
         "ROADMAP.md",
         "CITATION.cff"
       ],
-      "cone_hash": "3f637c36e586fdb48c59673ac6ca770f342a4bdbced7c6f06c08fdd4bfff8e72",
+      "cone_hash": "0fc7dd5fd948fa3aa25beed6cadc0b720e3b7e6c203f559dbf1602d1775ceca8",
       "locked_cone_hash": "3f637c36e586fdb48c59673ac6ca770f342a4bdbced7c6f06c08fdd4bfff8e72",
-      "pub_status": "CLEAN",
-      "pub_reason": "",
+      "pub_status": "ARTIFACT_DIRTY",
+      "pub_reason": "CONE_HASH_CHANGED",
       "published_paths": []
     },
     {
@@ -21920,10 +21918,10 @@
         "build/gh_pages/badges/observatory.svg",
         "build/gh_pages/.nojekyll"
       ],
-      "cone_hash": "8a36998cbfbe8fc364d5344665be7e5394aff28385f91b0267b3dbe170afe410",
+      "cone_hash": "607add81f2e04407564efd36a6a4c30dfc84311d19b2d7a04773d7efd56b59d8",
       "locked_cone_hash": "8a36998cbfbe8fc364d5344665be7e5394aff28385f91b0267b3dbe170afe410",
-      "pub_status": "CLEAN",
-      "pub_reason": "",
+      "pub_status": "ARTIFACT_DIRTY",
+      "pub_reason": "CONE_HASH_CHANGED",
       "published_paths": [
         "index.html",
         "data/network.json",
@@ -21956,10 +21954,10 @@
         "build/tex/crm_vol2_claims_ledger.pdf",
         "build/gh_pages/pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "cone_hash": "5297b039259ce78fb836697546b205fa1e82fd91bc31a6425e67712e3eadaf5f",
+      "cone_hash": "c1701aea8d79f018f98e6ae7605778bc619bcfd91927fab63f74239c4786bbd1",
       "locked_cone_hash": "5297b039259ce78fb836697546b205fa1e82fd91bc31a6425e67712e3eadaf5f",
-      "pub_status": "CLEAN",
-      "pub_reason": "",
+      "pub_status": "ARTIFACT_DIRTY",
+      "pub_reason": "CONE_HASH_CHANGED",
       "published_paths": [
         "pdfs/crm_vol2_claims_ledger.pdf"
       ]
