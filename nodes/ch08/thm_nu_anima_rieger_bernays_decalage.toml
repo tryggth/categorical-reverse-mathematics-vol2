@@ -1,0 +1,287 @@
+id = "ch08:thm:nu-anima-rieger-bernays-decalage"
+kind = "theorem"
+title = "Finite-Unrolling Loop Hierarchy and Equivariant Decalage from nu P_Anima to Cont(Sym(Q_0))"
+chapter = "ch08"
+section = "8.3"
+seq_order = 855
+axis = "boffa_nu_anima"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["gylterud_stenholm_veltri2026", "ahrens_capriotti_spadotti2015", "boffa1969"]
+
+[spec]
+statement = "Constructively with zero axioms (stratum Emerald, bridging Rung 2 certificate ch09:thm:nu-anima-quine-double-loop-cert to Rieger-Bernays permutation topoi and resolving Volume I Open Problem 17b): (1) over finite unrollings AnimaUnroll n of P_Anima(X) = Sigma (A : Type), (A -> X): the Quine approximant quineUnroll n has unique automorphism up to UnrollIsoEq for every n; doubleQuineUnroll n = [q_n, q_n] has automorphisms in bijection with Bool (order 2, Z/2Z); and the depth-2 binary self-loop binaryLoopUnroll 2 has automorphisms in bijection with Bool x Bool x Bool ~= Fin 8 (order 8, wreath product Z/2Z wr Z/2Z, separating [q, q] from c); (2) for any atom type Q_0 with [DecidableEq Q_0] and predicate P : Q_0 -> Prop, the framing fiber FramingFiber2 Q_0 P := (Bool ~= { x : Q_0 // P x }) is Sym(Q_0)-equivariantly isomorphic to OrderedTwinFiber Q_0 P, transporting boolSwap onto ordered-pair swap (x, y) |-> (y, x), while FramingFiber1 Q_0 a is uniquely inhabited; (3) image/support (-1)-truncation suppOfMap collapses const q : Bool -> X onto const q : Unit -> X and annihilates boolSwap."
+hypotheses = [
+  "AnimaUnroll : Nat -> Type 1",
+  "Q_0 : Type"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.AnimaDecalage"
+imports = [
+  "Mathlib.Logic.Equiv.Defs",
+  "Mathlib.Logic.IsEmpty.Defs"
+]
+decl_names = [
+  "HomotopyCRM.Vol2.equivComp",
+  "HomotopyCRM.Vol2.AnimaUnroll",
+  "HomotopyCRM.Vol2.quineUnroll",
+  "HomotopyCRM.Vol2.doubleQuineUnroll",
+  "HomotopyCRM.Vol2.binaryLoopUnroll",
+  "HomotopyCRM.Vol2.UnrollIso",
+  "HomotopyCRM.Vol2.UnrollAut",
+  "HomotopyCRM.Vol2.UnrollIsoEq",
+  "HomotopyCRM.Vol2.boolSwapEquiv",
+  "HomotopyCRM.Vol2.quineAutId",
+  "HomotopyCRM.Vol2.doubleToBool",
+  "HomotopyCRM.Vol2.doubleOfBool",
+  "HomotopyCRM.Vol2.bin2ToTriple",
+  "HomotopyCRM.Vol2.bin2OfTriple",
+  "HomotopyCRM.Vol2.boolTripleEquivFin8",
+  "HomotopyCRM.Vol2.FramingFiber2",
+  "HomotopyCRM.Vol2.OrderedTwinFiber",
+  "HomotopyCRM.Vol2.decalageTo",
+  "HomotopyCRM.Vol2.decalageOf",
+  "HomotopyCRM.Vol2.actFraming2",
+  "HomotopyCRM.Vol2.actOrderedTwin",
+  "HomotopyCRM.Vol2.orderedTwinSwap",
+  "HomotopyCRM.Vol2.FramingFiber1",
+  "HomotopyCRM.Vol2.suppOfMap",
+  "HomotopyCRM.Vol2.nu_anima_rieger_bernays_decalage"
+]
+expected_axioms = []
+lean_signature = """
+/-- Axiom-free composition of `Equiv`s via structure fields only (avoiding `EquivLike`). -/
+def equivComp {α β γ : Type} (e₁ : α ≃ β) (e₂ : β ≃ γ) : α ≃ γ where
+  toFun x := e₂.toFun (e₁.toFun x)
+  invFun z := e₁.invFun (e₂.invFun z)
+  left_inv x := (congrArg e₁.invFun (e₂.left_inv (e₁.toFun x))).trans (e₁.left_inv x)
+  right_inv z := (congrArg e₂.toFun (e₁.right_inv (e₂.invFun z))).trans (e₂.right_inv z)
+
+/-- Finite-depth container unrolling `X_n := P_Anima^n(1)` of univalent multisets. -/
+def AnimaUnroll : Nat → Type 1
+  | 0 => PUnit
+  | n + 1 => Σ (A : Type), (A → AnimaUnroll n)
+
+def quineUnroll : (n : Nat) → AnimaUnroll n
+  | 0 => PUnit.unit
+  | n + 1 => ⟨Unit, fun _ ↦ quineUnroll n⟩
+
+def doubleQuineUnroll (n : Nat) : AnimaUnroll (n + 1) :=
+  ⟨Bool, fun _ ↦ quineUnroll n⟩
+
+def binaryLoopUnroll : (n : Nat) → AnimaUnroll n
+  | 0 => PUnit.unit
+  | n + 1 => ⟨Bool, fun _ ↦ binaryLoopUnroll n⟩
+
+/-- Univalent fiberwise path/isomorphism space `Σ (e : A ≃ B), ∀ a, UnrollIso n (f a) (g (e.toFun a))`. -/
+def UnrollIso : (n : Nat) → AnimaUnroll n → AnimaUnroll n → Type
+  | 0, _, _ => Unit
+  | n + 1, x, y => Σ (e : x.1 ≃ y.1), ∀ a : x.1, UnrollIso n (x.2 a) (y.2 (e.toFun a))
+
+abbrev UnrollAut (n : Nat) (x : AnimaUnroll n) : Type := UnrollIso n x x
+
+/-- Pointwise equivalence on unrolling isomorphisms (axiom-free, avoiding `funext` and `Eq.rec`). -/
+def UnrollIsoEq : (n : Nat) → {x y₁ y₂ : AnimaUnroll n} → UnrollIso n x y₁ → UnrollIso n x y₂ → Prop
+  | 0, _, _, _, _, _ => True
+  | n + 1, x, y₁, y₂, u₁, u₂ =>
+    (y₁.1 = y₂.1) ∧ (∀ a : x.1, HEq (u₁.1.toFun a) (u₂.1.toFun a)) ∧ ∀ a : x.1, UnrollIsoEq n (u₁.2 a) (u₂.2 a)
+
+/-- Canonical `Bool` transposition `not : Bool ≃ Bool` generating `ℤ/2ℤ`. -/
+def boolSwapEquiv : Bool ≃ Bool where
+  toFun := Bool.not; invFun := Bool.not; left_inv := Bool.not_not; right_inv := Bool.not_not
+
+def quineAutId : (n : Nat) → UnrollAut n (quineUnroll n)
+  | 0 => ()
+  | n + 1 => ⟨Equiv.refl Unit, fun _ ↦ quineAutId n⟩
+
+private theorem quineAut_unique : ∀ (n : Nat) (α : UnrollAut n (quineUnroll n)),
+    UnrollIsoEq n α (quineAutId n)
+  | 0, _ => trivial
+  | n + 1, ⟨e, h⟩ =>
+    ⟨rfl, fun () ↦ match e.toFun () with | () => HEq.rfl, fun () ↦ quineAut_unique n (h ())⟩
+
+private theorem quineAut_id_eq : ∀ (n : Nat) (α : UnrollAut n (quineUnroll n)),
+    UnrollIsoEq n (quineAutId n) α
+  | 0, _ => trivial
+  | n + 1, ⟨e, h⟩ =>
+    ⟨rfl, fun () ↦ match e.toFun () with | () => HEq.rfl, fun () ↦ quineAut_id_eq n (h ())⟩
+
+def doubleToBool {n : Nat} (α : UnrollAut (n + 1) (doubleQuineUnroll n)) : Bool := α.1.toFun false
+def doubleOfBool (n : Nat) (b : Bool) : UnrollAut (n + 1) (doubleQuineUnroll n) :=
+  ⟨if b then boolSwapEquiv else Equiv.refl Bool, fun _ ↦ quineAutId n⟩
+
+def bin2ToTriple (α : UnrollAut 2 (binaryLoopUnroll 2)) : Bool × Bool × Bool :=
+  (α.1.toFun false, (α.2 false).1.toFun false, (α.2 true).1.toFun false)
+def bin2OfTriple (t : Bool × Bool × Bool) : UnrollAut 2 (binaryLoopUnroll 2) :=
+  ⟨if t.1 then boolSwapEquiv else Equiv.refl Bool,
+   fun (a : Bool) ↦ ⟨if (if a then t.2.2 else t.2.1) then boolSwapEquiv else Equiv.refl Bool, fun _ ↦ ()⟩⟩
+
+def boolTripleEquivFin8 : (Bool × Bool × Bool) ≃ Fin 8 where
+  toFun | (false, false, false) => ⟨0, by decide⟩ | (false, false, true) => ⟨1, by decide⟩ | (false, true, false) => ⟨2, by decide⟩ | (false, true, true) => ⟨3, by decide⟩
+        | (true, false, false) => ⟨4, by decide⟩ | (true, false, true) => ⟨5, by decide⟩ | (true, true, false) => ⟨6, by decide⟩ | (true, true, true) => ⟨7, by decide⟩
+  invFun | ⟨0, _⟩ => (false, false, false) | ⟨1, _⟩ => (false, false, true) | ⟨2, _⟩ => (false, true, false) | ⟨3, _⟩ => (false, true, true)
+         | ⟨4, _⟩ => (true, false, false) | ⟨5, _⟩ => (true, false, true) | ⟨6, _⟩ => (true, true, false) | ⟨7, _⟩ => (true, true, true)
+         | ⟨_ + 8, hn⟩ => False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hn)))))))))
+  left_inv x := by rcases x with ⟨_ | _, _ | _, _ | _⟩ <;> rfl
+  right_inv i := by
+    match i with
+    | ⟨0, _⟩ | ⟨1, _⟩ | ⟨2, _⟩ | ⟨3, _⟩ | ⟨4, _⟩ | ⟨5, _⟩ | ⟨6, _⟩ | ⟨7, _⟩ => rfl
+    | ⟨_ + 8, hn⟩ => exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hn)))))))))
+
+abbrev FramingFiber2 (Q₀ : Type) (P : Q₀ → Prop) : Type := Bool ≃ { x : Q₀ // P x }
+abbrev OrderedTwinFiber (Q₀ : Type) (P : Q₀ → Prop) : Type :=
+  { p : Q₀ × Q₀ // p.1 ≠ p.2 ∧ P p.1 ∧ P p.2 ∧ ∀ z, P z → z = p.1 ∨ z = p.2 }
+
+def decalageTo {Q₀ : Type} {P : Q₀ → Prop} (e : FramingFiber2 Q₀ P) : OrderedTwinFiber Q₀ P :=
+  ⟨((e.toFun false).1, (e.toFun true).1),
+   fun h ↦ Bool.noConfusion ((e.left_inv false).symm.trans ((congrArg e.invFun (Subtype.ext h)).trans (e.left_inv true))),
+   (e.toFun false).2, (e.toFun true).2,
+   fun z hz ↦ by
+     cases h : e.invFun ⟨z, hz⟩
+     · left; exact (congrArg Subtype.val ((congrArg e.toFun h).symm.trans (e.right_inv ⟨z, hz⟩))).symm
+     · right; exact (congrArg Subtype.val ((congrArg e.toFun h).symm.trans (e.right_inv ⟨z, hz⟩))).symm⟩
+
+def decalageOf {Q₀ : Type} [DecidableEq Q₀] {P : Q₀ → Prop} (p : OrderedTwinFiber Q₀ P) :
+    FramingFiber2 Q₀ P where
+  toFun | false => ⟨p.1.1, p.2.2.1⟩ | true => ⟨p.1.2, p.2.2.2.1⟩
+  invFun z := if z.1 = p.1.1 then false else true
+  left_inv | false => if_pos rfl | true => if_neg p.2.1.symm
+  right_inv z := by
+    rcases p.2.2.2.2 z.1 z.2 with hz | hz
+    · dsimp only; rw [if_pos hz]; exact Subtype.ext hz.symm
+    · dsimp only; rw [if_neg (hz ▸ p.2.1.symm)]; exact Subtype.ext hz.symm
+
+def actFraming2 {Q₀ : Type} (σ : Equiv.Perm Q₀) {P : Q₀ → Prop} (e : FramingFiber2 Q₀ P) :
+    FramingFiber2 Q₀ (fun x ↦ P (σ.invFun x)) :=
+  equivComp e ⟨fun z ↦ ⟨σ.toFun z.1, by dsimp only; rw [σ.left_inv]; exact z.2⟩, fun z ↦ ⟨σ.invFun z.1, z.2⟩,
+    fun z ↦ Subtype.ext (σ.left_inv z.1), fun z ↦ Subtype.ext (σ.right_inv z.1)⟩
+
+def actOrderedTwin {Q₀ : Type} (σ : Equiv.Perm Q₀) {P : Q₀ → Prop} (p : OrderedTwinFiber Q₀ P) :
+    OrderedTwinFiber Q₀ (fun x ↦ P (σ.invFun x)) :=
+  ⟨(σ.toFun p.1.1, σ.toFun p.1.2),
+   fun h ↦ p.2.1 ((σ.left_inv p.1.1).symm.trans ((congrArg σ.invFun h).trans (σ.left_inv p.1.2))),
+   by dsimp only; rw [σ.left_inv]; exact p.2.2.1,
+   by dsimp only; rw [σ.left_inv]; exact p.2.2.2.1,
+   fun z hz ↦ by
+     rcases p.2.2.2.2 (σ.invFun z) hz with h1 | h2
+     · left; exact (σ.right_inv z).symm.trans (congrArg σ.toFun h1)
+     · right; exact (σ.right_inv z).symm.trans (congrArg σ.toFun h2)⟩
+
+def orderedTwinSwap {Q₀ : Type} {P : Q₀ → Prop} (p : OrderedTwinFiber Q₀ P) : OrderedTwinFiber Q₀ P :=
+  ⟨(p.1.2, p.1.1), Ne.symm p.2.1, p.2.2.2.1, p.2.2.1,
+   fun z hz ↦ (p.2.2.2.2 z hz).symm⟩
+
+abbrev FramingFiber1 (Q₀ : Type) (a : Q₀) : Type := Unit ≃ { x : Q₀ // x = a }
+def suppOfMap {A X : Type} (f : A → X) (x : X) : Prop := ∃ a : A, f a = x
+
+private theorem equiv_bool_char (e : Bool ≃ Bool) (a : Bool) :
+    (if e.toFun false then boolSwapEquiv else Equiv.refl Bool).toFun a = e.toFun a := by
+  have hne : e.toFun false ≠ e.toFun true := fun h ↦
+    Bool.noConfusion ((e.left_inv false).symm.trans ((congrArg e.invFun h).trans (e.left_inv true)))
+  cases a
+  · cases h0 : e.toFun false <;> rfl
+  · cases h0 : e.toFun false <;> cases h1 : e.toFun true
+    · exact False.elim (hne (h0.trans h1.symm))
+    · rfl
+    · rfl
+    · exact False.elim (hne (h0.trans h1.symm))
+
+/-- **Univalent `νP_Anima` to Rieger-Bernays `Cont(Sym(Q₀))` Décalage Theorem (Emerald, Axiom-Free).** -/
+theorem nu_anima_rieger_bernays_decalage :
+    (∀ n : Nat, (∀ α : UnrollAut n (quineUnroll n), UnrollIsoEq n α (quineAutId n))) ∧
+    (∀ n : Nat, (∀ b : Bool, doubleToBool (doubleOfBool n b) = b) ∧
+      (∀ α, UnrollIsoEq (n + 1) (doubleOfBool n (doubleToBool α)) α) ∧
+      ¬ UnrollIsoEq (n + 1) (doubleOfBool n false) (doubleOfBool n true)) ∧
+    ((∀ t, bin2ToTriple (bin2OfTriple t) = t) ∧
+      (∀ α, UnrollIsoEq 2 (bin2OfTriple (bin2ToTriple α)) α) ∧
+      (∀ t₁ t₂, UnrollIsoEq 2 (bin2OfTriple t₁) (bin2OfTriple t₂) → t₁ = t₂)) ∧
+    (∀ (Q₀ : Type) [DecidableEq Q₀] (P : Q₀ → Prop),
+      (∀ p : OrderedTwinFiber Q₀ P, decalageTo (decalageOf p) = p) ∧
+      (∀ (e : FramingFiber2 Q₀ P) (b : Bool), (decalageOf (decalageTo e)).toFun b = e.toFun b) ∧
+      (∀ (σ : Equiv.Perm Q₀) (e : FramingFiber2 Q₀ P),
+        decalageTo (actFraming2 σ e) = actOrderedTwin σ (decalageTo e)) ∧
+      (∀ e : FramingFiber2 Q₀ P, decalageTo (equivComp boolSwapEquiv e) = orderedTwinSwap (decalageTo e))) ∧
+    (∀ (Q₀ : Type) (a : Q₀), Nonempty (FramingFiber1 Q₀ a) ∧
+      ∀ (e₁ e₂ : FramingFiber1 Q₀ a) (u : Unit), e₁.toFun u = e₂.toFun u) ∧
+    (∀ (X : Type) (q x : X),
+      (suppOfMap (fun _ : Bool ↦ q) x ↔ suppOfMap (fun _ : Unit ↦ q) x) ∧
+      (∀ b : Bool, (fun _ : Bool ↦ q) (boolSwapEquiv.toFun b) = (fun _ : Bool ↦ q) b)) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.nu_anima_rieger_bernays_decalage' does not depend on any axioms -/\n#guard_msgs in\n#print axioms nu_anima_rieger_bernays_decalage"
+]
+
+[body]
+lean_body = """
+  refine ⟨quineAut_unique, fun n ↦ ⟨fun b ↦ by cases b <;> rfl, fun α ↦ ?_, ?_⟩,
+    ⟨fun t ↦ by rcases t with ⟨_ | _, _ | _, _ | _⟩ <;> rfl, fun α ↦ ?_, fun t₁ t₂ h ↦ ?_⟩,
+    fun Q₀ _ P ↦ ⟨fun _ ↦ rfl, fun e b ↦ by cases b <;> rfl, fun _ _ ↦ rfl, fun _ ↦ rfl⟩,
+    fun Q₀ a ↦ ⟨⟨⟨fun _ ↦ ⟨a, rfl⟩, fun _ ↦ (), fun () ↦ rfl, fun ⟨_, hx⟩ ↦ Subtype.ext hx.symm⟩⟩,
+      fun e₁ e₂ () ↦ Subtype.ext ((e₁.toFun ()).2.trans (e₂.toFun ()).2.symm)⟩,
+    fun X q x ↦ ⟨⟨fun ⟨_, h⟩ ↦ ⟨(), h⟩, fun ⟨_, h⟩ ↦ ⟨false, h⟩⟩, fun _ ↦ rfl⟩⟩
+  · exact ⟨rfl, fun a ↦ heq_of_eq (equiv_bool_char α.1 a), fun a ↦ quineAut_id_eq n (α.2 a)⟩
+  · intro h; exact Bool.noConfusion (eq_of_heq (h.2.1 false))
+  · refine ⟨rfl, fun a ↦ heq_of_eq (equiv_bool_char α.1 a), fun a ↦ ⟨rfl, fun b ↦ ?_, fun _ ↦ trivial⟩⟩
+    cases a with | false => exact heq_of_eq (equiv_bool_char (α.2 false).1 b) | true => exact heq_of_eq (equiv_bool_char (α.2 true).1 b)
+  · rcases h with ⟨_, h0, h1⟩
+    have ha := eq_of_heq (h0 false)
+    have hb := eq_of_heq ((h1 false).2.1 false)
+    have hc := eq_of_heq ((h1 true).2.1 false)
+    rcases t₁ with ⟨a1, b1, c1⟩; rcases t₂ with ⟨a2, b2, c2⟩
+    have ha' : a1 = a2 := by cases a1 <;> cases a2 <;> first | rfl | exact False.elim (Bool.noConfusion ha)
+    have hb' : b1 = b2 := by cases b1 <;> cases b2 <;> first | rfl | exact False.elim (Bool.noConfusion hb)
+    have hc' : c1 = c2 := by cases c1 <;> cases c2 <;> first | rfl | exact False.elim (Bool.noConfusion hc)
+    subst ha'; subst hb'; subst hc'; rfl
+"""
+tex = """
+\\begin{theorem}[Univalent $\\nu\\mathcal{P}_{\\mathrm{Anima}}$ Loop Hierarchy and Equivariant D\\'ecalage onto {{sym:cont-sym}}]\\label{ch08:thm:nu-anima-rieger-bernays-decalage}%
+\\uses{vol1:prob:open-17-piset-and-nu-anima,vol1:prop:boffa-torsors,ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma,ch09:prop:nu-anima-boffa-twocycle-bisim-cert,ch09:thm:nu-anima-quine-double-loop-cert}%
+Resolving Volume~I Open Problem~17b constructively with zero axioms (stratum \\textbf{Emerald}):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Finite-Unrolling Loop Hierarchy ($q$ vs.\\ $[q, q]$ vs.\\ Binary Self-Loop $c$):} Across finite approximations $\\mathsf{AnimaUnroll}\\,n$ of ${{sym:p-anima}}(X) = \\sum_{A} (A \\to X)$, the Quine approximant $q_n$ has trivial unique automorphism for all $n \\in \\mathbb{N}$; $[q_n, q_n]$ has automorphism group canonically isomorphic to $\\mathrm{Aut}(\\mathbf{2}) \\cong \\mathbb{Z}/2\\mathbb{Z}$ (order $2$); and the $2$-branching self-loop $c_2$ already has automorphism group $\\mathbf{2} \\times \\mathbf{2} \\times \\mathbf{2} \\simeq \\mathrm{Fin}\\,8$ (wreath product $\\mathbb{Z}/2\\mathbb{Z} \\wr \\mathbb{Z}/2\\mathbb{Z} \\cong D_4$, separating $[q, q]$ from $c$).
+  \\item \\textbf{Equivariant D\\'ecalage Isomorphism:} For any Quine-atom set $Q_0$ with decidable equality and $2$-element pair predicate $P : Q_0 \\to \\mathrm{Prop}$, the framing fiber $\\mathsf{FramingFiber}_2(Q_0, P) := (\\mathbf{2} \\simeq \\{x \\in Q_0 \\mid P(x)\\})$ is $\\mathrm{Sym}(Q_0)$-equivariantly isomorphic to the ordered-twin fiber $\\mathsf{OrderedTwinFiber}(Q_0, P)$, transporting the certified $\\mathsf{swapPath}$ loop action from Theorem~\\ref{ch09:thm:nu-anima-quine-double-loop-cert} onto the Boffa twin swap $(x, y) \\mapsto (y, x)$ along {{sym:twin-cover}}, while at cardinality $1$ the framing fiber $\\mathbf{1} \\simeq \\{a\\}$ is uniquely inhabited and splits $Q_0^{\\#(1)} \\xrightarrow{\\sim} [Q_0]^1$.
+  \\item \\textbf{$(-1)$-Truncation Annihilation:} Passing to support/image predicates collapses $\\mathrm{const}_q : \\mathbf{2} \\to X$ onto $\\mathrm{const}_q : \\mathbf{1} \\to X$ and annihilates $\\mathsf{boolSwapEquiv}$ definitionally, recovering Aczel's $V_{\\mathsf{AFA}}$ collapse $d_{\\mathsf{AFA}}(\\{a, b\\}) = \\{q\\}$.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+Part~(1) proves uniqueness of $\\mathrm{Aut}(q_n)$ by induction on $n$, extracts the leading transposition $e(\\mathsf{false}) \\in \\mathbf{2}$ on $\\mathrm{Aut}([q_n, q_n])$, and extracts the three-bit wreath tuple $(e_0(\\mathsf{false}), e_{\\mathsf{f}}(\\mathsf{false}), e_{\\mathsf{t}}(\\mathsf{false}))$ on $\\mathrm{Aut}(c_2)$~\\cite{gylterud_stenholm_veltri2026,ahrens_capriotti_spadotti2015}. Part~(2) constructs explicit inverse maps $\\mathsf{decalageTo}$ and $\\mathsf{decalageOf}$ and verifies $\\mathrm{Sym}(Q_0)$-equivariance and $\\mathbb{Z}/2\\mathbb{Z}$ swap transport definitionally, lifting the \\textbf{Sapphire} certificate \\texttt{quine\\_double\\_loop\\_zmod2} into {{sym:cont-sym}}~\\cite{boffa1969}. Part~(3) verifies image equality directly.
+\\end{proof}
+"""
+
+[edges]
+logical_dep = [
+  "vol1:prob:open-17-piset-and-nu-anima",
+  "vol1:prop:boffa-torsors",
+  "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma",
+  "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
+  "ch09:thm:nu-anima-quine-double-loop-cert"
+]
+lean_dep = []
+curriculum = [
+  "vol1:prob:open-17-piset-and-nu-anima",
+  "vol1:prop:boffa-torsors",
+  "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma",
+  "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
+  "ch09:thm:nu-anima-quine-double-loop-cert"
+]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Categorical Equivalence", "Homotopy Type / Classifying Space", "Torsion Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.nu_anima_rieger_bernays_decalage"
+purpose = "Zero-axiom Lean 4 theorem establishing nu P_Anima loop hierarchy, Sym(Q_0)-equivariant decalage, and (-1)-truncation collapse"
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "prob:open-17"
+locator = "docs/categorical_reverse_mathematics.tex:3126"
+purpose = "Resolution of Volume I Open Problem 17b connecting nu P_Anima to Cont(Sym(Q_0))"

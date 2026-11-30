@@ -14,13 +14,30 @@ milestone = "Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima"
 milestone_num = 8
 slice_code = "Ch. 8"
 target_modules = [
-  "HomotopyCRM.Vol2.BoffaNuAnima",
-  "HomotopyCRM.Vol2.NominalDecalage"
+  "HomotopyCRM.Vol2.CoalgebraicHypersets",
+  "HomotopyCRM.Vol2.RiegerBernaysTorsors",
+  "HomotopyCRM.Vol2.AnimaDecalage"
 ]
 deliverable_nodes = [
-  "ch08:thm:aczel-boffa-loop-zmod2",
-  "ch08:thm:decalage-q0-sym-cont",
-  "ch08:thm:vol1-problem17-boffa-resolution"
+  "vol1:prob:open-17-piset-and-nu-anima",
+  "vol1:thm:axis-vii-foundation",
+  "vol1:prop:boffa-torsors",
+  "vol1:thm:permutation-topos",
+  "sym:boffa-decalage",
+  "ch08:prose:part4-ch08-roadmap",
+  "ch08:thm:wellfounded-initial-vs-terminal-bisimulation",
+  "ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity",
+  "ch08:prop:apg-bisimulation-quotient-afa-gate",
+  "ch08:claim:friedman1973-izf-nonext-and-bafa-models",
+  "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma",
+  "ch08:prop:guardrail1-discrete-a5-iac-separation",
+  "ch08:claim:schreier-ulam-kihara-permutation-atlas",
+  "ch08:thm:nu-anima-rieger-bernays-decalage",
+  "ch08:rem:problem-17b-resolution-audit",
+  "ch08:prop:perfect-kernel-abelianization-scotoma",
+  "ch08:claim:wall-d2-relation-gap-linearization-residuum",
+  "ch08:prob:higher-rieger-bernays-wreath-decalage",
+  "ch08:tab:axis7-boffa-anima-ledger"
 ]
 guardrails = ["nom_not_iac"]
 summary = "Connect Aczel-Boffa non-wellfounded coalgebras and Omega(nu P_Anima, [q,q]) ~= Z/2Z to decalage onto Q_0^{#(2)} ->> [Q_0]^2 and [T_odd(Q_0)] in Cont(Sym(Q_0)), enforcing Guardrail 1 and resolving Volume I Problem 17. Queued guardrail/reference: Gylterud-Stenholm-Veltri (LMCS 22(2), 2026 / arXiv:2001.06696v8) on predicative M-types vs. impredicative resizing for nu P_0^U."

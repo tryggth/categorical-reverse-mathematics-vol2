@@ -1,0 +1,220 @@
+id = "ch08:thm:wellfounded-initial-vs-terminal-bisimulation"
+kind = "theorem"
+title = "Well-Founded Initial vs. Terminal Bisimulation, Quine/Boffa Escape, and Reachable Smallness"
+chapter = "ch08"
+section = "8.1"
+seq_order = 810
+axis = "boffa_nu_anima"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["osius1974", "aczel1988", "joyal_moerdijk1995"]
+
+[spec]
+statement = "Constructively with zero axioms (stratum Emerald) over pointed directed graphs PointedGraph (V, root, edge), Bisim, and IsWellFoundedGraph G := Acc (fun y x => G.edge x y) G.root: (1) Bisim is reflexive, symmetric, and transitive; (2) quineGraph (Unit self-loop) and boffaTwoCycleGraph (Bool flip 0 <-> 1) satisfy Bisim quineGraph boffaTwoCycleGraph while IsEmpty (PointedGraphIso quineGraph boffaTwoCycleGraph) and no well-founded pointed graph is bisimilar to quineGraph; (3) any SmallClassFamily closing singletons, single-step small images, and N-indexed unions makes ReachableFromRoot G small whenever all vertex neighborhoods are small, whereas natChainGraph has finite-stage upper bounds at every depth n without a global bound on ReachableFromRoot."
+hypotheses = [
+  "PointedGraph : Type 1",
+  "SmallClassFamily V : Type 1"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.CoalgebraicHypersets"
+imports = [
+  "Mathlib.Logic.Equiv.Defs",
+  "Mathlib.Logic.IsEmpty.Defs"
+]
+decl_names = [
+  "HomotopyCRM.Vol2.PointedGraph",
+  "HomotopyCRM.Vol2.IsBisimRel",
+  "HomotopyCRM.Vol2.Bisim",
+  "HomotopyCRM.Vol2.IsWellFoundedGraph",
+  "HomotopyCRM.Vol2.PointedGraphIso",
+  "HomotopyCRM.Vol2.bisim_refl",
+  "HomotopyCRM.Vol2.bisim_symm",
+  "HomotopyCRM.Vol2.bisim_trans",
+  "HomotopyCRM.Vol2.quineGraph",
+  "HomotopyCRM.Vol2.boffaTwoCycleGraph",
+  "HomotopyCRM.Vol2.SmallClassFamily",
+  "HomotopyCRM.Vol2.ReachStep",
+  "HomotopyCRM.Vol2.ReachableFromRoot",
+  "HomotopyCRM.Vol2.natChainGraph",
+  "HomotopyCRM.Vol2.wellfounded_initial_vs_terminal_bisimulation"
+]
+expected_axioms = []
+lean_signature = """
+/-- Pointed directed graph modeling a small-branching accessibility presentation of a hyperset. -/
+structure PointedGraph : Type 1 where
+  V : Type
+  root : V
+  edge : V → V → Prop
+
+/-- Symmetric back-and-forth bisimulation relation `R` between two pointed graphs. -/
+def IsBisimRel (G₁ G₂ : PointedGraph) (R : G₁.V → G₂.V → Prop) : Prop :=
+  (∀ x y x', R x y → G₁.edge x x' → ∃ y', G₂.edge y y' ∧ R x' y') ∧
+  (∀ x y y', R x y → G₂.edge y y' → ∃ x', G₁.edge x x' ∧ R x' y')
+
+/-- Existence of a rooted bisimulation between `G₁` and `G₂`. -/
+def Bisim (G₁ G₂ : PointedGraph) : Prop :=
+  ∃ R : G₁.V → G₂.V → Prop, IsBisimRel G₁ G₂ R ∧ R G₁.root G₂.root
+
+/-- Well-foundedness of a pointed graph along outgoing edges from `root`. -/
+def IsWellFoundedGraph (G : PointedGraph) : Prop :=
+  Acc (fun y x ↦ G.edge x y) G.root
+
+/-- Rooted graph isomorphism between `G₁` and `G₂`. -/
+structure PointedGraphIso (G₁ G₂ : PointedGraph) : Type where
+  equiv : G₁.V ≃ G₂.V
+  map_root : equiv.toFun G₁.root = G₂.root
+  map_edge : ∀ x y, G₁.edge x y ↔ G₂.edge (equiv.toFun x) (equiv.toFun y)
+
+/-- Reflexivity of `Bisim`. -/
+theorem bisim_refl (G : PointedGraph) : Bisim G G :=
+  ⟨Eq, ⟨fun _ _ x' h he ↦ ⟨x', h ▸ he, rfl⟩, fun _ _ y' h he ↦ ⟨y', h ▸ he, rfl⟩⟩, rfl⟩
+
+/-- Symmetry of `Bisim`. -/
+theorem bisim_symm {G₁ G₂ : PointedGraph} (h : Bisim G₁ G₂) : Bisim G₂ G₁ := by
+  rcases h with ⟨R, ⟨hL, hR⟩, hroot⟩
+  exact ⟨fun y x ↦ R x y, ⟨fun y x y' hxy he ↦ hR x y y' hxy he, fun y x x' hxy he ↦ hL x y x' hxy he⟩, hroot⟩
+
+/-- Transitivity of `Bisim`. -/
+theorem bisim_trans {G₁ G₂ G₃ : PointedGraph} (h₁₂ : Bisim G₁ G₂) (h₂₃ : Bisim G₂ G₃) : Bisim G₁ G₃ := by
+  rcases h₁₂ with ⟨R₁, ⟨hL₁, hR₁⟩, hr₁⟩
+  rcases h₂₃ with ⟨R₂, ⟨hL₂, hR₂⟩, hr₂⟩
+  refine ⟨fun x z ↦ ∃ y, R₁ x y ∧ R₂ y z, ⟨?_, ?_⟩, ⟨G₂.root, hr₁, hr₂⟩⟩
+  · rintro x z x' ⟨y, hxy, hyz⟩ he
+    obtain ⟨y', he₂, hxy'⟩ := hL₁ x y x' hxy he
+    obtain ⟨z', he₃, hyz'⟩ := hL₂ y z y' hyz he₂
+    exact ⟨z', he₃, y', hxy', hyz'⟩
+  · rintro x z z' ⟨y, hxy, hyz⟩ he
+    obtain ⟨y', he₂, hyz'⟩ := hR₂ y z z' hyz he
+    obtain ⟨x', he₁, hxy'⟩ := hR₁ x y y' hxy he₂
+    exact ⟨x', he₁, y', hxy', hyz'⟩
+
+/-- Canonical 1-vertex Quine self-loop graph (`q = {q}`). -/
+def quineGraph : PointedGraph where
+  V := Unit; root := (); edge _ _ := True
+
+/-- Canonical 2-vertex Boffa mutual 2-cycle (`0 ↔ 1`). -/
+def boffaTwoCycleGraph : PointedGraph where
+  V := Bool; root := false; edge a b := b = !a
+
+/-- Small-class ambient predicate closed under singletons, small steps, and `ℕ`-unions. -/
+structure SmallClassFamily (V : Type) : Type 1 where
+  IsSmall : (V → Prop) → Prop
+  small_singleton : ∀ v, IsSmall (fun w ↦ w = v)
+  small_step : ∀ P, IsSmall P → ∀ step : V → V → Prop, (∀ u, IsSmall (step u)) →
+    IsSmall (fun v ↦ ∃ u, P u ∧ step u v)
+  small_nat_union : ∀ F : Nat → V → Prop, (∀ n, IsSmall (F n)) →
+    IsSmall (fun v ↦ ∃ n, F n v)
+
+/-- `n`-step reachable vertex predicate from `G.root`. -/
+def ReachStep (G : PointedGraph) : Nat → G.V → Prop
+  | 0, v => v = G.root
+  | n + 1, v => ∃ u, ReachStep G n u ∧ G.edge u v
+
+/-- Total reachable subgraph `⋃_{n ∈ ℕ} γ^n({root})`. -/
+def ReachableFromRoot (G : PointedGraph) (v : G.V) : Prop :=
+  ∃ n, ReachStep G n v
+
+/-- Successor chain graph on `ℕ` witnessing Axis VI countable-union necessity. -/
+def natChainGraph : PointedGraph where
+  V := Nat; root := 0; edge m n := n = m + 1
+
+private theorem reachStep_natChain : ∀ n : Nat, ReachStep natChainGraph n n
+  | 0 => rfl
+  | n + 1 => ⟨n, reachStep_natChain n, rfl⟩
+
+private theorem reachStep_natChain_eq : ∀ n v : Nat, ReachStep natChainGraph n v → v = n
+  | 0, _, hv => hv
+  | n + 1, _, ⟨_, hu, hv⟩ => hv.trans (congrArg (· + 1) (reachStep_natChain_eq n _ hu))
+
+private theorem wf_not_bisim_quine (G : PointedGraph) (hwf : IsWellFoundedGraph G) :
+    ¬ Bisim G quineGraph := by
+  rintro ⟨R, ⟨_, hR⟩, hroot⟩
+  have hrec : ∀ x : G.V, Acc (fun y x ↦ G.edge x y) x → R x () → False := by
+    intro x hAcc
+    induction hAcc with
+    | intro x _ ih =>
+      intro hRx
+      obtain ⟨x', hex', hRx'⟩ := hR x () () hRx trivial
+      exact ih x' hex' hRx'
+  exact hrec G.root hwf hroot
+
+/-- **Axis VII Foundation vs. Bisimulation Theorem (Emerald, Axiom-Free).** -/
+theorem wellfounded_initial_vs_terminal_bisimulation :
+    (∀ G, Bisim G G) ∧
+    (∀ G₁ G₂, Bisim G₁ G₂ → Bisim G₂ G₁) ∧
+    (∀ G₁ G₂ G₃, Bisim G₁ G₂ → Bisim G₂ G₃ → Bisim G₁ G₃) ∧
+    Bisim quineGraph boffaTwoCycleGraph ∧
+    IsEmpty (PointedGraphIso quineGraph boffaTwoCycleGraph) ∧
+    (∀ G, IsWellFoundedGraph G → ¬ Bisim G quineGraph) ∧
+    (∀ (G : PointedGraph) (S : SmallClassFamily G.V),
+      (∀ u, S.IsSmall (fun v ↦ G.edge u v)) → S.IsSmall (ReachableFromRoot G)) ∧
+    (∀ n : Nat, ∃ N : Nat, ∀ v : Nat, ReachStep natChainGraph n v → v ≤ N) ∧
+    (¬ ∃ N : Nat, ∀ v : Nat, ReachableFromRoot natChainGraph v → v ≤ N) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.wellfounded_initial_vs_terminal_bisimulation' does not depend on any axioms -/\n#guard_msgs in\n#print axioms wellfounded_initial_vs_terminal_bisimulation"
+]
+
+[body]
+lean_body = """
+  refine ⟨bisim_refl, fun _ _ h ↦ bisim_symm h, fun _ _ _ h₁ h₂ ↦ bisim_trans h₁ h₂, ?_, ?_, wf_not_bisim_quine, ?_, ?_, ?_⟩
+  · refine ⟨fun _ _ ↦ True, ⟨fun _ y _ _ _ ↦ ⟨!y, rfl, trivial⟩, fun _ _ _ _ _ ↦ ⟨(), trivial, trivial⟩⟩, trivial⟩
+  · refine ⟨fun iso ↦ ?_⟩
+    have h0 : iso.equiv.invFun false = () := rfl
+    have h1 : iso.equiv.invFun true = () := rfl
+    have hEq : false = true :=
+      (iso.equiv.right_inv false).symm.trans
+        ((congrArg iso.equiv.toFun (h0.trans h1.symm)).trans (iso.equiv.right_inv true))
+    exact Bool.noConfusion hEq
+  · intro G S hEdge
+    have hStep : ∀ n : Nat, S.IsSmall (ReachStep G n) := by
+      intro n
+      induction n with
+      | zero => exact S.small_singleton G.root
+      | succ n ih => exact S.small_step (ReachStep G n) ih (fun u v ↦ G.edge u v) hEdge
+    exact S.small_nat_union (ReachStep G) hStep
+  · intro n
+    exact ⟨n, fun v hv ↦ by rw [reachStep_natChain_eq n v hv]; exact Nat.le_refl n⟩
+  · rintro ⟨N, hN⟩
+    exact Nat.not_succ_le_self N (hN (N + 1) ⟨N + 1, reachStep_natChain (N + 1)⟩)
+"""
+tex = """
+\\begin{theorem}[Axis~VII Bisimulation Equivalence, Quine--Boffa Escape, and Smallness Necessity]\\label{ch08:thm:wellfounded-initial-vs-terminal-bisimulation}%
+\\uses{vol1:thm:axis-vii-foundation}%
+Over pointed directed graphs $\\mathsf{PointedGraph}$ ($V, \\mathrm{root}, \\to$) with symmetric bisimulation $\\mathrm{Bisim}$ and well-foundedness predicate $\\mathrm{IsWellFoundedGraph}(G) := \\mathrm{Acc}(\\lambda y\\,x.\\, x \\to y, \\mathrm{root})$, constructively with zero axioms (stratum \\textbf{Emerald}):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Equivalence Closure:} $\\mathrm{Bisim}$ is reflexive, symmetric, and transitive.
+  \\item \\textbf{Quine and Boffa $2$-Cycle Escape from $\\mu\\mathcal{P}_{\\mathcal{S}}$:} The Quine self-loop graph $\\mathsf{quineGraph}$ ($\\mathbf{1}$, $() \\to ()$) and Boffa mutual $2$-cycle $\\mathsf{boffaTwoCycleGraph}$ ($\\mathbf{2}$, $a \\to !a$) are bisimilar yet non-isomorphic ($\\mathrm{IsEmpty}(\\mathsf{PointedGraphIso})$), and no well-founded pointed graph is bisimilar to $\\mathsf{quineGraph}$.
+  \\item \\textbf{Axis~VI Reachable-Subgraph Smallness Necessity:} For any small-class family $S$ closing singletons, single-step images, and $\\mathbb{N}$-indexed unions, $\\mathrm{ReachableFromRoot}(G) = \\bigcup_{n \\in \\mathbb{N}} \\gamma^n(\\{\\mathrm{root}\\})$ is $S$-small whenever vertex neighborhoods are $S$-small; conversely, $\\mathsf{natChainGraph}$ is bounded at each finite depth $n$ yet admits no global bound on $\\mathrm{ReachableFromRoot}$.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+Part~(1) constructs the identity, transpose, and relational-composition bisimulations directly. Part~(2) pairs the total relation on $\\mathbf{1} \\times \\mathbf{2}$ with the pigeonhole collapse of any bijection $\\mathbf{1} \\simeq \\mathbf{2}$ for non-isomorphism, and proves $\\neg\\,\\mathrm{Bisim}(G, \\mathsf{quineGraph})$ by structural induction on $\\mathrm{Acc}$~\\cite{osius1974,aczel1988}. Part~(3) proves smallness of $\\mathrm{ReachStep}(G, n)$ by induction on $n$ and applies $\\mathbb{N}$-union closure, while $\\mathsf{natChainGraph}$ reaches $N+1$ at step $N+1$~\\cite{joyal_moerdijk1995}.
+\\end{proof}
+"""
+
+[edges]
+logical_dep = ["vol1:thm:axis-vii-foundation"]
+lean_dep = []
+curriculum = ["vol1:thm:axis-vii-foundation"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Postnikov / Coinductive Completeness", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.wellfounded_initial_vs_terminal_bisimulation"
+purpose = "Zero-axiom Lean 4 theorem proving Bisim equivalence, Quine/Boffa escape from WF, and Axis VI N-union necessity"
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "thm:axis-vii-foundation"
+locator = "docs/ch07_sets_residuum.tex:242"
+purpose = "Volume I Axis VII foundation vs. anti-foundation theorem lifted to full pointed-graph bisimulation calculus"

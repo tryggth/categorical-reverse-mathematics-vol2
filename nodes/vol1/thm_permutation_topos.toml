@@ -1,0 +1,46 @@
+id = "vol1:thm:permutation-topos"
+kind = "vol1_external"
+title = "The Permutation-Topos Residuum Atlas in Cont(G) and T_odd Parity Torsor (Volume I)"
+chapter = "ch08"
+section = "8.1"
+seq_order = 803
+axis = "boffa_nu_anima"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["maclane_moerdijk1992", "kihara2026_perm"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/categorical_reverse_mathematics.tex:2416"
+vol1_label = "thm:permutation-topos"
+vol1_lean_symbol = "HomotopyCRM/NominalSimplicity.lean: T_odd (line 823), instAddTorsorEvenFinsetTOdd (line 847), isEmpty_t_odd_sections_empty (line 916), nonempty_t_odd_sections_singleton (line 940)"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+In Cont(G), SVC(S) always holds, AC/localicity holds iff U(G) = {G}, COSHEP and IAC hold iff U(G) has a minimal open subgroup (validating Guardrail 1: Cont(Sym(N)) |= LEM and ~IAC), and FAC_k holds iff no open subgroup acts fixed-point-freely on k points; on Sym(N), open-normal simplicity leaves H^1(Nom; Delta(Z/2Z)) = 0 while [T_odd] != 0 in H^1(Nom; EvenFinset).
+"""
+
+[body]
+tex = """
+\\begin{theorem}[Volume~I Grounding Contract: Permutation-Topos Residuum Atlas --- \\texttt{thm:permutation-topos}]\\label{vol1:thm:permutation-topos}%
+Pinned read-only to Volume~I (\\texttt{thm:permutation-topos}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:2416}; Lean~4 \\texttt{HomotopyCRM/NominalSimplicity.lean}: \\texttt{T\\_odd} at line~823, \\texttt{instAddTorsorEvenFinsetTOdd} at line~847, \\texttt{isEmpty\\_t\\_odd\\_sections\\_empty} at line~916, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{maclane_moerdijk1992,kihara2026_perm}. For a topological group $\\mathcal{G}$ with open-subgroup base, $\\mathbf{Cont}(\\mathcal{G}) \\models \\mathrm{SVC}(S)$, while $\\mathrm{IAC}$ and $\\mathrm{COSHEP}$ hold iff $\\mathcal{U}(\\mathcal{G})$ has a minimal open subgroup (failing in $\\mathbf{Nom} \\simeq \\mathbf{Cont}(\\mathrm{Sym}(\\mathbb{N}))$ per Guardrail~1, and leaving $H^1(\\mathbf{Nom}; \\Delta(\\mathbb{Z}/2\\mathbb{Z})) = 0$ beside the non-trivial odd-finset parity torsor $[\\mathcal{T}_{\\mathrm{odd}}] \\neq 0$).
+\\end{theorem}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Choice Calibration", "Torsion Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "thm:permutation-topos"
+locator = "docs/categorical_reverse_mathematics.tex:2416"
+purpose = "Pinned Volume I Permutation-Topos Residuum Atlas and T_odd parity torsor witness in NominalSimplicity.lean"

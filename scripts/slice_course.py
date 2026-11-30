@@ -70,6 +70,14 @@ COURSE_PACKS: dict[str, dict[str, str]] = {
         "section_title": r"Curriculum Cone and Four-Tier \texorpdfstring{$(\infty,\infty)$}{(infinity,infinity)}-Ladder / \texorpdfstring{$\mathbf{CatSp}$}{CatSp} Calibration Ledger",
         "extra_note": r" (sliced directly from Table~7.1 across \S\S 7.1--7.4)",
     },
+    "ch08:tab:axis7-boffa-anima-ledger": {
+        "stem": "course_pack_ch08_boffa_nu_anima",
+        "subtitle": r"Standalone Course Pack: Chapter~8 Aczel--Boffa Coalgebras, Rieger--Bernays Torsors, \& \texorpdfstring{$\nu\mathcal{P}_{\mathrm{Anima}}$}{nu P\_Anima} D\'ecalage",
+        "chapter_title": r"Aczel--Boffa Coalgebras, Rieger--Bernays Permutation Topoi, and \texorpdfstring{$\nu\mathcal{P}_{\mathrm{Anima}}$}{nu P\_Anima} D\'ecalage (Standalone Course Pack)",
+        "chapter_label": "ch:course-ch08-boffa-nu-anima",
+        "section_title": r"Curriculum Cone and Axis~VII / Univalent Multiset D\'ecalage Ledger",
+        "extra_note": r" (sliced directly from Table~8.1 across \S\S 8.1--8.4, including the \texttt{KernelArena} Sapphire certificate \texttt{ch09:thm:nu-anima-quine-double-loop-cert})",
+    },
 }
 
 

@@ -1,0 +1,52 @@
+id = "vol1:prop:boffa-torsors"
+kind = "vol1_external"
+title = "Boffa Hypersets, Rieger-Bernays Torsors, Material Extensionality, and nu P_Anima Fossil (Volume I)"
+chapter = "ch08"
+section = "8.1"
+seq_order = 802
+axis = "boffa_nu_anima"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["boffa1969", "bernays1954", "rieger1957", "gylterud2018", "ahrens_capriotti_spadotti2015"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/ch07_sets_residuum.tex:260"
+vol1_label = "prop:boffa-torsors"
+vol1_lean_symbol = "HomotopyCRM.SetsResiduum.boffa_twin_torsor (line 1002), boffa_twin_addTorsor (line 1096), zfset_ext_quot_gate (line 1152); docs/ch07_sets_residuum.tex:260,281,296"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+Weakening AFA to Boffa BAFA yields distinct Quine atoms Q_0 and slice Z/2Z twin torsor Q_0^{#(2)} ->> [Q_0]^2 in Cont(Sym(Q_0))/[Q_0]^2 while global H^1(Cont(Sym(Q_0)); Delta(Z/2Z)) = 0 lifts to [T_odd(Q_0)]; paired with prop:extensionality-truncation (ch07:281) and rem:nu-anima-fossil (ch07:296) identifying Boffa twins as the 0-truncated fossil of Omega(nu P_Anima, [q, q]) ~= Z/2Z.
+"""
+
+[body]
+tex = """
+\\begin{proposition}[Volume~I Grounding Contract: Boffa Torsors and $\\nu\\mathcal{P}_{\\mathrm{Anima}}$ Fossil --- \\texttt{prop:boffa-torsors}]\\label{vol1:prop:boffa-torsors}%
+Pinned read-only to Volume~I (\\texttt{prop:boffa-torsors} at \\texttt{docs/ch07\\_sets\\_residuum.tex:260}, \\texttt{prop:extensionality-truncation} at line~281, and \\texttt{rem:nu-anima-fossil} at line~296; Lean~4 \\texttt{HomotopyCRM.SetsResiduum.boffa\\_twin\\_torsor}, \\texttt{boffa\\_twin\\_addTorsor}, \\texttt{zfset\\_ext\\_quot\\_gate}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{boffa1969,bernays1954,rieger1957,gylterud2018,ahrens_capriotti_spadotti2015}. Under $\\mathsf{BAFA}$, distinct bisimilar Quine atoms $Q_0$ yield the pointless slice $\\mathbb{Z}/2\\mathbb{Z}$-torsor $Q_0^{\\#(2)} \\twoheadrightarrow [Q_0]^2$ over $\\mathbf{Cont}(\\mathrm{Sym}(Q_0))/[Q_0]^2$ and the global parity torsor $[\\mathcal{T}_{\\mathrm{odd}}(Q_0)]$, exhibiting $V_{\\mathsf{BAFA}}$ as the $0$-truncated $1$-categorical shadow of $\\Omega(\\nu\\mathcal{P}_{\\mathrm{Anima}}, [q, q]) \\cong \\mathbb{Z}/2\\mathbb{Z}$.
+\\end{proposition}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Torsion Obstruction", "Cohomological / Spectral Obstruction", "Homotopy Type / Classifying Space"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "prop:boffa-torsors"
+locator = "docs/ch07_sets_residuum.tex:260"
+purpose = "Pinned Volume I Boffa twin torsor contract and Rieger-Bernays slice vs. global H^1 contrast"
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "rem:nu-anima-fossil"
+locator = "docs/ch07_sets_residuum.tex:296"
+purpose = "Pinned Volume I Remark identifying Boffa twins as the 0-truncated fossil of Omega(nu P_Anima, [q,q]) ~= Z/2Z"

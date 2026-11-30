@@ -1,0 +1,190 @@
+id = "ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity"
+kind = "theorem"
+title = "Gylterud Outer 0-Truncation Multiplicity vs. Hereditary (-1)-Truncation Set Rigidity"
+chapter = "ch08"
+section = "8.1"
+seq_order = 816
+axis = "boffa_nu_anima"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["gylterud2018", "gylterud_stenholm_veltri2026"]
+
+[spec]
+statement = "Constructively with zero axioms (stratum Emerald) on inductive multiset trees WMultiset (empty emptyW, singleton singleEmptyW = [emptyW], doubleton doubleEmptyW = [emptyW, emptyW]): (1) root-bijection multiset equivalence MultisetEquiv distinguishes doubleEmptyW from singleEmptyW (~ MultisetEquiv doubleEmptyW singleEmptyW), while doubleEmptyW admits a non-identity order-2 swap automorphism doubleEmptySwap : MultisetRootAut doubleEmptyW (whereas WExtEq doubleEmptyW singleEmptyW holds extensionally); (2) hereditary fiberwise (-1)-truncation IsIterativeSet (injectivity up to WExtEq at every branching node) accepts emptyW and singleEmptyW, rejects doubleEmptyW, and kills every root automorphism on every iterative set (forall n f, IsIterativeSet (.sup n f) -> forall alpha : MultisetRootAut (.sup n f), forall i, alpha.1.toFun i = i)."
+hypotheses = []
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.CoalgebraicHypersets"
+imports = [
+  "Mathlib.Logic.Equiv.Defs",
+  "Mathlib.Logic.IsEmpty.Defs"
+]
+decl_names = [
+  "HomotopyCRM.Vol2.WMultiset",
+  "HomotopyCRM.Vol2.emptyW",
+  "HomotopyCRM.Vol2.singleEmptyW",
+  "HomotopyCRM.Vol2.doubleEmptyW",
+  "HomotopyCRM.Vol2.MultisetEquiv",
+  "HomotopyCRM.Vol2.WExtEq",
+  "HomotopyCRM.Vol2.MultisetRootAut",
+  "HomotopyCRM.Vol2.IsIterativeSet",
+  "HomotopyCRM.Vol2.doubleEmptySwap",
+  "HomotopyCRM.Vol2.gylterud_hereditary_minus1_vs_multiset_multiplicity"
+]
+expected_axioms = []
+lean_signature = """
+/-- Inductive finite-branching iterative multiset trees modeling `μ P_Anima`. -/
+inductive WMultiset : Type where
+  | sup (n : Nat) (f : Fin n → WMultiset) : WMultiset
+
+/-- Empty iterative multiset `∅_W`. -/
+def emptyW : WMultiset :=
+  .sup 0 (fun i ↦ False.elim (Nat.not_lt_zero i.1 i.2))
+
+/-- Singleton `[∅_W]`. -/
+def singleEmptyW : WMultiset :=
+  .sup 1 (fun _ ↦ emptyW)
+
+/-- Doubleton `[∅_W, ∅_W]` preserving multiplicity `2 ≠ 1`. -/
+def doubleEmptyW : WMultiset :=
+  .sup 2 (fun _ ↦ emptyW)
+
+/-- Outer `0`-truncated multiset equivalence (root bijection preserving branches). -/
+inductive MultisetEquiv : WMultiset → WMultiset → Prop where
+  | mk {m n : Nat} {f : Fin m → WMultiset} {g : Fin n → WMultiset}
+      (e : Fin m ≃ Fin n) :
+      (∀ i : Fin m, MultisetEquiv (f i) (g (e.toFun i))) →
+      MultisetEquiv (.sup m f) (.sup n g)
+
+/-- Extensional bisimilarity / membership equivalence on `WMultiset`. -/
+def WExtEq : WMultiset → WMultiset → Prop
+  | .sup _ f, .sup _ g =>
+      (∀ i, ∃ j, WExtEq (f i) (g j)) ∧ (∀ j, ∃ i, WExtEq (f i) (g j))
+
+/-- Root automorphism group of a multiset node (bijection on labels up to `MultisetEquiv`). -/
+def MultisetRootAut : WMultiset → Type
+  | .sup n f => { e : Fin n ≃ Fin n // ∀ i, MultisetEquiv (f i) (f (e.toFun i)) }
+
+/-- Gylterud's hereditary fiberwise `(-1)`-truncation carving out iterative sets inside `M`. -/
+inductive IsIterativeSet : WMultiset → Prop where
+  | mk {n : Nat} {f : Fin n → WMultiset} :
+      (∀ i j : Fin n, WExtEq (f i) (f j) → i = j) →
+      (∀ i : Fin n, IsIterativeSet (f i)) →
+      IsIterativeSet (.sup n f)
+
+private theorem multisetEquiv_refl : ∀ t : WMultiset, MultisetEquiv t t
+  | .sup n f => MultisetEquiv.mk (Equiv.refl (Fin n)) (fun i ↦ multisetEquiv_refl (f i))
+
+private theorem wExtEq_refl : ∀ t : WMultiset, WExtEq t t
+  | .sup _ f => ⟨fun i ↦ ⟨i, wExtEq_refl (f i)⟩, fun j ↦ ⟨j, wExtEq_refl (f j)⟩⟩
+
+private theorem multisetEquiv_to_wExtEq : ∀ {x y : WMultiset}, MultisetEquiv x y → WExtEq x y
+  | _, _, .mk e h =>
+      ⟨fun i ↦ ⟨e.toFun i, multisetEquiv_to_wExtEq (h i)⟩,
+       fun j ↦ ⟨e.invFun j, by
+         have hj := multisetEquiv_to_wExtEq (h (e.invFun j))
+         rw [e.right_inv j] at hj
+         exact hj⟩⟩
+
+private def fin2SwapFun (i : Fin 2) : Fin 2 :=
+  if i.1 = 0 then ⟨1, by decide⟩ else ⟨0, by decide⟩
+
+private theorem fin2SwapFun_invol (i : Fin 2) : fin2SwapFun (fin2SwapFun i) = i := by
+  rcases i with ⟨_ | _ | _, hi⟩
+  · rfl
+  · rfl
+  · exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ (Nat.lt_of_succ_lt_succ hi)))
+
+/-- Explicit order-`2` swap automorphism on `[∅_W, ∅_W]`. -/
+def doubleEmptySwap : MultisetRootAut doubleEmptyW :=
+  ⟨⟨fin2SwapFun, fin2SwapFun, fin2SwapFun_invol, fin2SwapFun_invol⟩,
+   fun _ ↦ multisetEquiv_refl emptyW⟩
+
+/-- **Gylterud Multiplicity vs. Hereditary (-1)-Truncation Theorem (Emerald, Axiom-Free).** -/
+theorem gylterud_hereditary_minus1_vs_multiset_multiplicity :
+    (¬ MultisetEquiv doubleEmptyW singleEmptyW) ∧
+    WExtEq doubleEmptyW singleEmptyW ∧
+    (doubleEmptySwap.1.toFun ⟨0, by decide⟩ = ⟨1, by decide⟩ ∧
+      ∀ i : Fin 2, doubleEmptySwap.1.toFun (doubleEmptySwap.1.toFun i) = i) ∧
+    IsIterativeSet emptyW ∧
+    IsIterativeSet singleEmptyW ∧
+    ¬ IsIterativeSet doubleEmptyW ∧
+    (∀ {n : Nat} {f : Fin n → WMultiset}, IsIterativeSet (.sup n f) →
+      ∀ (α : MultisetRootAut (.sup n f)) (i : Fin n), α.1.toFun i = i) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.gylterud_hereditary_minus1_vs_multiset_multiplicity' does not depend on any axioms -/\n#guard_msgs in\n#print axioms gylterud_hereditary_minus1_vs_multiset_multiplicity"
+]
+
+[body]
+lean_body = """
+  refine ⟨?_, ?_, ⟨rfl, fin2SwapFun_invol⟩, ?_, ?_, ?_, ?_⟩
+  · rintro ⟨e, _⟩
+    have h01 : e.toFun ⟨0, by decide⟩ = e.toFun ⟨1, by decide⟩ := by
+      rcases e.toFun ⟨0, by decide⟩ with ⟨_ | _, h0⟩
+      · rcases e.toFun ⟨1, by decide⟩ with ⟨_ | _, h1⟩
+        · rfl
+        · exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ h1))
+      · exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ h0))
+    have h01' : (⟨0, by decide⟩ : Fin 2) = ⟨1, by decide⟩ :=
+      (e.left_inv _).symm.trans ((congrArg e.invFun h01).trans (e.left_inv _))
+    exact Nat.noConfusion (congrArg Fin.val h01')
+  · exact ⟨fun _ ↦ ⟨⟨0, by decide⟩, wExtEq_refl emptyW⟩,
+      fun _ ↦ ⟨⟨0, by decide⟩, wExtEq_refl emptyW⟩⟩
+  · exact IsIterativeSet.mk (fun i _ _ ↦ False.elim (Nat.not_lt_zero i.1 i.2))
+      (fun i ↦ False.elim (Nat.not_lt_zero i.1 i.2))
+  · refine IsIterativeSet.mk (fun i j _ ↦ ?_) (fun _ ↦ ?_)
+    · rcases i with ⟨_ | _, hi⟩ <;> rcases j with ⟨_ | _, hj⟩
+      · rfl
+      · exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ hj))
+      · exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ hi))
+      · exact False.elim (Nat.not_lt_zero _ (Nat.lt_of_succ_lt_succ hi))
+    · exact IsIterativeSet.mk (fun i _ _ ↦ False.elim (Nat.not_lt_zero i.1 i.2))
+        (fun i ↦ False.elim (Nat.not_lt_zero i.1 i.2))
+  · intro hIt
+    cases hIt with
+    | mk hInj _ =>
+      have h01 := hInj ⟨0, by decide⟩ ⟨1, by decide⟩ (wExtEq_refl emptyW)
+      exact Nat.noConfusion (congrArg Fin.val h01)
+  · intro n f hIt α i
+    cases hIt with
+    | mk hInj _ => exact (hInj i (α.1.toFun i) (multisetEquiv_to_wExtEq (α.2 i))).symm
+"""
+tex = """
+\\begin{theorem}[Gylterud's Separation: Outer $0$-Truncation vs.\\ Hereditary $(-1)$-Truncation]\\label{ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity}%
+\\uses{vol1:prop:boffa-torsors}%
+Over finite-branching iterative multiset trees $\\mathsf{WMultiset}$ ($\\emptyset_W$, $[\\emptyset_W]$, $[\\emptyset_W, \\emptyset_W]$), constructively with zero axioms (stratum \\textbf{Emerald})~\\cite{gylterud2018,gylterud_stenholm_veltri2026}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Outer $0$-Truncation Preserves Multiplicity:} Root-bijection equivalence $\\mathsf{MultisetEquiv}$ separates $[\\emptyset_W, \\emptyset_W]$ from $[\\emptyset_W]$ while $[\\emptyset_W, \\emptyset_W]$ carries an explicit order-$2$ swap automorphism $\\mathsf{doubleEmptySwap}$ (even though both are extensionally bisimilar under $\\mathsf{WExtEq}$).
+  \\item \\textbf{Hereditary Fiberwise $(-1)$-Truncation Carves Out Rigid Sets:} Requiring every branching map to be injective modulo $\\mathsf{WExtEq}$ ($\\mathsf{IsIterativeSet}$) accepts $\\emptyset_W$ and $[\\emptyset_W]$, rejects $[\\emptyset_W, \\emptyset_W]$, and forces every root automorphism of any iterative set to equal the identity.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+In~(1), any bijection $\\mathbf{2} \\simeq \\mathbf{1}$ collapses $0$ and $1$, while $\\mathsf{doubleEmptySwap}$ flips $\\mathrm{Fin}\\,2$ and preserves $\\emptyset_W$ at both branches. In~(2), $\\mathrm{Fin}\\,1$ is a subsingleton while $[\\emptyset_W, \\emptyset_W]$ fails injectivity at $0 \\neq 1$; for any $\\alpha \\in \\mathsf{MultisetRootAut}(\\mathrm{sup}(n, f))$, every $\\mathsf{MultisetEquiv}$ lifts to $\\mathsf{WExtEq}$, so injectivity forces $\\alpha(i) = i$ everywhere.
+\\end{proof}
+"""
+
+[edges]
+logical_dep = ["vol1:prop:boffa-torsors"]
+lean_dep = []
+curriculum = ["vol1:prop:boffa-torsors"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Topological Separation", "Inhabitation & Finiteness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.gylterud_hereditary_minus1_vs_multiset_multiplicity"
+purpose = "Zero-axiom Lean 4 proof separating outer 0-truncated multiset multiplicity from hereditary (-1)-truncated rigid sets"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gylterud2018"
+locator = "MPCPS 169(1) / JSL 83(3), Thm. 3.9"
+purpose = "Gylterud hereditary (-1)-truncation carving iterative sets out of univalent multisets"

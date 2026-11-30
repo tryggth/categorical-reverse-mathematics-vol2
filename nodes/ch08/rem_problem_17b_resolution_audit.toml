@@ -1,0 +1,55 @@
+id = "ch08:rem:problem-17b-resolution-audit"
+kind = "remark"
+title = "Resolution Audit for Volume I Open Problem 17 (Parts 17a + 17b) and Axis VII Hypergraph Coherence"
+chapter = "ch08"
+section = "8.3"
+seq_order = 862
+axis = "boffa_nu_anima"
+grounding_tier = "prose_proof"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["boffa1969", "gylterud_stenholm_veltri2026", "kihara2026_perm"]
+
+[spec]
+statement = "Synthesizes the joint Volume II resolution of Volume I Open Problem 17 (vol1:prob:open-17-piset-and-nu-anima): Part 17a (horizontal pi_Set transgression along ch03:thm:piset-transgression-exactness and ch03:thm:two-valve-transgression-dichotomy) together with Part 17b (Sapphire KernelArena certificate ch09:thm:nu-anima-quine-double-loop-cert and Emerald Lean 4 decalage theorem ch08:thm:nu-anima-rieger-bernays-decalage), cross-checked against the 6x6 hypergraph matrix ch08_axis7_hyperset_anima_grid (unseparated_pairs = 0)."
+
+[body]
+tex = """
+\\begin{remark}[Complete Resolution Audit of Volume~I Open Problem~17 (Parts~17a and~17b)]\\label{ch08:rem:problem-17b-resolution-audit}%
+\\uses{vol1:prob:open-17-piset-and-nu-anima,ch03:thm:piset-transgression-exactness,ch03:thm:two-valve-transgression-dichotomy,ch09:thm:nu-anima-quine-double-loop-cert,ch08:thm:nu-anima-rieger-bernays-decalage}%
+Combining Chapter~3's horizontal transgression calculus (Theorems~\\ref{ch03:thm:piset-transgression-exactness} and~\\ref{ch03:thm:two-valve-transgression-dichotomy}, resolving Part~17a) with \\texttt{KernelArena} Rung~2's \\textbf{Sapphire} certificate (Theorem~\\ref{ch09:thm:nu-anima-quine-double-loop-cert}) and Theorem~\\ref{ch08:thm:nu-anima-rieger-bernays-decalage} (\\textbf{Emerald}, resolving Part~17b) closes Volume~I Open Problem~17 (Problem~\\ref{vol1:prob:open-17-piset-and-nu-anima}) across both strata~\\cite{boffa1969,gylterud_stenholm_veltri2026,kihara2026_perm}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Internal Source to Slice Torsor:} The univalent double-loop $\\Omega({{sym:nu-anima}}, {{sym:quine-pair}}) \\cong \\mathbb{Z}/2\\mathbb{Z}$ certified inside zero-\\texttt{Mathlib} 2LTT transports along the $\\mathrm{Sym}(Q_0)$-equivariant d\\'ecalage isomorphism $\\mathsf{FramingFiber}_2(Q_0, P) \\simeq \\mathsf{OrderedTwinFiber}(Q_0, P)$ directly onto the pointless slice twin torsor {{sym:twin-cover}} in {{sym:cont-sym}}/$[Q_0]^2$, while $( -1 )$-truncation annihilates $\\mathbb{Z}/2\\mathbb{Z}$ holonomy to recover {{sym:v-afa}}.
+  \\item \\textbf{Axis~VII Hypergraph Audit:} The $6 \\times 6$ incidence matrix \\texttt{ch08\\_axis7\\_hyperset\\_anima\\_grid} separates all six probes against the six Touchstone worlds ({{sym:v-zf}}, {{sym:izf-nonext}}, {{sym:v-afa}}, {{sym:v-bafa}}/{{sym:cont-sym}}, {{sym:mu-anima}}, and {{sym:nu-anima}}) with \\texttt{unseparated\\_pairs = 0}.
+\\end{enumerate}
+\\end{remark}
+"""
+
+[edges]
+logical_dep = [
+  "vol1:prob:open-17-piset-and-nu-anima",
+  "ch03:thm:piset-transgression-exactness",
+  "ch03:thm:two-valve-transgression-dichotomy",
+  "ch09:thm:nu-anima-quine-double-loop-cert",
+  "ch08:thm:nu-anima-rieger-bernays-decalage"
+]
+lean_dep = []
+curriculum = ["ch08:thm:nu-anima-rieger-bernays-decalage"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "English language proof in monograph"
+blueprint_tier = "none"
+characterization_types = ["Conservation / Solvency", "Cohomological / Spectral Obstruction"]
+witness_scope = "Joint resolution audit of Vol I Problem 17 (Ch. 3 + Rung 2 + Ch. 8) and 6x6 Axis VII hypergraph (unseparated_pairs = 0)"
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "prob:open-17"
+locator = "docs/categorical_reverse_mathematics.tex:3126"
+purpose = "Pinned Volume I Open Problem 17 resolved across Parts 17a and 17b"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch08:thm:nu-anima-rieger-bernays-decalage"
+purpose = "Synthesis of Emerald Lean 4 decalage and Sapphire Rung 2 [q,q] holonomy certificate"

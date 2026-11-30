@@ -68,8 +68,12 @@ CHAPTER_HEADERS = {
         r"\chapter{Metatheoretic Calibration of the Four-Tier \texorpdfstring{$(\infty,\infty)$}{(infinity,infinity)}-Localization Ladder and \texorpdfstring{$\mathbf{CatSp}$}{CatSp}}\label{ch:inf-inf-calibration}",
         "",
     ],
+    "ch08": [
+        r"\part{Axis VII --- Coalgebraic Hypersets, Univalent Multisets, and Higher Symmetry}\label{part:2ltt-tcb}",
+        r"\chapter{Aczel--Boffa Coalgebras, Rieger--Bernays Permutation Topoi, and \texorpdfstring{$\nu\mathcal{P}_{\mathrm{Anima}}$}{nu P\_Anima} D\'ecalage}\label{ch:boffa-nu-anima}",
+        "",
+    ],
     "ch09": [
-        r"\part{Axis VII: Coalgebraic Hypersets, Univalent Multisets, and Higher Symmetry}\label{part:2ltt-tcb}",
         r"\chapter{Cartesian Cubical 2LTT, \texorpdfstring{$\mathsf{V}$}{V}-Univalence, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rungs~1--2}\label{ch:tcb-rung1-2ltt}",
         "",
     ],
@@ -191,6 +195,22 @@ SECTION_TITLES = {
     "7.4": (
         r"Directed Categorical Spectra \texorpdfstring{$\mathbf{CatSp}$}{CatSp} and the \texorpdfstring{$\pi_{\le 0}$}{pi_{<=0}} Group-Completion Collapse Wall",
         "sec:directed-catsp-collapse",
+    ),
+    "8.1": (
+        r"Axis~VII Foundation, \texorpdfstring{$\mathsf{AFA}$}{AFA} Quotient Descent, and Gylterud Truncations",
+        "sec:axis7-afa-gylterud",
+    ),
+    "8.2": (
+        r"Rieger--Bernays Permutation Topoi, Slice vs.\ Global Torsors, and Guardrail~1",
+        "sec:rieger-bernays-guardrail1",
+    ),
+    "8.3": (
+        r"Univalent D\'ecalage from \texorpdfstring{$\nu\mathcal{P}_{\mathrm{Anima}}$}{nu P\_Anima} (Resolving Problem~17b)",
+        "sec:nu-anima-decalage",
+    ),
+    "8.4": (
+        r"Perfect-Kernel Linearization Scotoma, Wall's \texorpdfstring{$D_2$}{D\_2} Bridge, and Higher Horizons",
+        "sec:wall-d2-relation-gap",
     ),
     "9.1": (
         r"Cartesian Cubical 2LTT, Univalent Transport, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~1",

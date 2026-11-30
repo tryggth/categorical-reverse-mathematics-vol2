@@ -1,0 +1,150 @@
+id = "ch08:tab:axis7-boffa-anima-ledger"
+kind = "summary_table"
+title = "Table 8.1: Axis VII Coalgebraic Hypersets, Rieger-Bernays Torsors, nu P_Anima Decalage, and Dim-2 Linearization Ledger"
+chapter = "ch08"
+section = "8.4"
+seq_order = 890
+axis = "boffa_nu_anima"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["aczel1988", "boffa1969", "friedman1973_izf", "gylterud2018", "gylterud_stenholm_veltri2026", "kihara2026_perm", "wall1965_finiteness", "bbmn2023_relgap"]
+
+[body]
+tex = """
+\\begin{table}[htbp]
+\\centering
+\\scriptsize
+\\setlength{\\tabcolsep}{2.2pt}
+\\renewcommand{\\arraystretch}{1.14}
+\\begin{tabularx}{\\textwidth}{@{}P{0.15\\textwidth}P{0.14\\textwidth}P{0.18\\textwidth}P{0.17\\textwidth}YY@{}}
+\\toprule
+\\textbf{Universe / Stratum} & \\textbf{Badge / Axioms} & \\textbf{Canonical Touchstone} & \\textbf{Active Operational Currency} & \\textbf{Symmetry / Choice Mechanism} & \\textbf{Key Reference} \\\\
+\\midrule
+${{sym:v-zf}} \\simeq \\mu{{sym:ps-func}}$ & \\textbf{Emerald} (\\texttt{[]}) & Well-founded graphs; $\\mathrm{natChainGraph}$ & Zero-Oracle Gauge + Axis~VI $\\mathbb{N}$-union & Rigid $\\in$-induction; excludes Quine $q$ and $2$-cycles & {{ref:vol1:thm:axis-vii-foundation}}, {{ref:ch08:thm:wellfounded-initial-vs-terminal-bisimulation}} \\\\
+${{sym:izf-nonext}}$ / \\texttt{PSet} & \\textbf{Emerald} / Prose & Pre-quotient trees; $V_{\\mathsf{ZF}}$ equiv & Inverted Clamping Cost (quotient gap) & Equiconsistent with $\\mathsf{ZF}$, lacks direct quotient elimination~\\cite{friedman1973_izf} & {{ref:ch08:claim:friedman1973-izf-nonext-and-bafa-models}} \\\\
+${{sym:v-afa}} \\simeq \\nu{{sym:ps-func}}$ & \\textbf{Amber} (\\texttt{Quot.sound, propext}) & $\\mathsf{AFAQuot}$, unique Quine $q = \\{q\\}$ & Inverted Clamping Cost & Collapses Boffa $2$-cycles and $[q,q]$ multiplicity without Choice~\\cite{aczel1988} & {{ref:ch08:prop:apg-bisimulation-quotient-afa-gate}} \\\\
+${{sym:v-bafa}}$ / {{sym:cont-sym}} & \\textbf{Emerald} (\\texttt{[]}) & {{sym:twin-cover}}, {{sym:t-odd}}, discrete $\\mathbf{Set}^{A_5}$ & Zero-Oracle Gauge Coherence Cost & Guardrail~1 refutes $\\mathrm{IAC}$ ($H^1=0$ globally, slice $\\mathbb{Z}/2\\mathbb{Z}$ torsor); $\\mathbf{Set}^{A_5} \\models \\mathrm{IAC} \\wedge \\neg\\mathrm{AC}$~\\cite{boffa1969,kihara2026_perm} & {{ref:ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma}}, {{ref:ch08:prop:guardrail1-discrete-a5-iac-separation}}, {{ref:ch08:claim:schreier-ulam-kihara-permutation-atlas}} \\\\
+$M = \\mu{{sym:p-anima}}$ & \\textbf{Emerald} (\\texttt{[]}) & $[\\emptyset_W, \\emptyset_W]$ vs.\\ $\\mathsf{IsIterativeSet}$ & Zero-Oracle Gauge Cost & $0$-truncation keeps multiplicity ($\\pi_1(\\underline{\\mathbf{2}})\\cong\\mathbb{Z}/2\\mathbb{Z}$); $(-1)$-truncation restores rigid sets~\\cite{gylterud2018} & {{ref:ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity}} \\\\
+${{sym:nu-anima}}$ + Dim-2 $D_2$ & \\textbf{Sapphire} + \\textbf{Emerald} & ${{sym:quine-pair}}$ ($\\mathbb{Z}/2\\mathbb{Z}$), $c_2$ ($D_4$), $A_5$ in $Y^+$ & Zero-Oracle + Inverted Clamping & Equivariant d\\'ecalage $\\Omega({{sym:nu-anima}}, {{sym:quine-pair}}) \\to {{sym:twin-cover}}$; abelianization scotoma at $D_2$~\\cite{gylterud_stenholm_veltri2026,wall1965_finiteness,bbmn2023_relgap} & {{ref:ch09:thm:nu-anima-quine-double-loop-cert}}, {{ref:ch08:thm:nu-anima-rieger-bernays-decalage}}, {{ref:ch08:rem:problem-17b-resolution-audit}}, {{ref:ch08:prop:perfect-kernel-abelianization-scotoma}}, {{ref:ch08:claim:wall-d2-relation-gap-linearization-residuum}}, {{ref:ch08:prob:higher-rieger-bernays-wreath-decalage}} \\\\
+\\bottomrule
+\\end{tabularx}
+\\caption{Chapter~8 master ledger calibrating Axis~VII coalgebraic hypersets, Friedman's quotient cost, Rieger--Bernays permutation topoi under Guardrail~1, Gylterud's univalent multisets, Problem~17b d\\'ecalage from ${{sym:nu-anima}}$, and Wall's $D_2$ perfect-kernel linearization cliff across \\textbf{Emerald}, \\textbf{Amber}, and \\textbf{Sapphire} strata.}
+\\label{ch08:tab:axis7-boffa-anima-ledger}
+\\end{table}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "vol1:prob:open-17-piset-and-nu-anima",
+  "vol1:thm:axis-vii-foundation",
+  "vol1:prop:boffa-torsors",
+  "vol1:thm:permutation-topos",
+  "ch08:prose:part4-ch08-roadmap",
+  "ch08:thm:wellfounded-initial-vs-terminal-bisimulation",
+  "ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity",
+  "ch08:prop:apg-bisimulation-quotient-afa-gate",
+  "ch08:claim:friedman1973-izf-nonext-and-bafa-models",
+  "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma",
+  "ch08:prop:guardrail1-discrete-a5-iac-separation",
+  "ch08:claim:schreier-ulam-kihara-permutation-atlas",
+  "ch09:thm:nu-anima-quine-double-loop-cert",
+  "ch08:thm:nu-anima-rieger-bernays-decalage",
+  "ch08:rem:problem-17b-resolution-audit",
+  "ch08:prop:perfect-kernel-abelianization-scotoma",
+  "ch08:claim:wall-d2-relation-gap-linearization-residuum",
+  "ch08:prob:higher-rieger-bernays-wreath-decalage"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:prob:open-17-piset-and-nu-anima"
+locked_spec_hash = "8a36096be6b2cdb3b448aca7ce22df10ea6d5120832ff81ec96fb22bd886736f"
+scope_note = "Table 8.1 calibration of Volume I Open Problem 17"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:wellfounded-initial-vs-terminal-bisimulation"
+locked_spec_hash = "db4570e58500c3ef79c908a37226ddd585d0c8bb924fe7207a45240ed652a476"
+scope_note = "Table 8.1 row 1: V_ZF vs. Quine/Boffa escape and N-union smallness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity"
+locked_spec_hash = "932eec4ede63d9ae193e092b6a07030a8897c3a852fde841ce93138c1d185291"
+scope_note = "Table 8.1 row 5: Gylterud 0-truncation multiplicity vs. (-1)-truncation rigidity"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prop:apg-bisimulation-quotient-afa-gate"
+locked_spec_hash = "52d986cfeb1e27fdc9ac268f518f6cf3040ead5b3d662f9591f38c571f4b272e"
+scope_note = "Table 8.1 row 3: Amber AFAQuot gate without Choice"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:claim:friedman1973-izf-nonext-and-bafa-models"
+locked_spec_hash = "a6a630f8952580fdc0bfdb6b50bd85c9bad79e6164557e2ee3d81ce5dbc8631d"
+scope_note = "Table 8.1 row 2: Friedman IZF_non-ext quotient cost"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma"
+locked_spec_hash = "eeee58e088d669840c3be4e0552a94376e86adf0767250fbc219a66fa683ad4e"
+scope_note = "Table 8.1 row 4: Guardrail 1 IAC refutation, slice Z/2Z torsor, and T_odd"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prop:guardrail1-discrete-a5-iac-separation"
+locked_spec_hash = "26c672072c7aa25585e2c8f5e2a086a0cd0fa08ad9fd1a23bac37f3265362a7e"
+scope_note = "Table 8.1 row 4: discrete Set^{A_5} IAC without AC positive witness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:claim:schreier-ulam-kihara-permutation-atlas"
+locked_spec_hash = "7eff731aada4289a17611af7275962356eb5974bbad184ccacb3e040d48f94de"
+scope_note = "Table 8.1 row 4: Schreier-Ulam simplicity and Kihara permutation choice atlas"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:nu-anima-quine-double-loop-cert"
+locked_spec_hash = "819541389be8f4e45589ec2a6d24dedfcbb4380f4ec094a622da4023b2485b2c"
+scope_note = "Table 8.1 row 6: Sapphire KernelArena Rung 2 [q,q] Z/2Z certificate"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:nu-anima-rieger-bernays-decalage"
+locked_spec_hash = "b4e0edfb9c8011b8b5f700e9fa0520a38200a3e6d06a9b224fd1d4d5417c865d"
+scope_note = "Table 8.1 row 6: nu P_Anima decalage onto Cont(Sym(Q_0)) resolving Problem 17b"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:rem:problem-17b-resolution-audit"
+locked_spec_hash = "9d1353d5b4f8029578f57d19934f36c4fe88858d7469e346ee58003666c73d71"
+scope_note = "Table 8.1 row 6: Problem 17 joint audit and 6x6 hypergraph coherence"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prop:perfect-kernel-abelianization-scotoma"
+locked_spec_hash = "c91bb86b1428cc514b2d0d61ffcf3e97d33baf6b471a60a0957b6a45eca29302"
+scope_note = "Table 8.1 row 6: perfect-kernel abelianization blindness and A_5 probe"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:claim:wall-d2-relation-gap-linearization-residuum"
+locked_spec_hash = "286f21f6a92a05e7ced3bc26f5f98d16e0793f744328b265288ffeb0d5dcc48f"
+scope_note = "Table 8.1 row 6: Wall D_2 relation-gap counterexamples and Quillen Y^+"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prob:higher-rieger-bernays-wreath-decalage"
+locked_spec_hash = "3bac46169c5facbbd21a24a59184690cb4f698ef1288b278af3785b1fe397b88"
+scope_note = "Table 8.1 row 6: Open Problem 8.1 pro-2 wreath-product decalage"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Choice Calibration", "Torsion Obstruction", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma"
+purpose = "Table 8.1 summary of Guardrail 1 IAC refutation, slice twin torsor, and global T_odd"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch08:thm:nu-anima-rieger-bernays-decalage"
+purpose = "Table 8.1 summary of nu P_Anima loop hierarchy and Sym(Q_0)-equivariant decalage"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch09:thm:nu-anima-quine-double-loop-cert"
+purpose = "Table 8.1 summary of Sapphire KernelArena Rung 2 [q,q] Z/2Z holonomy certificate"

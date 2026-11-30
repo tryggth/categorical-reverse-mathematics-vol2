@@ -1,0 +1,112 @@
+grid_id = "ch08_axis7_hyperset_anima_grid"
+title = "Chapter 8 Axis VII Coalgebras, Rieger-Bernays Torsors, & nu P_Anima Touchstone Grid"
+chapter = "ch08"
+
+[[probes]]
+id = "WF_Foundation"
+label = "Well-Foundedness / Foundation (Acc in-induction, mu P)"
+
+[[probes]]
+id = "Quot_Extensionality"
+label = "Extensional Quotient Collapse (Quot.sound / AFA maximum bisimulation)"
+
+[[probes]]
+id = "Bisim_Quine_Twins"
+label = "Distinct Bisimilar Quine Twins (a = {a} != b = {b} in V_BAFA / Cont(Sym(Q_0)))"
+
+[[probes]]
+id = "Multiset_Multiplicity"
+label = "Intensional Multiset Multiplicity ([{}, {}] != [{}])"
+
+[[probes]]
+id = "Univalent_WF_Loop"
+label = "Well-Founded Univalent Loop Symmetry (pi_1(M, [2]) ~= Z/2Z)"
+
+[[probes]]
+id = "Quine_Loop_ZMod2"
+label = "Non-Trivial [q, q] Loop Holonomy (Omega(nu P_Anima, [q, q]) ~= Z/2Z)"
+
+[[touchstones]]
+id = "V_ZF"
+label = "Cumulative ZF Hierarchy V_ZF ~= mu P_S (well-founded + extensional)"
+k_ast = 2
+sat = ["WF_Foundation", "Quot_Extensionality"]
+
+[[touchstones]]
+id = "IZF_NonExt"
+label = "Non-Extensional IZF_non-ext / PSet (well-founded, pre-quotient multiplicity)"
+k_ast = 2
+sat = ["WF_Foundation", "Multiset_Multiplicity"]
+
+[[touchstones]]
+id = "V_AFA"
+label = "Aczel Anti-Foundation V_AFA ~= nu P_S (non-wf, collapses bisimilar twins)"
+k_ast = 2
+sat = ["Quot_Extensionality"]
+
+[[touchstones]]
+id = "V_BAFA_Nom"
+label = "Boffa V_BAFA / Cont(Sym(Q_0)) (distinct Quine twins + slice Z/2Z torsor, 0-truncated)"
+k_ast = 3
+sat = ["Bisim_Quine_Twins"]
+
+[[touchstones]]
+id = "M_Mu_Anima"
+label = "Gylterud Well-Founded Iterative Multisets M = mu P_Anima (pi_1([2]) ~= Z/2Z, no q)"
+k_ast = 2
+sat = ["WF_Foundation", "Multiset_Multiplicity", "Univalent_WF_Loop"]
+
+[[touchstones]]
+id = "Nu_P_Anima"
+label = "Terminal Univalent Multiset Coalgebra nu P_Anima (Omega([q,q]) ~= Z/2Z, decalage source)"
+k_ast = 3
+sat = ["Multiset_Multiplicity", "Univalent_WF_Loop", "Quine_Loop_ZMod2"]
+
+[[implications]]
+id = "imp_wf_to_ext"
+premises = ["WF_Foundation"]
+conclusion = "Quot_Extensionality"
+candidates = ["Bisim_Quine_Twins", "Multiset_Multiplicity", "Univalent_WF_Loop", "Quine_Loop_ZMod2"]
+description = "Foundation without Extensionality fails quotient collapse (IZF_non-ext / PSet and M = mu P_Anima)"
+
+[[implications]]
+id = "imp_ext_to_wf"
+premises = ["Quot_Extensionality"]
+conclusion = "WF_Foundation"
+candidates = ["Bisim_Quine_Twins", "Multiset_Multiplicity", "Univalent_WF_Loop", "Quine_Loop_ZMod2"]
+description = "Aczel V_AFA satisfies maximum bisimulation extensionality while refuting Foundation at q = {q}"
+
+[[implications]]
+id = "imp_mult_to_wf_loop"
+premises = ["Multiset_Multiplicity"]
+conclusion = "Univalent_WF_Loop"
+candidates = ["WF_Foundation", "Quot_Extensionality", "Bisim_Quine_Twins", "Quine_Loop_ZMod2"]
+description = "Set-level multiplicity in IZF_non-ext / PSet decouples from homotopical univalent loop symmetry pi_1([2]) ~= Z/2Z"
+
+[[implications]]
+id = "imp_wf_loop_to_wf"
+premises = ["Univalent_WF_Loop"]
+conclusion = "WF_Foundation"
+candidates = ["Quot_Extensionality", "Bisim_Quine_Twins", "Multiset_Multiplicity", "Quine_Loop_ZMod2"]
+description = "Gylterud M = mu P_Anima is well-founded whereas terminal nu P_Anima admits non-well-founded Quine loops"
+
+[[implications]]
+id = "imp_wf_loop_to_quine_loop"
+premises = ["Univalent_WF_Loop"]
+conclusion = "Quine_Loop_ZMod2"
+candidates = ["WF_Foundation", "Quot_Extensionality", "Bisim_Quine_Twins", "Multiset_Multiplicity"]
+description = "Predicative well-founded multisets M = mu P_Anima support pi_1([2]) ~= Z/2Z without Quine double-loop holonomy"
+
+[[implications]]
+id = "imp_twins_to_quine_loop"
+premises = ["Bisim_Quine_Twins"]
+conclusion = "Quine_Loop_ZMod2"
+candidates = ["WF_Foundation", "Quot_Extensionality", "Multiset_Multiplicity", "Univalent_WF_Loop"]
+description = "0-truncated Boffa twin torsor Q_0^{#(2)} ->> [Q_0]^2 in V_BAFA / Cont(Sym(Q_0)) lacks higher univalent loop space Omega([q,q])"
+
+[[implications]]
+id = "imp_quine_loop_to_twins"
+premises = ["Quine_Loop_ZMod2"]
+conclusion = "Bisim_Quine_Twins"
+candidates = ["WF_Foundation", "Quot_Extensionality", "Multiset_Multiplicity", "Univalent_WF_Loop"]
+description = "Univalent nu P_Anima collapses distinct Quine atoms to unique q while encoding the swap symmetry internally as Omega([q,q]) ~= Z/2Z before decalage"

@@ -1,0 +1,119 @@
+id = "ch08:prose:part4-ch08-roadmap"
+kind = "prose_block"
+title = "Part IV Opening and Chapter 8 Roadmap: Aczel-Boffa Coalgebras, Rieger-Bernays Torsors, and nu P_Anima Decalage"
+chapter = "ch08"
+section = "8.1"
+seq_order = 805
+axis = "boffa_nu_anima"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["aczel1988", "boffa1969", "bernays1954", "rieger1957", "friedman1973_izf", "gylterud2018", "gylterud_stenholm_veltri2026", "kihara2026_perm", "wall1965_finiteness", "bbmn2023_relgap"]
+
+[body]
+tex = """
+Chapter~8 opens Part~IV (Axis~VII: Coalgebraic Hypersets, Univalent Multisets, and Higher Symmetry) by unifying the anti-foundation, material-extensionality, permutation-topos, and univalent container threads of Volume~I Open Problem~17 ({{ref:vol1:prob:open-17-piset-and-nu-anima}}). Grounded read-only in Volume~I's Axis~VII foundation theorem ({{ref:vol1:thm:axis-vii-foundation}}), Boffa twin torsor contract ({{ref:vol1:prop:boffa-torsors}}), and permutation-topos atlas ({{ref:vol1:thm:permutation-topos}}), Section~8.1 constructs the \\textbf{Emerald} bisimulation calculus separating well-founded $\\mu{{sym:ps-func}}$ from Quine and Boffa $2$-cycles (Theorem~\\ref{ch08:thm:wellfounded-initial-vs-terminal-bisimulation}), formalizes Gylterud's distinction between outer $0$-truncated multiset multiplicity and hereditary $(-1)$-truncated set rigidity (Theorem~\\ref{ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity})~\\cite{gylterud2018}, prices Aczel's {{sym:v-afa}} bisimulation quotient inside choice-free \\textbf{Amber} via \\texttt{Quot.sound} (Proposition~\\ref{ch08:prop:apg-bisimulation-quotient-afa-gate})~\\cite{aczel1988}, and synthesizes Friedman's {{sym:izf-nonext}} quotient obstruction alongside Rieger--Bernays extensions on {{sym:v-bafa}} (Claim~\\ref{ch08:claim:friedman1973-izf-nonext-and-bafa-models})~\\cite{friedman1973_izf,boffa1969,bernays1954,rieger1957}.
+
+Section~8.2 enforces \\textbf{Guardrail~1} directly in Lean~4: Theorem~\\ref{ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma} refutes internal $\\mathrm{IAC}$ in {{sym:cont-sym}}, constructs the pointless slice $\\mathbb{Z}/2\\mathbb{Z}$ twin torsor {{sym:twin-cover}} over $[Q_0]^2$, and pairs the global $H^1$ scotoma with the odd-finset parity torsor {{sym:t-odd}}; Proposition~\\ref{ch08:prop:guardrail1-discrete-a5-iac-separation} exhibits discrete $\\mathbf{Set}^{A_5}$ (never $\\mathbf{Set}^{\\mathrm{Sym}(\\mathbb{N})^\\delta}$) as a concrete witness of $\\mathrm{IAC} \\wedge \\neg\\mathrm{AC}$ with $H^1(A_5; \\mathbb{Z}/2\\mathbb{Z}) = 0$, complemented by Schreier--Ulam and Kihara's permutation-topos spectrum (Claim~\\ref{ch08:claim:schreier-ulam-kihara-permutation-atlas})~\\cite{kihara2026_perm}. Sections~8.3--8.4 then lift \\textbf{Sapphire} certificate \\texttt{quine\\_double\\_loop\\_zmod2} ({{ref:ch09:thm:nu-anima-quine-double-loop-cert}}) into \\textbf{Emerald} Lean~4 via the finite-unrolling loop hierarchy and $\\mathrm{Sym}(Q_0)$-equivariant d\\'ecalage functor from {{sym:nu-anima}} onto {{sym:cont-sym}} (Theorem~\\ref{ch08:thm:nu-anima-rieger-bernays-decalage}, resolving Problem~17b in Remark~\\ref{ch08:rem:problem-17b-resolution-audit})~\\cite{gylterud_stenholm_veltri2026}, before tracing abelianization blindness across perfect kernels to Wall's $D_2$ relation-gap cliff (Proposition~\\ref{ch08:prop:perfect-kernel-abelianization-scotoma}, Claim~\\ref{ch08:claim:wall-d2-relation-gap-linearization-residuum})~\\cite{wall1965_finiteness,bbmn2023_relgap}, Table~\\ref{ch08:tab:axis7-boffa-anima-ledger}, and Open Problem~8.1 ({{ref:ch08:prob:higher-rieger-bernays-wreath-decalage}}).
+"""
+
+[edges]
+logical_dep = [
+  "vol1:prob:open-17-piset-and-nu-anima",
+  "vol1:thm:axis-vii-foundation",
+  "vol1:prop:boffa-torsors",
+  "vol1:thm:permutation-topos"
+]
+lean_dep = []
+curriculum = [
+  "vol1:prob:open-17-piset-and-nu-anima",
+  "vol1:thm:axis-vii-foundation",
+  "vol1:prop:boffa-torsors",
+  "vol1:thm:permutation-topos"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:prob:open-17-piset-and-nu-anima"
+locked_spec_hash = "8a36096be6b2cdb3b448aca7ce22df10ea6d5120832ff81ec96fb22bd886736f"
+scope_note = "Ch. 8 roadmap anchor to Volume I Open Problem 17"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:wellfounded-initial-vs-terminal-bisimulation"
+locked_spec_hash = "db4570e58500c3ef79c908a37226ddd585d0c8bb924fe7207a45240ed652a476"
+scope_note = "Ch. 8 roadmap summary of Emerald Bisim equivalence, Quine/Boffa escape, and N-union smallness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity"
+locked_spec_hash = "932eec4ede63d9ae193e092b6a07030a8897c3a852fde841ce93138c1d185291"
+scope_note = "Ch. 8 roadmap summary of Emerald Gylterud 0-truncation multiplicity vs. (-1)-truncation rigidity"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prop:apg-bisimulation-quotient-afa-gate"
+locked_spec_hash = "52d986cfeb1e27fdc9ac268f518f6cf3040ead5b3d662f9591f38c571f4b272e"
+scope_note = "Ch. 8 roadmap summary of Amber AFAQuot Quotient.sound gate without Classical.choice"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:claim:friedman1973-izf-nonext-and-bafa-models"
+locked_spec_hash = "a6a630f8952580fdc0bfdb6b50bd85c9bad79e6164557e2ee3d81ce5dbc8631d"
+scope_note = "Ch. 8 roadmap summary of Friedman IZF_non-ext quotient cost and Rieger-Bernays BAFA"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma"
+locked_spec_hash = "eeee58e088d669840c3be4e0552a94376e86adf0767250fbc219a66fa683ad4e"
+scope_note = "Ch. 8 roadmap summary of Guardrail 1 IAC refutation, slice twin torsor, and T_odd parity torsor"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prop:guardrail1-discrete-a5-iac-separation"
+locked_spec_hash = "26c672072c7aa25585e2c8f5e2a086a0cd0fa08ad9fd1a23bac37f3265362a7e"
+scope_note = "Ch. 8 roadmap summary of Emerald discrete A_5 Guardrail 1 positive witness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:claim:schreier-ulam-kihara-permutation-atlas"
+locked_spec_hash = "7eff731aada4289a17611af7275962356eb5974bbad184ccacb3e040d48f94de"
+scope_note = "Ch. 8 roadmap summary of Schreier-Ulam simplicity and Kihara permutation choice atlas"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:nu-anima-rieger-bernays-decalage"
+locked_spec_hash = "b4e0edfb9c8011b8b5f700e9fa0520a38200a3e6d06a9b224fd1d4d5417c865d"
+scope_note = "Ch. 8 roadmap summary of nu P_Anima loop hierarchy and Sym(Q_0)-equivariant decalage"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:rem:problem-17b-resolution-audit"
+locked_spec_hash = "9d1353d5b4f8029578f57d19934f36c4fe88858d7469e346ee58003666c73d71"
+scope_note = "Ch. 8 roadmap summary of Problem 17 resolution audit and 6x6 hypergraph coherence"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prop:perfect-kernel-abelianization-scotoma"
+locked_spec_hash = "c91bb86b1428cc514b2d0d61ffcf3e97d33baf6b471a60a0957b6a45eca29302"
+scope_note = "Ch. 8 roadmap summary of Emerald perfect-kernel abelianization blindness and A_5 probe"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:claim:wall-d2-relation-gap-linearization-residuum"
+locked_spec_hash = "286f21f6a92a05e7ced3bc26f5f98d16e0793f744328b265288ffeb0d5dcc48f"
+scope_note = "Ch. 8 roadmap summary of Wall D_2 relation-gap linearization residuum"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prob:higher-rieger-bernays-wreath-decalage"
+locked_spec_hash = "3bac46169c5facbbd21a24a59184690cb4f698ef1288b278af3785b1fe397b88"
+scope_note = "Ch. 8 roadmap summary of Open Problem 8.1 pro-2 wreath-product decalage"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:nu-anima-quine-double-loop-cert"
+locked_spec_hash = "819541389be8f4e45589ec2a6d24dedfcbb4380f4ec094a622da4023b2485b2c"
+scope_note = "Ch. 8 roadmap anchor to Sapphire Rung 2 [q,q] Z/2Z certificate"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma"
+purpose = "Chapter 8 roadmap synthesis of Guardrail 1, slice twin Z/2Z torsor, and T_odd parity torsor"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch08:thm:nu-anima-rieger-bernays-decalage"
+purpose = "Chapter 8 roadmap synthesis of nu P_Anima decalage resolving Problem 17b"

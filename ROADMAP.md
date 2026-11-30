@@ -1,13 +1,13 @@
 # Volume II Project Roadmap — 14-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 9`).
+Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 10`).
 
 ## Progress Summary
 
 - **Total Slices:** `14` (Chapters 1–9 + 3 `KernelArena` 2LTT TCB Rungs)
-- **Verified (`VERIFIED`):** `11` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
+- **Verified (`VERIFIED`):** `12` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
 - **Active (`ACTIVE`):** `1` (lowest `seq_order` unverified slice)
-- **Planned (`PLANNED`):** `2`
+- **Planned (`PLANNED`):** `1`
 
 ## 14-Slice Master Schedule
 
@@ -24,8 +24,8 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 | 9 | `Ch. 6` (`plan:ch06-large-doctrines-vopenka`) | Chapter 6: Large Doctrines & Vopenka Localization Wall | `VERIFIED` | `16/16` | `HomotopyCRM.Vol2.SmallDoctrinalCompletions`, `HomotopyCRM.Vol2.TransfiniteClassDoctrines`, `HomotopyCRM.Vol2.VopenkaLocalizationWall` | — | [#7](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/7) |
 | 10 | `Ch. 7` (`plan:ch07-inf-inf-calibration`) | Chapter 7: Class-Theoretic Calibration of the (infty,infty)-Ladder | `VERIFIED` | `17/17` | `HomotopyCRM.Vol2.BoundedRankStabilization`, `HomotopyCRM.Vol2.FourTierClassCalibration`, `HomotopyCRM.Vol2.DirectedCatSpCollapse` | `ordinal_rank_base`, `global_section_dc` | [#8](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/8) |
 | 11 | `TCB Rung 2` (`plan:tcb-rung2-nu-anima`) | TCB: KernelArena 2LTT | `VERIFIED` | `7/7` | `KernelArena.AST`, `KernelArena.ContainerWhnf`, `KernelArena.ContainerCheck`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks` | — | [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9) |
-| 12 | `Ch. 8` (`plan:ch08-boffa-nu-anima`) | Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima | `ACTIVE` | `0/3` | `HomotopyCRM.Vol2.BoffaNuAnima`, `HomotopyCRM.Vol2.NominalDecalage` | `nom_not_iac` | [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10) |
-| 13 | `TCB Rung 3` (`plan:tcb-rung3-presheaf-soundness`) | TCB: KernelArena 2LTT | `PLANNED` | `0/2` | `HomotopyCRM.Vol2.TwoLTTSoundness` | — | [#11](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/11) |
+| 12 | `Ch. 8` (`plan:ch08-boffa-nu-anima`) | Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima | `VERIFIED` | `19/19` | `HomotopyCRM.Vol2.CoalgebraicHypersets`, `HomotopyCRM.Vol2.RiegerBernaysTorsors`, `HomotopyCRM.Vol2.AnimaDecalage` | `nom_not_iac` | [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10) |
+| 13 | `TCB Rung 3` (`plan:tcb-rung3-presheaf-soundness`) | TCB: KernelArena 2LTT | `ACTIVE` | `0/2` | `HomotopyCRM.Vol2.TwoLTTSoundness` | — | [#11](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/11) |
 | 14 | `Ch. 9` (`plan:ch09-cic-vs-2ltt-horizons`) | Chapter 9: CIC vs. 2LTT Obstructions & Volume II Horizons | `PLANNED` | `0/3` | `HomotopyCRM.Vol2.CICvsTwoLTTObstruction` | `nom_not_iac`, `ordinal_rank_base`, `ltt_eff_muchnik_meets`, `global_section_dc`, `cumulative_hierarchy_strict_inclusion` | [#12](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/12) |
 
 ## Detailed Slice Specifications
@@ -119,15 +119,15 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 - **Scope:** Extend KernelArena with polynomial container fixed points WSup (mu P_Anima) and NuCoalg (nu P_Anima) and verify the coalgebraic bisimulation path certificate certs/quine_double_loop_zmod2.2ltt.json. Queued guardrail/reference: Gylterud-Stenholm-Veltri (LMCS 22(2), 2026 / arXiv:2001.06696v8) separating predicative M-types from impredicative resizing for nu P_0^U.
 
 ### 12. Ch. 8 (Part IV): Aczel-Boffa Coalgebras, nuP_Anima Z/2Z Loops, & Nominal Decalage (Vol. I Prob. 17) (`plan:ch08-boffa-nu-anima`)
-- **Status:** `ACTIVE` (`0/3` deliverables `CLEAN`) · Issue [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10)
+- **Status:** `VERIFIED` (`19/19` deliverables `CLEAN`) · Issue [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10)
 - **Milestone 8:** Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima (`Ch. 8`)
-- **Target Modules:** `HomotopyCRM.Vol2.BoffaNuAnima`, `HomotopyCRM.Vol2.NominalDecalage`
-- **Deliverable Nodes:** `ch08:thm:aczel-boffa-loop-zmod2`, `ch08:thm:decalage-q0-sym-cont`, `ch08:thm:vol1-problem17-boffa-resolution`
+- **Target Modules:** `HomotopyCRM.Vol2.CoalgebraicHypersets`, `HomotopyCRM.Vol2.RiegerBernaysTorsors`, `HomotopyCRM.Vol2.AnimaDecalage`
+- **Deliverable Nodes:** `vol1:prob:open-17-piset-and-nu-anima`, `vol1:thm:axis-vii-foundation`, `vol1:prop:boffa-torsors`, `vol1:thm:permutation-topos`, `sym:boffa-decalage`, `ch08:prose:part4-ch08-roadmap`, `ch08:thm:wellfounded-initial-vs-terminal-bisimulation`, `ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity`, `ch08:prop:apg-bisimulation-quotient-afa-gate`, `ch08:claim:friedman1973-izf-nonext-and-bafa-models`, `ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma`, `ch08:prop:guardrail1-discrete-a5-iac-separation`, `ch08:claim:schreier-ulam-kihara-permutation-atlas`, `ch08:thm:nu-anima-rieger-bernays-decalage`, `ch08:rem:problem-17b-resolution-audit`, `ch08:prop:perfect-kernel-abelianization-scotoma`, `ch08:claim:wall-d2-relation-gap-linearization-residuum`, `ch08:prob:higher-rieger-bernays-wreath-decalage`, `ch08:tab:axis7-boffa-anima-ledger`
 - **Guardrails:** `nom_not_iac`
 - **Scope:** Connect Aczel-Boffa non-wellfounded coalgebras and Omega(nu P_Anima, [q,q]) ~= Z/2Z to decalage onto Q_0^{#(2)} ->> [Q_0]^2 and [T_odd(Q_0)] in Cont(Sym(Q_0)), enforcing Guardrail 1 and resolving Volume I Problem 17. Queued guardrail/reference: Gylterud-Stenholm-Veltri (LMCS 22(2), 2026 / arXiv:2001.06696v8) on predicative M-types vs. impredicative resizing for nu P_0^U.
 
 ### 13. TCB Rung 3: TwoLTTSoundness.lean Presheaf Semantics & Loop Non-Collapse (`plan:tcb-rung3-presheaf-soundness`)
-- **Status:** `PLANNED` (`0/2` deliverables `CLEAN`) · Issue [#11](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/11)
+- **Status:** `ACTIVE` (`0/2` deliverables `CLEAN`) · Issue [#11](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/11)
 - **Milestone 10:** TCB: KernelArena 2LTT (`TCB Rung 3`)
 - **Target Modules:** `HomotopyCRM.Vol2.TwoLTTSoundness`
 - **Deliverable Nodes:** `tcb:thm:psh-box-cart-soundness`, `tcb:thm:quine-loop-non-collapse`

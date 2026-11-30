@@ -1,0 +1,60 @@
+id = "sym:boffa-decalage"
+kind = "symbol"
+title = "Aczel-Boffa Hypersets, Rieger-Bernays Torsors, and Univalent Decalage Notation Registry"
+chapter = "ch08"
+section = "8.1"
+seq_order = 804
+axis = "boffa_nu_anima"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+[[spec.exports]]
+key = "v-zf"
+latex = "\\ensuremath{V_{\\mathsf{ZF}}}"
+description = "Well-founded cumulative ZF universe isomorphic to mu P_S"
+
+[[spec.exports]]
+key = "v-afa"
+latex = "\\ensuremath{V_{\\mathsf{AFA}}}"
+description = "Aczel Anti-Foundation universe isomorphic to terminal coalgebra nu P_S"
+
+[[spec.exports]]
+key = "v-bafa"
+latex = "\\ensuremath{V_{\\mathsf{BAFA}}}"
+description = "Boffa Anti-Foundation universe admitting proper-class many distinct Quine atoms"
+
+[[spec.exports]]
+key = "cont-sym"
+latex = "\\ensuremath{\\mathbf{Cont}(\\mathrm{Sym}(Q_0))}"
+description = "Schanuel / Rieger-Bernays permutation topos of continuous Sym(Q_0)-sets"
+
+[[spec.exports]]
+key = "twin-cover"
+latex = "\\ensuremath{Q_0^{\\#(2)} \\twoheadrightarrow [Q_0]^2}"
+description = "Ordered-pair double cover over unordered Quine twins in Cont(Sym(Q_0))/[Q_0]^2"
+
+[[spec.exports]]
+key = "t-odd"
+latex = "\\ensuremath{\\mathcal{T}_{\\mathrm{odd}}(Q_0)}"
+description = "Odd-cardinality finite Quine-atom parity torsor over EvenFinset(Q_0)"
+
+[[spec.exports]]
+key = "izf-nonext"
+latex = "\\ensuremath{\\mathsf{IZF}_{\\mathrm{non\\text{-}ext}}}"
+description = "Friedman's non-extensional intuitionistic Zermelo-Fraenkel set theory"
+
+[body]
+tex = """
+\\begin{remark}[Notation Registry: Axis~VII Coalgebras, Rieger--Bernays Torsors, and D\\'ecalage]\\label{sym:boffa-decalage}%
+This registry exports the closed-world Chapter~8 macros for {{sym:v-zf}}, {{sym:v-afa}}, {{sym:v-bafa}}, the Rieger--Bernays permutation topos {{sym:cont-sym}}, the Boffa twin cover {{sym:twin-cover}}, the odd-finset parity torsor {{sym:t-odd}}, and Friedman's non-extensional set theory {{sym:izf-nonext}}.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

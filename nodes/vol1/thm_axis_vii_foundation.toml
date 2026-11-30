@@ -1,0 +1,46 @@
+id = "vol1:thm:axis-vii-foundation"
+kind = "vol1_external"
+title = "Axis VII Comparison: Foundation vs. Anti-Foundation as Coalg_wf(P_S) -> Coalg(P_S) (Volume I)"
+chapter = "ch08"
+section = "8.1"
+seq_order = 801
+axis = "boffa_nu_anima"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["osius1974", "joyal_moerdijk1995", "aczel1988"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/ch07_sets_residuum.tex:242"
+vol1_label = "thm:axis-vii-foundation"
+vol1_lean_symbol = "HomotopyCRM.SetsResiduum.pset_equiv_iff_bisimilar (line 914), HomotopyCRM.SetsResiduum.quine_atom_outside_wf (line 834)"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+In a Barr-exact class-set ambient (C, S) with N in S, Small Union, and Axis VI image descent, V_ZF ~= nu^{wf} P_S ~= mu P_S (Osius recursive coalgebras) embeds via a strict monomorphism kappa_Reg : mu P_S -> nu P_S into Aczel's anti-foundation terminal coalgebra V_AFA ~= nu P_S, whose complement nu P_S \\ mu P_S is anchored by the unique Quine atom q = {q}.
+"""
+
+[body]
+tex = """
+\\begin{theorem}[Volume~I Grounding Contract: Axis~VII Foundation Comparison --- \\texttt{thm:axis-vii-foundation}]\\label{vol1:thm:axis-vii-foundation}%
+Pinned read-only to Volume~I (\\texttt{thm:axis-vii-foundation}, \\texttt{docs/ch07\\_sets\\_residuum.tex:242}; Lean~4 \\texttt{HomotopyCRM.SetsResiduum.pset\\_equiv\\_iff\\_bisimilar} at line~914 and \\texttt{quine\\_atom\\_outside\\_wf} at line~834, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{osius1974,joyal_moerdijk1995,aczel1988}. Under Axis~VI image descent in a Barr-exact AST ambient $(\\mathcal{C}, \\mathcal{S})$, well-founded recursive coalgebras yield $V_{\\mathsf{ZF}} \\simeq \\nu^{\\mathrm{wf}}\\mathcal{P}_{\\mathcal{S}} \\simeq \\mu\\mathcal{P}_{\\mathcal{S}}$ embedding strictly into Aczel's terminal coalgebra $V_{\\mathsf{AFA}} \\simeq \\nu\\mathcal{P}_{\\mathcal{S}}$, with non-well-founded residuum $\\nu\\mathcal{P}_{\\mathcal{S}} \\setminus \\mu\\mathcal{P}_{\\mathcal{S}}$ anchored by the Quine atom $q = \\{q\\}$.
+\\end{theorem}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Categorical Equivalence", "Postnikov / Coinductive Completeness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "thm:axis-vii-foundation"
+locator = "docs/ch07_sets_residuum.tex:242"
+purpose = "Pinned Volume I Theorem comparing well-founded V_ZF = mu P_S with Aczel V_AFA = nu P_S and quine_atom_outside_wf"

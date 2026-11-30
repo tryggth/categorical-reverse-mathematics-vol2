@@ -1,0 +1,174 @@
+id = "ch08:prop:perfect-kernel-abelianization-scotoma"
+kind = "proposition"
+title = "Perfect-Kernel Abelianization Scotoma and Non-Abelian A_5 Obstruction Probe"
+chapter = "ch08"
+section = "8.4"
+seq_order = 870
+axis = "boffa_nu_anima"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["quillen1971_plus", "wall1965_finiteness", "bbmn2023_relgap"]
+
+[spec]
+statement = "Constructively with zero axioms (stratum Emerald): (1) for any group extension P -> G -> Q with section sec : Q -> G and kernel exactness g1 * g2^{-1} in i(P), if P is commutator-spanned / perfect (every p : P lies in InCommSub P), then every homomorphism rho : G -> A into an abelian group A satisfies rho (i p) = 1_A for all p : P and factors uniquely through pi : G -> Q; (2) on a5GrpData (the 60-element concrete A_5 group), every element lies in InCommSub a5GrpData and a5GenS != a5One, so every abelian probe rho : a5GrpData -> A blinds itself to a5GenS while the identity probe detects a5GenS != a5One."
+hypotheses = [
+  "GrpData : Type 1",
+  "GrpHom G H : Type"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.AnimaDecalage"
+imports = [
+  "Mathlib.Logic.Equiv.Defs",
+  "Mathlib.Logic.IsEmpty.Defs",
+  "HomotopyCRM.Vol2.RiegerBernaysTorsors"
+]
+decl_names = [
+  "HomotopyCRM.Vol2.GrpData",
+  "HomotopyCRM.Vol2.GrpHom",
+  "HomotopyCRM.Vol2.grpComm",
+  "HomotopyCRM.Vol2.InCommSub",
+  "HomotopyCRM.Vol2.a5GrpData",
+  "HomotopyCRM.Vol2.perfect_kernel_abelianization_scotoma"
+]
+expected_axioms = []
+lean_signature = """
+/-- Constructive universe-`0` group data carrier (`0` axioms). -/
+structure GrpData : Type 1 where
+  Carrier : Type
+  one : Carrier
+  mul : Carrier → Carrier → Carrier
+  inv : Carrier → Carrier
+  mul_assoc : ∀ a b c, mul (mul a b) c = mul a (mul b c)
+  one_mul : ∀ a, mul one a = a
+  mul_one : ∀ a, mul a one = a
+  inv_mul_cancel : ∀ a, mul (inv a) a = one
+  mul_inv_cancel : ∀ a, mul a (inv a) = one
+
+/-- Group homomorphism between `GrpData` carriers. -/
+structure GrpHom (G H : GrpData) : Type where
+  toFun : G.Carrier → H.Carrier
+  map_mul : ∀ a b, toFun (G.mul a b) = H.mul (toFun a) (toFun b)
+
+def grpComm (G : GrpData) (x y : G.Carrier) : G.Carrier :=
+  G.mul (G.mul x y) (G.mul (G.inv x) (G.inv y))
+
+/-- Subgroup spanned inductively by commutators `[x, y]`. -/
+inductive InCommSub (G : GrpData) : G.Carrier → Prop where
+  | one : InCommSub G G.one
+  | comm (x y : G.Carrier) : InCommSub G (grpComm G x y)
+  | mul {a b : G.Carrier} : InCommSub G a → InCommSub G b → InCommSub G (G.mul a b)
+
+/-- Concrete `A₅` packaged as `GrpData`. -/
+def a5GrpData : GrpData where
+  Carrier := A5; one := a5One; mul := a5Mul; inv := a5Inv
+  mul_assoc := a5_mul_assoc; one_mul := a5_one_mul; mul_one := a5_mul_one
+  inv_mul_cancel := a5_inv_mul; mul_inv_cancel := a5_mul_inv
+
+private theorem grp_cancel_left (G : GrpData) {a b c : G.Carrier} (h : G.mul a b = G.mul a c) : b = c := by
+  have h1 := congrArg (G.mul (G.inv a)) h
+  rw [← G.mul_assoc, ← G.mul_assoc, G.inv_mul_cancel, G.one_mul, G.one_mul] at h1; exact h1
+
+private theorem grpHom_map_one {G H : GrpData} (f : GrpHom G H) : f.toFun G.one = H.one := by
+  apply grp_cancel_left H (a := f.toFun G.one)
+  rw [← f.map_mul, G.one_mul, H.mul_one]
+
+private theorem grpHom_map_inv {G H : GrpData} (f : GrpHom G H) (x : G.Carrier) :
+    f.toFun (G.inv x) = H.inv (f.toFun x) := by
+  apply grp_cancel_left H (a := f.toFun x)
+  rw [← f.map_mul, G.mul_inv_cancel, grpHom_map_one f, H.mul_inv_cancel]
+
+private theorem grpHom_abelian_kills_comm {G A : GrpData} (hAb : ∀ u v, A.mul u v = A.mul v u)
+    (ρ : GrpHom G A) : ∀ {g : G.Carrier}, InCommSub G g → ρ.toFun g = A.one := by
+  intro g hg; induction hg with
+  | one => exact grpHom_map_one ρ
+  | comm x y =>
+    change ρ.toFun (G.mul (G.mul x y) (G.mul (G.inv x) (G.inv y))) = A.one
+    rw [ρ.map_mul, ρ.map_mul, ρ.map_mul, grpHom_map_inv ρ x, grpHom_map_inv ρ y,
+        hAb (A.inv (ρ.toFun x)) (A.inv (ρ.toFun y)), A.mul_assoc,
+        ← A.mul_assoc (ρ.toFun y) (A.inv (ρ.toFun y)), A.mul_inv_cancel, A.one_mul, A.mul_inv_cancel]
+  | mul _ _ ih₁ ih₂ => rw [ρ.map_mul, ih₁, ih₂, A.one_mul]
+
+/-- **Perfect-Kernel Abelianization Scotoma & Non-Abelian `A₅` Probe Theorem (Emerald, Axiom-Free).** -/
+theorem perfect_kernel_abelianization_scotoma :
+    (∀ (P G Q A : GrpData) (i : GrpHom P G) (π : GrpHom G Q) (sec : Q.Carrier → G.Carrier),
+      (∀ q, π.toFun (sec q) = q) →
+      (∀ g₁ g₂, π.toFun g₁ = π.toFun g₂ ↔ ∃ p, G.mul g₁ (G.inv g₂) = i.toFun p) →
+      (∀ p : P.Carrier, InCommSub P p) →
+      (∀ u v : A.Carrier, A.mul u v = A.mul v u) →
+      ∀ (ρ : GrpHom G A),
+        (∀ p, ρ.toFun (i.toFun p) = A.one) ∧
+        ∃ factor : GrpHom Q A, (∀ g, factor.toFun (π.toFun g) = ρ.toFun g) ∧
+          (∀ ψ : GrpHom Q A, (∀ g, ψ.toFun (π.toFun g) = ρ.toFun g) → ∀ q, ψ.toFun q = factor.toFun q)) ∧
+    (∀ g : A5, InCommSub a5GrpData g) ∧
+    (∀ (A : GrpData), (∀ u v : A.Carrier, A.mul u v = A.mul v u) →
+      ∀ (ρ : GrpHom a5GrpData A), ρ.toFun ⟨a5GenS, a5GenS_mem⟩ = A.one) ∧
+    ((⟨a5GenS, a5GenS_mem⟩ : A5) ≠ a5One) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.perfect_kernel_abelianization_scotoma' does not depend on any axioms -/\n#guard_msgs in\n#print axioms perfect_kernel_abelianization_scotoma"
+]
+
+[body]
+lean_body = """
+  refine ⟨?_, ?_, fun A hAb ρ ↦ grpHom_abelian_kills_comm hAb ρ ?_, a5GenS_ne_one⟩
+  · intro P G Q A i π sec hsec hkern hPerf hAb ρ
+    have hKill : ∀ p : P.Carrier, ρ.toFun (i.toFun p) = A.one := fun p ↦ by
+      let ρi : GrpHom P A := ⟨fun x ↦ ρ.toFun (i.toFun x), fun a b ↦ by dsimp only; rw [i.map_mul, ρ.map_mul]⟩
+      exact grpHom_abelian_kills_comm hAb ρi (hPerf p)
+    have hInv : ∀ g : G.Carrier, ρ.toFun g = ρ.toFun (sec (π.toFun g)) := fun g ↦ by
+      obtain ⟨p, hp⟩ := (hkern g (sec (π.toFun g))).mp (by rw [hsec])
+      have hg : g = G.mul (i.toFun p) (sec (π.toFun g)) := by
+        rw [← hp, G.mul_assoc, G.inv_mul_cancel, G.mul_one]
+      have h1 := congrArg ρ.toFun hg; rw [ρ.map_mul, hKill p, A.one_mul] at h1; exact h1
+    have hMul : ∀ q₁ q₂ : Q.Carrier, ρ.toFun (sec (Q.mul q₁ q₂)) = A.mul (ρ.toFun (sec q₁)) (ρ.toFun (sec q₂)) := by
+      intro q₁ q₂
+      have hπ : π.toFun (G.mul (sec q₁) (sec q₂)) = Q.mul q₁ q₂ := by rw [π.map_mul, hsec, hsec]
+      rw [← hπ, ← hInv (G.mul (sec q₁) (sec q₂)), ρ.map_mul]
+    refine ⟨hKill, ⟨fun q ↦ ρ.toFun (sec q), hMul⟩, fun g ↦ (hInv g).symm, fun ψ hψ q ↦ ?_⟩
+    exact (congrArg ψ.toFun (hsec q)).symm.trans (hψ (sec q))
+  · obtain ⟨u₁, v₁, hs⟩ := a5GenS_comm; obtain ⟨u₂, v₂, ht⟩ := a5GenT_comm
+    have hS : InCommSub a5GrpData ⟨a5GenS, a5GenS_mem⟩ := hs ▸ @InCommSub.comm a5GrpData u₁ v₁
+    have hT : InCommSub a5GrpData ⟨a5GenT, a5GenT_mem⟩ := ht ▸ @InCommSub.comm a5GrpData u₂ v₂
+    exact a5_generated_by_st (InCommSub a5GrpData) InCommSub.one
+      (fun _ hg ↦ InCommSub.mul hS hg) (fun _ hg ↦ InCommSub.mul hT hg)
+  · obtain ⟨u₁, v₁, hs⟩ := a5GenS_comm; exact hs ▸ @InCommSub.comm a5GrpData u₁ v₁
+"""
+tex = """
+\\begin{proposition}[Perfect-Kernel Abelianization Scotoma and Non-Abelian $A_5$ Probe]\\label{ch08:prop:perfect-kernel-abelianization-scotoma}%
+\\uses{ch08:prop:guardrail1-discrete-a5-iac-separation}%
+Constructively with zero axioms (stratum \\textbf{Emerald})~\\cite{quillen1971_plus,wall1965_finiteness,bbmn2023_relgap}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item For any split-surjective group extension $P \\xrightarrow{i} G \\xrightarrow{\\pi} Q$ whose kernel $P$ is commutator-spanned (perfect: every $p \\in P$ lies in $\\mathsf{InCommSub}(P)$), every homomorphism $\\rho : G \\to A$ into an abelian group $A$ vanishes identically on $i(P)$ and factors uniquely through $\\pi : G \\to Q$.
+  \\item On the $60$-element alternating group $A_5$, every element belongs to $\\mathsf{InCommSub}(A_5)$ while $s \\neq 1$, so every abelian local system collapses $s$ to $1_A$ even as non-abelian probes detect $s \\neq 1$.
+\\end{enumerate}
+\\end{proposition}
+\\begin{proof}
+For~(1), $\\rho \\circ i : P \\to A$ kills every commutator $[x, y]$ by commutativity in $A$ and hence vanishes on $\\mathsf{InCommSub}(P) = P$; any $g \\in G$ differs from $\\mathrm{sec}(\\pi(g))$ by $i(p)$, forcing $\\rho(g) = \\rho(\\mathrm{sec}(\\pi(g)))$ and establishing unique factorization through $Q$. For~(2), Proposition~\\ref{ch08:prop:guardrail1-discrete-a5-iac-separation}'s commutator presentations $s = [u_1, v_1]$ and $t = [u_2, v_2]$ generate $\\mathsf{InCommSub}(A_5) = A_5$ by word induction.
+\\end{proof}
+"""
+
+[edges]
+logical_dep = ["ch08:prop:guardrail1-discrete-a5-iac-separation"]
+lean_dep = ["ch08:prop:guardrail1-discrete-a5-iac-separation"]
+curriculum = ["ch08:prop:guardrail1-discrete-a5-iac-separation"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Cohomological / Spectral Obstruction", "Torsion Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.perfect_kernel_abelianization_scotoma"
+purpose = "Zero-axiom Lean 4 proof of abelianization blindness to perfect kernels and A_5 witness"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "quillen1971_plus"
+locator = "ICM Nice 1970, pp. 47--51"
+purpose = "Quillen plus-construction killing perfect normal subgroup P = ker(pi_1(Y) -> pi_1(Y^+)) invisibly to homology"

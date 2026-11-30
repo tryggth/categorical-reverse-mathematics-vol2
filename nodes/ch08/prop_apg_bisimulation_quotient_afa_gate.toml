@@ -1,0 +1,123 @@
+id = "ch08:prop:apg-bisimulation-quotient-afa-gate"
+kind = "proposition"
+title = "Aczel AFA Quotient Gate via Bisimulation Without Classical.choice (Amber)"
+chapter = "ch08"
+section = "8.1"
+seq_order = 822
+axis = "boffa_nu_anima"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "amber"
+cite_keys = ["aczel1988", "joyal_moerdijk1995"]
+
+[spec]
+statement = "Strictly in stratum Amber (axioms [Quot.sound, propext] ONLY, ZERO Classical.choice): defining AFAQuot := Quotient PointedGraph.bisimSetoid via Quotient.mk and Quotient.sound without Quotient.out: (1) AFAQuot.mk quineGraph = AFAQuot.mk boffaTwoCycleGraph (collapsing Boffa's distinct bisimilar decorations to Aczel's unique Quine atom q); (2) AFAQuot.mk doubleQuineGraph = AFAQuot.mk quineGraph (collapsing [q, q] multiplicity under extensional bisimulation); (3) AFAQuot.mk quineGraph != AFAQuot.mk emptyGraph; and (4) AFAQuot.mk G1 = AFAQuot.mk G2 <-> Bisim G1 G2."
+hypotheses = [
+  "PointedGraph.bisimSetoid : Setoid PointedGraph"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.CoalgebraicHypersets"
+imports = [
+  "Mathlib.Logic.Equiv.Defs",
+  "Mathlib.Logic.IsEmpty.Defs"
+]
+decl_names = [
+  "HomotopyCRM.Vol2.PointedGraph.bisimSetoid",
+  "HomotopyCRM.Vol2.AFAQuot",
+  "HomotopyCRM.Vol2.AFAQuot.mk",
+  "HomotopyCRM.Vol2.emptyGraph",
+  "HomotopyCRM.Vol2.doubleQuineGraph",
+  "HomotopyCRM.Vol2.apg_bisimulation_quotient_afa_gate"
+]
+expected_axioms = ["Quot.sound", "propext"]
+lean_signature = """
+/-- Constructive bisimulation setoid on `PointedGraph` (zero `Classical.choice`). -/
+def PointedGraph.bisimSetoid : Setoid PointedGraph where
+  r := Bisim
+  iseqv := ⟨bisim_refl, fun h ↦ bisim_symm h, fun h₁ h₂ ↦ bisim_trans h₁ h₂⟩
+
+/-- Aczel `AFA` bisimulation quotient type `PointedGraph / Bisim`. -/
+def AFAQuot : Type 1 :=
+  Quotient PointedGraph.bisimSetoid
+
+/-- Quotient constructor `G ↦ [G] ∈ V_AFA`. -/
+def AFAQuot.mk (G : PointedGraph) : AFAQuot :=
+  Quotient.mk PointedGraph.bisimSetoid G
+
+/-- Empty well-founded pointed graph (`∅`). -/
+def emptyGraph : PointedGraph where
+  V := Unit; root := (); edge _ _ := False
+
+/-- Two-element Quine-branching pointed graph (`[q, q]` before extensional collapse). -/
+def doubleQuineGraph : PointedGraph where
+  V := Option Bool
+  root := none
+  edge
+    | none, some _ => True
+    | some a, some b => a = b
+    | _, _ => False
+
+/-- **Aczel AFA Quotient Gate (Amber: `[propext, Quot.sound]` only, ZERO `Classical.choice`).** -/
+theorem apg_bisimulation_quotient_afa_gate :
+    AFAQuot.mk quineGraph = AFAQuot.mk boffaTwoCycleGraph ∧
+    AFAQuot.mk doubleQuineGraph = AFAQuot.mk quineGraph ∧
+    AFAQuot.mk quineGraph ≠ AFAQuot.mk emptyGraph ∧
+    (∀ G₁ G₂ : PointedGraph, AFAQuot.mk G₁ = AFAQuot.mk G₂ ↔ Bisim G₁ G₂) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.apg_bisimulation_quotient_afa_gate' depends on axioms: [propext, Quot.sound] -/\n#guard_msgs in\n#print axioms apg_bisimulation_quotient_afa_gate"
+]
+
+[body]
+lean_body = """
+  refine ⟨@Quotient.sound _ PointedGraph.bisimSetoid _ _ ?_, @Quotient.sound _ PointedGraph.bisimSetoid _ _ ?_, ?_, fun G₁ G₂ ↦ ⟨@Quotient.exact _ PointedGraph.bisimSetoid _ _, @Quotient.sound _ PointedGraph.bisimSetoid _ _⟩⟩
+  · exact ⟨fun _ _ ↦ True, ⟨fun _ y _ _ _ ↦ ⟨!y, rfl, trivial⟩, fun _ _ _ _ _ ↦ ⟨(), trivial, trivial⟩⟩, trivial⟩
+  · refine ⟨fun _ _ ↦ True, ⟨fun _ _ _ _ _ ↦ ⟨(), trivial, trivial⟩, fun x _ _ _ _ ↦ ?_⟩, trivial⟩
+    cases x with
+    | none => exact ⟨some false, trivial, trivial⟩
+    | some b => exact ⟨some b, rfl, trivial⟩
+  · intro hEq
+    rcases @Quotient.exact _ PointedGraph.bisimSetoid _ _ hEq with ⟨R, ⟨hL, _⟩, hroot⟩
+    obtain ⟨y', hy', _⟩ := hL () () () hroot trivial
+    exact hy'
+"""
+tex = """
+\\begin{proposition}[The $\\mathsf{AFA}$ Bisimulation Quotient Gate Without Choice]\\label{ch08:prop:apg-bisimulation-quotient-afa-gate}%
+\\uses{ch08:thm:wellfounded-initial-vs-terminal-bisimulation}%
+Forming Aczel's quotient $\\mathsf{AFAQuot} := \\mathsf{PointedGraph}/\\mathrm{Bisim}$ via \\texttt{Quotient.mk} and \\texttt{Quotient.sound} strictly within the \\textbf{Amber} stratum (axioms \\texttt{[Quot.sound, propext]} only, with zero \\texttt{Classical.choice} and never invoking \\texttt{Quotient.out})~\\cite{aczel1988,joyal_moerdijk1995}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item $\\mathsf{AFAQuot.mk}(\\mathsf{quineGraph}) = \\mathsf{AFAQuot.mk}(\\mathsf{boffaTwoCycleGraph})$, collapsing Boffa's distinct bisimilar decorations onto Aczel's unique Quine atom $q = \\{q\\}$;
+  \\item $\\mathsf{AFAQuot.mk}(\\mathsf{doubleQuineGraph}) = \\mathsf{AFAQuot.mk}(\\mathsf{quineGraph})$, annihilating $[q, q]$ multiplicity under extensional set-bisimulation;
+  \\item $\\mathsf{AFAQuot.mk}(\\mathsf{quineGraph}) \\neq \\mathsf{AFAQuot.mk}(\\mathsf{emptyGraph})$; and
+  \\item $\\mathsf{AFAQuot.mk}(G_1) = \\mathsf{AFAQuot.mk}(G_2) \\iff \\mathrm{Bisim}(G_1, G_2)$, pricing $\\mathsf{AFA}$ quotient formation strictly in \\textbf{Inverted Clamping Cost}.
+\\end{enumerate}
+\\end{proposition}
+\\begin{proof}
+Parts~(1) and~(2) apply \\texttt{Quotient.sound} directly to the total bisimulation relations relating $\\mathsf{quineGraph}$ to $\\mathsf{boffaTwoCycleGraph}$ and $\\mathsf{doubleQuineGraph}$. Part~(3) applies \\texttt{Quotient.exact} and steps along the Quine self-loop into the empty edge predicate of $\\mathsf{emptyGraph}$. Part~(4) pairs \\texttt{Quotient.exact} and \\texttt{Quotient.sound}, avoiding choice-bearing representative selection completely.
+\\end{proof}
+"""
+
+[edges]
+logical_dep = ["ch08:thm:wellfounded-initial-vs-terminal-bisimulation"]
+lean_dep = ["ch08:thm:wellfounded-initial-vs-terminal-bisimulation"]
+curriculum = ["ch08:thm:wellfounded-initial-vs-terminal-bisimulation"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Categorical Equivalence", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.apg_bisimulation_quotient_afa_gate"
+purpose = "Choice-free Amber Quotient.sound gate constructing AFAQuot without Quotient.out"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "aczel1988"
+locator = "Ch. 1--2 & Ch. 6--7"
+purpose = "Aczel Anti-Foundation via maximum bisimulation quotient of accessible pointed graphs"

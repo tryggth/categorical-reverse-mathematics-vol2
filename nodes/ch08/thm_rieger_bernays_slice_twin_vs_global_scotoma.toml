@@ -1,0 +1,324 @@
+id = "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma"
+kind = "theorem"
+title = "Guardrail 1 Refutation of IAC, Pointless Slice Twin Z/2Z-Torsor, and Global T_odd Parity Torsor in Cont(Sym(Q_0))"
+chapter = "ch08"
+section = "8.2"
+seq_order = 835
+axis = "boffa_nu_anima"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["bernays1954", "rieger1957", "boffa1969", "kihara2026_perm"]
+
+[spec]
+statement = "Constructively with zero axioms (stratum Emerald, enforcing Guardrail 1 over countable Quine-atom carrier Q_0 = Nat with Equiv.Perm Nat and constructive strictly-sorted NatFinset): (1) Guardrail 1 Refutation of IAC: for every finite support S : NatFinset, there is no FixSupport S-equivariant selection of a (S.card + 1)-element subset F : NatFinset; (2) Pointless Slice Twin Z/2Z-Torsor (Q_0^{#(2)} ->> [Q_0]^2): over unordered 2-element pairs UnorderedTwin, ordered distinct pairs OrderedTwin carry a free transitive Bool (Z/2Z) swap action admitting zero FixSupport S-equivariant sections for every finite support S; (3) Global Pro-Discrete Scotoma vs. Odd-Finset Parity Torsor T_odd(Q_0): atomOddSection (q |-> {q}) is Equiv.Perm Nat-equivariant into OddFinset, zero OddFinset element is globally Equiv.Perm Nat-fixed (empty is the unique globally fixed finset), and symmetric difference equips OddFinset with a free, transitive, Equiv.Perm Nat-equivariant EvenFinset-torsor."
+hypotheses = [
+  "Q_0 := Nat",
+  "Equiv.Perm Nat"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.RiegerBernaysTorsors"
+imports = [
+  "Mathlib.Logic.Equiv.Defs",
+  "Mathlib.Logic.IsEmpty.Defs"
+]
+decl_names = [
+  "HomotopyCRM.Vol2.NatFinset",
+  "HomotopyCRM.Vol2.NatFinset.card",
+  "HomotopyCRM.Vol2.NatFinset.empty",
+  "HomotopyCRM.Vol2.NatFinset.singleton",
+  "HomotopyCRM.Vol2.NatFinset.imagePerm",
+  "HomotopyCRM.Vol2.NatFinset.symmDiff",
+  "HomotopyCRM.Vol2.natSwap",
+  "HomotopyCRM.Vol2.FixSupport",
+  "HomotopyCRM.Vol2.OrderedTwin",
+  "HomotopyCRM.Vol2.UnorderedTwin",
+  "HomotopyCRM.Vol2.twinProj",
+  "HomotopyCRM.Vol2.twinSwap",
+  "HomotopyCRM.Vol2.actOrdered",
+  "HomotopyCRM.Vol2.actUnordered",
+  "HomotopyCRM.Vol2.isOdd",
+  "HomotopyCRM.Vol2.EvenFinset",
+  "HomotopyCRM.Vol2.OddFinset",
+  "HomotopyCRM.Vol2.evenOddVAdd",
+  "HomotopyCRM.Vol2.oddVSub",
+  "HomotopyCRM.Vol2.actEven",
+  "HomotopyCRM.Vol2.actOdd",
+  "HomotopyCRM.Vol2.atomOddSection",
+  "HomotopyCRM.Vol2.rieger_bernays_slice_twin_vs_global_scotoma"
+]
+expected_axioms = []
+lean_signature = """
+/-- Constructive strictly-sorted finite subset of `Q₀ = ℕ` (`0` axioms). -/
+structure NatFinset : Type where
+  elems : List Nat
+  sorted : List.Pairwise (· < ·) elems
+
+def NatFinset.card (S : NatFinset) : Nat := S.elems.length
+def NatFinset.empty : NatFinset := ⟨[], List.Pairwise.nil⟩
+def NatFinset.singleton (a : Nat) : NatFinset := ⟨[a], List.Pairwise.cons (fun _ h ↦ False.elim (by cases h)) List.Pairwise.nil⟩
+def isOdd : Nat → Bool | 0 => false | n + 1 => !(isOdd n)
+
+private def hasElem (x : Nat) : List Nat → Bool | [] => false | y :: ys => if x = y then true else hasElem x ys
+private theorem mem_of_hasElem {x : Nat} : ∀ {xs : List Nat}, hasElem x xs = true → x ∈ xs
+  | _ :: _, h => by dsimp only [hasElem] at h; cases Nat.decEq x _ with | isTrue hxy => exact hxy ▸ .head _ | isFalse hxy => rw [if_neg hxy] at h; exact .tail _ (mem_of_hasElem h)
+private theorem hasElem_of_mem {x : Nat} : ∀ {xs : List Nat}, x ∈ xs → hasElem x xs = true
+  | _ :: _, .head _ => if_pos rfl
+  | y :: _, .tail _ hm => by dsimp only [hasElem]; cases Nat.decEq x y with | isTrue h => exact if_pos h | isFalse h => rw [if_neg h]; exact hasElem_of_mem hm
+private theorem pairwise_ne_of_lt : ∀ {xs : List Nat}, List.Pairwise (· < ·) xs → List.Pairwise (· ≠ ·) xs
+  | [], _ => List.Pairwise.nil | _ :: _, h => let hp := List.pairwise_cons.mp h; List.pairwise_cons.mpr ⟨fun z hz ↦ Nat.ne_of_lt (hp.1 z hz), pairwise_ne_of_lt hp.2⟩
+private theorem mem_map_elim {α β : Type} {f : α → β} {b : β} : ∀ {xs : List α}, b ∈ xs.map f → ∃ a, a ∈ xs ∧ f a = b
+  | x :: _, .head _ => ⟨x, .head _, rfl⟩ | _ :: _, .tail _ hm => let ⟨a, ha, h⟩ := mem_map_elim hm; ⟨a, .tail _ ha, h⟩
+private theorem pairwise_map_inj {f : Nat → Nat} (hf : ∀ {a b}, f a = f b → a = b) : ∀ {xs : List Nat}, List.Pairwise (· ≠ ·) xs → List.Pairwise (· ≠ ·) (xs.map f)
+  | [], _ => List.Pairwise.nil | _ :: _, h => let hp := List.pairwise_cons.mp h; List.pairwise_cons.mpr ⟨fun _ hb hfx ↦ let ⟨a, ha, hfa⟩ := mem_map_elim hb; hp.1 a ha (hf (hfx.trans hfa.symm)), pairwise_map_inj hf hp.2⟩
+private theorem sorted_ext : ∀ {xs ys : List Nat}, List.Pairwise (· < ·) xs → List.Pairwise (· < ·) ys → (∀ z, z ∈ xs ↔ z ∈ ys) → xs = ys
+  | [], [], _, _, _ => rfl | [], y :: _, _, _, h => False.elim (by cases (h y).mpr (.head _)) | x :: _, [], _, _, h => False.elim (by cases (h x).mp (.head _))
+  | x :: xs, y :: ys, hx, hy, h => by
+    have hxy : x = y := by
+      rcases Nat.lt_trichotomy x y with hlt | heq | hgt
+      · cases (h x).mp (.head _) with | head => exact False.elim (Nat.lt_irrefl _ hlt) | tail _ hm => exact False.elim (Nat.lt_asymm hlt ((List.pairwise_cons.mp hy).1 x hm))
+      · exact heq
+      · cases (h y).mpr (.head _) with | head => exact False.elim (Nat.lt_irrefl _ hgt) | tail _ hm => exact False.elim (Nat.lt_asymm hgt ((List.pairwise_cons.mp hx).1 y hm))
+    subst hxy; refine congrArg (x :: ·) (sorted_ext (List.pairwise_cons.mp hx).2 (List.pairwise_cons.mp hy).2 fun z ↦ ?_)
+    exact ⟨fun hz ↦ by cases (h z).mp (.tail _ hz) with | head => exact False.elim (Nat.lt_irrefl _ ((List.pairwise_cons.mp hx).1 _ hz)) | tail _ h' => exact h',
+      fun hz ↦ by cases (h z).mpr (.tail _ hz) with | head => exact False.elim (Nat.lt_irrefl _ ((List.pairwise_cons.mp hy).1 _ hz)) | tail _ h' => exact h'⟩
+private theorem natFinset_ext {A B : NatFinset} (h : ∀ z, hasElem z A.elems = hasElem z B.elems) : A = B := by
+  cases A; cases B; congr 1; exact sorted_ext ‹_› ‹_› fun z ↦ ⟨fun hz ↦ mem_of_hasElem ((h z).symm.trans (hasElem_of_mem hz)), fun hz ↦ mem_of_hasElem ((h z).trans (hasElem_of_mem hz))⟩
+
+private def toggleSorted (x : Nat) : List Nat → List Nat | [] => [x] | y :: ys => if x < y then x :: y :: ys else if x = y then ys else y :: toggleSorted x ys
+private theorem hasElem_false_of_lt_pairwise {x : Nat} : ∀ {ys : List Nat}, List.Pairwise (· < ·) ys → (∀ y ∈ ys, x < y) → hasElem x ys = false
+  | [], _, _ => rfl | _ :: _, hp, hlt => by rw [hasElem, if_neg (Nat.ne_of_lt (hlt _ (.head _)))]; exact hasElem_false_of_lt_pairwise (List.pairwise_cons.mp hp).2 fun w hw ↦ hlt w (.tail _ hw)
+private theorem hasElem_toggleSorted (x z : Nat) : ∀ {ys : List Nat}, List.Pairwise (· < ·) ys → hasElem z (toggleSorted x ys) = xor (if z = x then true else false) (hasElem z ys)
+  | [], _ => by dsimp only [toggleSorted, hasElem]; cases Nat.decEq z x with | isTrue h => rw [if_pos h]; rfl | isFalse h => rw [if_neg h]; rfl
+  | y :: ys, h => by
+    have hpy := List.pairwise_cons.mp h; dsimp only [toggleSorted]; cases Nat.decLt x y with
+    | isTrue hxy => rw [if_pos hxy]; cases Nat.decEq z x with
+      | isTrue hzx => subst hzx; rw [hasElem, if_pos rfl, if_pos rfl, hasElem_false_of_lt_pairwise h fun w hw ↦ by cases hw with | head => exact hxy | tail _ hm => exact Nat.lt_trans hxy (hpy.1 w hm)]; rfl
+      | isFalse hzx => rw [hasElem, if_neg hzx, if_neg hzx]; cases hasElem z (y :: ys) <;> rfl
+    | isFalse hxy => rw [if_neg hxy]; cases Nat.decEq x y with
+      | isTrue heq => subst heq; have hfx := hasElem_false_of_lt_pairwise hpy.2 hpy.1; rw [if_pos rfl]; cases Nat.decEq z x with
+        | isTrue hzx => subst hzx; rw [if_pos rfl, hasElem, if_pos rfl, hfx]; rfl
+        | isFalse hzx => rw [if_neg hzx, hasElem, if_neg hzx]; cases hasElem z ys <;> rfl
+      | isFalse heq =>
+        rw [if_neg heq]; have hyx := Nat.lt_of_le_of_ne (Nat.le_of_not_lt hxy) (Ne.symm heq); have ih := hasElem_toggleSorted x z hpy.2; dsimp only [hasElem]
+        cases Nat.decEq z y with | isTrue hzy => rw [if_pos hzy, if_pos hzy, if_neg fun hzx ↦ Nat.ne_of_lt hyx (hzy.symm.trans hzx)]; rfl | isFalse hzy => rw [if_neg hzy, if_neg hzy, ih]
+private theorem pairwise_toggleSorted (x : Nat) : ∀ {ys : List Nat}, List.Pairwise (· < ·) ys → List.Pairwise (· < ·) (toggleSorted x ys)
+  | [], _ => List.Pairwise.cons (fun _ h ↦ False.elim (by cases h)) List.Pairwise.nil
+  | y :: ys, h => by
+    have hpy := List.pairwise_cons.mp h; dsimp only [toggleSorted]; cases Nat.decLt x y with
+    | isTrue hxy => rw [if_pos hxy]; exact List.pairwise_cons.mpr ⟨fun z hz ↦ by cases hz with | head => exact hxy | tail _ hm => exact Nat.lt_trans hxy (hpy.1 z hm), h⟩
+    | isFalse hxy => rw [if_neg hxy]; cases Nat.decEq x y with | isTrue heq => rw [if_pos heq]; exact hpy.2 | isFalse heq =>
+      rw [if_neg heq]; have hyx := Nat.lt_of_le_of_ne (Nat.le_of_not_lt hxy) (Ne.symm heq)
+      exact List.pairwise_cons.mpr ⟨fun z hz ↦ by
+        have hm := (hasElem_toggleSorted x z hpy.2).symm.trans (hasElem_of_mem hz)
+        cases Nat.decEq z x with | isTrue hzx => exact hzx ▸ hyx | isFalse hzx =>
+          rw [if_neg hzx] at hm; cases h1 : hasElem z ys with | false => rw [h1] at hm; exact False.elim (Bool.noConfusion hm) | true => exact hpy.1 z (mem_of_hasElem h1), pairwise_toggleSorted x hpy.2⟩
+private theorem len_map {α β : Type} (f : α → β) : ∀ l : List α, (l.map f).length = l.length
+  | [] => rfl | _ :: xs => congrArg (· + 1) (len_map f xs)
+private theorem isOdd_toggleSorted (x : Nat) : ∀ {ys : List Nat}, isOdd (toggleSorted x ys).length = !(isOdd ys.length)
+  | [] => rfl | y :: ys => by dsimp only [toggleSorted]; cases Nat.decLt x y with | isTrue hxy => rw [if_pos hxy]; rfl | isFalse hxy =>
+    rw [if_neg hxy]; cases Nat.decEq x y with
+    | isTrue heq => rw [if_pos heq]; change isOdd ys.length = !(!isOdd ys.length); exact (Bool.not_not (isOdd ys.length)).symm
+    | isFalse heq => rw [if_neg heq]; dsimp only [List.length, isOdd]; exact congrArg Bool.not (isOdd_toggleSorted x)
+private def symmDiffList : List Nat → List Nat → List Nat | [], ys => ys | x :: xs, ys => toggleSorted x (symmDiffList xs ys)
+private theorem pairwise_symmDiffList (xs : List Nat) {ys : List Nat} (hy : List.Pairwise (· < ·) ys) : List.Pairwise (· < ·) (symmDiffList xs ys) := by
+  induction xs with | nil => exact hy | cons x _ ih => exact pairwise_toggleSorted x ih
+private theorem isOdd_symmDiffList (xs ys : List Nat) : isOdd (symmDiffList xs ys).length = xor (isOdd xs.length) (isOdd ys.length) := by
+  induction xs with
+  | nil => dsimp only [symmDiffList, List.length, isOdd]; cases isOdd ys.length <;> rfl
+  | cons x xs ih => rw [symmDiffList, isOdd_toggleSorted, ih]; dsimp only [List.length, isOdd]; cases isOdd xs.length <;> cases isOdd ys.length <;> rfl
+private theorem hasElem_symmDiffList (z : Nat) : ∀ {xs ys : List Nat}, List.Pairwise (· ≠ ·) xs → List.Pairwise (· < ·) ys → hasElem z (symmDiffList xs ys) = xor (hasElem z xs) (hasElem z ys)
+  | [], ys, _, _ => by rw [symmDiffList]; dsimp only [hasElem]; cases hasElem z ys <;> rfl
+  | x :: xs, ys, hx, hy => by
+    have hnd := List.pairwise_cons.mp hx; rw [symmDiffList, hasElem_toggleSorted x z (pairwise_symmDiffList xs hy), hasElem_symmDiffList z hnd.2 hy]
+    dsimp only [hasElem]; cases Nat.decEq z x with
+    | isTrue hzx => subst hzx; have hfx : hasElem z xs = false := (by cases hc : hasElem z xs with | false => rfl | true => exact False.elim (hnd.1 z (mem_of_hasElem hc) rfl)); rw [if_pos rfl, if_pos rfl, hfx]; cases hasElem z ys <;> rfl
+    | isFalse hzx => rw [if_neg hzx, if_neg hzx]; cases hasElem z xs <;> cases hasElem z ys <;> rfl
+private theorem hasElem_map_perm (σ : Equiv.Perm Nat) (z : Nat) : ∀ xs : List Nat, hasElem z (xs.map σ.toFun) = hasElem (σ.invFun z) xs
+  | [] => rfl | x :: xs => by dsimp only [List.map, hasElem]; have ih := hasElem_map_perm σ z xs; cases Nat.decEq z (σ.toFun x) with
+    | isTrue h => rw [if_pos h, if_pos ((congrArg σ.invFun h).trans (σ.left_inv x))] | isFalse h => rw [if_neg h, if_neg (fun h' ↦ h ((σ.right_inv z).symm.trans (congrArg σ.toFun h'))), ih]
+
+/-- Image of a `NatFinset` under `σ : Equiv.Perm Nat`. -/
+def NatFinset.imagePerm (σ : Equiv.Perm Nat) (S : NatFinset) : NatFinset := ⟨symmDiffList (S.elems.map σ.toFun) [], pairwise_symmDiffList _ List.Pairwise.nil⟩
+private theorem hasElem_imagePerm (σ : Equiv.Perm Nat) (S : NatFinset) (z : Nat) : hasElem z (S.imagePerm σ).elems = hasElem (σ.invFun z) S.elems := by
+  dsimp only [NatFinset.imagePerm]
+  rw [hasElem_symmDiffList _ (pairwise_map_inj (fun h ↦ (σ.left_inv _).symm.trans ((congrArg σ.invFun h).trans (σ.left_inv _))) (pairwise_ne_of_lt S.sorted)) List.Pairwise.nil, hasElem_map_perm]
+  cases hasElem (σ.invFun z) S.elems <;> rfl
+/-- Symmetric difference `A ∆ B` on `NatFinset`. -/
+def NatFinset.symmDiff (A B : NatFinset) : NatFinset := ⟨symmDiffList A.elems B.elems, pairwise_symmDiffList A.elems B.sorted⟩
+private theorem natSwap_invol (a b x : Nat) : (fun y ↦ if y = a then b else if y = b then a else y) (if x = a then b else if x = b then a else x) = x := by
+  dsimp only; cases Nat.decEq x a with
+  | isTrue h1 => cases Nat.decEq a b with | isTrue h2 => rw [if_pos h1, h1, h2, if_pos rfl] | isFalse h2 => rw [if_pos h1, if_neg (Ne.symm h2), if_pos rfl, h1]
+  | isFalse h1 => rw [if_neg h1]; cases Nat.decEq x b with | isTrue h2 => rw [if_pos h2, if_pos rfl, h2] | isFalse h2 => rw [if_neg h2, if_neg h1, if_neg h2]
+/-- Constructive transposition permutation `(a b)` on `Q₀ = ℕ`. -/
+def natSwap (a b : Nat) : Equiv.Perm Nat where
+  toFun x := if x = a then b else if x = b then a else x; invFun x := if x = a then b else if x = b then a else x; left_inv := natSwap_invol a b; right_inv := natSwap_invol a b
+/-- Pointwise stabilizer `Fix(S) ≤ Sym(Q₀)` for finite support `S : NatFinset`. -/
+def FixSupport (S : NatFinset) (σ : Equiv.Perm Nat) : Prop := ∀ x, x ∈ S.elems → σ.toFun x = x
+abbrev OrderedTwin : Type := { p : Nat × Nat // p.1 ≠ p.2 }
+abbrev UnorderedTwin : Type := { p : Nat × Nat // p.1 < p.2 }
+def twinProj (p : OrderedTwin) : UnorderedTwin := if h : p.1.1 < p.1.2 then ⟨p.1, h⟩ else ⟨(p.1.2, p.1.1), Nat.lt_of_le_of_ne (Nat.le_of_not_lt h) (Ne.symm p.2)⟩
+def twinSwap (b : Bool) (p : OrderedTwin) : OrderedTwin := if b then ⟨(p.1.2, p.1.1), Ne.symm p.2⟩ else p
+def actOrdered (σ : Equiv.Perm Nat) (p : OrderedTwin) : OrderedTwin :=
+  ⟨(σ.toFun p.1.1, σ.toFun p.1.2), fun h ↦ p.2 ((σ.left_inv p.1.1).symm.trans ((congrArg σ.invFun h).trans (σ.left_inv p.1.2)))⟩
+def actUnordered (σ : Equiv.Perm Nat) (u : UnorderedTwin) : UnorderedTwin :=
+  twinProj ⟨(σ.toFun u.1.1, σ.toFun u.1.2), fun h ↦ Nat.ne_of_lt u.2 ((σ.left_inv u.1.1).symm.trans ((congrArg σ.invFun h).trans (σ.left_inv u.1.2)))⟩
+abbrev EvenFinset : Type := { S : NatFinset // isOdd S.card = false }
+abbrev OddFinset : Type := { S : NatFinset // isOdd S.card = true }
+def evenOddVAdd (E : EvenFinset) (T : OddFinset) : OddFinset :=
+  ⟨NatFinset.symmDiff E.1 T.1, by change isOdd (symmDiffList E.1.elems T.1.elems).length = true; rw [isOdd_symmDiffList]; change xor (isOdd E.1.card) (isOdd T.1.card) = true; rw [E.2, T.2]; rfl⟩
+def oddVSub (T₁ T₂ : OddFinset) : EvenFinset :=
+  ⟨NatFinset.symmDiff T₁.1 T₂.1, by change isOdd (symmDiffList T₁.1.elems T₂.1.elems).length = false; rw [isOdd_symmDiffList]; change xor (isOdd T₁.1.card) (isOdd T₂.1.card) = false; rw [T₁.2, T₂.2]; rfl⟩
+def actEven (σ : Equiv.Perm Nat) (E : EvenFinset) : EvenFinset :=
+  ⟨E.1.imagePerm σ, by change isOdd (symmDiffList (E.1.elems.map σ.toFun) []).length = false; rw [isOdd_symmDiffList, len_map]; change xor (isOdd E.1.card) false = false; rw [E.2]; rfl⟩
+def actOdd (σ : Equiv.Perm Nat) (T : OddFinset) : OddFinset :=
+  ⟨T.1.imagePerm σ, by change isOdd (symmDiffList (T.1.elems.map σ.toFun) []).length = true; rw [isOdd_symmDiffList, len_map]; change xor (isOdd T.1.card) false = true; rw [T.2]; rfl⟩
+def atomOddSection (q : Nat) : OddFinset := ⟨NatFinset.singleton q, rfl⟩
+private def listSum : List Nat → Nat | [] => 0 | x :: xs => x + listSum xs
+private theorem le_add_r (a : Nat) : ∀ b, a ≤ a + b | 0 => Nat.le_refl a | _ + 1 => Nat.le_succ_of_le (le_add_r a _)
+private theorem le_add_l (a : Nat) : ∀ b, b ≤ a + b | 0 => Nat.zero_le _ | _ + 1 => Nat.succ_le_succ (le_add_l a _)
+private theorem le_listSum : ∀ {xs : List Nat} {x : Nat}, x ∈ xs → x ≤ listSum xs | _ :: _, _, .head _ => le_add_r _ _ | _ :: _, _, .tail _ h => Nat.le_trans (le_listSum h) (le_add_l _ _)
+private def removeNat (a : Nat) : List Nat → List Nat | [] => [] | x :: xs => if x = a then xs else x :: removeNat a xs
+private theorem mem_removeNat {a z : Nat} : ∀ {xs : List Nat}, a ∈ xs → z ∈ xs → z ≠ a → z ∈ removeNat a xs
+  | x :: _, ha, hz, hza => by dsimp only [removeNat]; cases Nat.decEq x a with
+    | isTrue hxa => rw [if_pos hxa]; cases hz with | head => exact False.elim (hza hxa) | tail _ hm => exact hm
+    | isFalse hxa => rw [if_neg hxa]; cases hz with | head => exact .head _ | tail _ hm => exact .tail _ (mem_removeNat (by cases ha with | head => exact False.elim (hxa rfl) | tail _ h' => exact h') hm hza)
+private theorem len_removeNat {a : Nat} : ∀ {xs : List Nat}, a ∈ xs → (removeNat a xs).length + 1 = xs.length
+  | _ :: _, .head _ => by dsimp only [removeNat]; rw [if_pos rfl]; rfl
+  | x :: _, .tail _ hm => by dsimp only [removeNat]; cases Nat.decEq x a with | isTrue h => rw [if_pos h]; rfl | isFalse h => rw [if_neg h]; exact congrArg (· + 1) (len_removeNat hm)
+private theorem len_le_of_subset : ∀ {xs ys : List Nat}, List.Pairwise (· ≠ ·) xs → (∀ x ∈ xs, x ∈ ys) → xs.length ≤ ys.length
+  | [], _, _, _ => Nat.zero_le _ | x :: _, ys, hnd, hsub => by
+    have hx := hsub x (.head _); exact (len_removeNat hx) ▸ Nat.succ_le_succ (len_le_of_subset (List.pairwise_cons.mp hnd).2 fun z hz ↦ mem_removeNat hx (hsub z (.tail _ hz)) fun hzx ↦ (List.pairwise_cons.mp hnd).1 z hz hzx.symm)
+private def findNotIn (S : List Nat) : List Nat → Option Nat | [] => none | q :: qs => if hasElem q S then findNotIn S qs else some q
+private theorem findNotIn_none {S : List Nat} : ∀ {F : List Nat}, findNotIn S F = none → ∀ q ∈ F, q ∈ S
+  | q₀ :: _, h, q, hq => by dsimp only [findNotIn] at h; cases hc : hasElem q₀ S with
+    | true => rw [if_pos hc] at h; cases hq with | head => exact mem_of_hasElem hc | tail _ hm => exact findNotIn_none h q hm
+    | false => rw [if_neg (by rw [hc]; exact Bool.noConfusion)] at h; cases h
+private theorem findNotIn_some {S : List Nat} : ∀ {F : List Nat} {q : Nat}, findNotIn S F = some q → q ∈ F ∧ hasElem q S = false
+  | q₀ :: _, q, h => by dsimp only [findNotIn] at h; cases hc : hasElem q₀ S with
+    | true => rw [if_pos hc] at h; have ih := findNotIn_some h; exact ⟨.tail _ ih.1, ih.2⟩
+    | false => rw [if_neg (by rw [hc]; exact Bool.noConfusion)] at h; cases h; exact ⟨.head _, hc⟩
+private theorem not_perm_inv_of_nonempty {S : NatFinset} {x : Nat} {xs : List Nat} (hxs : S.elems = x :: xs) (hfix : ∀ σ, S.imagePerm σ = S) : False := by
+  let y := listSum S.elems + 1; have hy : y ∉ S.elems := fun hm ↦ Nat.not_succ_le_self _ (le_listSum hm)
+  have hs : (natSwap x y).invFun y = x := by dsimp only [natSwap]; rw [if_neg fun h ↦ hy (by rw [h, hxs]; exact .head _), if_pos rfl]
+  have hmem : hasElem y (S.imagePerm (natSwap x y)).elems = true := by rw [hasElem_imagePerm, hs]; exact hasElem_of_mem (hxs ▸ .head _)
+  exact hy (mem_of_hasElem ((congrArg NatFinset.elems (hfix (natSwap x y))) ▸ hmem))
+
+/-- **Rieger-Bernays Slice Twin vs. Global Scotoma & Guardrail 1 Refutation (Emerald, Axiom-Free).** -/
+theorem rieger_bernays_slice_twin_vs_global_scotoma :
+    (∀ S : NatFinset, ¬ ∃ F : NatFinset, F.card = S.card + 1 ∧ ∀ σ : Equiv.Perm Nat, FixSupport S σ → F.imagePerm σ = F) ∧
+    ((∀ b p, twinProj (twinSwap b p) = twinProj p) ∧ (∀ b p, twinSwap b p = p → b = false) ∧
+      (∀ p q, twinProj p = twinProj q → ∃ b, twinSwap b p = q) ∧
+      (∀ S : NatFinset, ¬ ∃ s : UnorderedTwin → OrderedTwin, (∀ u, twinProj (s u) = u) ∧ (∀ σ u, FixSupport S σ → actOrdered σ (s u) = s (actUnordered σ u)))) ∧
+    ((∀ σ q, actOdd σ (atomOddSection q) = atomOddSection (σ.toFun q)) ∧ (∀ S : NatFinset, (∀ σ, S.imagePerm σ = S) → S = NatFinset.empty) ∧
+      (¬ ∃ T : OddFinset, ∀ σ, actOdd σ T = T) ∧ (∀ E T, oddVSub (evenOddVAdd E T) T = E) ∧ (∀ T₁ T₂, evenOddVAdd (oddVSub T₁ T₂) T₂ = T₁) ∧
+      (∀ σ E T, evenOddVAdd (actEven σ E) (actOdd σ T) = actOdd σ (evenOddVAdd E T))) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.rieger_bernays_slice_twin_vs_global_scotoma' does not depend on any axioms -/\n#guard_msgs in\n#print axioms rieger_bernays_slice_twin_vs_global_scotoma"
+]
+
+[body]
+lean_body = """
+  refine ⟨?_, ⟨?_, ?_, ?_, ?_⟩, ⟨?_, ?_, ?_, ?_, ?_, ?_⟩⟩
+  · rintro S ⟨F, hcard, hfix⟩
+    cases hfind : findNotIn S.elems F.elems with
+    | none =>
+      have hle := len_le_of_subset (pairwise_ne_of_lt F.sorted) (findNotIn_none hfind)
+      change F.card ≤ S.card at hle; rw [hcard] at hle; exact Nat.not_succ_le_self S.card hle
+    | some q =>
+      obtain ⟨hqF, hqSb⟩ := findNotIn_some hfind
+      have hqS : q ∉ S.elems := fun hx ↦ by rw [hasElem_of_mem hx] at hqSb; exact Bool.noConfusion hqSb
+      let q' := listSum F.elems + listSum S.elems + 1
+      have hq'F : q' ∉ F.elems := fun hm ↦ Nat.not_succ_le_self _ (Nat.le_trans (le_listSum hm) (le_add_r (listSum F.elems) (listSum S.elems)))
+      have hq'S : q' ∉ S.elems := fun hm ↦ Nat.not_succ_le_self _ (Nat.le_trans (le_listSum hm) (le_add_l (listSum F.elems) (listSum S.elems)))
+      have hFix : FixSupport S (natSwap q q') := fun x hx ↦ by dsimp only [natSwap]; rw [if_neg (fun h ↦ hqS (by rw [← h]; exact hx)), if_neg (fun h ↦ hq'S (by rw [← h]; exact hx))]
+      have hmem : hasElem q' (F.imagePerm (natSwap q q')).elems = true := by
+        rw [hasElem_imagePerm]; have hs : (natSwap q q').invFun q' = q := by dsimp only [natSwap]; rw [if_neg (fun h ↦ hq'F (by rw [h]; exact hqF)), if_pos rfl]
+        rw [hs]; exact hasElem_of_mem hqF
+      exact hq'F (mem_of_hasElem ((congrArg NatFinset.elems (hfix (natSwap q q') hFix)) ▸ hmem))
+  · intro b p; cases b
+    · rfl
+    · dsimp only [twinSwap, twinProj]; rw [if_pos rfl]; dsimp only
+      cases Nat.decLt p.1.2 p.1.1 with
+      | isTrue h1 => rw [dif_pos h1]; cases Nat.decLt p.1.1 p.1.2 with | isTrue h2 => exact False.elim (Nat.lt_asymm h1 h2) | isFalse h2 => rw [dif_neg h2]
+      | isFalse h1 => rw [dif_neg h1]; cases Nat.decLt p.1.1 p.1.2 with | isTrue h2 => rw [dif_pos h2] | isFalse h2 => exact False.elim (p.2 (Nat.le_antisymm (Nat.le_of_not_lt h1) (Nat.le_of_not_lt h2)))
+  · intro b p hp; cases b with | false => rfl | true => exact False.elim (p.2 (congrArg (fun x : OrderedTwin ↦ x.1.1) hp).symm)
+  · intro p q hpq; dsimp only [twinProj] at hpq
+    cases Nat.decLt p.1.1 p.1.2 with
+    | isTrue hp => rw [dif_pos hp] at hpq; cases Nat.decLt q.1.1 q.1.2 with
+      | isTrue hq => rw [dif_pos hq] at hpq; refine ⟨false, Subtype.ext ?_⟩; dsimp only [twinSwap]; rw [if_neg Bool.false_ne_true]; exact congrArg (fun x : UnorderedTwin ↦ x.1) hpq
+      | isFalse hq => rw [dif_neg hq] at hpq; refine ⟨true, Subtype.ext ?_⟩; dsimp only [twinSwap]; rw [if_pos rfl]; exact Prod.ext (congrArg (fun x : UnorderedTwin ↦ x.1.2) hpq) (congrArg (fun x : UnorderedTwin ↦ x.1.1) hpq)
+    | isFalse hp => rw [dif_neg hp] at hpq; cases Nat.decLt q.1.1 q.1.2 with
+      | isTrue hq => rw [dif_pos hq] at hpq; refine ⟨true, Subtype.ext ?_⟩; dsimp only [twinSwap]; rw [if_pos rfl]; exact Prod.ext (congrArg (fun x : UnorderedTwin ↦ x.1.1) hpq) (congrArg (fun x : UnorderedTwin ↦ x.1.2) hpq)
+      | isFalse hq => rw [dif_neg hq] at hpq; refine ⟨false, Subtype.ext ?_⟩; dsimp only [twinSwap]; rw [if_neg Bool.false_ne_true]; exact Prod.ext (congrArg (fun x : UnorderedTwin ↦ x.1.2) hpq) (congrArg (fun x : UnorderedTwin ↦ x.1.1) hpq)
+  · rintro S ⟨s, hsec, heqv⟩
+    let a := listSum S.elems + 1; let b := a + 1; let u : UnorderedTwin := ⟨(a, b), Nat.lt_succ_self a⟩
+    have haS : a ∉ S.elems := fun hm ↦ Nat.not_succ_le_self _ (le_listSum hm)
+    have hbS : b ∉ S.elems := fun hm ↦ Nat.not_succ_le_self _ (Nat.le_trans (le_listSum hm) (Nat.le_succ (listSum S.elems)))
+    have hFix : FixSupport S (natSwap a b) := fun x hx ↦ by dsimp only [natSwap]; rw [if_neg (fun h ↦ haS (by rw [← h]; exact hx)), if_neg (fun h ↦ hbS (by rw [← h]; exact hx))]
+    have hab : a ≠ b := Nat.ne_of_lt (Nat.lt_succ_self a)
+    have h1 : (if a = a then b else if a = b then a else a) = b := if_pos rfl
+    have h2 : (if b = a then b else if b = b then a else b) = a := (if_neg hab.symm).trans (if_pos rfl)
+    have hU : actUnordered (natSwap a b) u = u := by
+      apply Subtype.ext; dsimp only [actUnordered, twinProj, natSwap, u]
+      have hlt : ¬ ((if a = a then b else if a = b then a else a) < (if b = a then b else if b = b then a else b)) := by rw [h1, h2]; exact Nat.lt_asymm (Nat.lt_succ_self a)
+      rw [dif_neg hlt]; exact Prod.ext h2 h1
+    have hEq := (heqv (natSwap a b) u hFix).trans (congrArg s hU); have hSu := hsec u; dsimp only [twinProj] at hSu
+    cases Nat.decLt (s u).1.1 (s u).1.2 with
+    | isTrue hlt =>
+      rw [dif_pos hlt] at hSu; have hf := congrArg (fun x : OrderedTwin ↦ x.1.1) hEq
+      have ha_su : (s u).1.1 = a := congrArg (fun x : UnorderedTwin ↦ x.1.1) hSu; dsimp only [actOrdered, natSwap] at hf; rw [ha_su, if_pos rfl] at hf; exact hab hf.symm
+    | isFalse hlt =>
+      rw [dif_neg hlt] at hSu; have hf := congrArg (fun x : OrderedTwin ↦ x.1.1) hEq
+      have hb_su : (s u).1.1 = b := congrArg (fun x : UnorderedTwin ↦ x.1.2) hSu; dsimp only [actOrdered, natSwap] at hf; rw [hb_su, if_neg hab.symm, if_pos rfl] at hf; exact hab hf
+  · intro σ q; apply Subtype.ext; apply natFinset_ext; intro z; dsimp only [actOdd, atomOddSection, NatFinset.singleton]; rw [hasElem_imagePerm]; dsimp only [hasElem]
+    cases Nat.decEq (σ.invFun z) q with | isTrue h => rw [if_pos h, if_pos ((σ.right_inv z).symm.trans (congrArg σ.toFun h))] | isFalse h => rw [if_neg h, if_neg (fun h' ↦ h ((congrArg σ.invFun h').trans (σ.left_inv q)))]
+  · intro S hfix; cases hxs : S.elems with | nil => exact natFinset_ext fun z ↦ by dsimp only [NatFinset.empty]; rw [hxs] | cons _ _ => exact False.elim (not_perm_inv_of_nonempty hxs hfix)
+  · rintro ⟨⟨S, hS⟩, hT⟩; cases hxs : S.elems with | nil => change isOdd S.elems.length = true at hS; rw [hxs] at hS; exact Bool.noConfusion hS | cons _ _ => exact not_perm_inv_of_nonempty hxs fun σ ↦ congrArg Subtype.val (hT σ)
+  · intro E T; apply Subtype.ext; apply natFinset_ext; intro z; dsimp only [oddVSub, evenOddVAdd, NatFinset.symmDiff]
+    rw [hasElem_symmDiffList z (pairwise_ne_of_lt (pairwise_symmDiffList E.1.elems T.1.sorted)) T.1.sorted, hasElem_symmDiffList z (pairwise_ne_of_lt E.1.sorted) T.1.sorted]; cases hasElem z E.1.elems <;> cases hasElem z T.1.elems <;> rfl
+  · intro T₁ T₂; apply Subtype.ext; apply natFinset_ext; intro z; dsimp only [evenOddVAdd, oddVSub, NatFinset.symmDiff]
+    rw [hasElem_symmDiffList z (pairwise_ne_of_lt (pairwise_symmDiffList T₁.1.elems T₂.1.sorted)) T₂.1.sorted, hasElem_symmDiffList z (pairwise_ne_of_lt T₁.1.sorted) T₂.1.sorted]; cases hasElem z T₁.1.elems <;> cases hasElem z T₂.1.elems <;> rfl
+  · intro σ E T; apply Subtype.ext; apply natFinset_ext; intro z; dsimp only [evenOddVAdd, actEven, actOdd, NatFinset.symmDiff]
+    rw [hasElem_symmDiffList z (pairwise_ne_of_lt (E.1.imagePerm σ).sorted) (T.1.imagePerm σ).sorted, hasElem_imagePerm, hasElem_imagePerm, hasElem_imagePerm, hasElem_symmDiffList (σ.invFun z) (pairwise_ne_of_lt E.1.sorted) T.1.sorted]
+"""
+tex = """
+\\begin{theorem}[Rieger--Bernays Slice Twin Torsor, Global Scotoma, and Guardrail~1 Refutation]\\label{ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma}%
+\\uses{vol1:prop:boffa-torsors,vol1:thm:permutation-topos}%
+Over the countable Quine-atom carrier $Q_0 = \\mathbb{N}$ with permutation group $\\mathrm{Sym}(Q_0) = \\mathsf{Equiv.Perm}\\,\\mathbb{N}$ and constructive finite-support sets $\\mathsf{NatFinset}$, with zero axioms (stratum \\textbf{Emerald}):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Guardrail~1 Refutation of $\\mathrm{IAC}$:} For every finite support $S : \\mathsf{NatFinset}$, there is no $\\mathrm{Fix}(S)$-equivariant selection of a subset $F$ of cardinality $|S| + 1$, refuting internal $\\mathrm{IAC}$ in {{sym:cont-sym}} on $\\coprod_{k \\ge 1} \\mathcal{P}_k(Q_0) \\twoheadrightarrow \\Delta\\mathbb{N}_{>0}$.
+  \\item \\textbf{Pointless Slice Twin $\\mathbb{Z}/2\\mathbb{Z}$-Torsor:} Over unordered pairs $[Q_0]^2$, ordered distinct pairs $Q_0^{\\#(2)}$ carry a free transitive $\\mathbb{Z}/2\\mathbb{Z}$ swap action along {{sym:twin-cover}} admitting zero $\\mathrm{Fix}(S)$-equivariant sections for any finite support $S$.
+  \\item \\textbf{Global Pro-Discrete Scotoma vs.\\ Odd-Finset Parity Torsor:} The map $q \\mapsto \\{q\\}$ gives an equivariant local section into {{sym:t-odd}} over $Q_0 \\twoheadrightarrow 1$, whereas $\\emptyset$ is the unique globally invariant finset (blocking any global section of {{sym:t-odd}}) while symmetric difference equips {{sym:t-odd}} with a free, transitive, $\\mathrm{Sym}(Q_0)$-equivariant $\\mathrm{EvenFinset}(Q_0)$-torsor in \\textbf{Zero-Oracle Gauge Cost}.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+For~(1), if $F$ had cardinality $|S|+1$, constructive pigeonhole yields $q \\in F \\setminus S$, and swapping $q$ with $q' := \\max(\\max F, \\max S) + 1$ fixes $S$ while moving $F$. For~(2), choosing distinct $a, b > \\max S$ produces $(a\\;b) \\in \\mathrm{Fix}(S)$ fixing $\\{a, b\\} \\in [Q_0]^2$ while flipping $(a, b) \\neq (b, a)$. For~(3), any non-empty $S$ is moved by swapping an element $x \\in S$ with $\\max S + 1$, ruling out odd fixed finsets, while sorted-list toggle induction establishes parity preservation and equivariant $\\Delta$-torsor laws.
+\\end{proof}
+"""
+
+[edges]
+logical_dep = ["vol1:prop:boffa-torsors", "vol1:thm:permutation-topos"]
+lean_dep = []
+curriculum = ["vol1:prop:boffa-torsors", "vol1:thm:permutation-topos"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Choice Calibration", "Torsion Obstruction", "Topological Separation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.rieger_bernays_slice_twin_vs_global_scotoma"
+purpose = "Zero-axiom Guardrail 1 refutation of IAC, slice twin Z/2Z torsor, and global T_odd parity torsor"
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "thm:permutation-topos"
+locator = "docs/categorical_reverse_mathematics.tex:2416"
+purpose = "Volume I Permutation-Topos Residuum Atlas and T_odd parity torsor contract"

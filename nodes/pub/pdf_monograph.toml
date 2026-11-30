@@ -35,6 +35,8 @@ logical_dep = [
   "ch06:tab:large-doctrines-vopenka-ledger",
   "ch07:prose:ch07-inf-inf-calibration-roadmap",
   "ch07:tab:four-tier-class-calibration-ledger",
+  "ch08:prose:part4-ch08-roadmap",
+  "ch08:tab:axis7-boffa-anima-ledger",
   "ch09:prose:ch09-tcb-r1-roadmap",
   "ch09:thm:bool-univalence-holonomy-cert",
   "ch09:prose:ch09-tcb-r2-containers",

@@ -6,13 +6,13 @@ This document explains the machine-checked **single-network architecture** power
 
 All mathematical definitions, theorems, counterexamples, inline claims, prose blocks, summary tables, symbol registries, Volume I contracts, roadmap work items (`nodes/plan/*.toml`), and publication sinks (`nodes/pub/*.toml`) live as declarative TOML nodes compiled deterministically by `scripts/compile_db.py` into `build/vol2.duckdb` (`scripts/schema.sql`).
 
-Edges span **five orthogonal fibers** (currently `1150` total directed edges):
+Edges span **five orthogonal fibers** (currently `1314` total directed edges):
 
-1. **`logical_dep` (312 edges):** Mathematical and structural proof dependencies.
-2. **`lean_dep` (89 edges):** Formal Lean 4 module/declaration dependencies verified by the Hidden-Edge Gate.
-3. **`prose_paraphrase` (222 edges):** Spec-hash-locked paraphrasing links from formal/claim nodes into Cohort IV prose containers and `pub:doc:repo-frontdoor`.
-4. **`notation` (275 edges):** Automatic dependencies induced by `{{sym:...}}` and `{{ref:...}}` macros.
-5. **`curriculum` (252 edges):** Pedagogical dependencies used by `scripts/slice_course.py` to carve standalone Royal Octavo Course Packs.
+1. **`logical_dep` (355 edges):** Mathematical and structural proof dependencies.
+2. **`lean_dep` (98 edges):** Formal Lean 4 module/declaration dependencies verified by the Hidden-Edge Gate.
+3. **`prose_paraphrase` (257 edges):** Spec-hash-locked paraphrasing links from formal/claim nodes into Cohort IV prose containers and `pub:doc:repo-frontdoor`.
+4. **`notation` (310 edges):** Automatic dependencies induced by `{{sym:...}}` and `{{ref:...}}` macros.
+5. **`curriculum` (294 edges):** Pedagogical dependencies used by `scripts/slice_course.py` to carve standalone Royal Octavo Course Packs.
 
 DuckDB enforces four structural SQL invariants on every compile:
 - **Per-Fiber & Structural-Union Acyclicity:** Terminating `WITH RECURSIVE` CTE cycle checks across each fiber individually and across their union.

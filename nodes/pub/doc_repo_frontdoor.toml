@@ -27,6 +27,7 @@ logical_dep = [
   "plan:ch07-inf-inf-calibration",
   "plan:tcb-rung1-cubical-kan",
   "plan:tcb-rung2-nu-anima",
+  "plan:ch08-boffa-nu-anima",
   "pub:web:observatory",
   "pub:pdf:monograph",
   "pub:pdf:claims-ledger",
@@ -234,6 +235,41 @@ scope_note = "Front-door summary of ETR_Ord vs. non-set-like ETR vs. Pi^1_1-CA /
 target_id = "ch07:thm:directed-loop-truncation-dichotomy"
 locked_spec_hash = "8738b79137f941183864af737b9a23fa11f1840620486316b8ed92e970a8e95e"
 scope_note = "Front-door summary of positive-degree directed loop commutation vs. pi_0 Grothendieck collapse"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:wellfounded-initial-vs-terminal-bisimulation"
+locked_spec_hash = "db4570e58500c3ef79c908a37226ddd585d0c8bb924fe7207a45240ed652a476"
+scope_note = "Front-door summary of Emerald Bisim equivalence, Quine/Boffa escape, and N-union smallness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity"
+locked_spec_hash = "932eec4ede63d9ae193e092b6a07030a8897c3a852fde841ce93138c1d185291"
+scope_note = "Front-door summary of Emerald Gylterud 0-truncation multiplicity vs. (-1)-truncation rigidity"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prop:apg-bisimulation-quotient-afa-gate"
+locked_spec_hash = "52d986cfeb1e27fdc9ac268f518f6cf3040ead5b3d662f9591f38c571f4b272e"
+scope_note = "Front-door summary of Amber AFAQuot Quotient.sound gate without Classical.choice"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma"
+locked_spec_hash = "eeee58e088d669840c3be4e0552a94376e86adf0767250fbc219a66fa683ad4e"
+scope_note = "Front-door summary of Guardrail 1 IAC refutation, slice twin Z/2Z torsor, and T_odd parity torsor"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prop:guardrail1-discrete-a5-iac-separation"
+locked_spec_hash = "26c672072c7aa25585e2c8f5e2a086a0cd0fa08ad9fd1a23bac37f3265362a7e"
+scope_note = "Front-door summary of Emerald discrete A_5 Guardrail 1 positive witness"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:nu-anima-rieger-bernays-decalage"
+locked_spec_hash = "b4e0edfb9c8011b8b5f700e9fa0520a38200a3e6d06a9b224fd1d4d5417c865d"
+scope_note = "Front-door summary of Emerald nu P_Anima loop hierarchy and Sym(Q_0)-equivariant decalage"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prop:perfect-kernel-abelianization-scotoma"
+locked_spec_hash = "c91bb86b1428cc514b2d0d61ffcf3e97d33baf6b471a60a0957b6a45eca29302"
+scope_note = "Front-door summary of Emerald perfect-kernel abelianization blindness and A_5 probe"
 
 [[edges.prose_paraphrase]]
 target_id = "ch09:thm:nu-anima-quine-double-loop-cert"

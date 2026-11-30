@@ -1,0 +1,46 @@
+id = "vol1:prob:open-17-piset-and-nu-anima"
+kind = "vol1_external"
+title = "Volume I Open Problem 17: Leray Transgression for pi_Set and Univalent Coalgebras nu P_Anima"
+chapter = "ch08"
+section = "8.1"
+seq_order = 800
+axis = "boffa_nu_anima"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = ["felgner1971", "glazer2023", "felgner1976", "bernays1954", "rieger1957", "boffa1969"]
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/categorical_reverse_mathematics.tex:3126"
+vol1_label = "prob:open-17"
+vol1_lean_symbol = "Volume I prob:open-17 (docs/categorical_reverse_mathematics.tex:3126)"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+Construct a quantitative transgression differential on pi_Set (Part 17a, resolved in Ch. 3) and construct the decalage functor from the terminal coalgebra nu P_Anima of non-well-founded univalent multisets (Omega(nu P_Anima, [q,q]) ~= Z/2Z) to Rieger-Bernays permutation topoi Cont(Sym(Q_0)) supporting Boffa twin torsors Q_0^{#(2)} ->> [Q_0]^2 (Part 17b).
+"""
+
+[body]
+tex = """
+\\begin{problem}[Volume~I Grounding Contract: Open Problem~17 --- \\texttt{prob:open-17}]\\label{vol1:prob:open-17-piset-and-nu-anima}%
+Pinned read-only to Volume~I (\\texttt{prob:open-17}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:3126}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{felgner1971,glazer2023,felgner1976,bernays1954,rieger1957,boffa1969}. Construct a quantitative transgression differential on $\\pi_{\\mathrm{Set}}$ governing horizontal conservativity vs.\\ $\\mathsf{ZC}$ / $\\mathsf{ZFC}_{\\neg\\mathrm{Reg}}$ leakage (Part~17a, resolved in Chapter~3), and construct the d\\'ecalage functor from the terminal coalgebra $\\nu\\mathcal{P}_{\\mathrm{Anima}}$ of non-well-founded univalent multisets ($\\Omega(\\nu\\mathcal{P}_{\\mathrm{Anima}}, [q, q]) \\cong \\mathbb{Z}/2\\mathbb{Z}$) to Rieger--Bernays permutation topoi $\\mathbf{Cont}(\\mathrm{Sym}(Q_0))$ carrying Boffa twin torsors $Q_0^{\\#(2)} \\twoheadrightarrow [Q_0]^2$ (Part~17b, the target of Chapter~8).
+\\end{problem}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "prob:open-17"
+locator = "docs/categorical_reverse_mathematics.tex:3126"
+purpose = "Pinned Volume I Open Problem 17 posing Part 17b univalent nu P_Anima decalage onto Rieger-Bernays permutation topoi"

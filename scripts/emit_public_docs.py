@@ -191,6 +191,7 @@ def _pdf_link_labels(rel_path: str) -> tuple[str, str, str]:
         "course_pack_ch05_borel_unraveling.pdf": ("Ch. 5 Course Pack PDF", "Standalone Ch. 5 Course Pack PDF"),
         "course_pack_ch06_large_doctrines_vopenka.pdf": ("Ch. 6 Course Pack PDF", "Standalone Ch. 6 Course Pack PDF"),
         "course_pack_ch07_inf_inf_calibration.pdf": ("Ch. 7 Course Pack PDF", "Standalone Ch. 7 Course Pack PDF"),
+        "course_pack_ch08_boffa_nu_anima.pdf": ("Ch. 8 Course Pack PDF", "Standalone Ch. 8 Course Pack PDF"),
     }
     if fname in known:
         short_lbl, surface_lbl = known[fname]
@@ -276,7 +277,7 @@ def render_readme(ctx: dict[str, Any]) -> str:
         "flowchart LR",
         "  SRC[\"nodes/**/*.toml + certs/*.2ltt.json\"] --> DB[\"DuckDB (5 Acyclic Fibers + Two-Hash Taint Engine)\"]",
         "  DB --> TCB[\"mathlib_vol2 + KernelArena (Two-Package TCB)\"]",
-        "  DB --> PDFS[\"9 Royal Octavo PDFs (Monograph, Ledger, Ch.1–Ch.7 Course Packs)\"]",
+        "  DB --> PDFS[\"10 Royal Octavo PDFs (Monograph, Ledger, Ch.1–Ch.8 Course Packs)\"]",
         "  TCB --> PDFS",
         "  TCB --> SMAIN[\"pub:doc:* -> main (README, PROCESS, ROADMAP)\"]",
         "  PDFS --> SPAGES[\"pub:web/pdf:* -> gh-pages (Observatory + PDFs)\"]",
@@ -288,7 +289,7 @@ def render_readme(ctx: dict[str, Any]) -> str:
         "> **Branch Guide (Do Not Merge `lean-export` / `gh-pages` into `main`):**",
         "> - **`main`** — Canonical single-network source of truth (`nodes/**/*.toml`, `certs/*.2ltt.json`, `scripts/`, `manifest/`, `README.md`, `PROCESS.md`, `ROADMAP.md`). All mathematical edits and PRs target `main` only.",
         "> - **`lean-export`** — Standalone auto-generated Lean 4 + `KernelArena` projection branch (`scripts/export_lean_branch.py`, committed via `GIT_INDEX_FILE` without DuckDB or LaTeX). **Do not merge `lean-export` into `main`.**",
-        "> - **`gh-pages`** — Auto-generated static Glass-Box Observatory + 9 Royal Octavo PDFs (`scripts/emit_observatory.py`, committed via `GIT_INDEX_FILE`). **Do not merge `gh-pages` into `main`.**",
+        "> - **`gh-pages`** — Auto-generated static Glass-Box Observatory + 10 Royal Octavo PDFs (`scripts/emit_observatory.py`, committed via `GIT_INDEX_FILE`). **Do not merge `gh-pages` into `main`.**",
         "",
         "## Live Public Surfaces",
         "",

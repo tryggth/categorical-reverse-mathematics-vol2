@@ -1,0 +1,57 @@
+id = "ch08:claim:schreier-ulam-kihara-permutation-atlas"
+kind = "inline_claim"
+title = "Schreier-Ulam Open-Normal Simplicity and Kihara Permutation-Topos Choice Atlas"
+chapter = "ch08"
+section = "8.2"
+seq_order = 846
+axis = "boffa_nu_anima"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["maclane_moerdijk1992", "kihara2026_perm"]
+
+[spec]
+statement = "External Cohort III synthesis citing Mac Lane-Moerdijk (1992, Ch. III §9) and Kihara (2026, Thms. 6.2 & 6.19): Cont(Sym(Q_0)) is an atomic, Boolean, two-valued Grothendieck topos satisfying SVC(S), while open-normal simplicity of Sym(Q_0) (Schreier-Ulam) forces H^1(Cont(Sym(Q_0)); Delta(Z/2Z)) = 0; furthermore, IAC and COSHEP hold in Cont(G) iff U(G) has a minimal open subgroup (splitting Set^G from Cont(Sym(Q_0)), while explaining why Alt_fin(N) is not normal in uncountable Sym(N) per Guardrail 1)."
+
+[body]
+tex = """
+\\begin{inlineclaim}[{Schreier--Ulam Simplicity and Kihara's Permutation-Topos Choice Atlas}]\\label{ch08:claim:schreier-ulam-kihara-permutation-atlas}%
+\\uses{vol1:thm:permutation-topos,ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma,ch08:prop:guardrail1-discrete-a5-iac-separation}%
+Synthesizing Mac~Lane--Moerdijk~\\cite[Ch.~III, \\S 9]{maclane_moerdijk1992} and Kihara~\\cite[Thms.~6.2 and~6.19]{kihara2026_perm}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Schreier--Ulam Open-Normal Simplicity:} Every non-trivial open normal subgroup of $\\mathrm{Sym}(Q_0)$ equals $\\mathrm{Sym}(Q_0)$, forcing constant $\\mathbb{Z}/2\\mathbb{Z}$ cohomology over the terminal object to vanish ($H^1({{sym:cont-sym}}; \\Delta(\\mathbb{Z}/2\\mathbb{Z})) = 0$) while {{sym:cont-sym}} satisfies $\\mathrm{SVC}(S)$ unconditionally.
+  \\item \\textbf{Kihara's $\\mathrm{IAC}/\\mathrm{COSHEP}$ Minimal-Open-Subgroup Reversal and Guardrail~1:} For a topological group $\\mathcal{G}$, $\\mathbf{Cont}(\\mathcal{G})$ validates $\\mathrm{IAC}$ and $\\mathrm{COSHEP}$ if and only if $\\mathcal{U}(\\mathcal{G})$ admits a minimal open subgroup (giving $\\mathbf{Set}^G$, e.g.\\ discrete $\\mathbf{Set}^{A_5}$ in Proposition~\\ref{ch08:prop:guardrail1-discrete-a5-iac-separation}); whereas in non-discrete {{sym:cont-sym}}, no minimal open subgroup exists and $\\mathrm{Alt}_{\\mathrm{fin}}(\\mathbb{N})$ is neither closed nor normal-index-$2$ in uncountable $\\mathrm{Sym}(\\mathbb{N})$ (the topological root of \\textbf{Guardrail~1}).
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[edges]
+logical_dep = [
+  "vol1:thm:permutation-topos",
+  "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma",
+  "ch08:prop:guardrail1-discrete-a5-iac-separation"
+]
+lean_dep = []
+curriculum = [
+  "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma",
+  "ch08:prop:guardrail1-discrete-a5-iac-separation"
+]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Choice Calibration", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "maclane_moerdijk1992"
+locator = "Ch. III, §9"
+purpose = "Atomic Boolean continuous G-set topoi Cont(G) and Schanuel's nominal topos"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kihara2026_perm"
+locator = "Thm. 6.2 & Thm. 6.19"
+purpose = "Minimal open subgroup equivalence for IAC / COSHEP in Cont(G) and finite-support SVC spectrum"

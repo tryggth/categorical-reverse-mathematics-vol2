@@ -1,0 +1,72 @@
+id = "ch08:claim:friedman1973-izf-nonext-and-bafa-models"
+kind = "inline_claim"
+title = "Friedman (1973) IZF_non-ext Equiconsistency vs. Quotient Cost and Rieger-Bernays BAFA Extensions"
+chapter = "ch08"
+section = "8.1"
+seq_order = 826
+axis = "boffa_nu_anima"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["friedman1973_izf", "aczel1988", "boffa1969", "bernays1954", "rieger1957"]
+
+[spec]
+statement = "External Cohort III synthesis of Friedman (1973, JSL 38(2), pp. 315-319), Aczel (1988, Chs. 1-2 & 6-7), Boffa (1969, pp. 16-56), Bernays (1954, pp. 81-96), and Rieger (1957, pp. 323-357): classical ZF, intuitionistic IZF, and non-extensional IZF_non-ext are equiconsistent via Friedman's recursive double-negation translation, yet IZF is not directly set-interpretable in IZF_non-ext without quotient or Collection elimination (constructive failure of Scott's trick); in parallel, Boffa's BAFA superuniverses support Rieger-Bernays permutation extensions sending Sym(Q_0) to in-automorphisms of V_BAFA fixing V_ZF pointwise."
+
+[body]
+tex = """
+\\begin{inlineclaim}[{Friedman $\\mathsf{IZF}_{\\mathrm{non\\text{-}ext}}$ Quotient Cost and Rieger--Bernays $\\mathsf{BAFA}$ Extensions}]\\label{ch08:claim:friedman1973-izf-nonext-and-bafa-models}%
+\\uses{vol1:thm:axis-vii-foundation,vol1:prop:boffa-torsors,ch08:prop:apg-bisimulation-quotient-afa-gate}%
+Synthesizing Friedman~\\cite[pp.~315--319]{friedman1973_izf}, Aczel~\\cite[Chs.~1--2, 6--7]{aczel1988}, Boffa~\\cite[pp.~16--56]{boffa1969}, Bernays~\\cite[pp.~81--96]{bernays1954}, and Rieger~\\cite[pp.~323--357]{rieger1957}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Equiconsistency Without Direct Quotient Elimination:} Classical $\\mathsf{ZF}$, $\\mathsf{IZF}$, and {{sym:izf-nonext}} are equiconsistent via Friedman's recursive double-negation extensionality translation, whereas $\\mathsf{IZF}$ is not directly set-interpretable inside {{sym:izf-nonext}} without primitive quotients or Collection because Scott's minimal-rank truncation fails constructively on inhabited classes of ordinals lacking $\\in$-least elements.
+  \\item \\textbf{Rieger--Bernays $\\in$-Permutations of {{sym:v-bafa}}:} Over {{sym:v-bafa}} containing a countable set $Q_0$ of distinct Quine atoms, rank-recursive extension $\\tilde{\\sigma}(q) = \\sigma(q)$ ($q \\in Q_0$) and $\\tilde{\\sigma}(x) = \\{\\tilde{\\sigma}(y) \\mid y \\in x\\}$ embeds $\\mathrm{Sym}(Q_0)$ into $\\mathrm{Aut}_\\in(V_{\\mathsf{ZF}}(Q_0))$ fixing {{sym:v-zf}} pointwise.
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[edges]
+logical_dep = [
+  "vol1:thm:axis-vii-foundation",
+  "vol1:prop:boffa-torsors",
+  "ch08:prop:apg-bisimulation-quotient-afa-gate"
+]
+lean_dep = []
+curriculum = ["ch08:prop:apg-bisimulation-quotient-afa-gate"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Conservation / Solvency", "Model-Theoretic Amalgamation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "friedman1973_izf"
+locator = "JSL 38(2), pp. 315--319"
+purpose = "Equiconsistency of ZF, IZF, and non-extensional IZF_non-ext without direct set-level quotient elimination"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "boffa1969"
+locator = "Bull. Soc. Math. Belg. 21, pp. 16--56"
+purpose = "Boffa Anti-Foundation Axiom BAFA supporting proper-class many distinct Quine atoms"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "bernays1954"
+locator = "JSL 19(2), pp. 81--96"
+purpose = "Bernays Part VII class-level permutation invariance framework"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "rieger1957"
+locator = "Czechoslovak Math. J. 7(82), pp. 323--357"
+purpose = "Rieger permutation models generating non-well-founded Quine-atom automorphisms fixing V_ZF"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "aczel1988"
+locator = "Ch. 1--2 & Ch. 6--7"
+purpose = "Aczel AFA solution lemma and maximum bisimulation contrast against BAFA"

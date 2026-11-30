@@ -4,10 +4,10 @@
 [![Glass-Box Observatory](https://tryggth.github.io/categorical-reverse-mathematics-vol2/badges/observatory.svg)](https://tryggth.github.io/categorical-reverse-mathematics-vol2/)
 
 > **[Live Interactive Glass-Box Observatory (GitHub Pages)](https://tryggth.github.io/categorical-reverse-mathematics-vol2/)** · **[How This Book Is Built (`PROCESS.md`)](PROCESS.md)** · **[14-Slice Project Plan (`ROADMAP.md`)](ROADMAP.md)**  
-> **Live Royal Octavo PDFs:** [Monograph PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_monograph.pdf) · [4-Part Master Claims Ledger PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_claims_ledger.pdf) · [Ch. 1 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch01_probe_calibration.pdf) · [Ch. 2 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch02_class_set_kaleidoscope.pdf) · [Ch. 3 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch03_piset_transgression.pdf) · [Ch. 4 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch04_smallness_and_schemes.pdf) · [Ch. 5 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch05_borel_unraveling.pdf) · [Ch. 6 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf) · [Ch. 7 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch07_inf_inf_calibration.pdf)  
+> **Live Royal Octavo PDFs:** [Monograph PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_monograph.pdf) · [4-Part Master Claims Ledger PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_claims_ledger.pdf) · [Ch. 1 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch01_probe_calibration.pdf) · [Ch. 2 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch02_class_set_kaleidoscope.pdf) · [Ch. 3 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch03_piset_transgression.pdf) · [Ch. 4 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch04_smallness_and_schemes.pdf) · [Ch. 5 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch05_borel_unraveling.pdf) · [Ch. 6 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf) · [Ch. 7 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch07_inf_inf_calibration.pdf) · [Ch. 8 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch08_boffa_nu_anima.pdf)  
 > **Synced Engineering & Open-Problem Backlog:** [GitHub Issues](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues) · [Milestones](https://github.com/tryggth/categorical-reverse-mathematics-vol2/milestones)
 
-> **Glass-Box 5-Fiber Formalization & Monograph Network (`Phase 9`)**  
+> **Glass-Box 5-Fiber Formalization & Monograph Network (`Phase 10`)**  
 > **Author:** James F. Walters (Port Townsend, Washington) · **License:** CC BY 4.0 · **Working Title Locked:** `false`  
 > **Companion to Volume I:** `../categorical-reverse-mathematics (HEAD aa6cef79)` · Zenodo Concept DOI [`10.5281/zenodo.24238086`](https://doi.org/10.5281/zenodo.24238086)
 
@@ -19,7 +19,7 @@ Volume II is developed as a **single-network, machine-checked mathematical and m
 flowchart LR
   SRC["nodes/**/*.toml + certs/*.2ltt.json"] --> DB["DuckDB (5 Acyclic Fibers + Two-Hash Taint Engine)"]
   DB --> TCB["mathlib_vol2 + KernelArena (Two-Package TCB)"]
-  DB --> PDFS["9 Royal Octavo PDFs (Monograph, Ledger, Ch.1–Ch.7 Course Packs)"]
+  DB --> PDFS["10 Royal Octavo PDFs (Monograph, Ledger, Ch.1–Ch.8 Course Packs)"]
   TCB --> PDFS
   TCB --> SMAIN["pub:doc:* -> main (README, PROCESS, ROADMAP)"]
   PDFS --> SPAGES["pub:web/pdf:* -> gh-pages (Observatory + PDFs)"]
@@ -31,7 +31,7 @@ flowchart LR
 > **Branch Guide (Do Not Merge `lean-export` / `gh-pages` into `main`):**
 > - **`main`** — Canonical single-network source of truth (`nodes/**/*.toml`, `certs/*.2ltt.json`, `scripts/`, `manifest/`, `README.md`, `PROCESS.md`, `ROADMAP.md`). All mathematical edits and PRs target `main` only.
 > - **`lean-export`** — Standalone auto-generated Lean 4 + `KernelArena` projection branch (`scripts/export_lean_branch.py`, committed via `GIT_INDEX_FILE` without DuckDB or LaTeX). **Do not merge `lean-export` into `main`.**
-> - **`gh-pages`** — Auto-generated static Glass-Box Observatory + 9 Royal Octavo PDFs (`scripts/emit_observatory.py`, committed via `GIT_INDEX_FILE`). **Do not merge `gh-pages` into `main`.**
+> - **`gh-pages`** — Auto-generated static Glass-Box Observatory + 10 Royal Octavo PDFs (`scripts/emit_observatory.py`, committed via `GIT_INDEX_FILE`). **Do not merge `gh-pages` into `main`.**
 
 ## Live Public Surfaces
 
@@ -49,17 +49,18 @@ flowchart LR
 | **Standalone Ch. 5 Course Pack PDF** | Observatory PDF | [course_pack_ch05_borel_unraveling.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch05_borel_unraveling.pdf) |
 | **Standalone Ch. 6 Course Pack PDF** | Observatory PDF | [course_pack_ch06_large_doctrines_vopenka.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf) |
 | **Standalone Ch. 7 Course Pack PDF** | Observatory PDF | [course_pack_ch07_inf_inf_calibration.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch07_inf_inf_calibration.pdf) |
+| **Standalone Ch. 8 Course Pack PDF** | Observatory PDF | [course_pack_ch08_boffa_nu_anima.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch08_boffa_nu_anima.pdf) |
 | **Glass-Box Methodology & Taint Engine Guide** | Repository Doc | [PROCESS.md](PROCESS.md) |
 | **14-Slice Volume II Project Plan** | Repository Doc | [ROADMAP.md](ROADMAP.md) |
 
 ## Current Verification Telemetry
 
-- **Core Mathematical, Prose, & Symbol Nodes:** `140` (`140` CLEAN, `0` TAINTED across `1150` directed edges)
-- **14-Slice Blueprint (`nodes/plan/*.toml`):** `11 VERIFIED`, `1 ACTIVE`, `2 PLANNED` — active slice: `plan:ch08-boffa-nu-anima` (Ch. 8 (Part IV): Aczel-Boffa Coalgebras, nuP_Anima Z/2Z Loops, & Nominal Decalage (Vol. I Prob. 17))
+- **Core Mathematical, Prose, & Symbol Nodes:** `159` (`159` CLEAN, `0` TAINTED across `1314` directed edges)
+- **14-Slice Blueprint (`nodes/plan/*.toml`):** `12 VERIFIED`, `1 ACTIVE`, `1 PLANNED` — active slice: `plan:tcb-rung3-presheaf-soundness` (TCB Rung 3: TwoLTTSoundness.lean Presheaf Semantics & Loop Non-Collapse)
 - **Publication Sinks (`nodes/pub/*.toml`):** `7` sinks (`main_docs`, `gh_pages`, `lean_export`, `gh_issues`) with `0` edges into core/plan nodes (`pub_target -> pub_target` endpoint links allowed)
-- **Two-Package TCB (`leanprover/lean4:v4.28.0`):** `613` disjoint Lean 4 declarations (`HomotopyCRMVol2` + `AuditEnv`) + `6` zero-`Mathlib` `KernelArena` 2LTT certificates (`0` cross-package `lean_dep` edges)
-- **Four-Color Stratum Spectrometer:** Emerald=73, Sapphire=3, Amber=1, Crimson=5, Prose/Symbol=58
-- **Four-Part Grounding Cohorts:** Cohort I=54, Cohort II=47, Cohort III=22, Cohort IV=17
+- **Two-Package TCB (`leanprover/lean4:v4.28.0`):** `726` disjoint Lean 4 declarations (`HomotopyCRMVol2` + `AuditEnv`) + `6` zero-`Mathlib` `KernelArena` 2LTT certificates (`0` cross-package `lean_dep` edges)
+- **Four-Color Stratum Spectrometer:** Emerald=83, Sapphire=3, Amber=2, Crimson=5, Prose/Symbol=66
+- **Four-Part Grounding Cohorts:** Cohort I=61, Cohort II=54, Cohort III=25, Cohort IV=19
 
 ## Headline Verified Nodes (Locked via `prose_paraphrase`)
 
@@ -103,6 +104,13 @@ flowchart LR
 | `ch07:thm:coinductive-invertibility-dc-and-gc-split` | Guardrail 4 Coinductive Choice Splitting: DC-Stream Unfolding (ICaTT Tier 3) vs. NBG's Global Choice | Emerald (Axiom-Free) | `lean_ok` | `d7372c84` |
 | `ch07:thm:enr-iteration-etr-ord-vs-km-threshold` | Metatheoretic Thresholds of Enr-Iteration: ETR_Ord vs. Non-Set-Like ETR and Impredicative KM | Emerald (Axiom-Free) | `lean_ok` | `6fac321f` |
 | `ch07:thm:directed-loop-truncation-dichotomy` | Directed Loop-Truncation Commutation in Positive Degrees vs. pi_0 Grothendieck Collapse Wall | Emerald (Axiom-Free) | `lean_ok` | `8738b791` |
+| `ch08:thm:wellfounded-initial-vs-terminal-bisimulation` | Well-Founded Initial vs. Terminal Bisimulation, Quine/Boffa Escape, and Reachable Smallness | Emerald (Axiom-Free) | `lean_ok` | `db4570e5` |
+| `ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity` | Gylterud Outer 0-Truncation Multiplicity vs. Hereditary (-1)-Truncation Set Rigidity | Emerald (Axiom-Free) | `lean_ok` | `932eec4e` |
+| `ch08:prop:apg-bisimulation-quotient-afa-gate` | Aczel AFA Quotient Gate via Bisimulation Without Classical.choice (Amber) | Amber (`propext` / `Quot.sound`) | `lean_ok` | `52d986cf` |
+| `ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma` | Guardrail 1 Refutation of IAC, Pointless Slice Twin Z/2Z-Torsor, and Global T_odd Parity Torsor in Cont(Sym(Q_0)) | Emerald (Axiom-Free) | `lean_ok` | `eeee58e0` |
+| `ch08:prop:guardrail1-discrete-a5-iac-separation` | Guardrail 1 Positive Witness: Discrete A_5 Topos Validates IAC, Refutes AC, and Kills Z/2Z Cocycles | Emerald (Axiom-Free) | `lean_ok` | `26c67207` |
+| `ch08:thm:nu-anima-rieger-bernays-decalage` | Finite-Unrolling Loop Hierarchy and Equivariant Decalage from nu P_Anima to Cont(Sym(Q_0)) | Emerald (Axiom-Free) | `lean_ok` | `b4e0edfb` |
+| `ch08:prop:perfect-kernel-abelianization-scotoma` | Perfect-Kernel Abelianization Scotoma and Non-Abelian A_5 Obstruction Probe | Emerald (Axiom-Free) | `lean_ok` | `c91bb86b` |
 | `ch09:prop:pure-kan-path-symmetry-cert` | Pure Kan Path Symmetry on Fibrant Booleans (KernelArena Rung 1) | Emerald (Axiom-Free) | `twoltt_ok` | `5c019cc2` |
 | `ch09:thm:bool-univalence-holonomy-cert` | Boolean Univalence Holonomy via Regularity-Safe V-Types (Sapphire Certificate) | Sapphire (Safe 2LTT) | `twoltt_ok` | `da782c71` |
 | `ch09:thm:nu-anima-quine-double-loop-cert` | Quine Double-Loop Z/2Z Univalence Holonomy and Internal Non-Triviality (Sapphire Certificate) | Sapphire (Safe 2LTT) | `twoltt_ok` | `81954138` |

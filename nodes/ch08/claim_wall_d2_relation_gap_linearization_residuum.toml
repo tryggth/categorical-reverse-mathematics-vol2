@@ -1,0 +1,62 @@
+id = "ch08:claim:wall-d2-relation-gap-linearization-residuum"
+kind = "inline_claim"
+title = "Wall's D_2 vs. D_n Dimension Obstruction, Quillen Plus-Construction, and Relation-Gap Counterexamples"
+chapter = "ch08"
+section = "8.4"
+seq_order = 875
+axis = "boffa_nu_anima"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["wall1965_finiteness", "stallings1968_torsionfree", "quillen1971_plus", "bbmn2023_relgap"]
+
+[spec]
+statement = "External Cohort III synthesis of Wall (1965, Ann. of Math. 81, pp. 56-69), Stallings (1968, Ann. of Math. 88, pp. 312-334), Quillen (1971, ICM Nice 1970, pp. 47-51), and Bartholdi-Bridson-Mikhailov-Nicholson (arXiv:2610.23637, §§1-4): cohomological finiteness dimension D_n matches geometric CW dimension <= n for n = 0, 1 (Stallings-Swan) and n >= 3 (Wall's cell-elimination theorem), whereas at n = 2 abelianized local systems blind themselves to perfect kernels (as in Quillen Y -> Y^+) and 2-generator relation-gap presentations yield sharp D_2 counterexamples."
+
+[body]
+tex = """
+\\begin{inlineclaim}[{Wall's $D_2$ Linearization Cliff, Quillen $Y^+$, and Relation-Gap Counterexamples}]\\label{ch08:claim:wall-d2-relation-gap-linearization-residuum}%
+\\uses{ch08:prop:perfect-kernel-abelianization-scotoma}%
+Synthesizing Wall~\\cite[pp.~56--69]{wall1965_finiteness}, Stallings~\\cite[pp.~312--334]{stallings1968_torsionfree}, Quillen~\\cite[pp.~47--51]{quillen1971_plus}, and Bartholdi--Bridson--Mikhailov--Nicholson~\\cite[\\S\\S 1--4]{bbmn2023_relgap}:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Exact Equivalence Outside Dimension~$2$:} A connected CW-complex satisfying Wall's cohomological $D_n$ condition (vanishing cellular cohomology above degree $n$ for all local coefficient systems plus $n$-finiteness) is homotopy equivalent to a CW-complex of geometric dimension $\\le n$ for $n = 0, 1$ (Stallings--Swan) and $n \\ge 3$ (Wall's cellular surgery).
+  \\item \\textbf{Sharp Dimension-$2$ Linearization Failure:} At $n = 2$, integral group-ring linearization collapses perfect kernels invisibly to homology (Proposition~\\ref{ch08:prop:perfect-kernel-abelianization-scotoma}, exemplified by Quillen's $Y \\to Y^+$ killing $\\ker(\\pi_1 Y \\to \\pi_1 Y^+)$ such as $A_5$ or $\\mathrm{SL}_2(\\mathbb{F}_5)$), and explicit $2$-generator, $2$-relator presentations $\\langle x, t \\mid x^{pq}, [x^p, t x^q t^{-1}]\\rangle$ with cyclic relation module ($d_{\\mathbb{Z}G}(R_{\\mathrm{ab}}) = 1 < 2 = d_F(R)$) produce genuine counterexamples to Wall's $D_2$ problem.
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[edges]
+logical_dep = ["ch08:prop:perfect-kernel-abelianization-scotoma"]
+lean_dep = []
+curriculum = ["ch08:prop:perfect-kernel-abelianization-scotoma"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Cohomological / Spectral Obstruction", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "wall1965_finiteness"
+locator = "Ann. of Math. 81(1), pp. 56--69"
+purpose = "Wall finiteness conditions D_n matching CW dimension for n != 2 and posing D_2"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "stallings1968_torsionfree"
+locator = "Ann. of Math. 88(2), pp. 312--334"
+purpose = "Stallings characterization of cohomological dimension 1 (D_1 equivalence)"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "quillen1971_plus"
+locator = "ICM Nice 1970, pp. 47--51"
+purpose = "Quillen plus-construction annihilating perfect fundamental-group kernels invisibly to homology"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "bbmn2023_relgap"
+locator = "arXiv:2610.23637, §§1--4"
+purpose = "2-generator presentations with cyclic relation module yet relation gap, refuting Wall's D_2"

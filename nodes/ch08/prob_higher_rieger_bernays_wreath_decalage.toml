@@ -1,0 +1,49 @@
+id = "ch08:prob:higher-rieger-bernays-wreath-decalage"
+kind = "problem"
+title = "Open Problem 8.1: Pro-2 Wreath-Product Decalage for Self-Looping Univalent Hypersets c in Condensed Permutation Topoi"
+chapter = "ch08"
+section = "8.4"
+seq_order = 880
+axis = "boffa_nu_anima"
+grounding_tier = "open_problem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["gylterud_stenholm_veltri2026", "ahrens_capriotti_spadotti2015", "kihara2026_perm"]
+
+[spec]
+statement = "Open Problem 8.1: Extend the depth-1 Z/2Z decalage from [q, q] to Cont(Sym(Q_0)) established in Theorem ch08:thm:nu-anima-rieger-bernays-decalage to the infinite binary self-loop c = des^{-1}(2, const_c) in nu P_Anima, whose loop group Omega(nu P_Anima, c) is the pro-2 automorphism group Aut(T_2) = lim_n (Z/2Z wr ... wr Z/2Z) of the infinite binary tree: construct a condensed / pro-finite Rieger-Bernays permutation topos Cont(Aut(T_2)) (and its infinity-sheafification) resolving whether the pro-discrete finite-support obstruction to IAC escalates along iterated wreath towers in Kihara's choice spectrum."
+
+[body]
+tex = """
+\\begin{problem}[Open Problem~8.1: Pro-$2$ Wreath-Product D\\'ecalage for $c = \\mathrm{des}^{-1}(\\mathbf{2}, \\mathrm{const}_c)$]\\label{ch08:prob:higher-rieger-bernays-wreath-decalage}%
+\\uses{ch08:thm:nu-anima-rieger-bernays-decalage,ch08:claim:schreier-ulam-kihara-permutation-atlas}%
+Beyond the $2$-fold Quine multiset $[q, q]$ whose loop group $\\mathbb{Z}/2\\mathbb{Z}$ de-categorifies onto the slice twin torsor {{sym:twin-cover}} in {{sym:cont-sym}} (Theorem~\\ref{ch08:thm:nu-anima-rieger-bernays-decalage})~\\cite{gylterud_stenholm_veltri2026,ahrens_capriotti_spadotti2015,kihara2026_perm}, the self-looping binary coalgebra $c = \\mathrm{des}^{-1}(\\mathbf{2}, \\mathrm{const}_c) \\in {{sym:nu-anima}}$ carries loop group $\\Omega({{sym:nu-anima}}, c) \\cong \\mathrm{Aut}(T_2) = \\varprojlim_n (\\mathbb{Z}/2\\mathbb{Z} \\wr \\cdots \\wr \\mathbb{Z}/2\\mathbb{Z})$ ($|{\\mathrm{Aut}}(c_2)| = 8$ already at depth~$2$). Construct a condensed / pro-$2$ Rieger--Bernays d\\'ecalage functor into $\\mathbf{Cont}(\\mathrm{Aut}(T_2))$ (and its $\\infty$-sheafified classifying topos), and determine along Kihara's choice spectrum whether the finite-support obstruction to $\\mathrm{IAC}$ and $\\mathrm{FAC}_{2^n}$ stabilizes or climbs along the iterated wreath tower.
+\\end{problem}
+"""
+
+[edges]
+logical_dep = [
+  "ch08:thm:nu-anima-rieger-bernays-decalage",
+  "ch08:claim:schreier-ulam-kihara-permutation-atlas"
+]
+lean_dep = []
+curriculum = ["ch08:thm:nu-anima-rieger-bernays-decalage"]
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Open problem"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Homotopy Type / Classifying Space", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gylterud_stenholm_veltri2026"
+locator = "LMCS 22(2), §§3--5"
+purpose = "Terminal coalgebra nu P_Anima and higher self-looping univalent multisets"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kihara2026_perm"
+locator = "arXiv:2609.21111, §§5--6"
+purpose = "Profinite permutation-topos choice spectra along non-discrete automorphism groups"
