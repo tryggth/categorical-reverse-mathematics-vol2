@@ -1,9 +1,12 @@
 import HomotopyCRM.Vol2.AnimaDecalage
+import HomotopyCRM.Vol2.AnimaPresheafModel
 import HomotopyCRM.Vol2.ArborealUnraveling
 import HomotopyCRM.Vol2.BorelDetResiduum
 import HomotopyCRM.Vol2.BoundedRankStabilization
+import HomotopyCRM.Vol2.CartCubeModel
 import HomotopyCRM.Vol2.ClassSetAdjunction
 import HomotopyCRM.Vol2.CoalgebraicHypersets
+import HomotopyCRM.Vol2.CofibSoundness
 import HomotopyCRM.Vol2.DirectedCatSpCollapse
 import HomotopyCRM.Vol2.DoctrinalFlows
 import HomotopyCRM.Vol2.EquivSplittingGC
@@ -20,6 +23,7 @@ import HomotopyCRM.Vol2.SchemeResiduum
 import HomotopyCRM.Vol2.SmallDoctrinalCompletions
 import HomotopyCRM.Vol2.SmallnessValves
 import HomotopyCRM.Vol2.TransfiniteClassDoctrines
+import HomotopyCRM.Vol2.TwoLTTSoundness
 import HomotopyCRM.Vol2.VerticalKaleidoscope
 import HomotopyCRM.Vol2.VopenkaLocalizationWall
 import HomotopyCRM.Vol2.ZeroGiraud

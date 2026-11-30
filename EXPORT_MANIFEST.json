@@ -6,12 +6,15 @@
   "vol1_zenodo_doi": "10.5281/zenodo.24238086",
   "emitted_modules": [
     "HomotopyCRM.Vol2.AnimaDecalage",
+    "HomotopyCRM.Vol2.AnimaPresheafModel",
     "HomotopyCRM.Vol2.ArborealUnraveling",
     "HomotopyCRM.Vol2.BorelDetResiduum",
     "HomotopyCRM.Vol2.BoundedRankStabilization",
+    "HomotopyCRM.Vol2.CartCubeModel",
     "HomotopyCRM.Vol2.CertChecks",
     "HomotopyCRM.Vol2.ClassSetAdjunction",
     "HomotopyCRM.Vol2.CoalgebraicHypersets",
+    "HomotopyCRM.Vol2.CofibSoundness",
     "HomotopyCRM.Vol2.DirectedCatSpCollapse",
     "HomotopyCRM.Vol2.DoctrinalFlows",
     "HomotopyCRM.Vol2.EquivSplittingGC",
@@ -28,6 +31,7 @@
     "HomotopyCRM.Vol2.SmallDoctrinalCompletions",
     "HomotopyCRM.Vol2.SmallnessValves",
     "HomotopyCRM.Vol2.TransfiniteClassDoctrines",
+    "HomotopyCRM.Vol2.TwoLTTSoundness",
     "HomotopyCRM.Vol2.VerticalKaleidoscope",
     "HomotopyCRM.Vol2.VopenkaLocalizationWall",
     "HomotopyCRM.Vol2.ZeroGiraud"
@@ -40,7 +44,7 @@
     "certs/tcb_r2_nu_boffa_twocycle_bisim_quine.2ltt.json",
     "certs/tcb_r2_wanima_elim_compute.2ltt.json"
   ],
-  "formal_node_count": 70,
+  "formal_node_count": 77,
   "formal_nodes": [
     {
       "id": "ch01:def:essential-fiber-trident",
@@ -1773,6 +1777,210 @@
       "cert_path": "certs/quine_double_loop_zmod2.2ltt.json",
       "spec_hash": "819541389be8f4e45589ec2a6d24dedfcbb4380f4ec094a622da4023b2485b2c",
       "body_hash": "c631a72b5321924c08bfec0bc652aabdf50450cb2aac512acfc053564f652307"
+    },
+    {
+      "id": "ch09:thm:cofib-solver-presheaf-soundness",
+      "kind": "theorem",
+      "title": "Presheaf Soundness of KernelArena's Partition-Refinement Cofibration Solver",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.CofibSoundness",
+      "decl_names": [
+        "HomotopyCRM.Vol2.CubeVal",
+        "HomotopyCRM.Vol2.evalDim",
+        "HomotopyCRM.Vol2.evalCofib",
+        "HomotopyCRM.Vol2.evalDimIdx",
+        "HomotopyCRM.Vol2.RespectsUF",
+        "HomotopyCRM.Vol2.cofib_solver_presheaf_soundness"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "23ca8e255982afb98da8e09ceb0cef92b961cad1153927c89a71da13a779ae68",
+      "body_hash": "1c0cc4de00d576c7562450dc3693ac769f941f61b8bc3c7ffff454d73b37fc17"
+    },
+    {
+      "id": "ch09:def:cart-cube-presheaf-kan-model",
+      "kind": "definition",
+      "title": "Cartesian Cubical Presheaf Category cSet, Uniform Kan Structure, and Univalent Groupoid Classifier",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "module": "HomotopyCRM.Vol2.CartCubeModel",
+      "decl_names": [
+        "HomotopyCRM.Vol2.CubeHom",
+        "HomotopyCRM.Vol2.CubeHom.id",
+        "HomotopyCRM.Vol2.CubeHom.comp",
+        "HomotopyCRM.Vol2.CubeHom.evalVertex",
+        "HomotopyCRM.Vol2.CubeHom.evalVertex_comp",
+        "HomotopyCRM.Vol2.CubeHom.lift1",
+        "HomotopyCRM.Vol2.CubeHom.comp_id",
+        "HomotopyCRM.Vol2.CubeHom.id_comp",
+        "HomotopyCRM.Vol2.CubeHom.comp_assoc",
+        "HomotopyCRM.Vol2.cubeFace0",
+        "HomotopyCRM.Vol2.cubeFace1",
+        "HomotopyCRM.Vol2.cubeDegen0",
+        "HomotopyCRM.Vol2.CSet",
+        "HomotopyCRM.Vol2.IsCartKan",
+        "HomotopyCRM.Vol2.DiscreteCSet",
+        "HomotopyCRM.Vol2.DiscreteCSet.kan",
+        "HomotopyCRM.Vol2.EmptyCSet",
+        "HomotopyCRM.Vol2.UnitCSet",
+        "HomotopyCRM.Vol2.BoolCSet",
+        "HomotopyCRM.Vol2.PathCSet",
+        "HomotopyCRM.Vol2.EqSPt",
+        "HomotopyCRM.Vol2.EqSPt.ext",
+        "HomotopyCRM.Vol2.EqSCSet",
+        "HomotopyCRM.Vol2.LiftFtoSCSet",
+        "HomotopyCRM.Vol2.UfGrpdCell",
+        "HomotopyCRM.Vol2.UfGrpdCell.ext",
+        "HomotopyCRM.Vol2.UfGrpdCell.map",
+        "HomotopyCRM.Vol2.UfGrpdCell.map_comp",
+        "HomotopyCRM.Vol2.UfGrpdCell.coe01",
+        "HomotopyCRM.Vol2.UfGrpdCSet",
+        "HomotopyCRM.Vol2.UfGrpdCSet.kan",
+        "HomotopyCRM.Vol2.boolNotEquiv",
+        "HomotopyCRM.Vol2.constUfCode",
+        "HomotopyCRM.Vol2.emptyCode",
+        "HomotopyCRM.Vol2.unitCode",
+        "HomotopyCRM.Vol2.boolCode",
+        "HomotopyCRM.Vol2.semUaNot"
+      ],
+      "expected_axioms": [
+        "Quot.sound"
+      ],
+      "cert_path": null,
+      "spec_hash": "7bf4685fa5d76a107e087f8e57e127d83f11691f6e1fdfc4147bfe84b2d620cd",
+      "body_hash": "cd6c896eaa175b1eb9a90fe111af3fce90e64d1bc085ee9be5d84dc207486d92"
+    },
+    {
+      "id": "ch09:thm:cset-2ltt-univalence-and-consistency",
+      "kind": "theorem",
+      "title": "Logical Consistency of cSet and Coexistence of Outer UIP with Non-Trivial V-Univalence",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "module": "HomotopyCRM.Vol2.CartCubeModel",
+      "decl_names": [
+        "HomotopyCRM.Vol2.cset_2ltt_univalence_and_consistency"
+      ],
+      "expected_axioms": [
+        "Quot.sound"
+      ],
+      "cert_path": null,
+      "spec_hash": "4d3b0050f0a47b796d6d5bafe3d69fe053b63b78b422fc5f6b36b1b993294a75",
+      "body_hash": "b7c6fd5025063dc5ef838cf95fd174b5703e3795aacb8a3290f5b7980338267b"
+    },
+    {
+      "id": "ch09:thm:cset-nu-anima-loop-zmod2",
+      "kind": "theorem",
+      "title": "Predicative nu P_Anima Container Presheaf in cSet and Exact Loop Group Isomorphism Omega(nu P_Anima, [q, q]) = Z/2Z",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "module": "HomotopyCRM.Vol2.AnimaPresheafModel",
+      "decl_names": [
+        "HomotopyCRM.Vol2.WAnimaCell",
+        "HomotopyCRM.Vol2.WAnimaCell.map",
+        "HomotopyCRM.Vol2.WAnimaCSet",
+        "HomotopyCRM.Vol2.emptyWCSet",
+        "HomotopyCRM.Vol2.singletonEmptyWCSet",
+        "HomotopyCRM.Vol2.NuUnroll",
+        "HomotopyCRM.Vol2.NuUnroll.trunc",
+        "HomotopyCRM.Vol2.NuUnroll.map",
+        "HomotopyCRM.Vol2.NuAnimaCell",
+        "HomotopyCRM.Vol2.NuAnimaCell.rootShape",
+        "HomotopyCRM.Vol2.NuAnimaCell.nuIn",
+        "HomotopyCRM.Vol2.NuAnimaCSet",
+        "HomotopyCRM.Vol2.qUnroll",
+        "HomotopyCRM.Vol2.qCSet",
+        "HomotopyCRM.Vol2.twinCycleUnroll",
+        "HomotopyCRM.Vol2.twinCycleCSet",
+        "HomotopyCRM.Vol2.quinePairCSet",
+        "HomotopyCRM.Vol2.semSwapPath",
+        "HomotopyCRM.Vol2.BasedLoopNuAnima",
+        "HomotopyCRM.Vol2.semReflLoop",
+        "HomotopyCRM.Vol2.semSwapLoop",
+        "HomotopyCRM.Vol2.face2J0",
+        "HomotopyCRM.Vol2.face2J1",
+        "HomotopyCRM.Vol2.face2I0",
+        "HomotopyCRM.Vol2.face2I1",
+        "HomotopyCRM.Vol2.degen2J",
+        "HomotopyCRM.Vol2.LoopHomotopic",
+        "HomotopyCRM.Vol2.loopHolonomy",
+        "HomotopyCRM.Vol2.LoopHomotopic.setoid",
+        "HomotopyCRM.Vol2.Pi0LoopNuAnima",
+        "HomotopyCRM.Vol2.loopComp",
+        "HomotopyCRM.Vol2.Pi0LoopNuAnima.mul",
+        "HomotopyCRM.Vol2.pi0EquivPermBool",
+        "HomotopyCRM.Vol2.pi0EquivZMod2",
+        "HomotopyCRM.Vol2.cset_nu_anima_loop_zmod2"
+      ],
+      "expected_axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cert_path": null,
+      "spec_hash": "b820673e29f2dfb3bb360dfe266d57ba5627ef3b5e8ed995a3ac0bbc60de9e5b",
+      "body_hash": "0eded811554916ae2919abf2810d8659c481a7459f714438881f5ad4ef4d2e85"
+    },
+    {
+      "id": "ch09:thm:fuel-step-soundness-and-arena-consistency",
+      "kind": "theorem",
+      "title": "Fuel-Sound Reduction Principle, Topological Arena Monotonicity, and Canonical Empty-Type Rejection",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.TwoLTTSoundness",
+      "decl_names": [
+        "HomotopyCRM.Vol2.iterFuel",
+        "HomotopyCRM.Vol2.iterFuel_sound",
+        "HomotopyCRM.Vol2.arena_push_getElem?",
+        "HomotopyCRM.Vol2.isCanonicalIntro",
+        "HomotopyCRM.Vol2.emptyF_canonCert",
+        "HomotopyCRM.Vol2.emptyS_canonCert",
+        "HomotopyCRM.Vol2.fuel_step_soundness_and_arena_consistency"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "c9b9ce0b1d0bc399f2333b50f9271d21a8e651923dbbf5e17d84073441ebf1a0",
+      "body_hash": "d38a9ba6ff5a8bee70466e590dccccc87578a2d594d0411765cea71c33b7a3f9"
+    },
+    {
+      "id": "ch09:thm:verified-cert-suite-presheaf-bridge",
+      "kind": "theorem",
+      "title": "End-to-End Presheaf Soundness Bridge for the Verified KernelArena Certificate Suite",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "module": "HomotopyCRM.Vol2.TwoLTTSoundness",
+      "decl_names": [
+        "HomotopyCRM.Vol2.SemVal",
+        "HomotopyCRM.Vol2.evalArenaNode",
+        "HomotopyCRM.Vol2.evalArenaDAG",
+        "HomotopyCRM.Vol2.evalCertNode",
+        "HomotopyCRM.Vol2.verified_cert_suite_presheaf_bridge"
+      ],
+      "expected_axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cert_path": null,
+      "spec_hash": "1ba7ed71110fb2dba4a25b52a847633e824a5bcf0a51d1d59f6302fc93c67b1c",
+      "body_hash": "8627d929ca69a31ddd2106842a8aa717d14f3f634822e48a6bbb3fd4b69ccd82"
+    },
+    {
+      "id": "ch09:thm:hofmann-streicher-universe-holster",
+      "kind": "theorem",
+      "title": "Hofmann-Streicher Universe Realignment for 2LTT_k in PSh(Box_cart) and Godel's Holster Rule",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "module": "HomotopyCRM.Vol2.TwoLTTSoundness",
+      "decl_names": [
+        "HomotopyCRM.Vol2.HofmannStreicherClassifier",
+        "HomotopyCRM.Vol2.cantor_bool_surj_nogo",
+        "HomotopyCRM.Vol2.hofmann_streicher_universe_holster"
+      ],
+      "expected_axioms": [
+        "Quot.sound"
+      ],
+      "cert_path": null,
+      "spec_hash": "8d17a6ae76b7d407c389b3aa2f36c7c3a779c0fa1fdc33109f578e2a4d106dbe",
+      "body_hash": "d7df30f2f48da9614d2db1310cd30d9ff1ef91cb4584133999ed1aca1aa4e4cc"
     }
   ]
 }

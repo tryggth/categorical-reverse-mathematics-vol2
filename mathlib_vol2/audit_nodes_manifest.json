@@ -1513,6 +1513,56 @@
       ]
     },
     {
+      "id": "ch09:def:cart-cube-presheaf-kan-model",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "decl_names": [
+        "HomotopyCRM.Vol2.CubeHom",
+        "HomotopyCRM.Vol2.CubeHom.id",
+        "HomotopyCRM.Vol2.CubeHom.comp",
+        "HomotopyCRM.Vol2.CubeHom.evalVertex",
+        "HomotopyCRM.Vol2.CubeHom.evalVertex_comp",
+        "HomotopyCRM.Vol2.CubeHom.lift1",
+        "HomotopyCRM.Vol2.CubeHom.comp_id",
+        "HomotopyCRM.Vol2.CubeHom.id_comp",
+        "HomotopyCRM.Vol2.CubeHom.comp_assoc",
+        "HomotopyCRM.Vol2.cubeFace0",
+        "HomotopyCRM.Vol2.cubeFace1",
+        "HomotopyCRM.Vol2.cubeDegen0",
+        "HomotopyCRM.Vol2.CSet",
+        "HomotopyCRM.Vol2.IsCartKan",
+        "HomotopyCRM.Vol2.DiscreteCSet",
+        "HomotopyCRM.Vol2.DiscreteCSet.kan",
+        "HomotopyCRM.Vol2.EmptyCSet",
+        "HomotopyCRM.Vol2.UnitCSet",
+        "HomotopyCRM.Vol2.BoolCSet",
+        "HomotopyCRM.Vol2.PathCSet",
+        "HomotopyCRM.Vol2.EqSPt",
+        "HomotopyCRM.Vol2.EqSPt.ext",
+        "HomotopyCRM.Vol2.EqSCSet",
+        "HomotopyCRM.Vol2.LiftFtoSCSet",
+        "HomotopyCRM.Vol2.UfGrpdCell",
+        "HomotopyCRM.Vol2.UfGrpdCell.ext",
+        "HomotopyCRM.Vol2.UfGrpdCell.map",
+        "HomotopyCRM.Vol2.UfGrpdCell.map_comp",
+        "HomotopyCRM.Vol2.UfGrpdCell.coe01",
+        "HomotopyCRM.Vol2.UfGrpdCSet",
+        "HomotopyCRM.Vol2.UfGrpdCSet.kan",
+        "HomotopyCRM.Vol2.boolNotEquiv",
+        "HomotopyCRM.Vol2.constUfCode",
+        "HomotopyCRM.Vol2.emptyCode",
+        "HomotopyCRM.Vol2.unitCode",
+        "HomotopyCRM.Vol2.boolCode",
+        "HomotopyCRM.Vol2.semUaNot"
+      ],
+      "expected_axioms": [
+        "Quot.sound"
+      ],
+      "allowed_ancestors": [
+        "ch09:def:cart-cube-presheaf-kan-model"
+      ]
+    },
+    {
       "id": "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
       "formal_pkg": "kernel_arena",
       "stratum": "sapphire",
@@ -1589,6 +1639,125 @@
       }
     },
     {
+      "id": "ch09:thm:cofib-solver-presheaf-soundness",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.CubeVal",
+        "HomotopyCRM.Vol2.evalDim",
+        "HomotopyCRM.Vol2.evalCofib",
+        "HomotopyCRM.Vol2.evalDimIdx",
+        "HomotopyCRM.Vol2.RespectsUF",
+        "HomotopyCRM.Vol2.cofib_solver_presheaf_soundness"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch09:thm:cofib-solver-presheaf-soundness"
+      ]
+    },
+    {
+      "id": "ch09:thm:cset-2ltt-univalence-and-consistency",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "decl_names": [
+        "HomotopyCRM.Vol2.cset_2ltt_univalence_and_consistency"
+      ],
+      "expected_axioms": [
+        "Quot.sound"
+      ],
+      "allowed_ancestors": [
+        "ch09:def:cart-cube-presheaf-kan-model",
+        "ch09:thm:cset-2ltt-univalence-and-consistency"
+      ]
+    },
+    {
+      "id": "ch09:thm:cset-nu-anima-loop-zmod2",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "decl_names": [
+        "HomotopyCRM.Vol2.WAnimaCell",
+        "HomotopyCRM.Vol2.WAnimaCell.map",
+        "HomotopyCRM.Vol2.WAnimaCSet",
+        "HomotopyCRM.Vol2.emptyWCSet",
+        "HomotopyCRM.Vol2.singletonEmptyWCSet",
+        "HomotopyCRM.Vol2.NuUnroll",
+        "HomotopyCRM.Vol2.NuUnroll.trunc",
+        "HomotopyCRM.Vol2.NuUnroll.map",
+        "HomotopyCRM.Vol2.NuAnimaCell",
+        "HomotopyCRM.Vol2.NuAnimaCell.rootShape",
+        "HomotopyCRM.Vol2.NuAnimaCell.nuIn",
+        "HomotopyCRM.Vol2.NuAnimaCSet",
+        "HomotopyCRM.Vol2.qUnroll",
+        "HomotopyCRM.Vol2.qCSet",
+        "HomotopyCRM.Vol2.twinCycleUnroll",
+        "HomotopyCRM.Vol2.twinCycleCSet",
+        "HomotopyCRM.Vol2.quinePairCSet",
+        "HomotopyCRM.Vol2.semSwapPath",
+        "HomotopyCRM.Vol2.BasedLoopNuAnima",
+        "HomotopyCRM.Vol2.semReflLoop",
+        "HomotopyCRM.Vol2.semSwapLoop",
+        "HomotopyCRM.Vol2.face2J0",
+        "HomotopyCRM.Vol2.face2J1",
+        "HomotopyCRM.Vol2.face2I0",
+        "HomotopyCRM.Vol2.face2I1",
+        "HomotopyCRM.Vol2.degen2J",
+        "HomotopyCRM.Vol2.LoopHomotopic",
+        "HomotopyCRM.Vol2.loopHolonomy",
+        "HomotopyCRM.Vol2.LoopHomotopic.setoid",
+        "HomotopyCRM.Vol2.Pi0LoopNuAnima",
+        "HomotopyCRM.Vol2.loopComp",
+        "HomotopyCRM.Vol2.Pi0LoopNuAnima.mul",
+        "HomotopyCRM.Vol2.pi0EquivPermBool",
+        "HomotopyCRM.Vol2.pi0EquivZMod2",
+        "HomotopyCRM.Vol2.cset_nu_anima_loop_zmod2"
+      ],
+      "expected_axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "allowed_ancestors": [
+        "ch09:def:cart-cube-presheaf-kan-model",
+        "ch09:thm:cset-2ltt-univalence-and-consistency",
+        "ch09:thm:cset-nu-anima-loop-zmod2"
+      ]
+    },
+    {
+      "id": "ch09:thm:fuel-step-soundness-and-arena-consistency",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.iterFuel",
+        "HomotopyCRM.Vol2.iterFuel_sound",
+        "HomotopyCRM.Vol2.arena_push_getElem?",
+        "HomotopyCRM.Vol2.isCanonicalIntro",
+        "HomotopyCRM.Vol2.emptyF_canonCert",
+        "HomotopyCRM.Vol2.emptyS_canonCert",
+        "HomotopyCRM.Vol2.fuel_step_soundness_and_arena_consistency"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch09:thm:fuel-step-soundness-and-arena-consistency"
+      ]
+    },
+    {
+      "id": "ch09:thm:hofmann-streicher-universe-holster",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "decl_names": [
+        "HomotopyCRM.Vol2.HofmannStreicherClassifier",
+        "HomotopyCRM.Vol2.cantor_bool_surj_nogo",
+        "HomotopyCRM.Vol2.hofmann_streicher_universe_holster"
+      ],
+      "expected_axioms": [
+        "Quot.sound"
+      ],
+      "allowed_ancestors": [
+        "ch09:def:cart-cube-presheaf-kan-model",
+        "ch09:thm:cset-2ltt-univalence-and-consistency",
+        "ch09:thm:hofmann-streicher-universe-holster"
+      ]
+    },
+    {
       "id": "ch09:thm:nu-anima-quine-double-loop-cert",
       "formal_pkg": "kernel_arena",
       "stratum": "sapphire",
@@ -1606,6 +1775,32 @@
         "outer_strict_eq": false,
         "smallness_replacement": true
       }
+    },
+    {
+      "id": "ch09:thm:verified-cert-suite-presheaf-bridge",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "decl_names": [
+        "HomotopyCRM.Vol2.SemVal",
+        "HomotopyCRM.Vol2.evalArenaNode",
+        "HomotopyCRM.Vol2.evalArenaDAG",
+        "HomotopyCRM.Vol2.evalCertNode",
+        "HomotopyCRM.Vol2.verified_cert_suite_presheaf_bridge"
+      ],
+      "expected_axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "allowed_ancestors": [
+        "ch01:rem:trident-mode3-2ltt-bootstrap",
+        "ch09:def:cart-cube-presheaf-kan-model",
+        "ch09:thm:bool-univalence-holonomy-cert",
+        "ch09:thm:cset-2ltt-univalence-and-consistency",
+        "ch09:thm:cset-nu-anima-loop-zmod2",
+        "ch09:thm:fuel-step-soundness-and-arena-consistency",
+        "ch09:thm:nu-anima-quine-double-loop-cert",
+        "ch09:thm:verified-cert-suite-presheaf-bridge"
+      ]
     }
   ]
 }
