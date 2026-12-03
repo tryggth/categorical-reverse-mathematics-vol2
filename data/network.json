@@ -17,7 +17,7 @@
     "repo_url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2",
     "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
     "lean_export_branch_url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/tree/lean-export",
-    "lean_export_commit": "c19e19717d3efa885899e22bc732b04bf52d1c0e"
+    "lean_export_commit": "484f6dc3662091f247f7a3c87b540c544734185b"
   },
   "metrics": {
     "total_nodes": 205,
@@ -29,7 +29,7 @@
       "VERIFIED": 14
     },
     "pub_targets_total": 7,
-    "pub_targets_clean": 4,
+    "pub_targets_clean": 7,
     "total_edges": 1556,
     "edges_by_fiber": {
       "curriculum": 327,
@@ -9931,8 +9931,8 @@
       "spec_hash": "fccb83a028d798902b9bf10c894daee46757aa15e2fe4219a01a6c106e381210",
       "body_hash": "6e864faf974a4055f08aa74b00c13a74789946a33ab199716f636d718b6f6b0f",
       "grounding_hash": "0ac689f7c498f3dbee304dbd36dd54f8fa5b52560f085a74807cc568ea00a21f",
-      "taint_status": "ARTIFACT_DIRTY",
-      "taint_reason": "CONE_HASH_CHANGED",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
       "file_path": "nodes/pub/doc_repo_frontdoor.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -9979,8 +9979,8 @@
       "spec_hash": "f466917e90791cfede2140c38e2ce6b720b79cc15b745abf005b51359c71c408",
       "body_hash": "6e864faf974a4055f08aa74b00c13a74789946a33ab199716f636d718b6f6b0f",
       "grounding_hash": "0ac689f7c498f3dbee304dbd36dd54f8fa5b52560f085a74807cc568ea00a21f",
-      "taint_status": "ARTIFACT_DIRTY",
-      "taint_reason": "CONE_HASH_CHANGED",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
       "file_path": "nodes/pub/web_observatory.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -10122,8 +10122,8 @@
       "spec_hash": "0b6eaa566942ecafdac0c7f0e4dd44a3a7df8c928e459acb0e58e55f453b3e18",
       "body_hash": "6e864faf974a4055f08aa74b00c13a74789946a33ab199716f636d718b6f6b0f",
       "grounding_hash": "0ac689f7c498f3dbee304dbd36dd54f8fa5b52560f085a74807cc568ea00a21f",
-      "taint_status": "ARTIFACT_DIRTY",
-      "taint_reason": "CONE_HASH_CHANGED",
+      "taint_status": "CLEAN",
+      "taint_reason": "",
       "file_path": "nodes/pub/pdf_claims_ledger.toml",
       "primary_category": "",
       "blueprint_tier": "none",
@@ -24137,9 +24137,9 @@
         "CITATION.cff"
       ],
       "cone_hash": "9413f14b3da7196b76cd1d57253c87db0523f5e0e54661b6705ffdfd96e18f11",
-      "locked_cone_hash": "ed056ae2646e52c27cc61d617a481f3fef370b5a8f240b44e96f0f1257ea95fd",
-      "pub_status": "ARTIFACT_DIRTY",
-      "pub_reason": "CONE_HASH_CHANGED",
+      "locked_cone_hash": "9413f14b3da7196b76cd1d57253c87db0523f5e0e54661b6705ffdfd96e18f11",
+      "pub_status": "CLEAN",
+      "pub_reason": "",
       "published_paths": []
     },
     {
@@ -24156,9 +24156,9 @@
         "build/gh_pages/.nojekyll"
       ],
       "cone_hash": "e31c5bbcb4b8a2c706a1ff4937da2176661951a2f3e1623b0de15102dd09807c",
-      "locked_cone_hash": "12901203634668fb4be91c807079d3a32885a7a080cb20a298009095f8a4f845",
-      "pub_status": "ARTIFACT_DIRTY",
-      "pub_reason": "CONE_HASH_CHANGED",
+      "locked_cone_hash": "e31c5bbcb4b8a2c706a1ff4937da2176661951a2f3e1623b0de15102dd09807c",
+      "pub_status": "CLEAN",
+      "pub_reason": "",
       "published_paths": [
         "index.html",
         "data/network.json",
@@ -24192,9 +24192,9 @@
         "build/gh_pages/pdfs/crm_vol2_claims_ledger.pdf"
       ],
       "cone_hash": "bd3a2f4e00e87bc836180089f12a305dc246e4986ff0b53c4794de4dbc8612d7",
-      "locked_cone_hash": "24b31af0a728d2b4ae01c9024835709b3bd47360905bd63a34b9b7cf025f9301",
-      "pub_status": "ARTIFACT_DIRTY",
-      "pub_reason": "CONE_HASH_CHANGED",
+      "locked_cone_hash": "bd3a2f4e00e87bc836180089f12a305dc246e4986ff0b53c4794de4dbc8612d7",
+      "pub_status": "CLEAN",
+      "pub_reason": "",
       "published_paths": [
         "pdfs/crm_vol2_claims_ledger.pdf"
       ]
