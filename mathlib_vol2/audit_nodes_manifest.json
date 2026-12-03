@@ -1601,6 +1601,35 @@
       }
     },
     {
+      "id": "ch09:prop:seesaw-frame-aperture-and-stasis-models",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.seesaw_frame_aperture_and_stasis_models"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch09:prop:seesaw-frame-aperture-and-stasis-models"
+      ]
+    },
+    {
+      "id": "ch09:prop:singleton-quarantine-and-resizing-gap",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.fuelRun",
+        "HomotopyCRM.Vol2.prefixList",
+        "HomotopyCRM.Vol2.constFalseA",
+        "HomotopyCRM.Vol2.constFalseB",
+        "HomotopyCRM.Vol2.FunExtNatBool",
+        "HomotopyCRM.Vol2.singleton_quarantine_and_resizing_gap"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch09:prop:singleton-quarantine-and-resizing-gap"
+      ]
+    },
+    {
       "id": "ch09:prop:wanima-wellfounded-separation-cert",
       "formal_pkg": "kernel_arena",
       "stratum": "emerald",
@@ -1722,6 +1751,29 @@
       ]
     },
     {
+      "id": "ch09:thm:el-skeleton-descent-iff-global-choice",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "crimson",
+      "decl_names": [
+        "HomotopyCRM.Vol2.ElSkelSection",
+        "HomotopyCRM.Vol2.ElSkeletonDescent",
+        "HomotopyCRM.Vol2.UniformEquipollenceChoice",
+        "HomotopyCRM.Vol2.uliftBoolNotEquiv",
+        "HomotopyCRM.Vol2.el_skeleton_equiv_uniform_choice_core",
+        "HomotopyCRM.Vol2.el_skeleton_descent_iff_global_choice"
+      ],
+      "expected_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "allowed_ancestors": [
+        "ch03:prop:skeleton-quotient-choice-stratum",
+        "ch03:thm:anafunctor-vs-functorial-gc-splitting",
+        "ch09:thm:el-skeleton-descent-iff-global-choice"
+      ]
+    },
+    {
       "id": "ch09:thm:fuel-step-soundness-and-arena-consistency",
       "formal_pkg": "mathlib_vol2",
       "stratum": "emerald",
@@ -1758,6 +1810,25 @@
       ]
     },
     {
+      "id": "ch09:thm:nonminimal-transversal-compression-and-scotoma",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.totalWeight",
+        "HomotopyCRM.Vol2.ListNodup",
+        "HomotopyCRM.Vol2.eraseProbe",
+        "HomotopyCRM.Vol2.IsAdmissibleCover",
+        "HomotopyCRM.Vol2.IsCalibratedCover",
+        "HomotopyCRM.Vol2.IsPrimeTransversal",
+        "HomotopyCRM.Vol2.nonminimal_transversal_compression_and_scotoma"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch01:def:probe-suite",
+        "ch09:thm:nonminimal-transversal-compression-and-scotoma"
+      ]
+    },
+    {
       "id": "ch09:thm:nu-anima-quine-double-loop-cert",
       "formal_pkg": "kernel_arena",
       "stratum": "sapphire",
@@ -1775,6 +1846,46 @@
         "outer_strict_eq": false,
         "smallness_replacement": true
       }
+    },
+    {
+      "id": "ch09:thm:pi0-pullback-delooping-defect",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "decl_names": [
+        "HomotopyCRM.Vol2.bz2Comp",
+        "HomotopyCRM.Vol2.BZ2ConnSetoid",
+        "HomotopyCRM.Vol2.Pi0BZ2",
+        "HomotopyCRM.Vol2.UnitConnSetoid",
+        "HomotopyCRM.Vol2.Pi0Unit",
+        "HomotopyCRM.Vol2.pi0PointMap",
+        "HomotopyCRM.Vol2.HoPullbackObj",
+        "HomotopyCRM.Vol2.HoPullbackSetoid",
+        "HomotopyCRM.Vol2.Pi0HoPullbackBZ2",
+        "HomotopyCRM.Vol2.Pi0ProjPullbackBZ2",
+        "HomotopyCRM.Vol2.kappaPi0",
+        "HomotopyCRM.Vol2.pi0_pullback_delooping_defect"
+      ],
+      "expected_axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "allowed_ancestors": [
+        "ch09:thm:pi0-pullback-delooping-defect"
+      ]
+    },
+    {
+      "id": "ch09:thm:uip-blocks-bool-univalence",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.InternalPathSystem",
+        "HomotopyCRM.Vol2.HasGlobalUIP",
+        "HomotopyCRM.Vol2.uip_blocks_bool_univalence"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch09:thm:uip-blocks-bool-univalence"
+      ]
     },
     {
       "id": "ch09:thm:verified-cert-suite-presheaf-bridge",

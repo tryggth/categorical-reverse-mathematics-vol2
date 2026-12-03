@@ -10,6 +10,7 @@
     "HomotopyCRM.Vol2.ArborealUnraveling",
     "HomotopyCRM.Vol2.BorelDetResiduum",
     "HomotopyCRM.Vol2.BoundedRankStabilization",
+    "HomotopyCRM.Vol2.CICvsTwoLTTObstruction",
     "HomotopyCRM.Vol2.CartCubeModel",
     "HomotopyCRM.Vol2.CertChecks",
     "HomotopyCRM.Vol2.ClassSetAdjunction",
@@ -26,6 +27,7 @@
     "HomotopyCRM.Vol2.PointillistContinua",
     "HomotopyCRM.Vol2.PotentialistOverspill",
     "HomotopyCRM.Vol2.ProbeSuite",
+    "HomotopyCRM.Vol2.ProofTomographyBench",
     "HomotopyCRM.Vol2.RiegerBernaysTorsors",
     "HomotopyCRM.Vol2.SchemeResiduum",
     "HomotopyCRM.Vol2.SmallDoctrinalCompletions",
@@ -44,7 +46,7 @@
     "certs/tcb_r2_nu_boffa_twocycle_bisim_quine.2ltt.json",
     "certs/tcb_r2_wanima_elim_compute.2ltt.json"
   ],
-  "formal_node_count": 77,
+  "formal_node_count": 83,
   "formal_nodes": [
     {
       "id": "ch01:def:essential-fiber-trident",
@@ -1981,6 +1983,132 @@
       "cert_path": null,
       "spec_hash": "8d17a6ae76b7d407c389b3aa2f36c7c3a779c0fa1fdc33109f578e2a4d106dbe",
       "body_hash": "d7df30f2f48da9614d2db1310cd30d9ff1ef91cb4584133999ed1aca1aa4e4cc"
+    },
+    {
+      "id": "ch09:thm:uip-blocks-bool-univalence",
+      "kind": "theorem",
+      "title": "Obstruction I: Global UIP Blocks Non-Trivial Bool Univalence and Collapses U^f_l into U^s_l",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.CICvsTwoLTTObstruction",
+      "decl_names": [
+        "HomotopyCRM.Vol2.InternalPathSystem",
+        "HomotopyCRM.Vol2.HasGlobalUIP",
+        "HomotopyCRM.Vol2.uip_blocks_bool_univalence"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "38fd030f961bc20845e86c6da40ee3067ab3b74a6ddcbc210e03704a3e48f4c9",
+      "body_hash": "cdd92d956bc306d3bf3219a484cf97c573d9f6772ff77c736fa966018a0eb98a"
+    },
+    {
+      "id": "ch09:thm:pi0-pullback-delooping-defect",
+      "kind": "theorem",
+      "title": "Obstruction IIa: pi_0 Homotopy Pullback Defect Over B(Z/2Z) (Amber, Zero Choice)",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "amber",
+      "module": "HomotopyCRM.Vol2.CICvsTwoLTTObstruction",
+      "decl_names": [
+        "HomotopyCRM.Vol2.bz2Comp",
+        "HomotopyCRM.Vol2.BZ2ConnSetoid",
+        "HomotopyCRM.Vol2.Pi0BZ2",
+        "HomotopyCRM.Vol2.UnitConnSetoid",
+        "HomotopyCRM.Vol2.Pi0Unit",
+        "HomotopyCRM.Vol2.pi0PointMap",
+        "HomotopyCRM.Vol2.HoPullbackObj",
+        "HomotopyCRM.Vol2.HoPullbackSetoid",
+        "HomotopyCRM.Vol2.Pi0HoPullbackBZ2",
+        "HomotopyCRM.Vol2.Pi0ProjPullbackBZ2",
+        "HomotopyCRM.Vol2.kappaPi0",
+        "HomotopyCRM.Vol2.pi0_pullback_delooping_defect"
+      ],
+      "expected_axioms": [
+        "Quot.sound",
+        "propext"
+      ],
+      "cert_path": null,
+      "spec_hash": "df356cb3c5fd44a0b9e8873e638a90f1e38b86fa0e3722ba320b7c6c5890b0dd",
+      "body_hash": "5a08082268427da4d62f16f4396dfc6118bd6856cdd1df229dc3c08514e6598b"
+    },
+    {
+      "id": "ch09:thm:el-skeleton-descent-iff-global-choice",
+      "kind": "theorem",
+      "title": "Obstruction IIb: Universe Skeleton Descent ElSkel Iff Uniform Global Choice (Crimson)",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "crimson",
+      "module": "HomotopyCRM.Vol2.CICvsTwoLTTObstruction",
+      "decl_names": [
+        "HomotopyCRM.Vol2.ElSkelSection",
+        "HomotopyCRM.Vol2.ElSkeletonDescent",
+        "HomotopyCRM.Vol2.UniformEquipollenceChoice",
+        "HomotopyCRM.Vol2.uliftBoolNotEquiv",
+        "HomotopyCRM.Vol2.el_skeleton_equiv_uniform_choice_core",
+        "HomotopyCRM.Vol2.el_skeleton_descent_iff_global_choice"
+      ],
+      "expected_axioms": [
+        "Classical.choice",
+        "Quot.sound",
+        "propext"
+      ],
+      "cert_path": null,
+      "spec_hash": "c11d1a57a46778737f43e40220daf202175e5fcc5a74817c2be907a113ed5a0d",
+      "body_hash": "6bb68b446e746a56662da3fac2e02c5c5357d7b328b66797fe43dd7b04a37e31"
+    },
+    {
+      "id": "ch09:prop:singleton-quarantine-and-resizing-gap",
+      "kind": "proposition",
+      "title": "Obstructions III & IV: Predicative Omega^f Resizing Barrier and Fuel vs. Projective-Limit Extensionality",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.CICvsTwoLTTObstruction",
+      "decl_names": [
+        "HomotopyCRM.Vol2.fuelRun",
+        "HomotopyCRM.Vol2.prefixList",
+        "HomotopyCRM.Vol2.constFalseA",
+        "HomotopyCRM.Vol2.constFalseB",
+        "HomotopyCRM.Vol2.FunExtNatBool",
+        "HomotopyCRM.Vol2.singleton_quarantine_and_resizing_gap"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "7ebf707a0eec1b8d2d5e518f2f0138162d4dceb482013c63e8bd156c8597bf67",
+      "body_hash": "7b0396b6d50dffb9d1d8e2b73f953a7b433af31571b363a0e9a7cc365f0d66a4"
+    },
+    {
+      "id": "ch09:thm:nonminimal-transversal-compression-and-scotoma",
+      "kind": "theorem",
+      "title": "Strict Weight Compression of Non-Minimal Transversals and Single-Probe Deletion Scotoma",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.ProofTomographyBench",
+      "decl_names": [
+        "HomotopyCRM.Vol2.totalWeight",
+        "HomotopyCRM.Vol2.ListNodup",
+        "HomotopyCRM.Vol2.eraseProbe",
+        "HomotopyCRM.Vol2.IsAdmissibleCover",
+        "HomotopyCRM.Vol2.IsCalibratedCover",
+        "HomotopyCRM.Vol2.IsPrimeTransversal",
+        "HomotopyCRM.Vol2.nonminimal_transversal_compression_and_scotoma"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "11a2f652d0235b09ee99f14a902e21f76a9a1512f801149aa3cbcf4117d922de",
+      "body_hash": "b8cd67a9cfd0326e424796672aebcd1e3c44b4d4d9e0399cc47f9256e3c35d4d"
+    },
+    {
+      "id": "ch09:prop:seesaw-frame-aperture-and-stasis-models",
+      "kind": "proposition",
+      "title": "Seesaw Mate Kernel Duality, Tight-Frame Aperture, and Stepanov Dual-Scale Stasis",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.ProofTomographyBench",
+      "decl_names": [
+        "HomotopyCRM.Vol2.seesaw_frame_aperture_and_stasis_models"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "3a9889cc88ed39d1d5be5d85a2f6e4d2372f2e7f31eebd2925fb35448742f277",
+      "body_hash": "b1a740d591a9243e077aa5b861264f7104e7920463635c6364bfc2598d4fcb98"
     }
   ]
 }
