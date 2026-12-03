@@ -30,7 +30,7 @@ TOMOGRAPHY_PATH = REPO_ROOT / "logs" / "tomography_report.json"
 TRANSVERSAL_PATH = BUILD_DIR / "transversal_tomography.json"
 
 PDF_FILES = [
-    ("crm_vol2_monograph.pdf", "Royal Octavo Monograph", "Overture + Part I (Chs. 2–3) + Part II (Chs. 4–5) + Part III (Chs. 6–7) + Part IV (Ch. 8 & Ch. 9 §§9.1–9.3) monograph draft with Four-Color Stratum badges, proofs, and cross-volume guardrails."),
+    ("crm_vol2_monograph.pdf", "Royal Octavo Monograph", "Complete 9-chapter Volume II monograph (Overture + Parts I–IV, Chs. 1–9 §§9.1–9.6) with Four-Color Stratum badges, proofs, cross-volume guardrails, and Epilogue."),
     ("crm_vol2_claims_ledger.pdf", "4-Part Master Claims & Grounding Ledger", "Complete Cohorts I–IV audit ledger, paraphrase lock matrix, and disjoint declaration ownership census."),
     ("course_pack_ch01_probe_calibration.pdf", "Standalone Ch. 1 Course Pack", "Curriculum-cone extract terminating at Table 1.1 (Epistemic Probe Regimes), excluding out-of-slice nodes."),
     ("course_pack_ch02_class_set_kaleidoscope.pdf", "Standalone Ch. 2 Course Pack", "Curriculum-cone extract terminating at Table 2.1 (Vertical Class Spectrum) across §§2.1–2.4."),
@@ -40,6 +40,7 @@ PDF_FILES = [
     ("course_pack_ch06_large_doctrines_vopenka.pdf", "Standalone Ch. 6 Course Pack", "Curriculum-cone extract terminating at Table 6.1 (Large Doctrines & Vopěnka Localization Wall) across §§6.1–6.4."),
     ("course_pack_ch07_inf_inf_calibration.pdf", "Standalone Ch. 7 Course Pack", "Curriculum-cone extract terminating at Table 7.1 (Four-Tier (∞,∞)-Ladder & CatSp) across §§7.1–7.4."),
     ("course_pack_ch08_boffa_nu_anima.pdf", "Standalone Ch. 8 Course Pack", "Curriculum-cone extract terminating at Table 8.1 (Axis VII Coalgebras & νP_Anima Décalage) across §§8.1–8.4."),
+    ("course_pack_ch09_cic_vs_2ltt_horizons.pdf", "Standalone Ch. 9 Course Pack", "Curriculum-cone extract terminating at Table 9.1 (KernelArena Rungs 1–3, CIC-vs.-2LTT Obstructions, Proof Tomography, & Volume II Horizons) across §§9.1–9.6."),
 ]
 
 
@@ -1920,7 +1921,7 @@ def render_index_html(payload: dict[str, Any]) -> str:
               <rect x="742" y="25" width="225" height="130" rx="5" fill="#f8fafc" stroke="#1b365d" stroke-width="1.5"/>
               <text x="755" y="50" font-size="12" font-weight="700" fill="#0f172a">Publication Sinks (Out=0)</text>
               <text x="755" y="72" font-size="10.5" fill="#0f172a">• main Docs (README/PROCESS/ROADMAP)</text>
-              <text x="755" y="90" font-size="10.5" fill="#0f172a">• gh-pages Observatory + 10 PDFs</text>
+              <text x="755" y="90" font-size="10.5" fill="#0f172a">• gh-pages Observatory + 11 PDFs</text>
               <text x="755" y="108" font-size="10.5" fill="#0f172a">• lean-export standalone branch</text>
               <text x="755" y="126" font-size="10.5" fill="#0f172a">• GitHub Milestones &amp; Issues</text>
               <text x="755" y="144" font-size="10" fill="#991b1b">Hard-blocked on any TAINTED node</text>

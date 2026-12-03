@@ -74,7 +74,7 @@ CHAPTER_HEADERS = {
         "",
     ],
     "ch09": [
-        r"\chapter{Cartesian Cubical 2LTT, \texorpdfstring{$\mathsf{V}$}{V}-Univalence, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rungs~1--3}\label{ch:tcb-rung1-2ltt}",
+        r"\chapter{Cartesian Cubical 2LTT, \texorpdfstring{$\mathsf{V}$}{V}-Univalence, \texorpdfstring{$\mathrm{CIC}$}{CIC}-vs.-\texorpdfstring{$\mathrm{2LTT}$}{2LTT} Obstructions, and Open Horizons}\label{ch:tcb-rung1-2ltt}",
         "",
     ],
 }
@@ -223,6 +223,18 @@ SECTION_TITLES = {
     "9.3": (
         r"Cartesian Cubical Presheaf Soundness in \texorpdfstring{$\mathbf{cSet}$}{cSet}, Logical Consistency, and \texorpdfstring{\texttt{KernelArena}}{KernelArena} Rung~3",
         "sec:tcb-rung3-cset-soundness",
+    ),
+    "9.4": (
+        r"Reflexive CRM Obstructions: Single-Level \texorpdfstring{$\mathrm{CIC}$}{CIC} vs.\ Two-Level \texorpdfstring{$\mathrm{2LTT}_k$}{2LTT\_k}",
+        "sec:cic-vs-2ltt-obstructions",
+    ),
+    "9.5": (
+        r"Genre-Signposted Proof Tomography, Transversal Compression, and Frame-Stasis Models",
+        "sec:proof-tomography-bench",
+    ),
+    "9.6": (
+        r"Open Horizons, \texorpdfstring{$\mathbf{LTT}(\Eff)$}{LTT(Eff)} Frontiers, Master Atlas, and Closing Epilogue",
+        "sec:open-horizons-atlas",
     ),
 }
 

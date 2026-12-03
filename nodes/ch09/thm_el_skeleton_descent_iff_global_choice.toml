@@ -1,0 +1,188 @@
+id = "ch09:thm:el-skeleton-descent-iff-global-choice"
+kind = "theorem"
+title = "Obstruction IIb: Universe Skeleton Descent ElSkel Iff Uniform Global Choice (Crimson)"
+chapter = "ch09"
+section = "9.4"
+seq_order = 966
+axis = "2ltt_tcb"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "crimson"
+cite_keys = ["makkai1996", "acks2023", "HoTT13"]
+
+[spec]
+statement = "Builds on EquivSplittingGC (ch03:prop:skeleton-quotient-choice-stratum and ch03:thm:anafunctor-vs-functorial-gc-splitting) to formalize Obstruction IIb (pi_0 Universe Skeleton Descent): (1) Axiom-Free Core (0 axioms): for any EquipollenceSystem E, constructing a skeletal decoding section ElSkelSection E is bi-definably equivalent to UniformFiberChoice E and FunctorialSplitting E, and implies a base-representative splitting rep : E.C -> E.S; (2) Crimson Theorem ([propext, Classical.choice, Quot.sound]): on Type u, decoding ElSkel : EquipollenceQuot.{u} -> Type u with coherent section witnesses forall A : Type u, Nonempty (ElSkel (equipollenceClass A) ~= A) is equivalent to HasGlobalEquipollenceRep.{u}, Quotient.sound collapses uliftBoolNotEquiv != Equiv.refl inside equipollenceClass (ULift Bool) (erasing Aut(2)), and Classical.choice / Quotient.out instantiate ElSkeletonDescent.{u} and UniformEquipollenceChoice.{u}."
+hypotheses = [
+  "HomotopyCRM.Vol2.EquivSplittingGC equipollence quotient and EquipollenceSystem",
+  "Classical.choice and Quotient.out for Crimson universe-skeleton splitting"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.CICvsTwoLTTObstruction"
+imports = [
+  "Mathlib.Logic.Equiv.Defs",
+  "HomotopyCRM.Vol2.EquivSplittingGC"
+]
+decl_names = [
+  "HomotopyCRM.Vol2.ElSkelSection",
+  "HomotopyCRM.Vol2.ElSkeletonDescent",
+  "HomotopyCRM.Vol2.UniformEquipollenceChoice",
+  "HomotopyCRM.Vol2.uliftBoolNotEquiv",
+  "HomotopyCRM.Vol2.el_skeleton_equiv_uniform_choice_core",
+  "HomotopyCRM.Vol2.el_skeleton_descent_iff_global_choice"
+]
+expected_axioms = ["Classical.choice", "Quot.sound", "propext"]
+lean_signature = """
+/-- Abstract skeletal universe decoding section `el : E.C → E.S` with coherent equivalences. -/
+structure ElSkelSection.{u, v} (E : EquipollenceSystem.{u, v}) : Type (max u v) where
+  /-- Choice of representative object in `E.S` per skeletal class in `E.C`. -/
+  el : E.C → E.S
+  /-- Coherent transport equivalence `Eqv (el (skel s)) s`. -/
+  coh : ∀ s : E.S, E.Eqv (el (E.skel s)) s
+
+/-- Concrete `Type u`-valued skeletal decoding family `ElSkel : EquipollenceQuot → Type u`. -/
+structure ElSkeletonDescent.{u} : Type (u + 1) where
+  /-- Representative type assigned to each equipollence class. -/
+  el : EquipollenceQuot.{u} → Type u
+  /-- Coherent equivalence witness for every `A : Type u`. -/
+  coh : ∀ A : Type u, Nonempty (el (equipollenceClass A) ≃ A)
+
+/-- Uniform Global Choice selector across all `EquipollenceQuot.{u}` classes. -/
+structure UniformEquipollenceChoice.{u} : Type (u + 1) where
+  /-- Uniform representative type per equipollence class. -/
+  pickRep : ∀ q : EquipollenceQuot.{u}, { A : Type u // equipollenceClass A = q }
+  /-- Uniform equivalence extractor whenever two types share an equipollence class. -/
+  pickEquiv : ∀ A B : Type u, equipollenceClass A = equipollenceClass B → (A ≃ B)
+
+/-- Non-trivial involution equivalence `ULift.up (!b.down)` on `ULift Bool`. -/
+def uliftBoolNotEquiv.{u} : ULift.{u} Bool ≃ ULift.{u} Bool where
+  toFun b := ULift.up (!b.down)
+  invFun b := ULift.up (!b.down)
+  left_inv | ⟨false⟩ => rfl | ⟨true⟩ => rfl
+  right_inv | ⟨false⟩ => rfl | ⟨true⟩ => rfl
+
+/-- **Axiom-Free Equivalence Core (Emerald, 0 axioms):**
+    On any `EquipollenceSystem E`, `ElSkelSection E`, `UniformFiberChoice E`, and
+    `FunctorialSplitting E` are constructively equivalent and yield a representative map `E.C → E.S`. -/
+theorem el_skeleton_equiv_uniform_choice_core.{u, v} (E : EquipollenceSystem.{u, v}) :
+    (Nonempty (ElSkelSection E) ↔ Nonempty (UniformFiberChoice E)) ∧
+    (Nonempty (FunctorialSplitting E) ↔ Nonempty (UniformFiberChoice E)) ∧
+    Nonempty (UniformFiberChoice E → ElSkelSection E) ∧
+    (ElSkelSection E → ∃ rep : E.C → E.S, ∀ c : E.C, E.skel (rep c) = c) := by
+  refine ⟨?_, (anafunctor_vs_functorial_gc_splitting E).2.1, ?_, ?_⟩
+  · constructor
+    · rintro ⟨S⟩
+      refine ⟨{
+        pickObj := fun c => ⟨S.el c, ?_⟩
+        pickEqv := fun s₁ s₂ h => E.trans (E.symm (S.coh s₁)) (h ▸ S.coh s₂)
+      }⟩
+      rcases E.skel_surj c with ⟨s, hs⟩
+      have hEq := (E.skel_eq_iff_eqv (S.el (E.skel s)) s).mpr ⟨S.coh s⟩
+      rw [hs] at hEq
+      exact hEq
+    · rintro ⟨G⟩
+      exact ⟨{
+        el := fun c => (G.pickObj c).1
+        coh := fun s => G.pickEqv (G.pickObj (E.skel s)).1 s (G.pickObj (E.skel s)).2
+      }⟩
+  · exact ⟨fun G => {
+      el := fun c => (G.pickObj c).1
+      coh := fun s => G.pickEqv (G.pickObj (E.skel s)).1 s (G.pickObj (E.skel s)).2
+    }⟩
+  · intro S
+    refine ⟨S.el, fun c => ?_⟩
+    rcases E.skel_surj c with ⟨s, hs⟩
+    have hEq := (E.skel_eq_iff_eqv (S.el (E.skel s)) s).mpr ⟨S.coh s⟩
+    rw [hs] at hEq
+    exact hEq
+
+/-- **Obstruction IIb — `π₀` Universe Skeleton Descent iff Global Choice (Crimson):**
+    (1) Constructing `ElSkel : EquipollenceQuot → Type u` with coherent section witnesses is
+        equivalent to `HasGlobalEquipollenceRep`;
+    (2) `Quotient.sound` erases `uliftBoolNotEquiv ≠ Equiv.refl` inside `equipollenceClass (ULift Bool)`;
+    (3) `Classical.choice` / `Quotient.out` instantiate `ElSkeletonDescent` and `UniformEquipollenceChoice`. -/
+theorem el_skeleton_descent_iff_global_choice.{u} :
+    (Nonempty ElSkeletonDescent.{u} ↔ HasGlobalEquipollenceRep.{u}) ∧
+    (uliftBoolNotEquiv.{u} ≠ Equiv.refl (ULift.{u} Bool) ∧
+     (Quotient.sound (s := EquivSetoid.{u}) ⟨uliftBoolNotEquiv.{u}⟩ :
+       equipollenceClass (ULift.{u} Bool) = equipollenceClass (ULift.{u} Bool)) =
+       Quotient.sound (s := EquivSetoid.{u}) ⟨Equiv.refl (ULift.{u} Bool)⟩) ∧
+    (Nonempty ElSkeletonDescent.{u} ∧ Nonempty UniformEquipollenceChoice.{u}) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.el_skeleton_equiv_uniform_choice_core' does not depend on any axioms -/\n#guard_msgs in\n#print axioms el_skeleton_equiv_uniform_choice_core",
+  "/-- info: 'HomotopyCRM.Vol2.el_skeleton_descent_iff_global_choice' depends on axioms: [propext, Classical.choice, Quot.sound] -/\n#guard_msgs in\n#print axioms el_skeleton_descent_iff_global_choice"
+]
+
+[body]
+lean_body = """
+  have hEquiv : Nonempty ElSkeletonDescent.{u} ↔ HasGlobalEquipollenceRep.{u} := by
+    constructor
+    · rintro ⟨D⟩
+      refine ⟨D.el, fun q => ?_⟩
+      rcases equipollenceClass_surjective q with ⟨A, rfl⟩
+      exact (equipollenceClass_eq_iff (D.el (equipollenceClass A)) A).mpr (D.coh A)
+    · rintro ⟨rep, hrep⟩
+      exact ⟨{
+        el := rep
+        coh := fun A => (equipollenceClass_eq_iff (rep (equipollenceClass A)) A).mp
+          (hrep (equipollenceClass A))
+      }⟩
+  have hSwapNe : uliftBoolNotEquiv.{u} ≠ Equiv.refl (ULift.{u} Bool) := by
+    intro h
+    have hVal : uliftBoolNotEquiv.{u} (ULift.up false) = Equiv.refl (ULift.{u} Bool) (ULift.up false) :=
+      congrFun (congrArg DFunLike.coe h) (ULift.up false)
+    exact Bool.noConfusion (congrArg ULift.down hVal)
+  have hDescent : ElSkeletonDescent.{u} :=
+    { el := Quotient.out
+      coh := fun A => (equipollenceClass_eq_iff (Quotient.out (equipollenceClass A)) A).mp
+        (Quotient.out_eq (equipollenceClass A)) }
+  have hChoice : UniformEquipollenceChoice.{u} :=
+    { pickRep := fun q => ⟨Quotient.out q, Quotient.out_eq q⟩
+      pickEquiv := fun A B h => Classical.choice ((equipollenceClass_eq_iff A B).mp h) }
+  exact ⟨hEquiv, ⟨hSwapNe, rfl⟩, ⟨⟨hDescent⟩, ⟨hChoice⟩⟩⟩
+"""
+tex = """
+\\begin{theorem}[Obstruction~IIb: {{sym:pi0}} Universe {{sym:skel-type}} Descent Iff Global Choice]\\label{ch09:thm:el-skeleton-descent-iff-global-choice}%
+\\uses{ch03:prop:skeleton-quotient-choice-stratum,ch03:thm:anafunctor-vs-functorial-gc-splitting,ch09:thm:pi0-pullback-delooping-defect}%
+Building directly on \\texttt{EquivSplittingGC} (Proposition~\\ref{ch03:prop:skeleton-quotient-choice-stratum} and Theorem~\\ref{ch03:thm:anafunctor-vs-functorial-gc-splitting}):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Axiom-Free Core (Emerald, $0$ axioms):} For any abstract equipollence system $E$, constructing a skeletal decoding section $\\mathtt{ElSkelSection}\\,E$ is constructively equivalent both to uniform fiberwise Global Choice (\\texttt{UniformFiberChoice E}) and to functorial splitting (\\texttt{FunctorialSplitting E}), and yields a representative map $\\mathrm{rep} : E.C \\to E.S$.
+  \\item \\textbf{Crimson Equivalence \\& Automorphism Erasure (Crimson, \\texttt{[propext, Classical.choice, Quot.sound]}):} Over $\\mathsf{Type}\\,u$, equipping $\\mathrm{EquipollenceQuot}$ with a decoded family $\\mathtt{ElSkel} : \\mathrm{EquipollenceQuot} \\to \\mathsf{Type}\\,u$ and coherent section witnesses $\\forall A,\\,\\mathrm{Nonempty}(\\mathtt{ElSkel}([A]) \\simeq A)$ holds iff $\\mathtt{HasGlobalEquipollenceRep}$; meanwhile \\texttt{Quotient.sound} identifies $\\mathtt{uliftBoolNotEquiv} \\neq \\mathrm{id}$ with $\\mathrm{id}$ inside $\\mathrm{equipollenceClass}(\\mathsf{ULift}\\,\\mathbf{2})$ (erasing internal branch automorphisms $\\mathrm{Aut}(\\mathbf{2})$), and \\texttt{Quotient.out} together with \\texttt{Classical.choice} instantiate both $\\mathtt{ElSkeletonDescent}$ and $\\mathtt{UniformEquipollenceChoice}$~\\cite{makkai1996,acks2023,HoTT13}.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+Part~(1) transports the constructive bi-equivalence between \\texttt{ElSkelSection E}, \\texttt{UniformFiberChoice E}, and \\texttt{FunctorialSplitting E} directly from Theorem~\\ref{ch03:thm:anafunctor-vs-functorial-gc-splitting} using zero axioms. In Part~(2), surjectivity of $\\mathrm{equipollenceClass}$ (via \\texttt{Quotient.ind}) equates \\texttt{ElSkeletonDescent} with \\texttt{HasGlobalEquipollenceRep}; evaluating on $\\langle\\mathsf{false}\\rangle$ separates $\\mathtt{uliftBoolNotEquiv}$ from $\\mathrm{Equiv.refl}$, while proof irrelevance equates their \\texttt{Quotient.sound} loop proofs in $\\mathrm{Prop}$; finally, \\texttt{Quotient.out} and \\texttt{Classical.choice} populate the global choice witnesses.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Choice Calibration", "Categorical Equivalence"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.el_skeleton_descent_iff_global_choice"
+purpose = "Crimson Lean 4 proof calibrating ElSkeletonDescent on EquipollenceQuot with Quotient.out and Classical.choice plus zero-axiom EquipollenceSystem core"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "makkai1996"
+locator = "Sec. 1--2"
+purpose = "Avoidance of principle of isomorphism / skeleton splitting via anafunctors vs. Global Choice"
+
+[edges]
+logical_dep = [
+  "ch03:prop:skeleton-quotient-choice-stratum",
+  "ch03:thm:anafunctor-vs-functorial-gc-splitting",
+  "ch09:thm:pi0-pullback-delooping-defect"
+]
+lean_dep = [
+  "ch03:prop:skeleton-quotient-choice-stratum",
+  "ch03:thm:anafunctor-vs-functorial-gc-splitting"
+]
+curriculum = []
+prose_paraphrase = []

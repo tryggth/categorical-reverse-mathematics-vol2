@@ -1,0 +1,206 @@
+id = "ch09:prop:seesaw-frame-aperture-and-stasis-models"
+kind = "proposition"
+title = "Seesaw Mate Kernel Duality, Tight-Frame Aperture, and Stepanov Dual-Scale Stasis"
+chapter = "ch09"
+section = "9.5"
+seq_order = 981
+axis = "2ltt_tcb"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = []
+
+[spec]
+statement = "Strictly axiom-free (stratum Emerald, 0 axioms): mechanizes three domain-portable proof-tomography bottleneck archetypes: (1) Seesaw Mate Kernel Duality: for paired evaluations Theta : V -> W -> Z and Theta_star : W -> V -> Z satisfying Theta v w = Theta_star w v, kernel annihilation forall w in S, Theta v w = z0 holds iff forall w in S, Theta_star w v = z0; (2) Tight-Frame Aperture vs. Rank-1 Scotoma: on Int x Int, projecting onto fst alone leaves a non-zero kernel witness (0, 1) != (0, 0), whereas the 2-probe frame {fst, snd} is jointly faithful ((v.1 = 0 /\\ v.2 = 0) <-> v = (0, 0)); (3) Stepanov Dual-Scale Stasis: for Nat scales k >= 1 and m >= 2, AM-GM gives 2 * m * k <= m^2 + k^2 with equality iff k = m, and at the balanced scale k = m the split cost 2 * m is strictly smaller than the unsplit bound m^2 + 1 (2 * m < m^2 + 1)."
+hypotheses = [
+  "Elementary Nat/Int arithmetic and paired evaluation maps with zero axioms"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.ProofTomographyBench"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol2.seesaw_frame_aperture_and_stasis_models"
+]
+expected_axioms = []
+lean_signature = """
+private theorem nat_right_distrib_pure (a b : Nat) : ∀ c : Nat, (a + b) * c = a * c + b * c
+  | 0 => rfl
+  | c + 1 => by
+    calc
+      (a + b) * (c + 1) = (a + b) * c + (a + b) := rfl
+      _ = (a * c + b * c) + (a + b) := by rw [nat_right_distrib_pure a b c]
+      _ = (a * c + a) + (b * c + b) := by
+        rw [Nat.add_assoc (a * c) (b * c) (a + b),
+            ← Nat.add_assoc (b * c) a b, Nat.add_comm (b * c) a,
+            Nat.add_assoc a (b * c) b, ← Nat.add_assoc (a * c) a (b * c + b)]
+
+private theorem nat_mul_assoc_pure (a b : Nat) : ∀ c : Nat, a * b * c = a * (b * c)
+  | 0 => rfl
+  | c + 1 => by
+    show a * b * c + a * b = a * (b * c + b)
+    rw [nat_mul_assoc_pure a b c, ← Nat.left_distrib a (b * c) b]
+
+private theorem sq_sum_shift (a d : Nat) :
+    a * a + (a + d) * (a + d) = 2 * a * (a + d) + d * d := by
+  calc
+    a * a + (a + d) * (a + d) = a * a + (a * (a + d) + d * (a + d)) := by
+      rw [nat_right_distrib_pure]
+    _ = a * a + (a * a + a * d + (d * a + d * d)) := by
+      rw [Nat.left_distrib a a d, Nat.left_distrib d a d]
+    _ = (a * a + a * a) + (a * d + d * a) + d * d := by
+      rw [← Nat.add_assoc (a * a) (a * a + a * d) (d * a + d * d),
+          ← Nat.add_assoc (a * a) (a * a) (a * d),
+          ← Nat.add_assoc ((a * a + a * a) + a * d) (d * a) (d * d),
+          Nat.add_assoc (a * a + a * a) (a * d) (d * a)]
+    _ = 2 * a * a + (a * d + a * d) + d * d := by
+      rw [← Nat.two_mul (a * a), ← nat_mul_assoc_pure 2 a a, Nat.mul_comm d a]
+    _ = 2 * a * a + 2 * a * d + d * d := by
+      rw [← Nat.two_mul (a * d), ← nat_mul_assoc_pure 2 a d]
+    _ = 2 * a * (a + d) + d * d := by
+      rw [← Nat.left_distrib (2 * a) a d]
+
+private theorem nat_diff_dichotomy : ∀ m k : Nat, (∃ d, m + d = k) ∨ (∃ d, k + d = m)
+  | 0, k => Or.inl ⟨k, Nat.zero_add k⟩
+  | m + 1, 0 => Or.inr ⟨m + 1, Nat.zero_add (m + 1)⟩
+  | m + 1, k + 1 =>
+    match nat_diff_dichotomy m k with
+    | Or.inl ⟨d, h⟩ => Or.inl ⟨d, by rw [Nat.succ_add, h]⟩
+    | Or.inr ⟨d, h⟩ => Or.inr ⟨d, by rw [Nat.succ_add, h]⟩
+
+private theorem nat_add_left_cancel_pure : ∀ {n a b : Nat}, n + a = n + b → a = b
+  | 0, _, _, h => by rw [Nat.zero_add, Nat.zero_add] at h; exact h
+  | n + 1, _, _, h => by
+    rw [Nat.succ_add, Nat.succ_add] at h
+    exact nat_add_left_cancel_pure (Nat.succ.inj h)
+
+private theorem nat_mul_self_eq_zero {d : Nat} : d * d = 0 → d = 0 := by
+  cases d with
+  | zero => intro _; rfl
+  | succ d' =>
+    intro h
+    have hPos : 0 < (d' + 1) * (d' + 1) := Nat.mul_pos (Nat.succ_pos d') (Nat.succ_pos d')
+    rw [h] at hPos
+    exact False.elim (Nat.lt_irrefl 0 hPos)
+
+/-- **Seesaw Mate Kernel Duality, Tight-Frame Aperture, & Stepanov Stasis (Emerald, 0 axioms):**
+    (1) Chu/Kudla seesaw mate transpose equivalence;
+    (2) rank-1 `fst` scotoma at `(0, 1)` vs. jointly faithful 2-probe frame `{fst, snd}` on `Int × Int`;
+    (3) Stepanov AM-GM bound `2 * m * k ≤ m^2 + k^2` with equality iff `k = m`, and `2 * m < m^2 + 1`
+        for `m ≥ 2`. -/
+theorem seesaw_frame_aperture_and_stasis_models :
+    (∀ (V W Z : Type) (z0 : Z) (Θ : V → W → Z) (Θ_star : W → V → Z),
+      (∀ v w, Θ v w = Θ_star w v) →
+      ∀ (S : W → Prop) (v : V),
+        (∀ w, S w → Θ v w = z0) ↔ (∀ w, S w → Θ_star w v = z0)) ∧
+    ((∃ v : Int × Int, v ≠ (0, 0) ∧ v.1 = 0) ∧
+     (∀ v : Int × Int, (v.1 = 0 ∧ v.2 = 0) ↔ v = (0, 0))) ∧
+    (∀ m k : Nat, 1 ≤ k → 2 ≤ m →
+      2 * m * k ≤ m * m + k * k ∧
+      (2 * m * k = m * m + k * k ↔ k = m) ∧
+      2 * m < m * m + 1) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.seesaw_frame_aperture_and_stasis_models' does not depend on any axioms -/\n#guard_msgs in\n#print axioms seesaw_frame_aperture_and_stasis_models"
+]
+
+[body]
+lean_body = """
+  refine ⟨?_, ?_, ?_⟩
+  · intro V W Z z0 Θ Θ_star hMate S v
+    exact ⟨fun h w hw => (hMate v w).symm.trans (h w hw),
+           fun h w hw => (hMate v w).trans (h w hw)⟩
+  · refine ⟨⟨(0, 1), fun h => absurd (congrArg Prod.snd h) (by decide), rfl⟩, ?_⟩
+    intro ⟨a, b⟩
+    exact ⟨fun ⟨ha, hb⟩ => by subst ha; subst hb; rfl,
+           fun h => ⟨congrArg Prod.fst h, congrArg Prod.snd h⟩⟩
+  · intro m k _ hm
+    have hAmGm : 2 * m * k ≤ m * m + k * k := by
+      rcases nat_diff_dichotomy m k with ⟨d, rfl⟩ | ⟨d, rfl⟩
+      · rw [sq_sum_shift m d]
+        exact Nat.le_add_right _ _
+      · rw [Nat.add_comm ((k + d) * (k + d)) (k * k),
+            nat_mul_assoc_pure 2 (k + d) k, Nat.mul_comm (k + d) k,
+            ← nat_mul_assoc_pure 2 k (k + d), sq_sum_shift k d]
+        exact Nat.le_add_right _ _
+    have hEqIff : 2 * m * k = m * m + k * k ↔ k = m := by
+      constructor
+      · intro hEq
+        rcases nat_diff_dichotomy m k with ⟨d, rfl⟩ | ⟨d, rfl⟩
+        · rw [sq_sum_shift m d] at hEq
+          have hd0 : d * d = 0 :=
+            nat_add_left_cancel_pure (hEq.symm.trans (Nat.add_zero (2 * m * (m + d))).symm)
+          rw [nat_mul_self_eq_zero hd0, Nat.add_zero]
+        · have hShift : (k + d) * (k + d) + k * k = 2 * (k + d) * k + d * d := by
+            rw [Nat.add_comm ((k + d) * (k + d)) (k * k),
+                nat_mul_assoc_pure 2 (k + d) k, Nat.mul_comm (k + d) k,
+                ← nat_mul_assoc_pure 2 k (k + d), sq_sum_shift k d]
+          rw [hShift] at hEq
+          have hd0 : d * d = 0 :=
+            nat_add_left_cancel_pure (hEq.symm.trans (Nat.add_zero (2 * (k + d) * k)).symm)
+          rw [nat_mul_self_eq_zero hd0, Nat.add_zero]
+      · intro hkm
+        subst hkm
+        rw [nat_mul_assoc_pure 2 k k, Nat.two_mul (k * k)]
+    have hStrict : 2 * m < m * m + 1 := by
+      rcases m with _ | m1
+      · exact False.elim (Nat.not_succ_le_zero 1 hm)
+      · rcases m1 with _ | d
+        · exact False.elim (Nat.not_succ_le_zero 0 (Nat.le_of_succ_le_succ hm))
+        · have hSum : 2 * (d + 2) < (d + 2) * (d + 2) + 1 := by
+            calc
+              2 * (d + 2) = 2 * d + 4 := by rw [Nat.left_distrib]
+              _ < 4 * d + 5 := Nat.lt_of_le_of_lt
+                (Nat.add_le_add_right (Nat.mul_le_mul_right d (by decide)) 4)
+                (Nat.lt_succ_self _)
+              _ ≤ d * d + 4 * d + 5 := by
+                rw [Nat.add_assoc (d * d) (4 * d) 5]
+                exact Nat.le_add_left _ _
+              _ = (d + 2) * (d + 2) + 1 := by
+                rw [nat_right_distrib_pure, Nat.left_distrib, Nat.left_distrib, Nat.mul_comm 2 d]
+                have h4 : d * 2 + d * 2 = 4 * d := by
+                  rw [Nat.mul_comm d 2, ← Nat.two_mul (2 * d), ← nat_mul_assoc_pure 2 2 d]
+                calc
+                  d * d + 4 * d + 5 = d * d + (d * 2 + d * 2) + (2 * 2 + 1) := by rw [h4]
+                  _ = ((d * d + d * 2) + (d * 2 + 2 * 2)) + 1 := by
+                    rw [← Nat.add_assoc (d * d + (d * 2 + d * 2)) (2 * 2) 1,
+                        ← Nat.add_assoc (d * d) (d * 2) (d * 2),
+                        Nat.add_assoc (d * d + d * 2) (d * 2) (2 * 2)]
+          exact hSum
+    exact ⟨hAmGm, hEqIff, hStrict⟩
+"""
+tex = """
+\\begin{proposition}[Seesaw Mate Kernel Duality, Tight-Frame Aperture, and Stepanov Dual-Scale Stasis]\\label{ch09:prop:seesaw-frame-aperture-and-stasis-models}%
+\\uses{ch09:rem:proof-tomography-genre-signpost,ch09:thm:nonminimal-transversal-compression-and-scotoma}%
+Purely constructively (stratum \\textbf{Emerald}, $0$ axioms), three algebraic bottleneck archetypes govern transversal probe compression:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Seesaw Mate Kernel Duality:} For any paired evaluations $\\Theta : V \\to W \\to Z$ and $\\Theta^* : W \\to V \\to Z$ satisfying $\\Theta(v,w) = \\Theta^*(w,v)$, aperture annihilation $\\forall w \\in S,\\,\\Theta(v,w) = z_0$ holds iff $\\forall w \\in S,\\,\\Theta^*(w,v) = z_0$.
+  \\item \\textbf{Tight-Frame Aperture vs.\\ Rank-$1$ Scotoma:} On $\\mathbb{Z} \\times \\mathbb{Z}$, restricting to the single projection $\\mathrm{fst}$ admits a non-zero kernel defect $(0, 1) \\neq (0, 0)$, whereas the $2$-probe frame $\\{\\mathrm{fst}, \\mathrm{snd}\\}$ is jointly faithful: $(\\mathrm{fst}(v) = 0 \\wedge \\mathrm{snd}(v) = 0) \\iff v = (0, 0)$.
+  \\item \\textbf{Stepanov Dual-Scale Stasis:} For natural scales $k \\ge 1$ and $m \\ge 2$ with $X = m^2$, AM--GM yields $2mk \\le X + k^2$ with equality iff $k = m$, and at the balanced scale $k = m$ the split sum $2m$ strictly improves the unsplit $k = 1$ bound $X + 1$ ($2m < m^2 + 1$).
+\\end{enumerate}
+\\end{proposition}
+\\begin{proof}
+Part~(1) rewrites pointwise along the mate identity $\\Theta(v,w) = \\Theta^*(w,v)$. Part~(2) exhibits $(0,1)$ against \\texttt{Prod.snd} decidability and decomposes $\\mathbb{Z} \\times \\mathbb{Z}$ by substitution. Part~(3) expands $m^2 + k^2 - 2mk = (m - k)^2$ constructively by cases $m \\le k$ vs.\\ $k \\le m$ and verifies $2(d+2) < (d+2)^2 + 1$ from $2d + 4 < d^2 + 4d + 5$ without axioms.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Duality", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.seesaw_frame_aperture_and_stasis_models"
+purpose = "Zero-axiom Lean 4 verification of seesaw mate kernel duality, tight-frame faithfulness, and Stepanov AM-GM stasis"
+
+[edges]
+logical_dep = [
+  "ch09:rem:proof-tomography-genre-signpost",
+  "ch09:thm:nonminimal-transversal-compression-and-scotoma"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

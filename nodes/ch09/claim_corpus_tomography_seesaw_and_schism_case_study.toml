@@ -1,0 +1,79 @@
+id = "ch09:claim:corpus-tomography-seesaw-and-schism-case-study"
+kind = "inline_claim"
+title = "External Proof-Tomography Benchmark: Chu Seesaw Mates, Tight-Frame Apertures, Stepanov Stasis, and Pareto Schism"
+chapter = "ch09"
+section = "9.5"
+seq_order = 984
+axis = "2ltt_tcb"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["kudla1984_seesaw", "behrend1946", "ferrero_washington1979", "BhattScholze22", "zhang2026_tomography_note", "alpoge2026_proposed"]
+
+[spec]
+statement = "Under the Section 9.5 Genre Signpost (ch09:rem:proof-tomography-genre-signpost), synthesizes how external corpus-scale proof tomography applies the invariants of Volume I/II and Theorems ch09:thm:nonminimal-transversal-compression-and-scotoma and ch09:prop:seesaw-frame-aperture-and-stasis-models across Kudla seesaw dual pairs (1984, pp. 244-268), Behrend arithmetic-progression bounds (1946, pp. 331-332), Ferrero-Washington mu_p = 0 vanishing (1979, pp. 377-395), Bhatt-Scholze prismatic cohomology (2022, Secs. 2-3 & 12), and preliminary November 2026 corpus-tomography benchmarks (zhang2026_tomography_note, alpoge2026_proposed), illustrating local-Scotoma vs. global-conjugation Pareto Schisms (Stickelberger s_l^- vs. integral Hecke congruence s_l^+) while maintaining strict scientific neutrality regarding preliminary preprints."
+
+[body]
+tex = """
+\\begin{inlineclaim}[External Benchmark: Corpus-Scale Proof Tomography, Seesaw Duality, and Pareto Schism]\\label{ch09:claim:corpus-tomography-seesaw-and-schism-case-study}%
+\\uses{ch09:rem:proof-tomography-genre-signpost,ch09:thm:nonminimal-transversal-compression-and-scotoma,ch09:prop:seesaw-frame-aperture-and-stasis-models}%
+Strictly scoped under the Genre Signpost of Remark~\\ref{ch09:rem:proof-tomography-genre-signpost} (maintaining scientific neutrality on preliminary November~2026 preprints~\\cite{zhang2026_tomography_note,alpoge2026_proposed}), external corpus-scale proof-tomography analyses organize bottleneck discovery in large proof corpora and compiled \\texttt{.olean} term DAGs around four Volume~I/II structural regimes:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Seesaw Mate Transposition \\& Tight-Frame Apertures:} Kudla's seesaw dual reductive pair principle~\\cite[pp.~244--268]{kudla1984_seesaw} exemplifies Proposition~\\ref{ch09:prop:seesaw-frame-aperture-and-stasis-models}(1)--(2), transferring an obstructed probe kernel along $\\Theta(v,w) = \\Theta^*(w,v)$ onto a jointly faithful tight-frame evaluation suite while prismatic cohomology~\\cite[\\S\\S 2--3, \\S 12]{BhattScholze22} isolates Frobenius-lift vs.\\ Nygaard-filtration coordinates.
+  \\item \\textbf{Stepanov Dual-Scale Stasis vs.\\ Behrend Compression:} Dual-scale polynomial-method balancing at $m \\asymp \\sqrt{x}$ reflects Proposition~\\ref{ch09:prop:seesaw-frame-aperture-and-stasis-models}(3), contrasting with Behrend's progression-free lower-bound geometry~\\cite[pp.~331--332]{behrend1946} and prime-transversal weight compression (Theorem~\\ref{ch09:thm:nonminimal-transversal-compression-and-scotoma}).
+  \\item \\textbf{Local-Scotoma / Global-Conjugation Pareto Schism:} Separating Stickelberger odd-eigenspace probes $s_\\ell^-$ (anchored classically in Ferrero--Washington $\\mu_p = 0$~\\cite[pp.~377--395]{ferrero_washington1979}) from integral Hecke congruence probes $s_\\ell^+$ produces a canonical Pareto Schism between incomparable admissible frontiers once single-probe Scotoma projections are pruned.
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Duality", "Cohomological / Spectral Obstruction", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kudla1984_seesaw"
+locator = "pp. 244--268"
+purpose = "Seesaw dual reductive pairs motivating mate transposition across paired probe kernels"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "behrend1946"
+locator = "pp. 331--332"
+purpose = "Classic density/progression bottleneck contrast for transversal compression"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "ferrero_washington1979"
+locator = "pp. 377--395"
+purpose = "Iwasawa mu_p = 0 benchmark anchoring Stickelberger odd-eigenspace probes"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "BhattScholze22"
+locator = "Sec. 2--3 & Sec. 12"
+purpose = "Prismatic cohomology benchmark for dual-coordinate cohomology filtrations"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "zhang2026_tomography_note"
+locator = "Sec. 1--3 (Nov 2026 exposition note; corpus benchmark)"
+purpose = "External structural exposition benchmark organizing seesaw, stasis, and schism motifs"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "alpoge2026_proposed"
+locator = "Sec. 1 (Nov 2026 preliminary preprint; corpus benchmark)"
+purpose = "Preliminary external preprint indexed strictly as a genre-signposted tomography benchmark"
+
+[edges]
+logical_dep = [
+  "ch09:rem:proof-tomography-genre-signpost",
+  "ch09:thm:nonminimal-transversal-compression-and-scotoma",
+  "ch09:prop:seesaw-frame-aperture-and-stasis-models"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

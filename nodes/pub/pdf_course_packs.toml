@@ -1,6 +1,6 @@
 id = "pub:pdf:course-packs"
 kind = "pub_target"
-title = "Publication Sink: Standalone Chapter Course Pack PDFs (Ch. 1–Ch. 8)"
+title = "Publication Sink: Standalone Chapter Course Pack PDFs (Ch. 1–Ch. 9)"
 chapter = "ch00"
 section = "PUB.5"
 seq_order = 905
@@ -29,7 +29,9 @@ outputs = [
   "build/tex/course_pack_ch07_inf_inf_calibration.pdf",
   "build/gh_pages/pdfs/course_pack_ch07_inf_inf_calibration.pdf",
   "build/tex/course_pack_ch08_boffa_nu_anima.pdf",
-  "build/gh_pages/pdfs/course_pack_ch08_boffa_nu_anima.pdf"
+  "build/gh_pages/pdfs/course_pack_ch08_boffa_nu_anima.pdf",
+  "build/tex/course_pack_ch09_cic_vs_2ltt_horizons.pdf",
+  "build/gh_pages/pdfs/course_pack_ch09_cic_vs_2ltt_horizons.pdf"
 ]
 
 [edges]
@@ -43,6 +45,7 @@ curriculum = [
   "ch05:tab:borel-unraveling-and-overspill-ledger",
   "ch06:tab:large-doctrines-vopenka-ledger",
   "ch07:tab:four-tier-class-calibration-ledger",
-  "ch08:tab:axis7-boffa-anima-ledger"
+  "ch08:tab:axis7-boffa-anima-ledger",
+  "ch09:tab:cic-2ltt-and-volume2-atlas"
 ]
 prose_paraphrase = []

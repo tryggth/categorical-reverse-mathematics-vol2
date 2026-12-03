@@ -29,6 +29,7 @@ logical_dep = [
   "plan:tcb-rung2-nu-anima",
   "plan:tcb-rung3-presheaf-soundness",
   "plan:ch08-boffa-nu-anima",
+  "plan:ch09-cic-vs-2ltt-horizons",
   "pub:web:observatory",
   "pub:pdf:monograph",
   "pub:pdf:claims-ledger",
@@ -291,3 +292,23 @@ scope_note = "Front-door summary of Amber cSet non-collapse Omega(nuP_Anima, [q,
 target_id = "ch09:thm:verified-cert-suite-presheaf-bridge"
 locked_spec_hash = "1ba7ed71110fb2dba4a25b52a847633e824a5bcf0a51d1d59f6302fc93c67b1c"
 scope_note = "Front-door summary of Amber bottom-up DAG presheaf bridge for all 6 KernelArena 2LTT certificates"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:uip-blocks-bool-univalence"
+locked_spec_hash = "38fd030f961bc20845e86c6da40ee3067ab3b74a6ddcbc210e03704a3e48f4c9"
+scope_note = "Front-door summary of Emerald Obstruction I: global UIP refutes Bool univalence"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:pi0-pullback-delooping-defect"
+locked_spec_hash = "df356cb3c5fd44a0b9e8873e638a90f1e38b86fa0e3722ba320b7c6c5890b0dd"
+scope_note = "Front-door summary of Amber Obstruction IIa: pi_0 homotopy pullback defect over B(Z/2Z) without choice"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:el-skeleton-descent-iff-global-choice"
+locked_spec_hash = "c11d1a57a46778737f43e40220daf202175e5fcc5a74817c2be907a113ed5a0d"
+scope_note = "Front-door summary of Crimson Obstruction IIb: universe skeleton descent iff uniform Global Choice"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:nonminimal-transversal-compression-and-scotoma"
+locked_spec_hash = "11a2f652d0235b09ee99f14a902e21f76a9a1512f801149aa3cbcf4117d922de"
+scope_note = "Front-door summary of Emerald Section 9.5 strict weight compression and single-probe deletion scotoma"

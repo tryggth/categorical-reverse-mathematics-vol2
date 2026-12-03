@@ -14,12 +14,26 @@ milestone = "Chapter 9: CIC vs. 2LTT Obstructions & Volume II Horizons"
 milestone_num = 9
 slice_code = "Ch. 9"
 target_modules = [
-  "HomotopyCRM.Vol2.CICvsTwoLTTObstruction"
+  "HomotopyCRM.Vol2.CICvsTwoLTTObstruction",
+  "HomotopyCRM.Vol2.ProofTomographyBench"
 ]
 deliverable_nodes = [
-  "ch09:thm:four-layer-cic-vs-2ltt-obstruction",
-  "ch09:prose:proof-tomography-case-study",
-  "ch09:prob:volume2-open-horizons"
+  "vol1:rem:panorama-genre-signpost",
+  "sym:cic-obstruction",
+  "ch09:thm:uip-blocks-bool-univalence",
+  "ch09:thm:pi0-pullback-delooping-defect",
+  "ch09:thm:el-skeleton-descent-iff-global-choice",
+  "ch09:prop:singleton-quarantine-and-resizing-gap",
+  "ch09:claim:kraus-dejong-2ltt-strict-cofibrations",
+  "ch09:rem:proof-tomography-genre-signpost",
+  "ch09:thm:nonminimal-transversal-compression-and-scotoma",
+  "ch09:prop:seesaw-frame-aperture-and-stasis-models",
+  "ch09:claim:corpus-tomography-seesaw-and-schism-case-study",
+  "ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov",
+  "ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf",
+  "ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing",
+  "ch09:tab:cic-2ltt-and-volume2-atlas",
+  "ch09:prose:volume2-closing-epilogue"
 ]
 guardrails = [
   "nom_not_iac",

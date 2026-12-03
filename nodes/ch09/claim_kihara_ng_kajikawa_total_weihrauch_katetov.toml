@@ -1,0 +1,56 @@
+id = "ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov"
+kind = "inline_claim"
+title = "Kihara-Ng & Kajikawa-Kaku-Kihara-Nakata Total Weihrauch and Katetov Reducibilities in LTT(Eff)"
+chapter = "ch09"
+section = "9.6"
+seq_order = 987
+axis = "2ltt_tcb"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["kihara_ng2026", "kajikawa_kaku_kihara_nakata2026", "kihara2023", "maschio_trotta2026"]
+
+[spec]
+statement = "By Kihara-Ng (arXiv:2602.08138, Feb 2026) and Kajikawa-Kaku-Kihara-Nakata (arXiv:2608.02133, Aug 2026), building on Kihara (2023) and Maschio-Trotta (2026): total Weihrauch reducibility and Katetov morphisms organize the fine lattice structure of subtoposes and Lawvere-Tierney topologies in LTT(Eff) and extended Weihrauch degrees, strictly obeying Guardrail 3 (ltt_eff_muchnik_meets: j_{O_1} /\\ j_{O_2} > id_Omega for Turing-incomparable noncomputable oracles)."
+
+[body]
+tex = """
+\\begin{inlineclaim}[Total Weihrauch and Kat\\v{e}tov Morphisms on $\\mathbf{LTT}(\\Eff)$ under Guardrail~3]\\label{ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov}%
+\\uses{ch01:claim:kihara-ew-weihrauch-ltt-duality}%
+Extending the Weihrauch--Lawvere--Tierney correspondence of Claim~\\ref{ch01:claim:kihara-ew-weihrauch-ltt-duality}~\\cite{kihara2023,maschio_trotta2026}, Kihara and Ng~\\cite{kihara_ng2026} (\\texttt{arXiv:2602.08138}) calibrate total Weihrauch reducibility via Kat\\v{e}tov reducibility on Lawvere--Tierney topologies, while Kajikawa, Kaku, Kihara, and Nakata~\\cite{kajikawa_kaku_kihara_nakata2026} (\\texttt{arXiv:2608.02133}) relate subtopos lattices, extended Weihrauch degrees, and Kat\\v{e}tov morphisms. Throughout this subtopos frontier, Turing-incomparable noncomputable oracles continue to obey Guardrail~3 (\\texttt{ltt\\_eff\\_muchnik\\_meets}):
+\\[
+  j_{\\mathcal{O}_1} \\wedge j_{\\mathcal{O}_2} > \\mathrm{id}_\\Omega
+  \\qquad \\text{in } \\mathbf{LTT}(\\Eff).
+\\]
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Duality", "Topological Separation"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kihara_ng2026"
+locator = "Sec. 1--4 (arXiv:2602.08138)"
+purpose = "Total Weihrauch reducibility and Katetov reducibility on Lawvere-Tierney topologies"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kajikawa_kaku_kihara_nakata2026"
+locator = "Sec. 1--5 (arXiv:2608.02133)"
+purpose = "Subtopos lattices, extended Weihrauch degrees, and Katetov morphisms in LTT(Eff)"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kihara2023"
+locator = "Thms. 1.3 & 3.14, §4"
+purpose = "LTT(Eff) ~= W_{gen,ext} isomorphism and Guardrail 3 Muchnik meet lower bound"
+
+[edges]
+logical_dep = ["ch01:claim:kihara-ew-weihrauch-ltt-duality"]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

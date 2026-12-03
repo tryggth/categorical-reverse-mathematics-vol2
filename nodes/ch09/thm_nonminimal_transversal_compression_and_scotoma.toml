@@ -1,0 +1,286 @@
+id = "ch09:thm:nonminimal-transversal-compression-and-scotoma"
+kind = "theorem"
+title = "Strict Weight Compression of Non-Minimal Transversals and Single-Probe Deletion Scotoma"
+chapter = "ch09"
+section = "9.5"
+seq_order = 978
+axis = "2ltt_tcb"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = []
+
+[spec]
+statement = "Strictly axiom-free (stratum Emerald, 0 axioms): over any DoctrinalProblem Phi and calibrated ProbeSuite S with [DecidableEq P] and strictly positive probe weights weight : P -> Nat (forall p, 0 < weight p): (1) Core-Obstruction Separation & Calibration: K is disjoint from W and every finite cover Theta_0 inherits Clause (1)-(3) calibration from S; (2) Strict Compression of Superset Covers: if Theta_0 is duplicate-free (ListNodup Theta_0), both Theta_0 and Theta are admissible covers, Theta_0 subset Theta, and exists p in Theta with p notin Theta_0, then totalWeight weight Theta_0 < totalWeight weight Theta while retaining full core preservation on K and hard-obstruction elimination on W; (3) Single-Probe Deletion Scotoma on Prime Transversals: if Theta_min is an inclusion-minimal admissible transversal over finite obstruction witness list ws (every proper eraseProbe p Theta_min fails admissibility while Theta_min preserves K), then deleting any p in Theta_min leaves an explicit hard obstruction w in W \\ K undetected (forall q in eraseProbe p Theta_min, S.I w q = true)."
+hypotheses = [
+  "DoctrinalProblem D and ProbeSuite Phi P from HomotopyCRM.Vol2.ProbeSuite",
+  "Strictly positive probe AST/proof-DAG weights weight : P -> Nat"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.ProofTomographyBench"
+imports = ["HomotopyCRM.Vol2.ProbeSuite"]
+decl_names = [
+  "HomotopyCRM.Vol2.totalWeight",
+  "HomotopyCRM.Vol2.ListNodup",
+  "HomotopyCRM.Vol2.eraseProbe",
+  "HomotopyCRM.Vol2.IsAdmissibleCover",
+  "HomotopyCRM.Vol2.IsCalibratedCover",
+  "HomotopyCRM.Vol2.IsPrimeTransversal",
+  "HomotopyCRM.Vol2.nonminimal_transversal_compression_and_scotoma"
+]
+expected_axioms = []
+lean_signature = """
+/-- Total positive AST/proof-DAG weight across a finite list of probes. -/
+def totalWeight {P : Type} (weight : P → Nat) : List P → Nat
+  | [] => 0
+  | p :: ps => weight p + totalWeight weight ps
+
+/-- Inductive duplicate-free predicate on finite probe lists (zero axioms). -/
+def ListNodup {P : Type} : List P → Prop
+  | [] => True
+  | p :: ps => p ∉ ps ∧ ListNodup ps
+
+/-- Remove all occurrences of probe `p` from a finite list `Θ`. -/
+def eraseProbe {P : Type} [DecidableEq P] (p : P) : List P → List P
+  | [] => []
+  | q :: qs => if q = p then eraseProbe p qs else q :: eraseProbe p qs
+
+/-- Admissibility of a finite probe cover `Θ`: preserves `Φ.K` and refutes every `w` in `Φ.W`. -/
+def IsAdmissibleCover {D P : Type} {Φ : DoctrinalProblem D} (S : ProbeSuite Φ P)
+    (Θ : List P) : Prop :=
+  (∀ d, Φ.K d → ∀ q ∈ Θ, S.I d q = true) ∧
+  (∀ w, Φ.W w → ∃ q ∈ Θ, S.I w q = false)
+
+/-- Calibration preservation: every probe in `Θ` inherits Clauses (1)–(3) from `S`. -/
+def IsCalibratedCover {D P : Type} {Φ : DoctrinalProblem D} (S : ProbeSuite Φ P)
+    (Θ : List P) : Prop :=
+  ∀ q ∈ Θ,
+    S.predefined q ∧
+    (∃ d, ¬ (S.I d q = true ↔ Φ.T d)) ∧
+    S.hasBoundedLevyComplexity q
+
+/-- Inclusion-minimal admissible transversal over a finite hard-obstruction witness list `ws`. -/
+def IsPrimeTransversal {D P : Type} [DecidableEq P] {Φ : DoctrinalProblem D}
+    (S : ProbeSuite Φ P) (ws : List D) (Θ_min : List P) : Prop :=
+  IsAdmissibleCover S Θ_min ∧
+  (∀ w ∈ ws, Φ.W w) ∧
+  (∀ w, Φ.W w → w ∈ ws) ∧
+  (∀ p ∈ Θ_min, ¬ IsAdmissibleCover S (eraseProbe p Θ_min))
+
+private theorem mem_of_mem_eraseProbe {P : Type} [DecidableEq P] {p x : P} :
+    ∀ {xs : List P}, x ∈ eraseProbe p xs → x ∈ xs
+  | [], h => nomatch h
+  | q :: qs, h => by
+    dsimp only [eraseProbe] at h
+    by_cases hqp : q = p
+    · rw [if_pos hqp] at h
+      exact List.Mem.tail _ (mem_of_mem_eraseProbe h)
+    · rw [if_neg hqp] at h
+      cases h with
+      | head => exact List.Mem.head _
+      | tail _ hmem => exact List.Mem.tail _ (mem_of_mem_eraseProbe hmem)
+
+private theorem ne_of_mem_eraseProbe {P : Type} [DecidableEq P] {p x : P} :
+    ∀ {xs : List P}, x ∈ eraseProbe p xs → x ≠ p
+  | [], h => nomatch h
+  | q :: qs, h => by
+    dsimp only [eraseProbe] at h
+    by_cases hqp : q = p
+    · rw [if_pos hqp] at h
+      exact ne_of_mem_eraseProbe h
+    · rw [if_neg hqp] at h
+      cases h with
+      | head => exact hqp
+      | tail _ hmem => exact ne_of_mem_eraseProbe hmem
+
+private theorem mem_eraseProbe_of_mem_ne {P : Type} [DecidableEq P] {p x : P} :
+    ∀ {xs : List P}, x ∈ xs → x ≠ p → x ∈ eraseProbe p xs
+  | [], hx, _ => nomatch hx
+  | q :: qs, hx, hne => by
+    dsimp only [eraseProbe]
+    by_cases hqp : q = p
+    · rw [if_pos hqp]
+      cases hx with
+      | head => exact False.elim (hne hqp)
+      | tail _ hmem => exact mem_eraseProbe_of_mem_ne hmem hne
+    · rw [if_neg hqp]
+      cases hx with
+      | head => exact List.Mem.head _
+      | tail _ hmem => exact List.Mem.tail _ (mem_eraseProbe_of_mem_ne hmem hne)
+
+private theorem totalWeight_eraseProbe_le {P : Type} [DecidableEq P] (weight : P → Nat) (p : P) :
+    ∀ xs : List P, totalWeight weight (eraseProbe p xs) ≤ totalWeight weight xs
+  | [] => Nat.le_refl 0
+  | q :: qs => by
+    dsimp only [eraseProbe, totalWeight]
+    by_cases hqp : q = p
+    · rw [if_pos hqp]
+      exact Nat.le_trans (totalWeight_eraseProbe_le weight p qs) (Nat.le_add_left _ _)
+    · rw [if_neg hqp]
+      exact Nat.add_le_add_left (totalWeight_eraseProbe_le weight p qs) _
+
+private theorem weight_add_eraseProbe_le {P : Type} [DecidableEq P] (weight : P → Nat) (p : P) :
+    ∀ {ys : List P}, p ∈ ys →
+      weight p + totalWeight weight (eraseProbe p ys) ≤ totalWeight weight ys
+  | [], hp => nomatch hp
+  | y :: ys, hp => by
+    dsimp only [eraseProbe, totalWeight]
+    by_cases hyp : y = p
+    · rw [if_pos hyp, hyp]
+      exact Nat.add_le_add_left (totalWeight_eraseProbe_le weight p ys) _
+    · rw [if_neg hyp]
+      have hp_ys : p ∈ ys := by
+        cases hp with
+        | head => exact False.elim (hyp rfl)
+        | tail _ hmem => exact hmem
+      have ih := weight_add_eraseProbe_le weight p hp_ys
+      calc
+        weight p + (weight y + totalWeight weight (eraseProbe p ys)) =
+            weight y + (weight p + totalWeight weight (eraseProbe p ys)) := Nat.add_left_comm _ _ _
+        _ ≤ weight y + totalWeight weight ys := Nat.add_le_add_left ih _
+
+private theorem totalWeight_le_of_subset_nodup {P : Type} [DecidableEq P] (weight : P → Nat) :
+    ∀ (xs ys : List P), ListNodup xs → (∀ x ∈ xs, x ∈ ys) →
+      totalWeight weight xs ≤ totalWeight weight ys
+  | [], _, _, _ => Nat.zero_le _
+  | a :: xs, ys, ⟨ha_not, hnodup⟩, hsub => by
+    have ha_ys : a ∈ ys := hsub a (List.Mem.head _)
+    have hsub' : ∀ x ∈ xs, x ∈ eraseProbe a ys := fun x hx =>
+      mem_eraseProbe_of_mem_ne (hsub x (List.Mem.tail _ hx)) (fun hEq => ha_not (hEq ▸ hx))
+    have ih := totalWeight_le_of_subset_nodup weight xs (eraseProbe a ys) hnodup hsub'
+    exact Nat.le_trans (Nat.add_le_add_left ih _) (weight_add_eraseProbe_le weight a ha_ys)
+
+private def allProbesTrue {D P : Type} (I : D → P → Bool) (w : D) : List P → Bool
+  | [] => true
+  | q :: qs => I w q && allProbesTrue I w qs
+
+private theorem allProbesTrue_true {D P : Type} (I : D → P → Bool) (w : D) :
+    ∀ {qs : List P}, allProbesTrue I w qs = true → ∀ q ∈ qs, I w q = true
+  | [], _, _, hmem => nomatch hmem
+  | r :: rs, hAll, q, hmem => by
+    dsimp only [allProbesTrue] at hAll
+    cases hIr : I w r
+    · rw [hIr] at hAll; exact False.elim (Bool.noConfusion hAll)
+    · rw [hIr] at hAll
+      cases hmem with
+      | head => exact hIr
+      | tail _ htail => exact allProbesTrue_true I w hAll q htail
+
+private theorem allProbesTrue_false {D P : Type} (I : D → P → Bool) (w : D) :
+    ∀ {qs : List P}, allProbesTrue I w qs = false → ∃ q ∈ qs, I w q = false
+  | [], h => False.elim (Bool.noConfusion h)
+  | r :: rs, hAll => by
+    dsimp only [allProbesTrue] at hAll
+    cases hIr : I w r
+    · exact ⟨r, List.Mem.head _, hIr⟩
+    · rw [hIr] at hAll
+      rcases allProbesTrue_false I w hAll with ⟨q, hq, hIq⟩
+      exact ⟨q, List.Mem.tail _ hq, hIq⟩
+
+private theorem exists_undetected_or_all_refuted {D P : Type} (I : D → P → Bool) (qs : List P) :
+    ∀ ws : List D,
+      (∃ w ∈ ws, allProbesTrue I w qs = true) ∨ (∀ w ∈ ws, ∃ q ∈ qs, I w q = false)
+  | [] => Or.inr (fun _ h => nomatch h)
+  | w :: ws => by
+    cases hw : allProbesTrue I w qs
+    · rcases exists_undetected_or_all_refuted I qs ws with ⟨w', hw', ht⟩ | hAll
+      · exact Or.inl ⟨w', List.Mem.tail _ hw', ht⟩
+      · refine Or.inr (fun u hu => ?_)
+        cases hu with
+        | head => exact allProbesTrue_false I w hw
+        | tail _ hmem => exact hAll u hmem
+    · exact Or.inl ⟨w, List.Mem.head _, hw⟩
+
+/-- **Strict Weight Compression & Single-Probe Deletion Scotoma (Emerald, 0 axioms):**
+    (1) `K` is disjoint from `W` and any finite cover inherits calibration;
+    (2) any admissible sub-cover `Θ₀ ⊂neq Θ` strictly decreases total probe weight while
+        preserving `K` and eliminating `W`;
+    (3) deleting any probe `p` from an inclusion-minimal admissible transversal `Θ_min`
+        leaves a hard obstruction `w ∈ W \\ K` undetected across `eraseProbe p Θ_min`. -/
+theorem nonminimal_transversal_compression_and_scotoma {D P : Type} [DecidableEq P]
+    (Φ : DoctrinalProblem D) (S : ProbeSuite Φ P) (weight : P → Nat)
+    (hPos : ∀ p, 0 < weight p) :
+    ((∀ d, Φ.K d → Φ.H d ∧ Φ.C d ∧ ¬ Φ.W d) ∧
+     (∀ Θ₀ : List P, IsCalibratedCover S Θ₀)) ∧
+    (∀ (Θ₀ Θ : List P),
+      ListNodup Θ₀ → IsAdmissibleCover S Θ₀ → IsAdmissibleCover S Θ →
+      (∀ x ∈ Θ₀, x ∈ Θ) → (∃ p ∈ Θ, p ∉ Θ₀) →
+      totalWeight weight Θ₀ < totalWeight weight Θ ∧
+      IsAdmissibleCover S Θ₀ ∧ IsCalibratedCover S Θ₀) ∧
+    (∀ (ws : List D) (Θ_min : List P),
+      IsPrimeTransversal S ws Θ_min →
+      ∀ p ∈ Θ_min,
+        ∃ w : D, Φ.W w ∧ ¬ Φ.K w ∧ ∀ q ∈ eraseProbe p Θ_min, S.I w q = true) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.nonminimal_transversal_compression_and_scotoma' does not depend on any axioms -/\n#guard_msgs in\n#print axioms nonminimal_transversal_compression_and_scotoma"
+]
+
+[body]
+lean_body = """
+  have hSep : ∀ d, Φ.K d → Φ.H d ∧ Φ.C d ∧ ¬ Φ.W d := fun d hk =>
+    ⟨Φ.core_sub_hyp d hk, Φ.core_sub_concl d hk, fun hw => hw.2 (Φ.core_sub_concl d hk)⟩
+  have hCal : ∀ Θ₀ : List P, IsCalibratedCover S Θ₀ := fun Θ₀ q _ =>
+    ⟨S.isPredefined q, S.strictNonConservative q, S.isLevyBounded q⟩
+  refine ⟨⟨hSep, hCal⟩, ?_, ?_⟩
+  · rintro Θ₀ Θ hNodup hAdm0 _ hSub ⟨p, hp_in, hp_not⟩
+    have hSub' : ∀ x ∈ Θ₀, x ∈ eraseProbe p Θ := fun x hx =>
+      mem_eraseProbe_of_mem_ne (hSub x hx) (fun hEq => hp_not (hEq ▸ hx))
+    have hLe : totalWeight weight Θ₀ ≤ totalWeight weight (eraseProbe p Θ) :=
+      totalWeight_le_of_subset_nodup weight Θ₀ (eraseProbe p Θ) hNodup hSub'
+    have hLt : totalWeight weight Θ₀ < totalWeight weight Θ := by
+      have h1 : totalWeight weight Θ₀ < totalWeight weight Θ₀ + weight p :=
+        Nat.lt_add_of_pos_right (hPos p)
+      have h2 : totalWeight weight Θ₀ + weight p ≤ weight p + totalWeight weight (eraseProbe p Θ) :=
+        Nat.add_comm (totalWeight weight Θ₀) (weight p) ▸ Nat.add_le_add_left hLe (weight p)
+      exact Nat.lt_of_lt_of_le h1 (Nat.le_trans h2 (weight_add_eraseProbe_le weight p hp_in))
+    exact ⟨hLt, hAdm0, hCal Θ₀⟩
+  · rintro ws Θ_min ⟨hAdmMin, hWsSub, hWtoWs, hNotAdm⟩ p hp_min
+    have hPres : ∀ d, Φ.K d → ∀ q ∈ eraseProbe p Θ_min, S.I d q = true := fun d hd q hq =>
+      hAdmMin.1 d hd q (mem_of_mem_eraseProbe hq)
+    have hNotRef : ¬ ∀ w ∈ ws, ∃ q ∈ eraseProbe p Θ_min, S.I w q = false := by
+      intro hAll
+      exact hNotAdm p hp_min ⟨hPres, fun w hw => hAll w (hWtoWs w hw)⟩
+    rcases exists_undetected_or_all_refuted S.I (eraseProbe p Θ_min) ws with ⟨w, hw_ws, hTrue⟩ | hAll
+    · have hwW : Φ.W w := hWsSub w hw_ws
+      exact ⟨w, hwW, fun hk => (hSep w hk).2.2 hwW, allProbesTrue_true S.I w hTrue⟩
+    · exact False.elim (hNotRef hAll)
+"""
+tex = """
+\\begin{theorem}[Strict Weight Compression of Non-Minimal Covers and Deletion Scotoma]\\label{ch09:thm:nonminimal-transversal-compression-and-scotoma}%
+\\uses{ch01:def:probe-suite,ch09:rem:proof-tomography-genre-signpost}%
+Over any finite decidable doctrinal problem $(\\Phi, \\mathcal{S})$ from \\texttt{ProbeSuite} (Definition~\\ref{ch01:def:probe-suite}) with \\texttt{[DecidableEq P]} and positive probe weights $\\mathrm{weight}(p) > 0$, purely constructively (stratum \\textbf{Emerald}, $0$ axioms):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Separation \\& Calibration:} $K \\subseteq H \\cap C$ is disjoint from $W = H \\setminus C$, and every finite cover $\\Theta_0$ preserves Clauses~(1)--(3) calibration from $\\mathcal{S}$.
+  \\item \\textbf{Strict Compression:} Whenever $\\Theta_0$ is duplicate-free and $\\Theta_0 \\subsetneq \\Theta$ are both admissible covers, $\\mathrm{totalWeight}(\\Theta_0) < \\mathrm{totalWeight}(\\Theta)$ while $\\Theta_0$ retains full $K$-preservation and $W$-elimination.
+  \\item \\textbf{Single-Probe Deletion Scotoma:} If $\\Theta_{\\min}$ is an inclusion-minimal admissible transversal over a finite obstruction witness list $\\mathtt{ws}$ (so every single-probe deletion $\\Theta_{\\min} \\setminus \\{p\\}$ fails admissibility while preserving $K$), then deleting \\emph{any} probe $p \\in \\Theta_{\\min}$ leaves an explicit hard obstruction $w \\in W \\setminus K$ completely undetected ($\\forall q \\in \\Theta_{\\min} \\setminus \\{p\\},\\; I(w, q) = \\mathsf{true}$).
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+Part~(1) unpacks \\texttt{core\\_sub\\_hyp}, \\texttt{core\\_sub\\_concl}, and Clauses~(1)--(3) of \\texttt{ProbeSuite}. For Part~(2), since $p \\in \\Theta \\setminus \\Theta_0$ and $\\Theta_0$ is duplicate-free, $\\Theta_0 \\subseteq \\Theta \\setminus \\{p\\}$; inductive subset summation gives $\\mathrm{totalWeight}(\\Theta_0) \\le \\mathrm{totalWeight}(\\Theta \\setminus \\{p\\})$, and $\\mathrm{weight}(p) > 0$ yields strict inequality. For Part~(3), $\\Theta_{\\min} \\setminus \\{p\\}$ still preserves $K$ by inclusion monotonicity, so failure of admissibility constructively forces a Boolean search over $\\mathtt{ws}$ to return an undetected $w \\in W \\setminus K$.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Conservation / Solvency", "Duality"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.nonminimal_transversal_compression_and_scotoma"
+purpose = "Zero-axiom Lean 4 mechanization of strict positive-weight transversal compression and deletion scotoma"
+
+[edges]
+logical_dep = [
+  "ch01:def:probe-suite",
+  "ch09:rem:proof-tomography-genre-signpost"
+]
+lean_dep = [
+  "ch01:def:probe-suite"
+]
+curriculum = []
+prose_paraphrase = []

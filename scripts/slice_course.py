@@ -78,6 +78,14 @@ COURSE_PACKS: dict[str, dict[str, str]] = {
         "section_title": r"Curriculum Cone and Axis~VII / Univalent Multiset D\'ecalage Ledger",
         "extra_note": r" (sliced directly from Table~8.1 across \S\S 8.1--8.4, including the \texttt{KernelArena} Sapphire certificate \texttt{ch09:thm:nu-anima-quine-double-loop-cert})",
     },
+    "ch09:tab:cic-2ltt-and-volume2-atlas": {
+        "stem": "course_pack_ch09_cic_vs_2ltt_horizons",
+        "subtitle": r"Standalone Course Pack: Chapter~9 \texttt{CIC}-vs.-\texttt{2LTT} Obstructions, Proof Tomography, \& Open Horizons",
+        "chapter_title": r"Cartesian Cubical 2LTT, \texorpdfstring{$\mathrm{CIC}$}{CIC}-vs.-\texorpdfstring{$\mathrm{2LTT}$}{2LTT} Obstructions, Proof Tomography, and Open Horizons (Standalone Course Pack)",
+        "chapter_label": "ch:course-ch09-cic-2ltt",
+        "section_title": r"Curriculum Cone and Chapter~9 Master Atlas",
+        "extra_note": r" (sliced directly from Table~9.1 across \S\S 9.1--9.6)",
+    },
 }
 
 

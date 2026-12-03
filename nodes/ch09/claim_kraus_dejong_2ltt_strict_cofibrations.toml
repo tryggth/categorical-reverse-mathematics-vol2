@@ -1,0 +1,49 @@
+id = "ch09:claim:kraus-dejong-2ltt-strict-cofibrations"
+kind = "inline_claim"
+title = "Kraus-de Jong Strict-Layer Cofibrations and Extension Types in Two-Level Type Theory"
+chapter = "ch09"
+section = "9.4"
+seq_order = 972
+axis = "2ltt_tcb"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["kraus_dejong2025_2ltt", "acks2023"]
+
+[spec]
+statement = "By Kraus and de Jong (TYPES 2025), building on Annenkov-Capriotti-Kraus-Sattler (2023), enriching the strict outer layer U^s of Two-Level Type Theory with strict-layer cofibrations and extension types enables internalizing Reedy and semi-simplicial diagram strictness without collapsing the fibrant universe U^f into U^s (avoiding Obstruction I while keeping coherent diagram combinatorics inside the outer layer)."
+
+[body]
+tex = """
+\\begin{inlineclaim}[Kraus--de Jong Strict-Layer Cofibrations and Extension Types in {{sym:twoltt-k}}]\\label{ch09:claim:kraus-dejong-2ltt-strict-cofibrations}%
+\\uses{ch09:def:cartesian-2ltt-cofibration-calculus,ch09:thm:uip-blocks-bool-univalence}%
+In recent two-level type theory developments, Kraus and de~Jong~\\cite[TYPES 2025]{kraus_dejong2025_2ltt} (building on Annenkov--Capriotti--Kraus--Sattler~\\cite[\\S\\S 2--3]{acks2023}) equip the strict outer layer ${{sym:univ-s}}$ with strict-layer cofibrations and extension types so that Reedy-fibrant and semi-simplicial diagram coherences hold strictly in ${{sym:univ-s}}$ without triggering the Obstruction~I collapse ${{sym:univ-f}}_\\ell \\Rightarrow {{sym:univ-s}}_\\ell$ (Theorem~\\ref{ch09:thm:uip-blocks-bool-univalence}) inside the inner univalent universe ${{sym:univ-f}}$.
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Framework Definition", "Postnikov / Coinductive Completeness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kraus_dejong2025_2ltt"
+locator = "TYPES 2025, Sec. 2--4"
+purpose = "Strict-layer cofibrations and extension types for Reedy/semi-simplicial coherence in 2LTT"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "acks2023"
+locator = "Sec. 2.1--3.2, pp. 692--712"
+purpose = "Two-level separation between strict outer cofibrations/equality and fibrant univalent types"
+
+[edges]
+logical_dep = [
+  "ch09:def:cartesian-2ltt-cofibration-calculus",
+  "ch09:thm:uip-blocks-bool-univalence"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

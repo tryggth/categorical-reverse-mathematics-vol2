@@ -1,0 +1,214 @@
+id = "ch09:thm:pi0-pullback-delooping-defect"
+kind = "theorem"
+title = "Obstruction IIa: pi_0 Homotopy Pullback Defect Over B(Z/2Z) (Amber, Zero Choice)"
+chapter = "ch09"
+section = "9.4"
+seq_order = 963
+axis = "2ltt_tcb"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "amber"
+cite_keys = ["HoTT13", "acks2023", "cchm2018"]
+
+[spec]
+statement = "Strictly in stratum Amber ([propext, Quot.sound], ZERO Classical.choice): modeling the 1-groupoid delooping B(Z/2Z) (single basepoint Unit, loop carrier Bool under XOR), the homotopy pullback 1 x^h_{B(Z/2Z)} 1 vs. the pi_0-projected pullback pi_0(1) x_{pi_0 B(Z/2Z)} pi_0(1) proves: (1) B(Z/2Z) composition is abelian, involutive, with left identity false; (2) pi_0(B(Z/2Z)) ~= Unit (Subsingleton and Nonempty); (3) pi_0(1 x^h_{B(Z/2Z)} 1) ~= Bool (cardinality 2, non-trivial Z/2Z fiber torsor); (4) pi_0(1) x_{pi_0 B(Z/2Z)} pi_0(1) ~= Unit (cardinality 1); and (5) the canonical comparison map kappa_{pi_0} : pi_0(1 x^h_{B(Z/2Z)} 1) -> pi_0(1) x_{pi_0 B(Z/2Z)} pi_0(1) is NOT injective."
+hypotheses = [
+  "1-groupoid model of B(Z/2Z) with Bool loop composition xor",
+  "Quotient set-truncation pi_0 via Setoid/Quotient without Classical.choice"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.CICvsTwoLTTObstruction"
+imports = ["Mathlib.Logic.Equiv.Defs"]
+decl_names = [
+  "HomotopyCRM.Vol2.bz2Comp",
+  "HomotopyCRM.Vol2.BZ2ConnSetoid",
+  "HomotopyCRM.Vol2.Pi0BZ2",
+  "HomotopyCRM.Vol2.UnitConnSetoid",
+  "HomotopyCRM.Vol2.Pi0Unit",
+  "HomotopyCRM.Vol2.pi0PointMap",
+  "HomotopyCRM.Vol2.HoPullbackObj",
+  "HomotopyCRM.Vol2.HoPullbackSetoid",
+  "HomotopyCRM.Vol2.Pi0HoPullbackBZ2",
+  "HomotopyCRM.Vol2.Pi0ProjPullbackBZ2",
+  "HomotopyCRM.Vol2.kappaPi0",
+  "HomotopyCRM.Vol2.pi0_pullback_delooping_defect"
+]
+expected_axioms = ["Quot.sound", "propext"]
+lean_signature = """
+/-- Group composition on the loop carrier `Bool` of `B(Z/2Z)`. -/
+def bz2Comp (a b : Bool) : Bool := xor a b
+
+/-- Connected-component setoid on the single object of `B(Z/2Z)`. -/
+def BZ2ConnSetoid : Setoid Unit where
+  r _ _ := True
+  iseqv := ⟨fun _ => trivial, fun _ => trivial, fun _ _ => trivial⟩
+
+/-- Set truncation `π₀(B(Z/2Z))`. -/
+def Pi0BZ2 : Type := Quotient BZ2ConnSetoid
+
+/-- Connected-component setoid on the point `Unit`. -/
+def UnitConnSetoid : Setoid Unit where
+  r _ _ := True
+  iseqv := ⟨fun _ => trivial, fun _ => trivial, fun _ _ => trivial⟩
+
+/-- Set truncation `π₀(1)`. -/
+def Pi0Unit : Type := Quotient UnitConnSetoid
+
+/-- Induced map `π₀(1) → π₀(B(Z/2Z))`. -/
+def pi0PointMap : Pi0Unit → Pi0BZ2 :=
+  Quotient.lift (fun _ => Quotient.mk BZ2ConnSetoid ()) (fun _ _ _ => rfl)
+
+/-- Object of the homotopy pullback `1 ×^h_{B(Z/2Z)} 1`: endpoints and a `B(Z/2Z)` loop. -/
+structure HoPullbackObj where
+  /-- Left basepoint witness in `1`. -/
+  leftPt : Unit
+  /-- Right basepoint witness in `1`. -/
+  rightPt : Unit
+  /-- Connecting loop in `Ω B(Z/2Z) ≃ Z/2Z`. -/
+  loopVal : Bool
+
+/-- Path-component equivalence relation on `HoPullbackObj` (`a.loopVal = b.loopVal`). -/
+def HoPullbackSetoid : Setoid HoPullbackObj where
+  r a b := bz2Comp false a.loopVal = bz2Comp b.loopVal false
+  iseqv :=
+    ⟨fun ⟨_, _, aL⟩ => by cases aL <;> rfl,
+     fun {a b} h => by
+       rcases a with ⟨_, _, aL⟩; rcases b with ⟨_, _, bL⟩
+       cases aL <;> cases bL <;> first | rfl | exact False.elim (Bool.noConfusion h),
+     fun {a b c} h₁ h₂ => by
+       rcases a with ⟨_, _, aL⟩; rcases b with ⟨_, _, bL⟩; rcases c with ⟨_, _, cL⟩
+       cases aL <;> cases bL <;> cases cL <;>
+         first | rfl | exact False.elim (Bool.noConfusion h₁) | exact False.elim (Bool.noConfusion h₂)⟩
+
+/-- Path components `π₀(1 ×^h_{B(Z/2Z)} 1)`. -/
+def Pi0HoPullbackBZ2 : Type := Quotient HoPullbackSetoid
+
+/-- Naive `π₀`-projected pullback `π₀(1) ×_{π₀ B(Z/2Z)} π₀(1)`. -/
+def Pi0ProjPullbackBZ2 : Type :=
+  { pq : Pi0Unit × Pi0Unit // pi0PointMap pq.1 = pi0PointMap pq.2 }
+
+/-- Canonical comparison map `κ_{π₀} : π₀(1 ×^h_{B(Z/2Z)} 1) → π₀(1) ×_{π₀ B(Z/2Z)} π₀(1)`. -/
+def kappaPi0 (x : Pi0HoPullbackBZ2) : Pi0ProjPullbackBZ2 :=
+  ⟨(Quotient.lift (fun o => Quotient.mk UnitConnSetoid o.leftPt)
+      (fun _ _ _ => Quotient.sound trivial) x,
+    Quotient.lift (fun o => Quotient.mk UnitConnSetoid o.rightPt)
+      (fun _ _ _ => Quotient.sound trivial) x),
+   Quotient.ind (motive := fun u =>
+     pi0PointMap u = pi0PointMap (Quotient.lift (fun o => Quotient.mk UnitConnSetoid o.rightPt)
+       (fun _ _ _ => Quotient.sound trivial) x))
+     (fun _ => Quotient.ind (motive := fun v =>
+       pi0PointMap (Quotient.mk UnitConnSetoid ()) = pi0PointMap v)
+       (fun _ => rfl) _) _⟩
+
+/-- **Obstruction IIa — `π₀` Homotopy Pullback Defect over `B(Z/2Z)` (Amber: `[propext, Quot.sound]`, ZERO choice):**
+    `π₀(B(Z/2Z)) ≃ Unit` and `π₀(1) ×_{π₀ B(Z/2Z)} π₀(1) ≃ Unit`, whereas
+    `π₀(1 ×^h_{B(Z/2Z)} 1) ≃ Bool`; hence `κ_{π₀}` fails injectivity. -/
+theorem pi0_pullback_delooping_defect :
+    ((∀ a b, bz2Comp a b = bz2Comp b a) ∧
+     (∀ a, bz2Comp a a = false) ∧
+     (∀ a, bz2Comp false a = a)) ∧
+    (Nonempty (Pi0BZ2 ≃ Unit) ∧ Subsingleton Pi0BZ2 ∧ Nonempty Pi0BZ2) ∧
+    (Nonempty (Pi0HoPullbackBZ2 ≃ Bool) ∧
+     ∀ o₁ o₂ : HoPullbackObj,
+       Quotient.mk HoPullbackSetoid o₁ = Quotient.mk HoPullbackSetoid o₂ ↔
+         o₁.loopVal = o₂.loopVal) ∧
+    Nonempty (Pi0ProjPullbackBZ2 ≃ Unit) ∧
+    ¬ Function.Injective kappaPi0 := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.pi0_pullback_delooping_defect' depends on axioms: [propext, Quot.sound] -/\n#guard_msgs in\n#print axioms pi0_pullback_delooping_defect"
+]
+
+[body]
+lean_body = """
+  have hAlg : (∀ a b, bz2Comp a b = bz2Comp b a) ∧
+      (∀ a, bz2Comp a a = false) ∧ (∀ a, bz2Comp false a = a) :=
+    ⟨fun a b => by cases a <;> cases b <;> rfl,
+     fun a => by cases a <;> rfl,
+     fun a => by cases a <;> rfl⟩
+  have hPi0BZ2 : Pi0BZ2 ≃ Unit :=
+    { toFun := fun _ => ()
+      invFun := fun _ => Quotient.mk BZ2ConnSetoid ()
+      left_inv := Quotient.ind fun () => rfl
+      right_inv := fun () => rfl }
+  have hSubBZ2 : Subsingleton Pi0BZ2 :=
+    ⟨fun x y => Quotient.ind (motive := fun a => a = y)
+      (fun () => Quotient.ind (motive := fun b => Quotient.mk BZ2ConnSetoid () = b)
+        (fun () => rfl) y) x⟩
+  have hInhBZ2 : Nonempty Pi0BZ2 := ⟨Quotient.mk BZ2ConnSetoid ()⟩
+  have hHoEq : ∀ o₁ o₂ : HoPullbackObj,
+      Quotient.mk HoPullbackSetoid o₁ = Quotient.mk HoPullbackSetoid o₂ ↔ o₁.loopVal = o₂.loopVal := by
+    rintro ⟨_, _, b₁⟩ ⟨_, _, b₂⟩
+    have hR : HoPullbackSetoid.r ⟨(), (), b₁⟩ ⟨(), (), b₂⟩ ↔ b₁ = b₂ := by
+      change bz2Comp false b₁ = bz2Comp b₂ false ↔ b₁ = b₂
+      cases b₁ <;> cases b₂ <;> simp [bz2Comp]
+    exact Quotient.eq.trans hR
+  have hHoEquiv : Pi0HoPullbackBZ2 ≃ Bool :=
+    { toFun := Quotient.lift (fun o => o.loopVal) fun ⟨_, _, b₁⟩ ⟨_, _, b₂⟩ hr => by
+        change bz2Comp false b₁ = bz2Comp b₂ false at hr
+        cases b₁ <;> cases b₂ <;> first | rfl | exact False.elim (Bool.noConfusion hr)
+      invFun := fun b => Quotient.mk HoPullbackSetoid ⟨(), (), b⟩
+      left_inv := Quotient.ind fun ⟨(), (), b⟩ => (hHoEq ⟨(), (), b⟩ ⟨(), (), b⟩).mpr rfl
+      right_inv := fun b => rfl }
+  have hProjEquiv : Pi0ProjPullbackBZ2 ≃ Unit :=
+    { toFun := fun _ => ()
+      invFun := fun _ => ⟨(Quotient.mk UnitConnSetoid (), Quotient.mk UnitConnSetoid ()), rfl⟩
+      left_inv := fun ⟨⟨p, q⟩, hpq⟩ => by
+        apply Subtype.ext
+        have hp : Quotient.mk UnitConnSetoid () = p := Quotient.ind (fun () => rfl) p
+        have hq : Quotient.mk UnitConnSetoid () = q := Quotient.ind (fun () => rfl) q
+        exact Prod.ext hp hq
+      right_inv := fun () => rfl }
+  have hNotInj : ¬ Function.Injective kappaPi0 := by
+    intro hInj
+    have hK : kappaPi0 (Quotient.mk HoPullbackSetoid ⟨(), (), false⟩) =
+        kappaPi0 (Quotient.mk HoPullbackSetoid ⟨(), (), true⟩) := by
+      apply Subtype.ext
+      exact Prod.ext rfl rfl
+    have hEq := hInj hK
+    have hBool := (hHoEq ⟨(), (), false⟩ ⟨(), (), true⟩).mp hEq
+    exact Bool.noConfusion hBool
+  exact ⟨hAlg, ⟨⟨hPi0BZ2⟩, hSubBZ2, hInhBZ2⟩, ⟨⟨hHoEquiv⟩, hHoEq⟩, ⟨hProjEquiv⟩, hNotInj⟩
+"""
+tex = """
+\\begin{theorem}[Obstruction~IIa: ${{sym:pi0}}$ Homotopy Pullback Defect Over {{sym:bz2}}]\\label{ch09:thm:pi0-pullback-delooping-defect}%
+\\uses{ch09:thm:uip-blocks-bool-univalence}%
+Over the $1$-groupoid delooping {{sym:bz2}} (single object $1$ with loop carrier $\\mathbf{2}$ under $\\oplus$), form the homotopy fiber product $1 \\times^h_{{{sym:bz2}}} 1$ alongside the ${{sym:pi0}}$-projected pullback ${{sym:pi0}}(1) \\times_{{{sym:pi0}}{{sym:bz2}}} {{sym:pi0}}(1)$ via Lean~4 \\texttt{Quotient} strictly inside the choice-free \\textbf{Amber} stratum (\\texttt{[propext, Quot.sound]}, zero \\texttt{Classical.choice}):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item $\\mathtt{bz2Comp}$ is commutative, involutive, with identity $\\mathsf{false}$;
+  \\item ${{sym:pi0}}({{sym:bz2}}) \\simeq \\mathbf{1}$ is contractible (\\texttt{Subsingleton} and \\texttt{Nonempty});
+  \\item ${{sym:pi0}}(1 \\times^h_{{{sym:bz2}}} 1) \\simeq \\mathbf{2}$ has cardinality~$2$ (preserving the non-trivial $\\mathbb{Z}/2\\mathbb{Z}$ fiber torsor);
+  \\item ${{sym:pi0}}(1) \\times_{{{sym:pi0}}{{sym:bz2}}} {{sym:pi0}}(1) \\simeq \\mathbf{1}$ has cardinality~$1$;
+  \\item consequently, the canonical comparison morphism $\\kappa_{{{sym:pi0}}} : {{sym:pi0}}(1 \\times^h_{{{sym:bz2}}} 1) \\to {{sym:pi0}}(1) \\times_{{{sym:pi0}}{{sym:bz2}}} {{sym:pi0}}(1)$ is \\emph{not} injective~\\cite{HoTT13,acks2023,cchm2018}.
+\\end{enumerate}
+Thus set-truncating homotopy types via ${{sym:pi0}}$ inside {{sym:cic}} destroys fiberwise loop-torsor exactness of homotopy pullbacks.
+\\end{theorem}
+\\begin{proof}
+Because {{sym:bz2}} has a single object, both ${{sym:pi0}}({{sym:bz2}})$ and ${{sym:pi0}}(1)$ collapse via \\texttt{Quotient.ind} to $\\mathbf{1}$, so the naive pullback ${{sym:pi0}}(1) \\times_{{{sym:pi0}}{{sym:bz2}}} {{sym:pi0}}(1)$ is equivalent to $\\mathbf{1}$. In contrast, \\texttt{HoPullbackSetoid} identifies two triples $(*, *, b_1)$ and $(*, *, b_2)$ iff $\\mathsf{false} \\oplus b_1 = b_2 \\oplus \\mathsf{false}$, i.e., $b_1 = b_2$ (certified via \\texttt{Quotient.eq} using only \\texttt{propext} and \\texttt{Quot.sound}), giving ${{sym:pi0}}(1 \\times^h_{{{sym:bz2}}} 1) \\simeq \\mathbf{2}$. The two distinct elements $[(*,*,\\mathsf{false})]$ and $[(*,*,\\mathsf{true})]$ map identically under $\\kappa_{{{sym:pi0}}}$, refuting injectivity.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Homotopy Type / Classifying Space", "Cohomological / Spectral Obstruction"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.pi0_pullback_delooping_defect"
+purpose = "Choice-free Amber verification of non-injective comparison kappa_{pi_0} from pi_0(1 x^h_{B(Z/2Z)} 1) ~= Bool to Unit"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "HoTT13"
+locator = "Ch. 7 & §8.1, pp. 217--258"
+purpose = "Failure of set-truncation pi_0 to preserve homotopy pullbacks over deloopings B G"
+
+[edges]
+logical_dep = ["ch09:thm:uip-blocks-bool-univalence"]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

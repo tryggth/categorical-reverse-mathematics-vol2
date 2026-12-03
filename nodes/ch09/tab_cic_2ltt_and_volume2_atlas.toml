@@ -1,0 +1,179 @@
+id = "ch09:tab:cic-2ltt-and-volume2-atlas"
+kind = "summary_table"
+title = "Table 9.1: Four-Layer CIC-vs.-2LTT Obstruction Sandwich, KernelArena Rungs 1-3, Proof Tomography, and Volume II's Seven Open Horizons"
+chapter = "ch09"
+section = "9.6"
+seq_order = 995
+axis = "2ltt_tcb"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["acks2023", "kraus_dejong2025_2ltt", "abcfhl2021", "gylterud_stenholm_veltri2026", "kihara_ng2026", "kajikawa_kaku_kihara_nakata2026", "kudla1984_seesaw"]
+
+[body]
+tex = """
+\\begin{table}[htbp]
+\\centering
+\\scriptsize
+\\setlength{\\tabcolsep}{2.2pt}
+\\renewcommand{\\arraystretch}{1.14}
+\\begin{tabularx}{\\textwidth}{@{}P{0.16\\textwidth}P{0.13\\textwidth}P{0.21\\textwidth}P{0.22\\textwidth}Y@{}}
+\\toprule
+\\textbf{Layer / Frontier} & \\textbf{Stratum} & \\textbf{Formal Obstruction / Mechanism} & \\textbf{Calibrated Model / Witness} & \\textbf{Volume II Anchors} \\\\
+\\midrule
+Obstruction~I: {{sym:univ-f}} $\\Rightarrow$ {{sym:univ-s}} Collapse & \\textbf{Emerald} (\\texttt{[]}) & Global $\\mathsf{UIP}$ refutes Boolean swap path $\\mathtt{uaNot} \\neq \\mathtt{reflP}$ & \\texttt{InternalPathSystem}; single-level {{sym:cic}} transport impossible & {{ref:ch09:thm:uip-blocks-bool-univalence}}, {{ref:ch09:claim:kraus-dejong-2ltt-strict-cofibrations}}~\\cite{acks2023,kraus_dejong2025_2ltt} \\\\
+Obstruction~IIa: {{sym:pi0}} Pullback Defect & \\textbf{Amber} (\\texttt{Quot.sound, propext}) & $\\kappa_{{{sym:pi0}}}$ non-injective over $1 \\times^h_{{{sym:bz2}}} 1$ & ${{sym:pi0}}(1\\times^h_{{{sym:bz2}}} 1) \\simeq \\mathbf{2}$ vs.\\ $\\mathbf{1}$ & {{ref:ch09:thm:pi0-pullback-delooping-defect}} \\\\
+Obstruction~IIb: {{sym:skel-type}} Descent & \\textbf{Crimson} (\\texttt{Classical.choice}) & $\\mathtt{ElSkeletonDescent} \\iff \\mathtt{HasGlobalEquipollenceRep}$; erases $\\mathrm{Aut}(\\mathbf{2})$ & \\texttt{EquipollenceQuot}, \\texttt{Quotient.out}, \\texttt{EquipollenceSystem} & {{ref:ch09:thm:el-skeleton-descent-iff-global-choice}} \\\\
+Obstructions~III \\& IV: {{sym:omega-f}} Resizing \\& Fuel & \\textbf{Emerald} (\\texttt{[]}) & Lawvere/Cantor blocks small $\\Omega_0$; halted \\texttt{fuelRun} vs.\\ \\texttt{funext} & $\\mathtt{constFalseA}$ vs.\\ $\\mathtt{constFalseB}$ & {{ref:ch09:prop:singleton-quarantine-and-resizing-gap}} \\\\
+\\texttt{KernelArena} Rungs~1--3 \\& {{sym:cset}} & \\textbf{Sapphire} + \\textbf{Amber} & $6$ frozen \\texttt{certs/*.2ltt.json} + G\\\"odel's Holster ($u \\mapsto u+k+1$) & $\\mathtt{semUaNot}$, $\\Omega({{sym:sem-l}}{{sym:nu-anima}}{{sym:sem-r}}, {{sym:quine-pair}}) \\cong \\mathbb{Z}/2\\mathbb{Z}$ & {{ref:ch09:thm:bool-univalence-holonomy-cert}}, {{ref:ch09:thm:nu-anima-quine-double-loop-cert}}, {{ref:ch09:thm:cset-2ltt-univalence-and-consistency}}, {{ref:ch09:thm:verified-cert-suite-presheaf-bridge}}~\\cite{abcfhl2021,gylterud_stenholm_veltri2026} \\\\
+Proof Tomography \\& Signpost (\\S 9.5) & \\textbf{Emerald} (\\texttt{[]}) + Bench & Strict weight compression; deletion scotoma; seesaw, frame, Stepanov stasis & $2mk \\le m^2+k^2$; \\texttt{ch09\\_cic\\_vs\\_2ltt\\_obstruction\\_grid} & {{ref:vol1:rem:panorama-genre-signpost}}, {{ref:ch09:rem:proof-tomography-genre-signpost}}, {{ref:ch09:thm:nonminimal-transversal-compression-and-scotoma}}, {{ref:ch09:prop:seesaw-frame-aperture-and-stasis-models}}, {{ref:ch09:claim:corpus-tomography-seesaw-and-schism-case-study}}~\\cite{kudla1984_seesaw} \\\\
+Seven Open Horizons (\\S 9.6) & Open Research & $\\mathbf{LTT}(\\Eff)$ Kat\\v{e}tov; $2$-Giraud; Morleyized $d_{\\mathrm{Set}}$; Class Bousfield; Goodwillie; Pro-$2$ wreath; Filter $\\mathrm{NNO}$; $2\\mathrm{LTT}$ canonicity & Problems~1.1, 3.1, 6.1, 7.1, 8.1, 9.1, 9.2 & {{ref:ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov}}, {{ref:ch01:prob:two-giraud-prototopos-nerve}}, {{ref:ch03:prob:morleyized-classifying-topos-transgression}}, {{ref:ch06:prob:class-bousfield-pi11-calibration}}, {{ref:ch07:prob:directed-catsp-goodwillie-class-calibration}}, {{ref:ch08:prob:higher-rieger-bernays-wreath-decalage}}, {{ref:ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf}}, {{ref:ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing}}~\\cite{kihara_ng2026,kajikawa_kaku_kihara_nakata2026} \\\\
+\\bottomrule
+\\end{tabularx}
+\\caption{Chapter~9 master atlas summarizing the Four-Layer {{sym:cic}}-vs.-{{sym:twoltt-k}} obstruction sandwich, \\texttt{KernelArena} Rungs~1--3 and {{sym:cset}} soundness, genre-signposted proof tomography, and Volume~II's seven open horizon problems.}
+\\label{ch09:tab:cic-2ltt-and-volume2-atlas}
+\\end{table}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = [
+  "ch09:prose:ch09-tcb-r1-roadmap",
+  "ch09:def:cartesian-2ltt-cofibration-calculus",
+  "ch09:prop:pure-kan-path-symmetry-cert",
+  "ch09:thm:bool-univalence-holonomy-cert",
+  "ch09:prose:ch09-tcb-r2-containers",
+  "ch09:def:polynomial-anima-fixed-points",
+  "ch09:claim:gylterud-stenholm-veltri-predicative-mtypes",
+  "ch09:prop:wanima-wellfounded-separation-cert",
+  "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
+  "ch09:thm:nu-anima-quine-double-loop-cert",
+  "ch09:prose:ch09-tcb-r3-soundness-roadmap",
+  "ch09:thm:cofib-solver-presheaf-soundness",
+  "ch09:def:cart-cube-presheaf-kan-model",
+  "ch09:thm:cset-2ltt-univalence-and-consistency",
+  "ch09:thm:cset-nu-anima-loop-zmod2",
+  "ch09:thm:fuel-step-soundness-and-arena-consistency",
+  "ch09:thm:verified-cert-suite-presheaf-bridge",
+  "ch09:thm:hofmann-streicher-universe-holster",
+  "vol1:rem:panorama-genre-signpost",
+  "ch09:thm:uip-blocks-bool-univalence",
+  "ch09:thm:pi0-pullback-delooping-defect",
+  "ch09:thm:el-skeleton-descent-iff-global-choice",
+  "ch09:prop:singleton-quarantine-and-resizing-gap",
+  "ch09:claim:kraus-dejong-2ltt-strict-cofibrations",
+  "ch09:rem:proof-tomography-genre-signpost",
+  "ch09:thm:nonminimal-transversal-compression-and-scotoma",
+  "ch09:prop:seesaw-frame-aperture-and-stasis-models",
+  "ch09:claim:corpus-tomography-seesaw-and-schism-case-study",
+  "ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov",
+  "ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf",
+  "ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing"
+]
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:bool-univalence-holonomy-cert"
+locked_spec_hash = "da782c71fc6e1c3018b755f8f67685e020b81681636fafc353ce64630c7545ec"
+scope_note = "Table 9.1 Rung 1 Sapphire V-univalence holonomy certificate"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:nu-anima-quine-double-loop-cert"
+locked_spec_hash = "819541389be8f4e45589ec2a6d24dedfcbb4380f4ec094a622da4023b2485b2c"
+scope_note = "Table 9.1 Rung 2 Sapphire Quine double-loop Z/2Z certificate"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:cset-2ltt-univalence-and-consistency"
+locked_spec_hash = "4d3b0050f0a47b796d6d5bafe3d69fe053b63b78b422fc5f6b36b1b993294a75"
+scope_note = "Table 9.1 Rung 3 cSet consistency and outer UIP^s vs. semUaNot"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:verified-cert-suite-presheaf-bridge"
+locked_spec_hash = "1ba7ed71110fb2dba4a25b52a847633e824a5bcf0a51d1d59f6302fc93c67b1c"
+scope_note = "Table 9.1 end-to-end presheaf bridge for the 6 verified 2LTT certificates"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:uip-blocks-bool-univalence"
+locked_spec_hash = "38fd030f961bc20845e86c6da40ee3067ab3b74a6ddcbc210e03704a3e48f4c9"
+scope_note = "Table 9.1 Obstruction I: global UIP blocks Bool univalence"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:pi0-pullback-delooping-defect"
+locked_spec_hash = "df356cb3c5fd44a0b9e8873e638a90f1e38b86fa0e3722ba320b7c6c5890b0dd"
+scope_note = "Table 9.1 Obstruction IIa: Amber pi_0 pullback defect over B(Z/2Z)"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:el-skeleton-descent-iff-global-choice"
+locked_spec_hash = "c11d1a57a46778737f43e40220daf202175e5fcc5a74817c2be907a113ed5a0d"
+scope_note = "Table 9.1 Obstruction IIb: Crimson ElSkeletonDescent iff Global Choice"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:prop:singleton-quarantine-and-resizing-gap"
+locked_spec_hash = "7ebf707a0eec1b8d2d5e518f2f0138162d4dceb482013c63e8bd156c8597bf67"
+scope_note = "Table 9.1 Obstructions III & IV: predicative Omega^f resizing & fuel vs. funext"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:nonminimal-transversal-compression-and-scotoma"
+locked_spec_hash = "11a2f652d0235b09ee99f14a902e21f76a9a1512f801149aa3cbcf4117d922de"
+scope_note = "Table 9.1 Section 9.5 strict weight compression and deletion scotoma"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:prop:seesaw-frame-aperture-and-stasis-models"
+locked_spec_hash = "3a9889cc88ed39d1d5be5d85a2f6e4d2372f2e7f31eebd2925fb35448742f277"
+scope_note = "Table 9.1 Section 9.5 seesaw mate duality, tight frame, and Stepanov stasis"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:prob:two-giraud-prototopos-nerve"
+locked_spec_hash = "edd573bcbc06de36aab4af22af4a62f151cadb55ce67a5ed0dbf54e0df9c913f"
+scope_note = "Table 9.1 Open Problem 1.1: 2-Giraud prototopos nerve"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:prob:morleyized-classifying-topos-transgression"
+locked_spec_hash = "0980128e81f33cbb9874def61ee61289c8f1982fe93e637fddef8b80ba01e502"
+scope_note = "Table 9.1 Open Problem 3.1: Morleyized classifying topos transgression"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:prob:class-bousfield-pi11-calibration"
+locked_spec_hash = "ae755cf4bdffd78d5fcf57f83bc56396a9cc4beb31c15f70964e3f72decfc978"
+scope_note = "Table 9.1 Open Problem 6.1: Class Bousfield Pi^1_1 calibration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:prob:directed-catsp-goodwillie-class-calibration"
+locked_spec_hash = "855aebd3b663a9d5b970251a59f278e98c854f8c97c2d1e881ef235194deccd9"
+scope_note = "Table 9.1 Open Problem 7.1: Directed CatSp Goodwillie class calibration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:prob:higher-rieger-bernays-wreath-decalage"
+locked_spec_hash = "3bac46169c5facbbd21a24a59184690cb4f698ef1288b278af3785b1fe397b88"
+scope_note = "Table 9.1 Open Problem 8.1: Pro-2 wreath-product decalage"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf"
+locked_spec_hash = "177260f567f8b4a346494a8a57b7663e16b8ec153ebe26edd3208ec8af215e02"
+scope_note = "Table 9.1 Open Problem 9.1: Moerdijk filter NNO and Hamkins-Woodin S4 sheaf"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing"
+locked_spec_hash = "5dd99dcf842c689f86bff7a1a062584717539d95f2a70878729028dbd095b31d"
+scope_note = "Table 9.1 Open Problem 9.2: Tait-gluing 2LTT canonicity and Omega^f resizing"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle", "Choice Calibration", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch09:thm:uip-blocks-bool-univalence"
+purpose = "Table 9.1 summary of Four-Layer CIC vs. 2LTT Obstruction I"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch09:thm:nonminimal-transversal-compression-and-scotoma"
+purpose = "Table 9.1 summary of Section 9.5 transversal compression and deletion scotoma"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch09:thm:verified-cert-suite-presheaf-bridge"
+purpose = "Table 9.1 summary of KernelArena Rungs 1-3 presheaf soundness bridge"

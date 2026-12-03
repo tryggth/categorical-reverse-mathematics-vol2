@@ -48,7 +48,9 @@ logical_dep = [
   "ch09:thm:bool-univalence-holonomy-cert",
   "plan:tcb-rung2-nu-anima",
   "ch09:prose:ch09-tcb-r2-containers",
-  "ch09:thm:nu-anima-quine-double-loop-cert"
+  "ch09:thm:nu-anima-quine-double-loop-cert",
+  "ch09:tab:cic-2ltt-and-volume2-atlas",
+  "ch09:prose:volume2-closing-epilogue"
 ]
 lean_dep = []
 curriculum = [
@@ -59,6 +61,7 @@ curriculum = [
   "ch05:tab:borel-unraveling-and-overspill-ledger",
   "ch06:tab:large-doctrines-vopenka-ledger",
   "ch07:tab:four-tier-class-calibration-ledger",
-  "ch08:tab:axis7-boffa-anima-ledger"
+  "ch08:tab:axis7-boffa-anima-ledger",
+  "ch09:tab:cic-2ltt-and-volume2-atlas"
 ]
 prose_paraphrase = []

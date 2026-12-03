@@ -1,0 +1,50 @@
+id = "ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing"
+kind = "problem"
+title = "Open Problem 9.2: Synthetic Tait-Gluing Homotopy Canonicity for Container-Extended Cartesian 2LTT and Propositional Resizing"
+chapter = "ch09"
+section = "9.6"
+seq_order = 992
+axis = "2ltt_tcb"
+grounding_tier = "open_problem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["abcfhl2021", "acks2023", "gylterud_stenholm_veltri2026", "kraus_dejong2025_2ltt"]
+
+[spec]
+statement = "Open Problem 9.2: Extend the presheaf soundness bridge (Theorem ch09:thm:verified-cert-suite-presheaf-bridge) and the predicative Omega^f_l resizing barrier (Proposition ch09:prop:singleton-quarantine-and-resizing-gap) to prove full synthetic Tait-gluing homotopy canonicity (normalization for every closed fibrant term including WAnima, NuAnima, and V-types) inside container-extended Cartesian 2LTT_k, and calibrate the exact class-theoretic residuum (GBC vs. ETR_Ord vs. KM) required for inner propositional resizing Omega^f_l : U^f_l in univalent M-type models."
+
+[body]
+tex = """
+\\begin{problem}[Open Problem~9.2: Synthetic Tait-Gluing Homotopy Canonicity and Inner Propositional Resizing in {{sym:twoltt-k}}]\\label{ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing}%
+\\uses{ch09:thm:verified-cert-suite-presheaf-bridge,ch09:claim:gylterud-stenholm-veltri-predicative-mtypes,ch09:prop:singleton-quarantine-and-resizing-gap}%
+Beyond semantic soundness in {{sym:cset}} (Theorem~\\ref{ch09:thm:verified-cert-suite-presheaf-bridge}) and predicative level separation of {{sym:omega-f}}$_\\ell$ (Claim~\\ref{ch09:claim:gylterud-stenholm-veltri-predicative-mtypes} and Proposition~\\ref{ch09:prop:singleton-quarantine-and-resizing-gap})~\\cite{abcfhl2021,acks2023,gylterud_stenholm_veltri2026,kraus_dejong2025_2ltt}: construct a mechanized synthetic Tait-gluing homotopy canonicity proof for closed terms of container-extended Cartesian {{sym:twoltt-k}} (with primitive {{sym:vtype}}, {{sym:mu-anima}}, {{sym:nu-anima}}, and strict outer cofibrations), and calibrate the exact second-order class-theoretic residuum separating predicative $\\nu\\mathcal{P}_{\\mathrm{Anima}}$ ($\\ell \\mapsto \\ell + 1$) from impredicative propositional resizing ${{sym:omega-f}}_\\ell : {{sym:univ-f}}_\\ell$.
+\\end{problem}
+"""
+
+[grounding]
+primary_category = "Open problem"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Postnikov / Coinductive Completeness", "Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "abcfhl2021"
+locator = "Sec. 5--7, pp. 456--485"
+purpose = "Cartesian cubical presheaf gluing and canonicity for V-types"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "gylterud_stenholm_veltri2026"
+locator = "LMCS 22(2), Sec. 4--5"
+purpose = "Predicative univalent M-types at level l + 1 vs. resizing for 0-truncated powerset AFA"
+
+[edges]
+logical_dep = [
+  "ch09:thm:verified-cert-suite-presheaf-bridge",
+  "ch09:claim:gylterud-stenholm-veltri-predicative-mtypes",
+  "ch09:prop:singleton-quarantine-and-resizing-gap"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

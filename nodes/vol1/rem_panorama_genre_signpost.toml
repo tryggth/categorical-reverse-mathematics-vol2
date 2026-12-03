@@ -1,0 +1,46 @@
+id = "vol1:rem:panorama-genre-signpost"
+kind = "vol1_external"
+title = "Genre Signpost: External Benchmark Syntheses vs. Proved Spine (Volume I)"
+chapter = "ch09"
+section = "9.5"
+seq_order = 973
+axis = "2ltt_tcb"
+grounding_tier = "pinned_vol1"
+formal_pkg = "none"
+stratum = "emerald"
+cite_keys = []
+
+[spec]
+vol1_root = "../categorical-reverse-mathematics"
+vol1_tex_anchor = "docs/categorical_reverse_mathematics.tex:2678"
+vol1_label = "rem:panorama-genre-signpost"
+vol1_lean_symbol = "Volume I rem:panorama-genre-signpost (docs/categorical_reverse_mathematics.tex:2678)"
+vol1_zenodo_doi = "10.5281/zenodo.24238086"
+contract = """
+Genre Signpost Contract (Volume I, Chapter 8, Section 8.1, line 2678): Every novel theorem, proposition, and lemma in the proved mathematical spine carries a complete formal or monograph proof, cleanly demarcated from programmatic synthesis panoramas and calibrated external benchmark syntheses translated into comparison-triple coordinates. Volume II Section 9.5 inherits this exact Genre Signpost contract when pairing kernel-verified algebraic proof-tomography theorems with external corpus-scale benchmark studies.
+"""
+
+[body]
+tex = """
+\\begin{remark}[Volume~I Grounding Contract: Genre Signpost Discipline --- \\texttt{rem:panorama-genre-signpost}]\\label{vol1:rem:panorama-genre-signpost}%
+Pinned read-only to Volume~I (\\texttt{rem:panorama-genre-signpost}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:2678}, Zenodo DOI \\texttt{10.5281/zenodo.24238086}). Volume~I enforces an explicit genre boundary separating its proved mathematical spine (supported where marked by kernel-verified \\texttt{HomotopyCRM} Lean~4 declarations) from external benchmark syntheses that translate literature theorems into calibrated comparison-triple coordinates. Section~9.5 applies this same Genre Signpost contract to separate Volume~II's kernel-checked transversal compression and frame-aperture theorems from external proof-tomography corpus benchmarks.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
+
+[grounding]
+primary_category = "Pinned Volume I contract"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle", "Framework Definition"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "rem:panorama-genre-signpost"
+locator = "docs/categorical_reverse_mathematics.tex:2678"
+purpose = "Pinned Volume I genre-signpost contract separating proved formal spine from external benchmark syntheses"

@@ -1,0 +1,162 @@
+id = "ch09:prop:singleton-quarantine-and-resizing-gap"
+kind = "proposition"
+title = "Obstructions III & IV: Predicative Omega^f Resizing Barrier and Fuel vs. Projective-Limit Extensionality"
+chapter = "ch09"
+section = "9.4"
+seq_order = 969
+axis = "2ltt_tcb"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["Lawvere69", "gylterud_stenholm_veltri2026", "acks2023"]
+
+[spec]
+statement = "Strictly axiom-free (stratum Emerald, 0 axioms): formalizes Obstructions III and IV separating single-level CIC impredicative expectations from KernelArena's predicative two-level architecture: (1) Lawvere Diagonalization: any pointwise-surjective indexing e : A -> A -> B admits a fixed point for every endomorphism t : B -> B; (2) Predicative Omega^f_l Resizing Barrier: for any small carrier Omega_0 : Type u, no decode : Omega_0 -> Omega_0 -> Bool can enumerate all Omega_0 -> Bool functions, and no small retract (encode : (Omega_0 -> Prop) -> Omega_0, decode : Omega_0 -> Omega_0 -> Prop) can represent every Type u-indexed predicate on Omega_0, confirming why KernelArena keeps Omega^f_l predicatively at level l + 1; (3) Explicit Fuel Evaluation Stabilization: halted fuel evaluation fuelRun step n s stabilizes for all n + k; and (4) Projective-Limit Extensionality Contrast: two pointwise-equal Nat -> Bool streams constFalseA, constFalseB agree at every index and finite prefixlist constructively, whereas strict equality constFalseA = constFalseB follows conditionally from FunExtNatBool (Quot.sound in CIC)."
+hypotheses = [
+  "Purely predicative Type u foundations with zero axioms"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.CICvsTwoLTTObstruction"
+imports = ["Mathlib.Logic.Equiv.Defs"]
+decl_names = [
+  "HomotopyCRM.Vol2.fuelRun",
+  "HomotopyCRM.Vol2.prefixList",
+  "HomotopyCRM.Vol2.constFalseA",
+  "HomotopyCRM.Vol2.constFalseB",
+  "HomotopyCRM.Vol2.FunExtNatBool",
+  "HomotopyCRM.Vol2.singleton_quarantine_and_resizing_gap"
+]
+expected_axioms = []
+lean_signature = """
+/-- Fuel-bounded deterministic evaluation loop `fuelRun step n s`. -/
+def fuelRun.{u} {S : Type u} (step : S → Option S) : Nat → S → S
+  | 0, s => s
+  | n + 1, s => match step s with | none => s | some s' => fuelRun step n s'
+
+/-- Finite projective prefix of length `k` of a stream `Nat → Bool`. -/
+def prefixList (f : Nat → Bool) : Nat → List Bool
+  | 0 => []
+  | k + 1 => f k :: prefixList f k
+
+/-- First constant-`false` stream realization. -/
+def constFalseA : Nat → Bool := fun _ => false
+
+/-- Second constant-`false` stream realization defined by pattern matching. -/
+def constFalseB : Nat → Bool
+  | 0 => false
+  | _ + 1 => false
+
+/-- Function extensionality principle on `Nat → Bool`. -/
+def FunExtNatBool : Prop :=
+  ∀ f g : Nat → Bool, (∀ n : Nat, f n = g n) → f = g
+
+/-- **Obstructions III & IV — Predicative `Ω^f` Resizing & Fuel vs. Projective-Limit Extensionality
+    (Emerald, 0 axioms):**
+    (1) Lawvere's diagonal fixed-point theorem;
+    (2) No small `Ω₀ : Type u` can classify `Ω₀ → Bool` or retract `Ω₀ → Prop`;
+    (3) Halted `fuelRun` stabilizes across all `n + k` fuel budgets;
+    (4) Pointwise-equal projective streams agree on all finite prefixes without `funext`, while
+        strict equality `constFalseA = constFalseB` follows from `FunExtNatBool`. -/
+theorem singleton_quarantine_and_resizing_gap.{u} :
+    (∀ (A B : Type u) (e : A → A → B),
+      (∀ f : A → B, ∃ a : A, ∀ x : A, e a x = f x) →
+      ∀ t : B → B, ∃ b : B, t b = b) ∧
+    (∀ (Ω₀ : Type u) (decode : Ω₀ → Ω₀ → Bool),
+      ∃ f : Ω₀ → Bool, ∀ a : Ω₀, ∃ x : Ω₀, decode a x ≠ f x) ∧
+    (∀ (Ω₀ : Type u) (encode : (Ω₀ → Prop) → Ω₀) (decode : Ω₀ → Ω₀ → Prop),
+      ¬ ∀ (P : Ω₀ → Prop) (x : Ω₀), decode (encode P) x ↔ P x) ∧
+    (∀ (S : Type u) (step : S → Option S) (n k : Nat) (s : S),
+      step (fuelRun step n s) = none → fuelRun step (n + k) s = fuelRun step n s) ∧
+    ((∀ n : Nat, constFalseA n = constFalseB n) ∧
+     (∀ k : Nat, prefixList constFalseA k = prefixList constFalseB k) ∧
+     (FunExtNatBool → constFalseA = constFalseB)) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.singleton_quarantine_and_resizing_gap' does not depend on any axioms -/\n#guard_msgs in\n#print axioms singleton_quarantine_and_resizing_gap"
+]
+
+[body]
+lean_body = """
+  refine ⟨?_, ?_, ?_, ?_, ?_⟩
+  · intro A B e hSurj t
+    rcases hSurj (fun x => t (e x x)) with ⟨a, ha⟩
+    exact ⟨e a a, (ha a).symm⟩
+  · intro Ω₀ decode
+    refine ⟨fun x => !(decode x x), fun a => ⟨a, ?_⟩⟩
+    dsimp only
+    cases decode a a <;> exact Bool.noConfusion
+  · intro Ω₀ encode decode hRep
+    let R : Ω₀ → Prop := fun x => ¬ decode x x
+    have hDiag := hRep R (encode R)
+    have hn : ¬ decode (encode R) (encode R) := fun hd => hDiag.mp hd hd
+    exact hn (hDiag.mpr hn)
+  · intro S step n k s hNone
+    induction n generalizing s with
+    | zero =>
+      dsimp only [fuelRun] at hNone ⊢
+      cases k with
+      | zero => rfl
+      | succ k' =>
+        dsimp only [Nat.zero_add, fuelRun]
+        rw [hNone]
+    | succ n ih =>
+      rw [Nat.succ_add]
+      dsimp only [fuelRun] at hNone ⊢
+      cases hs : step s with
+      | none =>
+        rfl
+      | some s' =>
+        rw [hs] at hNone
+        exact ih s' hNone
+  · have hPt : ∀ n : Nat, constFalseA n = constFalseB n := fun n => by
+      cases n <;> rfl
+    have hPref : ∀ k : Nat, prefixList constFalseA k = prefixList constFalseB k := by
+      intro k
+      induction k with
+      | zero => rfl
+      | succ k ih => exact congrArg₂ List.cons (hPt k) ih
+    exact ⟨hPt, hPref, fun hfe => hfe constFalseA constFalseB hPt⟩
+"""
+tex = """
+\\begin{proposition}[Obstructions~III \\& IV: Predicative {{sym:omega-f}} Resizing Barrier and Fuel vs.\\ Projective-Limit Extensionality]\\label{ch09:prop:singleton-quarantine-and-resizing-gap}%
+\\uses{ch09:thm:fuel-step-soundness-and-arena-consistency,ch09:claim:gylterud-stenholm-veltri-predicative-mtypes}%
+Purely constructively (stratum \\textbf{Emerald}, $0$ axioms), the predicative architecture of \\texttt{KernelArena} and sequential container limits obeys four sharp separation invariants:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Lawvere Diagonal Principle:} Every pointwise-surjective indexing $e : A \\to A \\to B$ produces a fixed point for every endomorphism $t : B \\to B$~\\cite{Lawvere69}.
+  \\item \\textbf{Predicative {{sym:omega-f}}$_\\ell$ Resizing Barrier:} No small carrier $\\Omega_0 : \\mathsf{Type}\\,u$ can simultaneously enumerate $\\Omega_0 \\to \\mathbf{2}$ or retract $\\Omega_0 \\to \\mathsf{Prop}$ without contradiction, showing why \\texttt{KernelArena} places {{sym:omega-f}}$_\\ell$ predicatively inside ${{sym:univ-f}}_{\\ell+1}$ without impredicative resizing~\\cite{gylterud_stenholm_veltri2026}.
+  \\item \\textbf{Explicit Fuel Evaluation Stabilization:} Whenever deterministic step reduction $\\mathtt{fuelRun}\\,\\mathrm{step}\\,n\\,s$ halts ($\\mathrm{step}(\\mathtt{fuelRun}\\,\\mathrm{step}\\,n\\,s) = \\mathsf{none}$), every extended fuel budget $n + k$ stabilizes identically to stage~$n$.
+  \\item \\textbf{Projective-Limit Extensionality Contrast:} Two pointwise-equal infinite streams $\\mathtt{constFalseA}, \\mathtt{constFalseB} : \\mathbb{N} \\to \\mathbf{2}$ agree definitionally on every finite projective prefix $\\mathtt{prefixList}$ without axioms, whereas strict equality $\\mathtt{constFalseA} = \\mathtt{constFalseB}$ in {{sym:cic}} requires function extensionality (\\texttt{Quot.sound})~\\cite{acks2023}.
+\\end{enumerate}
+\\end{proposition}
+\\begin{proof}
+Parts~(1) and~(2) instantiate Cantor--Lawvere diagonalization directly via $x \\mapsto t(e(x,x))$, $x \\mapsto \\neg\\mathrm{decode}(x,x)$, and $R(x) := \\neg\\mathrm{decode}(x,x)$ with zero axioms. Part~(3) proceeds by structural induction on fuel $n$, absorbing the halted step at \\texttt{none}. Part~(4) separates the two constant-\\texttt{false} stream implementations by cases on $n$, lifts to finite prefixes by induction on $k$, and obtains strict equality conditionally from \\texttt{FunExtNatBool}.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Metamathematical Principle", "Postnikov / Coinductive Completeness"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.singleton_quarantine_and_resizing_gap"
+purpose = "Zero-axiom Lean 4 verification of Lawvere/Cantor resizing barriers, fuel stabilization, and projective-limit funext contrast"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "Lawvere69"
+locator = "pp. 135--145"
+purpose = "Diagonal arguments and fixed-point obstruction to small proposition classifiers"
+
+[edges]
+logical_dep = [
+  "ch09:thm:fuel-step-soundness-and-arena-consistency",
+  "ch09:claim:gylterud-stenholm-veltri-predicative-mtypes"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

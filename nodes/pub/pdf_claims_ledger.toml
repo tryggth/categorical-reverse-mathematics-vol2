@@ -57,7 +57,19 @@ logical_dep = [
   "ch09:claim:gylterud-stenholm-veltri-predicative-mtypes",
   "ch09:prop:wanima-wellfounded-separation-cert",
   "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
-  "ch09:thm:nu-anima-quine-double-loop-cert"
+  "ch09:thm:nu-anima-quine-double-loop-cert",
+  "ch09:thm:uip-blocks-bool-univalence",
+  "ch09:thm:pi0-pullback-delooping-defect",
+  "ch09:thm:el-skeleton-descent-iff-global-choice",
+  "ch09:prop:singleton-quarantine-and-resizing-gap",
+  "ch09:claim:kraus-dejong-2ltt-strict-cofibrations",
+  "ch09:rem:proof-tomography-genre-signpost",
+  "ch09:thm:nonminimal-transversal-compression-and-scotoma",
+  "ch09:prop:seesaw-frame-aperture-and-stasis-models",
+  "ch09:claim:corpus-tomography-seesaw-and-schism-case-study",
+  "ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov",
+  "ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf",
+  "ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing"
 ]
 lean_dep = []
 curriculum = []

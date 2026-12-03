@@ -1,0 +1,49 @@
+id = "ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf"
+kind = "problem"
+title = "Open Problem 9.1: Unifying Moerdijk's Choiceless Filter-Topos NNO with the Hamkins-Woodin Potentialist S4 Top-Extension Sheaf"
+chapter = "ch09"
+section = "9.6"
+seq_order = 990
+axis = "2ltt_tcb"
+grounding_tier = "open_problem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["moerdijk1995", "hamkins_woodin2017", "hamkins2018_potentialism", "woodin2011"]
+
+[spec]
+statement = "Open Problem 9.1: Construct a unified geometric/modal morphism linking Moerdijk's Choiceless filter-topos nonstandard arithmetic N_F (APAL 73(1), 1995, pp. 37-51) with the Hamkins-Woodin potentialist S4 top-extension sheaf over ZFC/ZF universes (arXiv:1711.07952; Hamkins arXiv:1801.04599; Woodin 2011), determining how S4 cut-isolation of the standard cut I_std interacts with constructive filter-quotient nonstandard NNOs when Axiom of Choice is absent in the ambient base."
+
+[body]
+tex = """
+\\begin{problem}[Open Problem~9.1: Moerdijk Filter-Topos $\\mathrm{NNO}$ and Hamkins--Woodin Potentialist $\\mathsf{S4}$ Top-Extension Sheaf]\\label{ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf}%
+\\uses{ch05:thm:potentialist-cut-isolation-and-overspill,ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum}%
+Building on Chapter~5's modal cut-isolation theorem (Theorem~\\ref{ch05:thm:potentialist-cut-isolation-and-overspill}) and overspill calibration (Claim~\\ref{ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum})~\\cite{moerdijk1995,hamkins_woodin2017,hamkins2018_potentialism,woodin2011}: construct a canonical geometric or modal functor relating Moerdijk's choiceless filter-topos nonstandard natural numbers object $N_{\\mathcal{F}} \\supsetneq \\gamma^*\\mathbb{N}$ to the Hamkins--Woodin potentialist $\\mathsf{S4}$ top-extension Kripke/sheaf semantics, and determine whether $\\Sigma_2$-plasticity of the universal finite set in top-extensions descends constructively along filter-topos embeddings without Choice.
+\\end{problem}
+"""
+
+[grounding]
+primary_category = "Open problem"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Model-Theoretic Amalgamation", "Choice Calibration"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "moerdijk1995"
+locator = "Sec. 1--3, pp. 37--51"
+purpose = "Choiceless filter-topos model of intuitionistic nonstandard arithmetic N_F"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "hamkins_woodin2017"
+locator = "Thm. 1 (arXiv:1711.07952)"
+purpose = "Sigma_2 universal finite set and S4 potentialist top-extensions"
+
+[edges]
+logical_dep = [
+  "ch05:thm:potentialist-cut-isolation-and-overspill",
+  "ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

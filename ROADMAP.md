@@ -1,12 +1,12 @@
 # Volume II Project Roadmap — 14-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 11`).
+Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Phase 12`).
 
 ## Progress Summary
 
 - **Total Slices:** `14` (Chapters 1–9 + 3 `KernelArena` 2LTT TCB Rungs)
-- **Verified (`VERIFIED`):** `13` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
-- **Active (`ACTIVE`):** `1` (lowest `seq_order` unverified slice)
+- **Verified (`VERIFIED`):** `14` (all listed `deliverable_nodes` exist and are `CLEAN` in `vol2.duckdb`)
+- **Active (`ACTIVE`):** `0` (lowest `seq_order` unverified slice)
 - **Planned (`PLANNED`):** `0`
 
 ## 14-Slice Master Schedule
@@ -26,7 +26,7 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 | 11 | `TCB Rung 2` (`plan:tcb-rung2-nu-anima`) | TCB: KernelArena 2LTT | `VERIFIED` | `7/7` | `KernelArena.AST`, `KernelArena.ContainerWhnf`, `KernelArena.ContainerCheck`, `KernelArena.Check`, `HomotopyCRM.Vol2.CertChecks` | — | [#9](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/9) |
 | 12 | `Ch. 8` (`plan:ch08-boffa-nu-anima`) | Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima | `VERIFIED` | `19/19` | `HomotopyCRM.Vol2.CoalgebraicHypersets`, `HomotopyCRM.Vol2.RiegerBernaysTorsors`, `HomotopyCRM.Vol2.AnimaDecalage` | `nom_not_iac` | [#10](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10) |
 | 13 | `TCB Rung 3` (`plan:tcb-rung3-presheaf-soundness`) | TCB: KernelArena 2LTT | `VERIFIED` | `9/9` | `HomotopyCRM.Vol2.CofibSoundness`, `HomotopyCRM.Vol2.CartCubeModel`, `HomotopyCRM.Vol2.AnimaPresheafModel`, `HomotopyCRM.Vol2.TwoLTTSoundness` | — | [#11](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/11) |
-| 14 | `Ch. 9` (`plan:ch09-cic-vs-2ltt-horizons`) | Chapter 9: CIC vs. 2LTT Obstructions & Volume II Horizons | `ACTIVE` | `0/3` | `HomotopyCRM.Vol2.CICvsTwoLTTObstruction` | `nom_not_iac`, `ordinal_rank_base`, `ltt_eff_muchnik_meets`, `global_section_dc`, `cumulative_hierarchy_strict_inclusion` | [#12](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/12) |
+| 14 | `Ch. 9` (`plan:ch09-cic-vs-2ltt-horizons`) | Chapter 9: CIC vs. 2LTT Obstructions & Volume II Horizons | `VERIFIED` | `16/16` | `HomotopyCRM.Vol2.CICvsTwoLTTObstruction`, `HomotopyCRM.Vol2.ProofTomographyBench` | `nom_not_iac`, `ordinal_rank_base`, `ltt_eff_muchnik_meets`, `global_section_dc`, `cumulative_hierarchy_strict_inclusion` | [#12](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/12) |
 
 ## Detailed Slice Specifications
 
@@ -135,9 +135,9 @@ Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `m
 - **Scope:** Mechanize TwoLTTSoundness.lean proving semantic soundness of the KernelArena 2LTT calculus inside PSh(Box_cart) at Type (u + k + 1) and establishing non-collapse of the Quine double-loop invariant.
 
 ### 14. Ch. 9 (Part IV): Four-Layer CIC vs. 2LTT Obstruction, Proof Tomography, & Horizons (`plan:ch09-cic-vs-2ltt-horizons`)
-- **Status:** `ACTIVE` (`0/3` deliverables `CLEAN`) · Issue [#12](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/12)
+- **Status:** `VERIFIED` (`16/16` deliverables `CLEAN`) · Issue [#12](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/12)
 - **Milestone 9:** Chapter 9: CIC vs. 2LTT Obstructions & Volume II Horizons (`Ch. 9`)
-- **Target Modules:** `HomotopyCRM.Vol2.CICvsTwoLTTObstruction`
-- **Deliverable Nodes:** `ch09:thm:four-layer-cic-vs-2ltt-obstruction`, `ch09:prose:proof-tomography-case-study`, `ch09:prob:volume2-open-horizons`
+- **Target Modules:** `HomotopyCRM.Vol2.CICvsTwoLTTObstruction`, `HomotopyCRM.Vol2.ProofTomographyBench`
+- **Deliverable Nodes:** `vol1:rem:panorama-genre-signpost`, `sym:cic-obstruction`, `ch09:thm:uip-blocks-bool-univalence`, `ch09:thm:pi0-pullback-delooping-defect`, `ch09:thm:el-skeleton-descent-iff-global-choice`, `ch09:prop:singleton-quarantine-and-resizing-gap`, `ch09:claim:kraus-dejong-2ltt-strict-cofibrations`, `ch09:rem:proof-tomography-genre-signpost`, `ch09:thm:nonminimal-transversal-compression-and-scotoma`, `ch09:prop:seesaw-frame-aperture-and-stasis-models`, `ch09:claim:corpus-tomography-seesaw-and-schism-case-study`, `ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov`, `ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf`, `ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing`, `ch09:tab:cic-2ltt-and-volume2-atlas`, `ch09:prose:volume2-closing-epilogue`
 - **Guardrails:** `nom_not_iac`, `ordinal_rank_base`, `ltt_eff_muchnik_meets`, `global_section_dc`, `cumulative_hierarchy_strict_inclusion`
 - **Scope:** Establish the four-layer CICvsTwoLTTObstruction.lean separation, present the genre-signposted Proof Tomography case study, and synthesize Volume II Open Horizons under all five cross-volume precision guardrails. Queued 2025-2026 horizons & refs: Kraus-de Jong (TYPES 2025), Kajikawa-Kaku-Kihara-Nakata (arXiv:2608.02133), Kihara-Ng (arXiv:2602.08138), Moerdijk filter-topos NNO + Hamkins-Woodin potentialist S4 Open Problem, plus the post-Ch. 9 body_hash-only narrative cohesion pass.

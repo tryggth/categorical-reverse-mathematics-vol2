@@ -1,0 +1,55 @@
+id = "sym:cic-obstruction"
+kind = "symbol"
+title = "CIC vs. 2LTT Reflexive Obstruction & Skeleton Notation Registry"
+chapter = "ch09"
+section = "9.4"
+seq_order = 958
+axis = "2ltt_tcb"
+grounding_tier = "conceptual"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+[[spec.exports]]
+key = "cic"
+latex = "\\ensuremath{\\mathrm{CIC}}"
+description = "Calculus of Inductive Constructions (strictly single-level meta-theory with UIP)"
+
+[[spec.exports]]
+key = "twoltt-k"
+latex = "\\ensuremath{\\mathrm{2LTT}_k}"
+description = "Two-level type theory at universe depth ceiling k separating fibrant U^f and strict U^s"
+
+[[spec.exports]]
+key = "pi0"
+latex = "\\ensuremath{\\pi_0}"
+description = "Path-component set-truncation quotient functor"
+
+[[spec.exports]]
+key = "skel-type"
+latex = "\\ensuremath{\\mathrm{Skeleton}}"
+description = "Skeletal representative descent functor over equipollence quotients"
+
+[[spec.exports]]
+key = "bz2"
+latex = "\\ensuremath{B(\\mathbb{Z}/2\\mathbb{Z})}"
+description = "Delooping groupoid / classifying space of Z/2Z"
+
+[[spec.exports]]
+key = "omega-f"
+latex = "\\ensuremath{\\Omega^f}"
+description = "Predicative inner fibrant proposition classifier in KernelArena"
+
+[body]
+tex = """
+\\begin{remark}[Notation Registry: Reflexive \\texttt{CIC}-vs.-\\texttt{2LTT} Obstructions]\\label{sym:cic-obstruction}%
+This registry exports the closed-world Section~9.4 macros for {{sym:cic}}, depth-bounded two-level type theory {{sym:twoltt-k}}, the path-component functor {{sym:pi0}}, skeletal universe descent {{sym:skel-type}}, the delooping groupoid {{sym:bz2}}, and the predicative fibrant proposition classifier {{sym:omega-f}}.
+\\end{remark}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

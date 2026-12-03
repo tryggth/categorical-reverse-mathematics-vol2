@@ -1,0 +1,108 @@
+grid_id = "ch09_cic_vs_2ltt_obstruction_grid"
+title = "Chapter 9 CIC vs. 2LTT Obstruction & Universe Calibration Incidence Grid"
+chapter = "ch09"
+
+[[probes]]
+id = "Global_UIP"
+label = "Global UIP Across All Universes (forall A B (p q : Path A B), p = q)"
+
+[[probes]]
+id = "Bool_UA_Holonomy"
+label = "Computational Univalence Holonomy Omega(U_0, 2) ~= Z/2Z (coe 0 1 ua(not) false = true)"
+
+[[probes]]
+id = "Native_NuAnima_Paths"
+label = "Native Non-Truncated nu P_Anima Paths (Primitive NuAnima / NuUniq)"
+
+[[probes]]
+id = "Quot_SetTrunc"
+label = "Quotient Set-Truncation (Quot.sound / Propositional Quotient Collapse)"
+
+[[probes]]
+id = "Uniform_Skel_Choice"
+label = "Uniform Skeleton Choice Splitting (ElSkel : EquipollenceQuot -> Type u via Classical.choice)"
+
+[[touchstones]]
+id = "CIC_Emerald"
+label = "Constructive Intensional CIC (Emerald: 0 axioms, global UIP, no quotient collapse)"
+k_ast = 1
+sat = ["Global_UIP"]
+
+[[touchstones]]
+id = "CIC_Amber"
+label = "CIC + [propext, Quot.sound] (Amber: zero Classical.choice, pi_0 pullback defect)"
+k_ast = 2
+sat = ["Global_UIP", "Quot_SetTrunc"]
+
+[[touchstones]]
+id = "CIC_Crimson"
+label = "Classical CIC + Classical.choice (Crimson: Quotient.out / ElSkel splitting)"
+k_ast = 3
+sat = ["Global_UIP", "Quot_SetTrunc", "Uniform_Skel_Choice"]
+
+[[touchstones]]
+id = "TwoLTT_PureKan"
+label = "Pure Cartesian Kan 2LTT (Emerald KernelArena: strict outer UIP, no V-type or Quot)"
+k_ast = 2
+sat = []
+
+[[touchstones]]
+id = "TwoLTT_Sapphire"
+label = "Univalent Coalgebraic 2LTT (Sapphire KernelArena: V-univalence + nu P_Anima)"
+k_ast = 3
+sat = ["Bool_UA_Holonomy", "Native_NuAnima_Paths"]
+
+[[touchstones]]
+id = "CSet_Presheaf"
+label = "Outer Presheaf Model cSet at Type (u + k + 1) (Amber: funext/Quot.sound + semUaNot)"
+k_ast = 4
+sat = ["Bool_UA_Holonomy", "Quot_SetTrunc"]
+
+[[implications]]
+id = "imp_empty_to_ua"
+premises = []
+conclusion = "Bool_UA_Holonomy"
+candidates = ["Global_UIP", "Native_NuAnima_Paths", "Quot_SetTrunc", "Uniform_Skel_Choice"]
+description = "Unconditional Pareto Schism separating pure Kan 2LTT / CIC_Emerald from univalent models via Native_NuAnima_Paths vs. Quot_SetTrunc"
+
+[[implications]]
+id = "imp_uip_to_quot"
+premises = ["Global_UIP"]
+conclusion = "Quot_SetTrunc"
+candidates = ["Bool_UA_Holonomy", "Native_NuAnima_Paths", "Uniform_Skel_Choice"]
+description = "Provable Scotoma on Global_UIP => Quot_SetTrunc (CIC_Emerald satisfies Global_UIP without Quot_SetTrunc or any candidate)"
+
+[[implications]]
+id = "imp_quot_to_skel_choice"
+premises = ["Quot_SetTrunc"]
+conclusion = "Uniform_Skel_Choice"
+candidates = ["Global_UIP", "Bool_UA_Holonomy", "Native_NuAnima_Paths"]
+description = "Provable Scotoma on Quot_SetTrunc => Uniform_Skel_Choice (CIC_Amber and CSet_Presheaf separate both Global_UIP and Bool_UA_Holonomy)"
+
+[[implications]]
+id = "imp_quot_to_uip"
+premises = ["Quot_SetTrunc"]
+conclusion = "Global_UIP"
+candidates = ["Bool_UA_Holonomy", "Native_NuAnima_Paths", "Uniform_Skel_Choice"]
+description = "Outer presheaf CSet_Presheaf satisfies Quot_SetTrunc while supporting non-trivial inner V-univalence rather than Global_UIP"
+
+[[implications]]
+id = "imp_quot_to_ua"
+premises = ["Quot_SetTrunc"]
+conclusion = "Bool_UA_Holonomy"
+candidates = ["Global_UIP", "Native_NuAnima_Paths", "Uniform_Skel_Choice"]
+description = "Obstruction I & IIa: Quot_SetTrunc in CIC_Amber satisfies Global_UIP while blocking Bool_UA_Holonomy"
+
+[[implications]]
+id = "imp_ua_to_native_nu"
+premises = ["Bool_UA_Holonomy"]
+conclusion = "Native_NuAnima_Paths"
+candidates = ["Global_UIP", "Quot_SetTrunc", "Uniform_Skel_Choice"]
+description = "Obstruction IV: CSet_Presheaf realizes Bool_UA_Holonomy via projective limits and Quot.sound rather than primitive NuAnima"
+
+[[implications]]
+id = "imp_ua_to_quot"
+premises = ["Bool_UA_Holonomy"]
+conclusion = "Quot_SetTrunc"
+candidates = ["Global_UIP", "Native_NuAnima_Paths", "Uniform_Skel_Choice"]
+description = "Singleton separation: TwoLTT_Sapphire achieves Bool_UA_Holonomy via primitive V-types and Native_NuAnima_Paths without Quot_SetTrunc"

@@ -1,0 +1,44 @@
+id = "ch09:rem:proof-tomography-genre-signpost"
+kind = "remark"
+title = "Genre Signpost: Proved Algebraic Tomography Theorems vs. External Corpus Benchmark"
+chapter = "ch09"
+section = "9.5"
+seq_order = 975
+axis = "2ltt_tcb"
+grounding_tier = "prose_proof"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = ["alpoge2026_proposed", "zhang2026_tomography_note"]
+
+[spec]
+statement = "Genre Signpost Contract for Section 9.5 inheriting Volume I's Panorama Genre Signpost (vol1:rem:panorama-genre-signpost): separates Volume II's proved mathematical and kernel-verified spine (Chapters 1--8, Sections 9.1--9.4, and Theorems ch09:thm:nonminimal-transversal-compression-and-scotoma and ch09:prop:seesaw-frame-aperture-and-stasis-models) from the external corpus-scale proof-tomography benchmark (Claim ch09:claim:corpus-tomography-seesaw-and-schism-case-study), maintaining strict scientific neutrality on preliminary November 2026 preprints (alpoge2026_proposed, zhang2026_tomography_note)."
+
+[body]
+tex = """
+\\begin{remark}[Genre Signpost: Proved Spine vs.\\ External Proof-Tomography Benchmark]\\label{ch09:rem:proof-tomography-genre-signpost}%
+\\uses{vol1:rem:panorama-genre-signpost}%
+In direct continuation of Volume~I's Genre Signpost discipline (Remark~\\ref{vol1:rem:panorama-genre-signpost}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:2678}), Section~9.5 enforces an explicit epistemic boundary between two distinct genres:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Proved Mathematical \\& Kernel-Verified Spine:} Chapters~1--8, Sections~9.1--9.4 (including all six \\texttt{KernelArena} 2LTT certificates and all \\texttt{HomotopyCRM.Vol2} theorems), and the two algebraic proof-tomography results mechanized in Section~9.5 (Theorem~\\ref{ch09:thm:nonminimal-transversal-compression-and-scotoma} and Proposition~\\ref{ch09:prop:seesaw-frame-aperture-and-stasis-models}) constitute Volume~II's \\emph{proved spine}, backed by axiom-checked Lean~4 proofs and \\texttt{KernelArena} kernel reductions.
+  \\item \\textbf{External Corpus-Scale Proof-Tomography Benchmark:} Claim~\\ref{ch09:claim:corpus-tomography-seesaw-and-schism-case-study} serves strictly as an \\emph{external corpus-tomography benchmark}, indexing how Volume~I/II invariants (Chu seesaw mates, tight-frame apertures, Stepanov dual-scale stasis, and Pareto Schism) organize bottleneck extraction across large proof corpora and preliminary preprints~\\cite{alpoge2026_proposed,zhang2026_tomography_note}. Volume~II endorses only the calibrated algebraic and type-theoretic invariants verified in its own formal spine and maintains strict scientific neutrality regarding unrefereed claims in external November~2026 preprints.
+\\end{enumerate}
+\\end{remark}
+"""
+
+[grounding]
+primary_category = "English language proof in monograph"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle", "Framework Definition"]
+witness_scope = "Section 9.5 Prose-Logic Gatekeeper boundary separating proved Lean/monograph theorems from external corpus benchmarks"
+
+[[grounding.dual_pillars]]
+kind = "vol1_contract"
+ref = "rem:panorama-genre-signpost"
+locator = "docs/categorical_reverse_mathematics.tex:2678"
+purpose = "Pinned Volume I genre-signpost boundary inherited by Volume II Section 9.5"
+
+[edges]
+logical_dep = ["vol1:rem:panorama-genre-signpost"]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

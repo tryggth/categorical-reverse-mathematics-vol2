@@ -1,12 +1,12 @@
 {
   "schema": "vol2.publication_lock.v1",
-  "updated_at_utc": "2026-11-30T22:54:34.196975+00:00",
+  "updated_at_utc": "2026-12-03T23:43:46.139262+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
-  "lean_export_commit": "c19e19717d3efa885899e22bc732b04bf52d1c0e",
+  "lean_export_commit": "484f6dc3662091f247f7a3c87b540c544734185b",
   "pub_targets": {
     "pub:branch:lean-export": {
-      "cone_hash": "18b54acc6c72dfb2d25229ef171706365b7a1fc95f27439ca8b258610b8e832a",
+      "cone_hash": "abde7212abbcf72e7eb7ac8fa903464f096ab0c3177186189c9025447c17f121",
       "channel": "lean_export",
       "sensitivity": "lean_only",
       "outputs": [
@@ -14,10 +14,10 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-30T22:54:34.196975+00:00"
+      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "0fc7dd5fd948fa3aa25beed6cadc0b720e3b7e6c203f559dbf1602d1775ceca8",
+      "cone_hash": "9413f14b3da7196b76cd1d57253c87db0523f5e0e54661b6705ffdfd96e18f11",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
@@ -27,10 +27,10 @@
         "CITATION.cff"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-30T22:54:34.196975+00:00"
+      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
     },
     "pub:gh:issues-board": {
-      "cone_hash": "6534babb4138da76683ad097114d36539a93a57a549b92419732d3681ad688d0",
+      "cone_hash": "ca727ec3dd6ad5c4fc5adbe41c1800fd8b633dc85b8a5ba670c00adeb4b8b8b7",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
       "outputs": [
@@ -38,10 +38,10 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-11-30T22:54:34.196975+00:00"
+      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
     },
     "pub:pdf:claims-ledger": {
-      "cone_hash": "c1701aea8d79f018f98e6ae7605778bc619bcfd91927fab63f74239c4786bbd1",
+      "cone_hash": "bd3a2f4e00e87bc836180089f12a305dc246e4986ff0b53c4794de4dbc8612d7",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -51,10 +51,10 @@
       "published_paths": [
         "pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-11-30T22:54:34.196975+00:00"
+      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
     },
     "pub:pdf:course-packs": {
-      "cone_hash": "615a73388ba56ed361139338caea6d78145845e03abcec4b0310635aee7895fa",
+      "cone_hash": "d950f0b0a3a23bd82f77725966a4bcdaff12f9079fd9d22c219fd16da6b1c25d",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -73,7 +73,9 @@
         "build/tex/course_pack_ch07_inf_inf_calibration.pdf",
         "build/gh_pages/pdfs/course_pack_ch07_inf_inf_calibration.pdf",
         "build/tex/course_pack_ch08_boffa_nu_anima.pdf",
-        "build/gh_pages/pdfs/course_pack_ch08_boffa_nu_anima.pdf"
+        "build/gh_pages/pdfs/course_pack_ch08_boffa_nu_anima.pdf",
+        "build/tex/course_pack_ch09_cic_vs_2ltt_horizons.pdf",
+        "build/gh_pages/pdfs/course_pack_ch09_cic_vs_2ltt_horizons.pdf"
       ],
       "published_paths": [
         "pdfs/course_pack_ch01_probe_calibration.pdf",
@@ -83,12 +85,13 @@
         "pdfs/course_pack_ch05_borel_unraveling.pdf",
         "pdfs/course_pack_ch06_large_doctrines_vopenka.pdf",
         "pdfs/course_pack_ch07_inf_inf_calibration.pdf",
-        "pdfs/course_pack_ch08_boffa_nu_anima.pdf"
+        "pdfs/course_pack_ch08_boffa_nu_anima.pdf",
+        "pdfs/course_pack_ch09_cic_vs_2ltt_horizons.pdf"
       ],
-      "locked_at_utc": "2026-11-30T22:54:34.196975+00:00"
+      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
     },
     "pub:pdf:monograph": {
-      "cone_hash": "e2188fe34afd9e70b14f0d8871a13822339c2c3d035ae10fc12f0b1b4db1a5ca",
+      "cone_hash": "ee6755a57b7e0b573953114193a585eec6a88b8bcf28cc1d13949f8115c5221c",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -98,10 +101,10 @@
       "published_paths": [
         "pdfs/crm_vol2_monograph.pdf"
       ],
-      "locked_at_utc": "2026-11-30T22:54:34.196975+00:00"
+      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "607add81f2e04407564efd36a6a4c30dfc84311d19b2d7a04773d7efd56b59d8",
+      "cone_hash": "e31c5bbcb4b8a2c706a1ff4937da2176661951a2f3e1623b0de15102dd09807c",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -117,7 +120,7 @@
         "data/network.json",
         "badges/observatory.svg"
       ],
-      "locked_at_utc": "2026-11-30T22:54:34.196975+00:00"
+      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
     }
   },
   "milestones": {
@@ -133,16 +136,6 @@
     "TCB: KernelArena 2LTT": 10
   },
   "issues": {
-    "plan:ch09-cic-vs-2ltt-horizons": {
-      "number": 12,
-      "title": "[Ch. 9] Ch. 9 (Part IV): Four-Layer CIC vs. 2LTT Obstruction, Proof Tomography, & Horizons",
-      "state": "OPEN",
-      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/12",
-      "milestone": "Chapter 9: CIC vs. 2LTT Obstructions & Volume II Horizons",
-      "labels": [
-        "slice:active"
-      ]
-    },
     "ch01:prob:two-giraud-prototopos-nerve": {
       "number": 13,
       "title": "[Open Problem] Categorified 2-Giraud / Prototopos Nerve Characterization for Doctrinal 2-Categories",
@@ -188,6 +181,26 @@
       "title": "[Open Problem] Open Problem 8.1: Pro-2 Wreath-Product Decalage for Self-Looping Univalent Hypersets c in Condensed Permutation Topoi",
       "state": "OPEN",
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/17",
+      "milestone": "",
+      "labels": [
+        "horizon:open-problem"
+      ]
+    },
+    "ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf": {
+      "number": 18,
+      "title": "[Open Problem] Open Problem 9.1: Unifying Moerdijk's Choiceless Filter-Topos NNO with the Hamkins-Woodin Potentialist S4 Top-Extension Sheaf",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/18",
+      "milestone": "",
+      "labels": [
+        "horizon:open-problem"
+      ]
+    },
+    "ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing": {
+      "number": 19,
+      "title": "[Open Problem] Open Problem 9.2: Synthetic Tait-Gluing Homotopy Canonicity for Container-Extended Cartesian 2LTT and Propositional Resizing",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/19",
       "milestone": "",
       "labels": [
         "horizon:open-problem"
@@ -269,6 +282,16 @@
       "state": "CLOSED",
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/10",
       "milestone": "Chapter 8: Aczel-Boffa Coalgebras & nuP_Anima",
+      "labels": [
+        "slice:verified"
+      ]
+    },
+    "plan:ch09-cic-vs-2ltt-horizons": {
+      "number": 12,
+      "title": "[Ch. 9] Ch. 9 (Part IV): Four-Layer CIC vs. 2LTT Obstruction, Proof Tomography, & Horizons",
+      "state": "CLOSED",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/12",
+      "milestone": "Chapter 9: CIC vs. 2LTT Obstructions & Volume II Horizons",
       "labels": [
         "slice:verified"
       ]

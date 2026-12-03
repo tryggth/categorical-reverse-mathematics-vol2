@@ -1,0 +1,168 @@
+id = "ch09:prose:volume2-closing-epilogue"
+kind = "prose_block"
+title = "Closing Epilogue: The Unified Nine-Chapter Arc Across (C, S) and (C_infty, S_infty)"
+chapter = "ch09"
+section = "9.6"
+seq_order = 998
+axis = "2ltt_tcb"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+statement = "Closing Epilogue of Categorical Reverse Mathematics -- Volume II: synthesizes the unified nine-chapter arc across (C, S) and (C_infty, S_infty), the Four-Color Stratum Spectrometer (Emerald, Sapphire, Amber, Crimson), the Two-Package Trusted Computing Base (KernelArena + HomotopyCRMVol2), six dual hypergraph incidence matrices, and the seven open horizon problems."
+
+[body]
+tex = """
+\\section*{Epilogue: From Probe Trichotomies to Two-Level Horizons}
+\\addcontentsline{toc}{section}{Epilogue: From Probe Trichotomies to Two-Level Horizons}
+
+Across nine chapters and four parts, \\emph{Categorical Reverse Mathematics --- Volume~II} has traced a single structural question from finite poset probes up to univalent hypersets and higher-categorical universes: \\emph{how much class comprehension, foundation, and choice must an ambient mathematical universe pay to sustain a given categorical equivalence?}
+
+In the \\textbf{Overture} (Chapter~1), the epistemic probe calculus replaced informal independence remarks with a dual hypergraph invariants engine: Theorem~\\ref{ch01:thm:scotoma-pareto-trichotomy} partitioned every well-founded probe regime into Scotoma, Unique Residuum, or Pareto Schism, Theorem~\\ref{ch01:thm:zero-giraud-representation} banished unmotivated dogma via intrinsic $0$-Giraud axioms, and Theorem~\\ref{ch01:thm:morita-resource-interleaving} calibrated operational currencies up to quasi-isometric Morita interleaving.
+
+\\textbf{Part~I} (Chapters~2--3) mapped the class--set fibration ${{sym:piset}} : {{sym:mod-gb0}} \\to \\mathbf{SetBase}$. Theorem~\\ref{ch02:thm:def-left-adjoint-coreflection} proved that minimal definability provides an exact coreflective left adjoint ${{sym:def-functor}} \\dashv {{sym:piset}}$, Theorem~\\ref{ch02:thm:williams-fixed-set-kaleidoscope} calibrated Williams's fixed-set kaleidoscope, Theorem~\\ref{ch03:thm:piset-transgression-exactness} identified Lindenbaum--Stone transgression ${{sym:dset}}$ as the cohomological obstruction to horizontal conservativity, and Theorem~\\ref{ch03:thm:two-valve-transgression-dichotomy} organized the resulting two-valve base--fiber dichotomy.
+
+\\textbf{Part~II} (Chapters~4--5) moved into Joyal--Moerdijk Algebraic Set Theory {{sym:ast-pair}}. Theorem~\\ref{ch04:thm:replacement-iff-covariant-powerset} equated Axis~VI replacement with covariant powerset preservation while Theorem~\\ref{ch04:thm:waterhouse-fpqc-smallness-escape} exhibited Waterhouse's $\\mathrm{fpqc}$ smallness escape. Chapter~5 then resolved Volume~I Open Problem~15: Theorem~\\ref{ch05:thm:borel-unraveling-residuum-dichotomy} carved Martin's Borel determinacy unraveling between $\\mathsf{ZFC}^-$ and $\\mathsf{ZC}$ via $\\mathrm{Res}({{sym:kappa-det}})$, complemented by Theorem~\\ref{ch05:thm:potentialist-cut-isolation-and-overspill} isolating standard cuts under $\\mathsf{S4}$ potentialism.
+
+\\textbf{Part~III} (Chapters~6--7) priced $2$-categorical and $(\\infty,\\infty)$-categorical doctrines without universes. Theorem~\\ref{ch06:thm:adamek-chain-initial-algebra-calibration} placed Ad\\'amek initial-algebra stabilization across $\\mathsf{GBC} \\subsetneq \\mathsf{NBG} \\subsetneq {{sym:etr-ord}}$, Theorem~\\ref{ch06:thm:orthogonality-reflector-vopenka-equivalence} calibrated the Vop\\v{e}nka localization wall, Theorem~\\ref{ch07:thm:cat-le-omega-gbc-zero-step-sufficiency} proved zero-step $\\mathsf{GBC}$ stabilization on ${{sym:cat-le-omega}}$, and Theorem~\\ref{ch07:thm:directed-loop-truncation-dichotomy} separated positive-degree directed loops in ${{sym:catsp}}$ from $\\pi_0$ Grothendieck collapse.
+
+Finally, \\textbf{Part~IV} (Chapters~8--9) crossed into Axis~VII coalgebras and reflexive Two-Level Type Theory. Chapter~8 proved Rieger--Bernays Guardrail~1 separation (Theorem~\\ref{ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma}) and established equivariant d\\'ecalage from ${{sym:nu-anima}}$ onto ${{sym:cont-sym}}$ (Theorem~\\ref{ch08:thm:nu-anima-rieger-bernays-decalage}). Chapter~9 then built the zero-\\texttt{Mathlib} \\texttt{KernelArena} Rungs~1--3 stack (Theorems~\\ref{ch09:thm:bool-univalence-holonomy-cert}, \\ref{ch09:thm:nu-anima-quine-double-loop-cert}, \\ref{ch09:thm:cset-2ltt-univalence-and-consistency}, and \\ref{ch09:thm:verified-cert-suite-presheaf-bridge}), proved via Theorems~\\ref{ch09:thm:uip-blocks-bool-univalence}, \\ref{ch09:thm:pi0-pullback-delooping-defect}, \\ref{ch09:thm:el-skeleton-descent-iff-global-choice}, and Proposition~\\ref{ch09:prop:singleton-quarantine-and-resizing-gap} why single-level {{sym:cic}} forces a four-layer obstruction sandwich resolved cleanly by {{sym:twoltt-k}}, and closed with genre-signposted transversal compression (Theorems~\\ref{ch09:thm:nonminimal-transversal-compression-and-scotoma} and \\ref{ch09:prop:seesaw-frame-aperture-and-stasis-models}) and the seven open horizon problems indexed in Table~\\ref{ch09:tab:cic-2ltt-and-volume2-atlas}.
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:scotoma-pareto-trichotomy"
+locked_spec_hash = "73d0580b8dfec86cca711b79a3255f80d4e086b2df7cdaad7274c0a873cff4ea"
+scope_note = "Epilogue summary of Ch. 1 Scotoma-Pareto trichotomy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:zero-giraud-representation"
+locked_spec_hash = "af254dbfa502f23f81df026ab8957350468b8ff9048c7584e7c96e16dc89997e"
+scope_note = "Epilogue summary of Ch. 1 intrinsic 0-Giraud representation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:morita-resource-interleaving"
+locked_spec_hash = "b120a3e9ace7518ef503485e16f387288e1941cab64946841471f67866a67480"
+scope_note = "Epilogue summary of Ch. 1 Morita resource interleaving"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:def-left-adjoint-coreflection"
+locked_spec_hash = "57ef42522900fc9bce187a5f63f183d9df817281f98e9931bdff9a72a7edc833"
+scope_note = "Epilogue summary of Ch. 2 Def -| pi_Set coreflection"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:williams-fixed-set-kaleidoscope"
+locked_spec_hash = "a3c7fbe25b9d836a818e0eacb4682066a672628f6889d7da6415f975a4da7bfa"
+scope_note = "Epilogue summary of Ch. 2 Williams fixed-set kaleidoscope"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:piset-transgression-exactness"
+locked_spec_hash = "f3f02470f7d2438bb8f215ce45a276575846c5839e17fcc11221b21441acce87"
+scope_note = "Epilogue summary of Ch. 3 Lindenbaum-Stone transgression d_Set"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:two-valve-transgression-dichotomy"
+locked_spec_hash = "081b56a7d8ac0576ca4121d16cda4cb18ff11400f842323560ecea039af74d1e"
+scope_note = "Epilogue summary of Ch. 3 two-valve transgression dichotomy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:replacement-iff-covariant-powerset"
+locked_spec_hash = "8f64a9af3b9a3cb201c7bc650616626563ee374da20823a5b50ff06e31f07701"
+scope_note = "Epilogue summary of Ch. 4 Axis VI replacement equivalence"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:waterhouse-fpqc-smallness-escape"
+locked_spec_hash = "3ab58d389b4676acbbc0063c67a20aecc72bd69c27ca17fc7d295321f6a47fed"
+scope_note = "Epilogue summary of Ch. 4 Waterhouse fpqc smallness escape"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:borel-unraveling-residuum-dichotomy"
+locked_spec_hash = "6d1641b8a64dd3758f8edc3d397c8186b544b69e9dde05f8512d702744453fa4"
+scope_note = "Epilogue summary of Ch. 5 Borel unraveling ZC/ZFC^- pincer"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:potentialist-cut-isolation-and-overspill"
+locked_spec_hash = "a8b237739db95347d173aea3425326321998dce598f760af53313fa01cf106de"
+scope_note = "Epilogue summary of Ch. 5 S4 potentialist cut-isolation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:adamek-chain-initial-algebra-calibration"
+locked_spec_hash = "5afbef8eaeb9e5dd9a3fa248957a01f9c08ce7e5e0da86d1519cb4bf13fb774c"
+scope_note = "Epilogue summary of Ch. 6 Adamek chain GBC/NBG/ETR_Ord pricing"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:orthogonality-reflector-vopenka-equivalence"
+locked_spec_hash = "d0d3be529bb3daecc756f22dfe81e9ff88abebe011a8687cba94d66d583f6e76"
+scope_note = "Epilogue summary of Ch. 6 Vopenka localization wall"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"
+locked_spec_hash = "9af612e55743b9616672a39ce2fb763ecf7ea2c002836c1ddf492b4963a6b0a2"
+scope_note = "Epilogue summary of Ch. 7 GBC stabilization on Cat_{<= omega}"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:directed-loop-truncation-dichotomy"
+locked_spec_hash = "8738b79137f941183864af737b9a23fa11f1840620486316b8ed92e970a8e95e"
+scope_note = "Epilogue summary of Ch. 7 CatSp directed loop vs. pi_0 collapse"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma"
+locked_spec_hash = "eeee58e088d669840c3be4e0552a94376e86adf0767250fbc219a66fa683ad4e"
+scope_note = "Epilogue summary of Ch. 8 Guardrail 1 Rieger-Bernays separation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:nu-anima-rieger-bernays-decalage"
+locked_spec_hash = "b4e0edfb9c8011b8b5f700e9fa0520a38200a3e6d06a9b224fd1d4d5417c865d"
+scope_note = "Epilogue summary of Ch. 8 nu P_Anima equivariant decalage"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:verified-cert-suite-presheaf-bridge"
+locked_spec_hash = "1ba7ed71110fb2dba4a25b52a847633e824a5bcf0a51d1d59f6302fc93c67b1c"
+scope_note = "Epilogue summary of Ch. 9 Rung 3 presheaf soundness bridge"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:uip-blocks-bool-univalence"
+locked_spec_hash = "38fd030f961bc20845e86c6da40ee3067ab3b74a6ddcbc210e03704a3e48f4c9"
+scope_note = "Epilogue summary of Ch. 9 Obstruction I: UIP blocks Bool univalence"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:pi0-pullback-delooping-defect"
+locked_spec_hash = "df356cb3c5fd44a0b9e8873e638a90f1e38b86fa0e3722ba320b7c6c5890b0dd"
+scope_note = "Epilogue summary of Ch. 9 Obstruction IIa: pi_0 pullback defect"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:el-skeleton-descent-iff-global-choice"
+locked_spec_hash = "c11d1a57a46778737f43e40220daf202175e5fcc5a74817c2be907a113ed5a0d"
+scope_note = "Epilogue summary of Ch. 9 Obstruction IIb: ElSkeletonDescent iff Global Choice"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:nonminimal-transversal-compression-and-scotoma"
+locked_spec_hash = "11a2f652d0235b09ee99f14a902e21f76a9a1512f801149aa3cbcf4117d922de"
+scope_note = "Epilogue summary of Ch. 9 Section 9.5 transversal compression and scotoma"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch01:thm:scotoma-pareto-trichotomy"
+purpose = "Epilogue synthesis anchoring the 9-chapter arc in the Overture trichotomy"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch09:thm:verified-cert-suite-presheaf-bridge"
+purpose = "Epilogue synthesis anchoring the two-package KernelArena + cSet TCB"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch09:thm:uip-blocks-bool-univalence"
+purpose = "Epilogue synthesis anchoring the CIC vs. 2LTT obstruction separation"

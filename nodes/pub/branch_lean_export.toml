@@ -78,7 +78,13 @@ lean_dep = [
   "ch09:thm:cset-nu-anima-loop-zmod2",
   "ch09:thm:fuel-step-soundness-and-arena-consistency",
   "ch09:thm:verified-cert-suite-presheaf-bridge",
-  "ch09:thm:hofmann-streicher-universe-holster"
+  "ch09:thm:hofmann-streicher-universe-holster",
+  "ch09:thm:uip-blocks-bool-univalence",
+  "ch09:thm:pi0-pullback-delooping-defect",
+  "ch09:thm:el-skeleton-descent-iff-global-choice",
+  "ch09:prop:singleton-quarantine-and-resizing-gap",
+  "ch09:thm:nonminimal-transversal-compression-and-scotoma",
+  "ch09:prop:seesaw-frame-aperture-and-stasis-models"
 ]
 curriculum = []
 prose_paraphrase = []

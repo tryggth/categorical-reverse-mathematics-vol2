@@ -1,0 +1,115 @@
+id = "ch09:thm:uip-blocks-bool-univalence"
+kind = "theorem"
+title = "Obstruction I: Global UIP Blocks Non-Trivial Bool Univalence and Collapses U^f_l into U^s_l"
+chapter = "ch09"
+section = "9.4"
+seq_order = 960
+axis = "2ltt_tcb"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["abcfhl2021", "acks2023", "voevodsky_hts2013"]
+
+[spec]
+statement = "Strictly axiom-free (stratum Emerald, 0 axioms): for any universe-polymorphic internal path family PathSys : Type u -> Type u -> Type v equipped with reflexivity reflP, coercion coeP, and definitional/propositional coercion-at-reflexivity coeP_refl : forall A x, coeP (reflP A) x = x, adjoining a Bool-swap path uaNot : PathSys (ULift Bool) (ULift Bool) with coeP uaNot (ULift.up false) = ULift.up true proves: (1) uaNot != reflP (ULift Bool); (2) HasGlobalUIP P -> False (global UIP derives contradiction, explaining why collapsing U^f_l => U^s_l inside single-level CIC destroys internal V-univalence); and (3) no propositional equality h : ULift Bool = ULift Bool in Lean's UIP-governed Type u can transport false to true."
+hypotheses = [
+  "PathSys : Type u -> Type u -> Type v with reflP, coeP, and coeP_refl",
+  "Non-trivial Bool-swap path uaNot satisfying coeP uaNot ⟨false⟩ = ⟨true⟩"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.CICvsTwoLTTObstruction"
+imports = ["Mathlib.Logic.Equiv.Defs"]
+decl_names = [
+  "HomotopyCRM.Vol2.InternalPathSystem",
+  "HomotopyCRM.Vol2.HasGlobalUIP",
+  "HomotopyCRM.Vol2.uip_blocks_bool_univalence"
+]
+expected_axioms = []
+lean_signature = """
+/-- Abstract internal path system over `Type u` with reflexivity and path coercion. -/
+structure InternalPathSystem.{u, v} : Type (max (u + 1) (v + 1)) where
+  /-- Family of internal paths between types in `Type u`. -/
+  PathSys : Type u → Type u → Type v
+  /-- Reflexivity path at each type `A`. -/
+  reflP : ∀ A : Type u, PathSys A A
+  /-- Transport / coercion along an internal path. -/
+  coeP : ∀ {A B : Type u}, PathSys A B → A → B
+  /-- Reflexivity coercion acts as the identity. -/
+  coeP_refl : ∀ (A : Type u) (x : A), coeP (reflP A) x = x
+
+/-- Global Uniqueness of Identity Proofs across an internal path system. -/
+def HasGlobalUIP.{u, v} (P : InternalPathSystem.{u, v}) : Prop :=
+  ∀ (A B : Type u) (p q : P.PathSys A B), p = q
+
+/-- **Obstruction I — Level Collapse `U^f_l => U^s_l` (Emerald, 0 axioms):**
+    Any internal path system carrying a `Bool`-swap witness `uaNot` cannot satisfy global UIP;
+    moreover, Lean's propositional `Eq` on `Type u` cannot transport `false` to `true`. -/
+theorem uip_blocks_bool_univalence.{u, v} (P : InternalPathSystem.{u, v})
+    (uaNot : P.PathSys (ULift.{u} Bool) (ULift.{u} Bool))
+    (hSwap : P.coeP uaNot (ULift.up false) = ULift.up true) :
+    (uaNot ≠ P.reflP (ULift.{u} Bool)) ∧
+    (HasGlobalUIP P → False) ∧
+    (¬ ∃ h : ULift.{u} Bool = ULift.{u} Bool,
+      (h ▸ (ULift.up false : ULift.{u} Bool)) = ULift.up true) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.uip_blocks_bool_univalence' does not depend on any axioms -/\n#guard_msgs in\n#print axioms uip_blocks_bool_univalence"
+]
+
+[body]
+lean_body = """
+  have hNe : uaNot ≠ P.reflP (ULift.{u} Bool) := by
+    intro hEq
+    have h1 : P.coeP (P.reflP (ULift.{u} Bool)) (ULift.up false) = ULift.up true :=
+      hEq ▸ hSwap
+    have h2 : (ULift.up false : ULift.{u} Bool) = ULift.up true :=
+      (P.coeP_refl (ULift.{u} Bool) (ULift.up false)).symm.trans h1
+    exact Bool.noConfusion (congrArg ULift.down h2)
+  refine ⟨hNe, fun hUIP => hNe (hUIP _ _ uaNot (P.reflP (ULift.{u} Bool))), ?_⟩
+  rintro ⟨h, hh⟩
+  cases h
+  exact Bool.noConfusion (congrArg ULift.down hh)
+"""
+tex = """
+\\begin{theorem}[Obstruction~I: Global $\\mathsf{UIP}$ Blocks Non-Trivial Boolean Univalence]\\label{ch09:thm:uip-blocks-bool-univalence}%
+\\uses{ch09:thm:bool-univalence-holonomy-cert,ch09:thm:cset-2ltt-univalence-and-consistency}%
+Let $\\mathtt{InternalPathSystem}.{u, v}$ consist of a universe-polymorphic path family $\\mathtt{PathSys} : \\mathsf{Type}\\,u \\to \\mathsf{Type}\\,u \\to \\mathsf{Type}\\,v$ equipped with $\\mathtt{reflP}$, coercion $\\mathtt{coeP}$, and $\\mathtt{coeP\\_refl}$. Purely constructively (stratum \\textbf{Emerald}, $0$ axioms), if $P$ carries a Boolean negation path $\\mathtt{uaNot} : \\mathtt{PathSys}\\,(\\mathsf{ULift}\\,\\mathbf{2})\\,(\\mathsf{ULift}\\,\\mathbf{2})$ satisfying $\\mathtt{coeP}\\,\\mathtt{uaNot}\\,\\langle\\mathsf{false}\\rangle = \\langle\\mathsf{true}\\rangle$ (as witnessed inside {{sym:twoltt-k}} by Theorem~\\ref{ch09:thm:bool-univalence-holonomy-cert} and inside {{sym:cset}} by Theorem~\\ref{ch09:thm:cset-2ltt-univalence-and-consistency}), then:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item $\\mathtt{uaNot} \\neq \\mathtt{reflP}(\\mathsf{ULift}\\,\\mathbf{2})$;
+  \\item adjoining global Uniqueness of Identity Proofs ($\\mathtt{HasGlobalUIP}\\,P$) derives $\\mathsf{False}$;
+  \\item no single-level {{sym:cic}} propositional equality $h : \\mathsf{ULift}\\,\\mathbf{2} = \\mathsf{ULift}\\,\\mathbf{2}$ can transport $\\langle\\mathsf{false}\\rangle$ to $\\langle\\mathsf{true}\\rangle$ ($\\neg\\exists h,\\, h_*\\langle\\mathsf{false}\\rangle = \\langle\\mathsf{true}\\rangle$)~\\cite{abcfhl2021,acks2023,voevodsky_hts2013}.
+\\end{enumerate}
+Thus collapsing the two-level boundary ${{sym:univ-f}}_\\ell \\Rightarrow {{sym:univ-s}}_\\ell$ back into single-level {{sym:cic}} immediately destroys computational univalence.
+\\end{theorem}
+\\begin{proof}
+Suppose $\\mathtt{uaNot} = \\mathtt{reflP}(\\mathsf{ULift}\\,\\mathbf{2})$. Transporting $\\mathtt{coeP}\\,\\mathtt{uaNot}\\,\\langle\\mathsf{false}\\rangle = \\langle\\mathsf{true}\\rangle$ along this equality and composing with $\\mathtt{coeP\\_refl}$ yields $\\langle\\mathsf{false}\\rangle = \\langle\\mathsf{true}\\rangle$, contradicting \\texttt{Bool.noConfusion}. Global $\\mathsf{UIP}$ equates $\\mathtt{uaNot}$ with $\\mathtt{reflP}$, yielding $\\mathsf{False}$. Finally, eliminating any $h : \\mathsf{ULift}\\,\\mathbf{2} = \\mathsf{ULift}\\,\\mathbf{2}$ via $\\mathsf{J}$ (\\texttt{cases h}) collapses $h_*\\langle\\mathsf{false}\\rangle$ to $\\langle\\mathsf{false}\\rangle$, again contradicting $\\langle\\mathsf{true}\\rangle$.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Cohomological / Spectral Obstruction", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.uip_blocks_bool_univalence"
+purpose = "Zero-axiom Lean 4 no-go theorem proving global UIP contradicts Bool-swap univalence holonomy"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "acks2023"
+locator = "Sec. 2.1--2.4, pp. 692--705"
+purpose = "Strict UIP vs. univalent fibrant level separation in two-level type theory"
+
+[edges]
+logical_dep = [
+  "ch09:thm:bool-univalence-holonomy-cert",
+  "ch09:thm:cset-2ltt-univalence-and-consistency"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []
