@@ -1,0 +1,941 @@
+{
+  "chapters": {
+    "0": {
+      "axes": [
+        "front_matter"
+      ],
+      "node_count": 2,
+      "node_ids": [
+        "front:prose:preface",
+        "front:tab:notation-stratification-glossary"
+      ],
+      "strata": {
+        "none": 2
+      },
+      "theme": "Front Matter: Preface & Master Notation/Stratification Glossary"
+    },
+    "ch01": {
+      "axes": [
+        "2ltt_tcb",
+        "meta_crm"
+      ],
+      "node_count": 33,
+      "node_ids": [
+        "vol1:def:doctrinal-philosophy",
+        "vol1:def:comparison-triple",
+        "vol1:def:residuum",
+        "sym:probe-suite",
+        "sym:trident-flows",
+        "ch01:prose:meta-crm-roadmap",
+        "ch01:def:essential-fiber-trident",
+        "ch01:thm:mode3-orbit-stabilizer-exactness",
+        "ch01:rem:trident-mode3-2ltt-bootstrap",
+        "ch01:def:probe-suite",
+        "ch01:def:adm-pareto-frontier",
+        "ch01:thm:scotoma-pareto-trichotomy",
+        "ch01:thm:flow-f1-threshold-order",
+        "ch01:cex:flow-f1-frontier-nonmonotone",
+        "ch01:tab:epistemic-probe-regimes",
+        "ch01:prop:extent-transversal-galois",
+        "ch01:def:touchstone-specific-gravity",
+        "ch01:prop:lt-stability-projsub",
+        "ch01:thm:flow-f2-four-rung-escalation",
+        "ch01:claim:kihara-ew-weihrauch-ltt-duality",
+        "ch01:prop:flow-f3-lt-partition-and-schism",
+        "ch01:thm:flow-f4-split-polarity-transport",
+        "sym:giraud-morita",
+        "ch01:prop:topological-no-schism",
+        "ch01:thm:zero-giraud-representation",
+        "ch01:thm:zero-giraud-living-zone-zorn",
+        "ch01:cex:p0-independent-of-p1-p5",
+        "ch01:prob:two-giraud-prototopos-nerve",
+        "ch01:def:operational-currencies",
+        "ch01:claim:abramsky-arboreal-coalgebra-numbers",
+        "ch01:thm:morita-resource-interleaving",
+        "ch01:cex:russells-socks-levelwise-morita-failure",
+        "ch01:tab:currencies-morita-ledger"
+      ],
+      "strata": {
+        "amber": 1,
+        "crimson": 2,
+        "emerald": 21,
+        "none": 9
+      },
+      "theme": "Overture: Epistemic Probe Calibration & Meta-CRM Residuum Calculus"
+    },
+    "ch02": {
+      "axes": [
+        "class_set"
+      ],
+      "node_count": 14,
+      "node_ids": [
+        "vol1:def:set-projection-fibration",
+        "vol1:prop:los-smuggles-gc",
+        "sym:class-set",
+        "ch02:prose:part1-ch02-roadmap",
+        "ch02:def:gb0-model-category",
+        "ch02:thm:three-way-pullback-failure",
+        "ch02:thm:def-left-adjoint-coreflection",
+        "ch02:prop:syntactic-conservative-pullback",
+        "ch02:prop:los-unbundling-independence",
+        "ch02:claim:easton-hod-unsplit-card",
+        "ch02:thm:williams-fixed-set-kaleidoscope",
+        "ch02:claim:gitman-etr-ord-fujimoto-contrast",
+        "ch02:claim:kelley-morse-freyd-kan-barrier",
+        "ch02:tab:vertical-class-spectrum"
+      ],
+      "strata": {
+        "emerald": 8,
+        "none": 6
+      },
+      "theme": "Minimal Definability, Fixed-Set Kaleidoscopes, and Def -| pi_Set"
+    },
+    "ch03": {
+      "axes": [
+        "class_set"
+      ],
+      "node_count": 15,
+      "node_ids": [
+        "vol1:prop:large-equiv-splitting",
+        "vol1:thm:glazer-nonconservativity",
+        "vol1:thm:quantitative-conservation",
+        "sym:piset-transgression",
+        "ch03:prose:ch03-transgression-roadmap",
+        "ch03:thm:anafunctor-vs-functorial-gc-splitting",
+        "ch03:prop:skeleton-quotient-choice-stratum",
+        "ch03:thm:felgner-kappa-closed-membrane",
+        "ch03:prop:glazer-hartogs-scott-surjection",
+        "ch03:claim:mathias-gb0-nonconservative-over-mac",
+        "ch03:claim:felgner76-foundation-free-dc-ord-leak",
+        "ch03:thm:piset-transgression-exactness",
+        "ch03:thm:two-valve-transgression-dichotomy",
+        "ch03:prob:morleyized-classifying-topos-transgression",
+        "ch03:tab:piset-four-quadrant-ledger"
+      ],
+      "strata": {
+        "crimson": 1,
+        "emerald": 8,
+        "none": 6
+      },
+      "theme": "Leray Transgression Along pi_Set & Horizontal Conservativity Breakdown"
+    },
+    "ch04": {
+      "axes": [
+        "ast_schemes"
+      ],
+      "node_count": 18,
+      "node_ids": [
+        "vol1:def:small-map-ambient",
+        "vol1:def:axis-vi-replacement",
+        "vol1:prop:etcs-colimit-escape",
+        "sym:ast-schemes",
+        "ch04:prose:part2-ch04-roadmap",
+        "ch04:thm:replacement-iff-covariant-powerset",
+        "ch04:prop:iterated-powerset-escape-guardrail",
+        "vol1:prop:pointillist-continuum",
+        "ch04:thm:pointillist-continuum-and-czf-split",
+        "ch04:claim:aczel-czf-kp-conservativity",
+        "ch04:prop:cohesive-aristotle-cantor-adjudication",
+        "ch04:claim:puritz-shelah-ultrafilter-sky-spectrum",
+        "ch04:prop:zariski-radical-frame-constructive",
+        "ch04:thm:prime-spectrum-krull-choice-gate",
+        "ch04:claim:blechschmidt-internal-zariski-serre-affineness",
+        "ch04:prop:borger-lambda-delta-two-prime",
+        "ch04:thm:waterhouse-fpqc-smallness-escape",
+        "ch04:tab:ast-valves-and-scheme-solvents"
+      ],
+      "strata": {
+        "crimson": 1,
+        "emerald": 11,
+        "none": 6
+      },
+      "theme": "Axis VI: Smallness Ideals, Scheme Solvents, & Pointillist Continua"
+    },
+    "ch05": {
+      "axes": [
+        "borel_unraveling"
+      ],
+      "node_count": 15,
+      "node_ids": [
+        "vol1:prob:open-15-borel-determinacy",
+        "vol1:claim:martin-borel-zc-zfcminus-pincer",
+        "sym:borel-unraveling",
+        "ch05:prose:ch05-borel-unraveling-roadmap",
+        "ch05:claim:abramsky-laure-reggio-em-unraveling",
+        "ch05:claim:oconghaile-cohomological-k-consistency",
+        "ch05:thm:covering-clopen-strategy-transfer",
+        "ch05:prop:open-game-determinacy-choice-gate",
+        "ch05:def:class-coalgebra-unraveling-system",
+        "ch05:thm:borel-unraveling-residuum-dichotomy",
+        "ch05:claim:friedman-martin-montalban-shore-calibration",
+        "ch05:rem:problem-15-resolution-audit",
+        "ch05:thm:potentialist-cut-isolation-and-overspill",
+        "ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum",
+        "ch05:tab:borel-unraveling-and-overspill-ledger"
+      ],
+      "strata": {
+        "crimson": 1,
+        "emerald": 6,
+        "none": 8
+      },
+      "theme": "Arboreal Game Comonads, Martin's Borel Unraveling, & Potentialist Overspill"
+    },
+    "ch06": {
+      "axes": [
+        "large_doctrines"
+      ],
+      "node_count": 16,
+      "node_ids": [
+        "vol1:thm:coshep-svc",
+        "vol1:rem:framed-equipments",
+        "sym:large-doctrines",
+        "ch06:prose:part3-ch06-roadmap",
+        "ch06:thm:pseudo-exact-completion-coshep-reversal",
+        "ch06:prop:pointbased-vs-generic-conceptual-completeness",
+        "ch06:claim:makkai-diliberti-conceptual-completeness-split",
+        "ch06:thm:adamek-chain-initial-algebra-calibration",
+        "ch06:claim:chorny-rosicky-class-accessible-gbc",
+        "ch06:thm:large-kan-impredicative-comprehension-barrier",
+        "ch06:prob:class-bousfield-pi11-calibration",
+        "ch06:prop:triviality-trap-and-chirality-obstruction",
+        "ch06:thm:orthogonality-reflector-vopenka-equivalence",
+        "ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder",
+        "ch06:claim:efimov-ramzi-lehner-motloc-barriers",
+        "ch06:tab:large-doctrines-vopenka-ledger"
+      ],
+      "strata": {
+        "emerald": 8,
+        "none": 8
+      },
+      "theme": "Large Doctrines, Transfinite Class Recursion, & the Vopenka Localization Wall"
+    },
+    "ch07": {
+      "axes": [
+        "inf_inf_calibration"
+      ],
+      "node_count": 17,
+      "node_ids": [
+        "vol1:prob:open-16-inf-inf-ladder",
+        "vol1:thm:ordinal-rank-completeness",
+        "vol1:thm:step-product-counterexample",
+        "sym:inf-inf-ladder",
+        "ch07:prose:ch07-inf-inf-calibration-roadmap",
+        "ch07:def:guarded-hom-rank-system",
+        "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency",
+        "ch07:prop:rank-omega-plus-one-requires-transfinite-step",
+        "ch07:claim:orw-gepner-heine-four-tier-ladder",
+        "ch07:claim:goldthorpe-initial-enr-and-henry-erratum",
+        "ch07:thm:coinductive-invertibility-dc-and-gc-split",
+        "ch07:thm:enr-iteration-etr-ord-vs-km-threshold",
+        "ch07:rem:problem-16-resolution-audit",
+        "ch07:thm:directed-loop-truncation-dichotomy",
+        "ch07:claim:heine-geiss-masuda-bpq-catsp-collapse",
+        "ch07:prob:directed-catsp-goodwillie-class-calibration",
+        "ch07:tab:four-tier-class-calibration-ledger"
+      ],
+      "strata": {
+        "emerald": 9,
+        "none": 8
+      },
+      "theme": "Four-Tier (infty,infty)-Localization Ladder & CatSp Calibration"
+    },
+    "ch08": {
+      "axes": [
+        "boffa_nu_anima"
+      ],
+      "node_count": 19,
+      "node_ids": [
+        "vol1:prob:open-17-piset-and-nu-anima",
+        "vol1:thm:axis-vii-foundation",
+        "vol1:prop:boffa-torsors",
+        "vol1:thm:permutation-topos",
+        "sym:boffa-decalage",
+        "ch08:prose:part4-ch08-roadmap",
+        "ch08:thm:wellfounded-initial-vs-terminal-bisimulation",
+        "ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity",
+        "ch08:prop:apg-bisimulation-quotient-afa-gate",
+        "ch08:claim:friedman1973-izf-nonext-and-bafa-models",
+        "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma",
+        "ch08:prop:guardrail1-discrete-a5-iac-separation",
+        "ch08:claim:schreier-ulam-kihara-permutation-atlas",
+        "ch08:thm:nu-anima-rieger-bernays-decalage",
+        "ch08:rem:problem-17b-resolution-audit",
+        "ch08:prop:perfect-kernel-abelianization-scotoma",
+        "ch08:claim:wall-d2-relation-gap-linearization-residuum",
+        "ch08:prob:higher-rieger-bernays-wreath-decalage",
+        "ch08:tab:axis7-boffa-anima-ledger"
+      ],
+      "strata": {
+        "amber": 1,
+        "emerald": 10,
+        "none": 8
+      },
+      "theme": "Axis VII: Aczel-Boffa Coalgebras, Rieger-Bernays Topoi, & nu P_Anima Decalage"
+    },
+    "ch09": {
+      "axes": [
+        "2ltt_tcb"
+      ],
+      "node_count": 43,
+      "node_ids": [
+        "sym:cubical-2ltt",
+        "ch09:prose:ch09-tcb-r1-roadmap",
+        "ch09:def:cartesian-2ltt-cofibration-calculus",
+        "ch09:prop:pure-kan-path-symmetry-cert",
+        "ch09:thm:bool-univalence-holonomy-cert",
+        "sym:anima-containers",
+        "ch09:prose:ch09-tcb-r2-containers",
+        "ch09:def:polynomial-anima-fixed-points",
+        "ch09:claim:gylterud-stenholm-veltri-predicative-mtypes",
+        "ch09:prop:wanima-wellfounded-separation-cert",
+        "ch09:prop:nu-anima-boffa-twocycle-bisim-cert",
+        "ch09:thm:nu-anima-quine-double-loop-cert",
+        "sym:cset-soundness",
+        "ch09:prose:ch09-tcb-r3-soundness-roadmap",
+        "ch09:thm:cofib-solver-presheaf-soundness",
+        "ch09:def:cart-cube-presheaf-kan-model",
+        "ch09:thm:cset-2ltt-univalence-and-consistency",
+        "ch09:thm:cset-nu-anima-loop-zmod2",
+        "ch09:thm:fuel-step-soundness-and-arena-consistency",
+        "ch09:thm:verified-cert-suite-presheaf-bridge",
+        "ch09:thm:hofmann-streicher-universe-holster",
+        "sym:cic-obstruction",
+        "ch09:thm:uip-blocks-bool-univalence",
+        "ch09:thm:pi0-pullback-delooping-defect",
+        "ch09:thm:el-skeleton-descent-iff-global-choice",
+        "ch09:prop:singleton-quarantine-and-resizing-gap",
+        "ch09:prop:universe-hierarchy-shift-noninjectivity",
+        "ch09:claim:kraus-dejong-2ltt-strict-cofibrations",
+        "ch09:claim:petrowitsch-maruyama-eltop-internal-language",
+        "vol1:rem:panorama-genre-signpost",
+        "ch09:rem:proof-tomography-genre-signpost",
+        "ch09:thm:nonminimal-transversal-compression-and-scotoma",
+        "ch09:prop:seesaw-frame-aperture-and-stasis-models",
+        "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+        "ch09:claim:corpus-tomography-seesaw-and-schism-case-study",
+        "ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+        "ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov",
+        "ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf",
+        "ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing",
+        "ch09:prob:strictification-inaccessible-reversal",
+        "ch09:prob:two-crm-class-unraveling-and-lax-descent",
+        "ch09:tab:cic-2ltt-and-volume2-atlas",
+        "ch09:prose:volume2-closing-epilogue"
+      ],
+      "strata": {
+        "amber": 6,
+        "crimson": 1,
+        "emerald": 11,
+        "none": 22,
+        "sapphire": 3
+      },
+      "theme": "Cartesian Cubical 2LTT, V-Univalence, CIC-vs-2LTT, 2-CRM, & Open Horizons"
+    }
+  },
+  "counts": {
+    "core_nodes": 192,
+    "lean_declarations": 890,
+    "owned_declarations": 896,
+    "symbols": 82,
+    "touchstone_grids": 6,
+    "twoltt_certificates": 6
+  },
+  "endpoints": {
+    "capsule_index": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/CAPSULE_INDEX.json",
+    "claims_skeleton": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/claims.skeleton.jsonl",
+    "croissant": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/croissant.json",
+    "declarations_lean4": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/declarations.lean4.jsonl",
+    "llms_txt": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/llms.txt",
+    "observatory": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
+    "touchstones_yoneda": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/touchstones.yoneda.jsonl"
+  },
+  "guardrails": [
+    {
+      "anchor": "rem:anchor-witnesses",
+      "id": "nom_not_iac",
+      "scope": "vol1",
+      "statement": "In Schanuel's nominal topos Nom = Cont(Sym(N)), LEM holds while IAC, AC_omega, and Proj_1 all fail: Nom |= LEM and Nom |/= IAC.",
+      "title": "Schanuel Nominal Topos Refutes Internal Choice"
+    },
+    {
+      "anchor": "HomotopyCRM.OrdinalRankCompleteness",
+      "id": "ordinal_rank_base",
+      "scope": "vol1",
+      "statement": "The base clause of ordinal rank completeness is rank(D) = 0 iff D is equivalent to its maximal subgroupoid D^simeq.",
+      "title": "Ordinal-Rank Zero Base Clause"
+    },
+    {
+      "anchor": "def:doctrinal-philosophy",
+      "id": "ltt_eff_muchnik_meets",
+      "scope": "vol1",
+      "statement": "In the Lawvere-Tierney topology lattice LTT(Eff), non-trivial Muchnik meets strictly dominate the identity topology: j_{O_1} /\\ j_{O_2} > id_Omega.",
+      "title": "Muchnik Meets in the Effective Topos Sublattice"
+    },
+    {
+      "anchor": "ch:choice-atlas",
+      "id": "global_section_dc",
+      "scope": "vol1",
+      "statement": "Global-section Dependent Choice (DC) is formulated via epic first projection pr_1 : R ->> X.",
+      "title": "Global-Section Dependent Choice via Epic First Projection"
+    },
+    {
+      "anchor": "ch:sets-residuum",
+      "id": "cumulative_hierarchy_strict_inclusion",
+      "scope": "vol1",
+      "statement": "The finite-iterated powerset of N is strictly contained in V_{omega+omega} = union_n P^n(V_omega), separating Zermelo boundedness from full replacement.",
+      "title": "Strict Inclusion Below V_{omega+omega}"
+    },
+    {
+      "anchor": "ch09",
+      "id": "eltop_chosen_vs_existential",
+      "scope": "vol2_2crm_eltop",
+      "statement": "Explicit cumulative hierarchies (S_n, u_n)_{n in N} are NOT equivalent to existential HasEnoughUniverses: distinct shifts p^{(+d)} yield pairwise non-bijective level-0 carriers (ch09:prop:universe-hierarchy-shift-noninjectivity), and finite-k truncations hit top-level E_UNIV_OOB.",
+      "title": "ElTop_infty Chosen vs. Existential Universes"
+    },
+    {
+      "anchor": "ch09",
+      "id": "cic_uip_vs_2ltt_univalence",
+      "scope": "vol2_2crm_eltop",
+      "statement": "Global UIP collapses U^f_l into U^s_l and refutes Boolean univalence (ch09:thm:uip-blocks-bool-univalence); Lean 4 validates 2LTT univalence externally in cSet/KernelArena, not internally in CIC, and ElSkel descent requires uniform Global Choice (ch09:thm:el-skeleton-descent-iff-global-choice).",
+      "title": "Global UIP & CIC vs. External 2LTT Univalence"
+    },
+    {
+      "anchor": "ch09",
+      "id": "two_crm_nonprincipal_cocycle",
+      "scope": "vol2_2crm_eltop",
+      "statement": "Proof-level 2-CRM is NOT principal like 1-CRM geometric axioms: positive relational homomorphisms over Russell's socks carry an overlap Z/2Z cocycle (f_id^-1 o f_swap = Bool.not != id) obstructing any total single-valued covariant relation (ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis).",
+      "title": "Proof-Level 2-CRM Non-Principality Cocycle"
+    },
+    {
+      "anchor": "ch09",
+      "id": "two_crm_lax_comma_vs_symmetric_pullback",
+      "scope": "vol2_2crm_eltop",
+      "statement": "Symmetric 2-pullbacks collapse on Q_Y = {u_1, u_2 <= f_1, f_2} (stalkwise bijections force y_1 = y_2); recovering Bool.not holonomy and the universal comonadic Giraud kernel requires directed lax comma descent (p downarrow p) (ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis, ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology).",
+      "title": "Lax Comma Descent vs. Collapsed Symmetric 2-Pullback"
+    },
+    {
+      "anchor": "ch09",
+      "id": "two_crm_baer_vs_bitorsor_and_proof_mining",
+      "scope": "vol2_2crm_eltop",
+      "statement": "Abelian degree-2 Baer sums ((2 -> 2) ~= U_2 + (U_1 + U_2), Borromean V_4 cancellation) do NOT generalize naively to degree n >= 3 (requiring inner-twisted bitorsors and Disc(U) = Fr_n(U)/A_n), and off-diagonal Conf_2(U) count bounds do NOT give effective diagonal Delta_U heights (Sigma^0_1-LEM barrier) (ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology).",
+      "title": "Degree-2 Baer Sums vs. Bitorsors & Proof-Mining Barriers"
+    }
+  ],
+  "project": {
+    "author": "James F. Walters",
+    "citation_date": "2026-12-20",
+    "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
+    "lean_export_branch": "lean-export",
+    "lean_toolchain": "leanprover/lean4:v4.28.0",
+    "license": "CC-BY-4.0",
+    "pages_base_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2",
+    "subtitle": "Universes, Classes, and Higher Fixed Points",
+    "title": "Categorical Reverse Mathematics — Volume II",
+    "version": "1.0.2",
+    "vol1_concept_doi": "10.5281/zenodo.24238086",
+    "vol1_pinned_head": "61de48cd",
+    "zenodo_concept_doi": "10.5281/zenodo.25460784"
+  },
+  "schema": "vol2.yoneda_ai_capsule_index.v1",
+  "strata": {
+    "amber": 8,
+    "crimson": 6,
+    "emerald": 92,
+    "none": 83,
+    "sapphire": 3
+  },
+  "symbols": [
+    {
+      "description": "Modal S4 Apodictic Closure interior under stability monoid Sigma",
+      "key": "apodictic",
+      "latex": "\\ensuremath{\\Box_\\Sigma}",
+      "node_id": "sym:trident-flows"
+    },
+    {
+      "description": "Predicative class-set ambient pairing a regular class category C with small maps S",
+      "key": "ast-pair",
+      "latex": "\\ensuremath{(\\mathcal{C}, \\mathcal{S})}",
+      "node_id": "sym:ast-schemes"
+    },
+    {
+      "description": "Cartesian cube site generated by finite dimension contexts and diagonal/face/degeneracy maps",
+      "key": "box-cart",
+      "latex": "\\ensuremath{\\square_{\\mathrm{cart}}}",
+      "node_id": "sym:cset-soundness"
+    },
+    {
+      "description": "S4 potentialist necessity across end-/top-extension Kripke worlds",
+      "key": "box-ext",
+      "latex": "\\ensuremath{\\Box_{\\mathrm{ext}}}",
+      "node_id": "sym:borel-unraveling"
+    },
+    {
+      "description": "Delooping groupoid / classifying space of Z/2Z",
+      "key": "bz2",
+      "latex": "\\ensuremath{B(\\mathbb{Z}/2\\mathbb{Z})}",
+      "node_id": "sym:cic-obstruction"
+    },
+    {
+      "description": "Skeletal category of small cardinal representatives",
+      "key": "card-cat",
+      "latex": "\\ensuremath{\\mathbf{Card}}",
+      "node_id": "sym:piset-transgression"
+    },
+    {
+      "description": "Tier 3 coinductively complete / ICaTT E_1-local (infty,infty)-categories",
+      "key": "cat-coind",
+      "latex": "\\ensuremath{\\mathrm{Cat}^{\\mathrm{coind}}_{(\\infty,\\infty)}}",
+      "node_id": "sym:inf-inf-ladder"
+    },
+    {
+      "description": "Tier 1 Postnikov-complete weak (infty,infty)-categories C ~= RL(C)",
+      "key": "cat-l",
+      "latex": "\\ensuremath{\\mathrm{Cat}^L_{(\\infty,\\infty)}}",
+      "node_id": "sym:inf-inf-ladder"
+    },
+    {
+      "description": "Locally finite-dimensional (infty,infty)-categories with bounded hom-depth < omega",
+      "key": "cat-le-omega",
+      "latex": "\\ensuremath{\\mathrm{Cat}_{\\le \\omega}}",
+      "node_id": "sym:inf-inf-ladder"
+    },
+    {
+      "description": "Tier 2 Street-Verity omega-complete (infty,infty)-categories (local wrt W_omega)",
+      "key": "cat-omega",
+      "latex": "\\ensuremath{\\mathrm{Cat}^\\omega_{(\\infty,\\infty)}}",
+      "node_id": "sym:inf-inf-ladder"
+    },
+    {
+      "description": "Tier 4 right-truncation inductive limit lim_n Cat_{(infty,n)}",
+      "key": "cat-r",
+      "latex": "\\ensuremath{\\mathrm{Cat}^R_{(\\infty,\\infty)}}",
+      "node_id": "sym:inf-inf-ladder"
+    },
+    {
+      "description": "Directed categorical spectra stabilized with respect to directed suspension/loops",
+      "key": "catsp",
+      "latex": "\\ensuremath{\\mathbf{CatSp}}",
+      "node_id": "sym:inf-inf-ladder"
+    },
+    {
+      "description": "Calculus of Inductive Constructions (strictly single-level meta-theory with UIP)",
+      "key": "cic",
+      "latex": "\\ensuremath{\\mathrm{CIC}}",
+      "node_id": "sym:cic-obstruction"
+    },
+    {
+      "description": "Cartesian cofibration lattice generated by dimension equations",
+      "key": "cofib-lat",
+      "latex": "\\ensuremath{\\mathbb{F}}",
+      "node_id": "sym:cubical-2ltt"
+    },
+    {
+      "description": "Schanuel / Rieger-Bernays permutation topos of continuous Sym(Q_0)-sets",
+      "key": "cont-sym",
+      "latex": "\\ensuremath{\\mathbf{Cont}(\\mathrm{Sym}(Q_0))}",
+      "node_id": "sym:boffa-decalage"
+    },
+    {
+      "description": "Category of Cartesian cubical sets (presheaves on the Cartesian cube category)",
+      "key": "cset",
+      "latex": "\\ensuremath{\\mathbf{cSet}}",
+      "node_id": "sym:cset-soundness"
+    },
+    {
+      "description": "Aczel-Myhill Constructive Zermelo-Fraenkel set theory",
+      "key": "czf",
+      "latex": "\\ensuremath{\\mathsf{CZF}}",
+      "node_id": "sym:ast-schemes"
+    },
+    {
+      "description": "Ordinal-length transfinite Dependent Choice schema",
+      "key": "dc-ord",
+      "latex": "\\ensuremath{\\mathsf{DC}_{\\mathrm{Ord}}}",
+      "node_id": "sym:piset-transgression"
+    },
+    {
+      "description": "Minimal first-order parameter-definable class expansion functor",
+      "key": "def-functor",
+      "latex": "\\ensuremath{\\mathrm{Def}}",
+      "node_id": "sym:class-set"
+    },
+    {
+      "description": "2-category of large doctrines and morphism-preserving doctrinal 2-functors",
+      "key": "doct-2cat",
+      "latex": "\\ensuremath{\\mathbf{Doct}}",
+      "node_id": "sym:large-doctrines"
+    },
+    {
+      "description": "Horizontal leakage / transgression operator along pi_Set",
+      "key": "dset",
+      "latex": "\\ensuremath{d_{\\mathrm{Set}}}",
+      "node_id": "sym:piset-transgression"
+    },
+    {
+      "description": "k-round Ehrenfeucht-Fraisse game comonad",
+      "key": "ef-comonad",
+      "latex": "\\ensuremath{\\mathbb{E}_k}",
+      "node_id": "sym:giraud-morita"
+    },
+    {
+      "description": "k-round Ehrenfeucht-Fraisse equivalence relation",
+      "key": "ef-equiv",
+      "latex": "\\ensuremath{\\equiv_k^{\\mathbb{E}}}",
+      "node_id": "sym:giraud-morita"
+    },
+    {
+      "description": "Eilenberg-Moore category of coalgebras of a game comonad",
+      "key": "em-cat",
+      "latex": "\\ensuremath{\\mathbf{EM}}",
+      "node_id": "sym:borel-unraveling"
+    },
+    {
+      "description": "Elementary Transfinite Recursion of length Ord",
+      "key": "etr-ord",
+      "latex": "\\ensuremath{\\mathsf{ETR}_{\\mathrm{Ord}}}",
+      "node_id": "sym:class-set"
+    },
+    {
+      "description": "Carboni-Vitale exact completion on a finite-limit / pseudo-equivalence category",
+      "key": "ex-lex",
+      "latex": "\\ensuremath{(-)_{\\mathrm{ex/lex}}}",
+      "node_id": "sym:large-doctrines"
+    },
+    {
+      "description": "Faithfully flat quasi-compact Grothendieck topology",
+      "key": "fpqc",
+      "latex": "\\ensuremath{\\mathrm{fpqc}}",
+      "node_id": "sym:ast-schemes"
+    },
+    {
+      "description": "Replacement-free Bernays-Godel class theory over Zermelo set theory Z",
+      "key": "gb0",
+      "latex": "\\ensuremath{\\mathsf{GB}_0}",
+      "node_id": "sym:class-set"
+    },
+    {
+      "description": "Bernays-Godel class theory with Replacement and set-level Choice",
+      "key": "gbc",
+      "latex": "\\ensuremath{\\mathsf{GBC}}",
+      "node_id": "sym:class-set"
+    },
+    {
+      "description": "Replacement-free Bernays-Godel class theory with set-level Choice",
+      "key": "gbc0",
+      "latex": "\\ensuremath{\\mathsf{GBC}_0}",
+      "node_id": "sym:piset-transgression"
+    },
+    {
+      "description": "Homotopy fiber / essential fiber functor",
+      "key": "hofib",
+      "latex": "\\ensuremath{\\mathrm{hofib}}",
+      "node_id": "sym:trident-flows"
+    },
+    {
+      "description": "Standard well-founded initial cut inside a potentially nonstandard model",
+      "key": "istd",
+      "latex": "\\ensuremath{I_{\\mathrm{std}}}",
+      "node_id": "sym:borel-unraveling"
+    },
+    {
+      "description": "Friedman's non-extensional intuitionistic Zermelo-Fraenkel set theory",
+      "key": "izf-nonext",
+      "latex": "\\ensuremath{\\mathsf{IZF}_{\\mathrm{non\\text{-}ext}}}",
+      "node_id": "sym:boffa-decalage"
+    },
+    {
+      "description": "Extensivity Grothendieck topology / finite-product multiplicativity regime",
+      "key": "j-ext",
+      "latex": "\\ensuremath{J_{\\mathrm{ext}}}",
+      "node_id": "sym:giraud-morita"
+    },
+    {
+      "description": "Cartesian Kan line coercion operator",
+      "key": "kan-coe",
+      "latex": "\\ensuremath{\\mathrm{coe}}",
+      "node_id": "sym:cubical-2ltt"
+    },
+    {
+      "description": "Cartesian homogeneous Kan composition operator",
+      "key": "kan-hcom",
+      "latex": "\\ensuremath{\\mathrm{hcom}}",
+      "node_id": "sym:cubical-2ltt"
+    },
+    {
+      "description": "Class-to-set small strategy descent comparison map for Martin unraveling coalgebras",
+      "key": "kappa-det",
+      "latex": "\\ensuremath{\\kappa_{\\mathrm{Det}}}",
+      "node_id": "sym:borel-unraveling"
+    },
+    {
+      "description": "Impredicative Kelley-Morse second-order class theory",
+      "key": "km",
+      "latex": "\\ensuremath{\\mathsf{KM}}",
+      "node_id": "sym:class-set"
+    },
+    {
+      "description": "Pointwise left Kan extension",
+      "key": "lan",
+      "latex": "\\ensuremath{\\mathrm{Lan}}",
+      "node_id": "sym:large-doctrines"
+    },
+    {
+      "description": "Category of two-sorted GB_0 class-set models and elementary morphisms",
+      "key": "mod-gb0",
+      "latex": "\\ensuremath{\\mathbf{Mod}(\\mathsf{GB}_0)}",
+      "node_id": "sym:class-set"
+    },
+    {
+      "description": "Modal game comonad of bounded bisimulation depth k",
+      "key": "modal-comonad",
+      "latex": "\\ensuremath{\\mathbb{M}_k}",
+      "node_id": "sym:borel-unraveling"
+    },
+    {
+      "description": "Efimov-Ramzi category of localizing motives of dualizable stable categories",
+      "key": "mot-loc",
+      "latex": "\\ensuremath{\\mathbf{Mot}^{\\mathrm{loc}}}",
+      "node_id": "sym:large-doctrines"
+    },
+    {
+      "description": "Well-founded iterative multiset initial algebra (WAnima)",
+      "key": "mu-anima",
+      "latex": "\\ensuremath{\\mu\\mathcal{P}_{\\mathrm{Anima}}}",
+      "node_id": "sym:anima-containers"
+    },
+    {
+      "description": "von Neumann-Bernays-Godel class theory (GBC + Global Choice)",
+      "key": "nbg",
+      "latex": "\\ensuremath{\\mathsf{NBG}}",
+      "node_id": "sym:class-set"
+    },
+    {
+      "description": "Foundation-free NBG class theory with Global Choice",
+      "key": "nbg-noreg",
+      "latex": "\\ensuremath{\\mathsf{NBG}_{\\neg\\mathrm{Reg}}}",
+      "node_id": "sym:piset-transgression"
+    },
+    {
+      "description": "Non-well-founded univalent multiset terminal coalgebra (NuAnima)",
+      "key": "nu-anima",
+      "latex": "\\ensuremath{\\nu\\mathcal{P}_{\\mathrm{Anima}}}",
+      "node_id": "sym:anima-containers"
+    },
+    {
+      "description": "Directed loop functor (delooping shift on pointed (infty,infty)-categories)",
+      "key": "omega-dir",
+      "latex": "\\ensuremath{\\Omega^{\\mathrm{dir}}}",
+      "node_id": "sym:inf-inf-ladder"
+    },
+    {
+      "description": "Predicative inner fibrant proposition classifier in KernelArena",
+      "key": "omega-f",
+      "latex": "\\ensuremath{\\Omega^f}",
+      "node_id": "sym:cic-obstruction"
+    },
+    {
+      "description": "Small-branching polynomial endofunctor Sigma^f (A : U^f_l), (A ->^f X)",
+      "key": "p-anima",
+      "latex": "\\ensuremath{\\mathcal{P}_{\\mathrm{Anima}}}",
+      "node_id": "sym:anima-containers"
+    },
+    {
+      "description": "Minimal Pareto residuum frontier",
+      "key": "pareto-res",
+      "latex": "\\ensuremath{\\mathrm{Res}_{\\mathcal{P}}^{\\min}}",
+      "node_id": "sym:probe-suite"
+    },
+    {
+      "description": "k-pebble game comonad",
+      "key": "pebble-comonad",
+      "latex": "\\ensuremath{\\mathbb{P}_k}",
+      "node_id": "sym:giraud-morita"
+    },
+    {
+      "description": "Category of doctrinal philosophies and 2-Chu morphisms",
+      "key": "phil-cat",
+      "latex": "\\ensuremath{\\mathbf{Phil}}",
+      "node_id": "sym:trident-flows"
+    },
+    {
+      "description": "Path-component set-truncation quotient functor",
+      "key": "pi0",
+      "latex": "\\ensuremath{\\pi_0}",
+      "node_id": "sym:cic-obstruction"
+    },
+    {
+      "description": "Forgetful class-to-set base projection functor",
+      "key": "piset",
+      "latex": "\\ensuremath{\\pi_{\\mathrm{Set}}}",
+      "node_id": "sym:class-set"
+    },
+    {
+      "description": "Calibrated epistemic probe suite",
+      "key": "probe-suite",
+      "latex": "\\ensuremath{\\mathcal{P}}",
+      "node_id": "sym:probe-suite"
+    },
+    {
+      "description": "Hereditary subterminal projectivity (Supports Split SS)",
+      "key": "proj-sub",
+      "latex": "\\ensuremath{\\mathrm{Proj}_{\\mathrm{sub}}}",
+      "node_id": "sym:trident-flows"
+    },
+    {
+      "description": "Joyal-Moerdijk small-powerclass functor on (C, S)",
+      "key": "ps-func",
+      "latex": "\\ensuremath{\\mathcal{P}_{\\mathcal{S}}}",
+      "node_id": "sym:ast-schemes"
+    },
+    {
+      "description": "Presheaf topos over the Cartesian cube category",
+      "key": "psh-cart",
+      "latex": "\\ensuremath{\\mathbf{PSh}(\\square_{\\mathrm{cart}})}",
+      "node_id": "sym:cset-soundness"
+    },
+    {
+      "description": "Two-fold Quine multiset coalgebra element witnessing Z/2Z loop holonomy",
+      "key": "quine-pair",
+      "latex": "\\ensuremath{[q, q]}",
+      "node_id": "sym:anima-containers"
+    },
+    {
+      "description": "Pointwise right Kan extension",
+      "key": "ran",
+      "latex": "\\ensuremath{\\mathrm{Ran}}",
+      "node_id": "sym:large-doctrines"
+    },
+    {
+      "description": "Left semantic denotation bracket into Cartesian cubical presheaves",
+      "key": "sem-l",
+      "latex": "\\ensuremath{\\llbracket}",
+      "node_id": "sym:cset-soundness"
+    },
+    {
+      "description": "Right semantic denotation bracket into Cartesian cubical presheaves",
+      "key": "sem-r",
+      "latex": "\\ensuremath{\\rrbracket}",
+      "node_id": "sym:cset-soundness"
+    },
+    {
+      "description": "Boldface Borel pointclass prefix",
+      "key": "sigma-borel",
+      "latex": "\\ensuremath{\\mathbf{\\Sigma}^0}",
+      "node_id": "sym:borel-unraveling"
+    },
+    {
+      "description": "Skeletal representative descent functor over equipollence quotients",
+      "key": "skel-type",
+      "latex": "\\ensuremath{\\mathrm{Skeleton}}",
+      "node_id": "sym:cic-obstruction"
+    },
+    {
+      "description": "Touchstone Specific Gravity ratio invariant",
+      "key": "spec-grav",
+      "latex": "\\ensuremath{\\mathrm{SG}}",
+      "node_id": "sym:trident-flows"
+    },
+    {
+      "description": "Odd-cardinality finite Quine-atom parity torsor over EvenFinset(Q_0)",
+      "key": "t-odd",
+      "latex": "\\ensuremath{\\mathcal{T}_{\\mathrm{odd}}(Q_0)}",
+      "node_id": "sym:boffa-decalage"
+    },
+    {
+      "description": "First filtration index where Assertoric Closure becomes probe-closed (Dogma)",
+      "key": "tdogma",
+      "latex": "\\ensuremath{t_{\\mathrm{dogma}}}",
+      "node_id": "sym:probe-suite"
+    },
+    {
+      "description": "First filtration index establishing an Aperture",
+      "key": "twake",
+      "latex": "\\ensuremath{t_{\\mathrm{wake}}}",
+      "node_id": "sym:probe-suite"
+    },
+    {
+      "description": "Ordered-pair double cover over unordered Quine twins in Cont(Sym(Q_0))/[Q_0]^2",
+      "key": "twin-cover",
+      "latex": "\\ensuremath{Q_0^{\\#(2)} \\twoheadrightarrow [Q_0]^2}",
+      "node_id": "sym:boffa-decalage"
+    },
+    {
+      "description": "Two-level type theory at universe depth ceiling k separating fibrant U^f and strict U^s",
+      "key": "twoltt-k",
+      "latex": "\\ensuremath{\\mathrm{2LTT}_k}",
+      "node_id": "sym:cic-obstruction"
+    },
+    {
+      "description": "Open leakage locus in the Lindenbaum/Stone frame",
+      "key": "uleak",
+      "latex": "\\ensuremath{U_{\\mathrm{leak}}}",
+      "node_id": "sym:piset-transgression"
+    },
+    {
+      "description": "Inner fibrant univalent universe hierarchy",
+      "key": "univ-f",
+      "latex": "\\ensuremath{\\mathcal{U}^f}",
+      "node_id": "sym:cubical-2ltt"
+    },
+    {
+      "description": "Outer strict universe hierarchy satisfying UIP",
+      "key": "univ-s",
+      "latex": "\\ensuremath{\\mathcal{U}^s}",
+      "node_id": "sym:cubical-2ltt"
+    },
+    {
+      "description": "Aczel Anti-Foundation universe isomorphic to terminal coalgebra nu P_S",
+      "key": "v-afa",
+      "latex": "\\ensuremath{V_{\\mathsf{AFA}}}",
+      "node_id": "sym:boffa-decalage"
+    },
+    {
+      "description": "Boffa Anti-Foundation universe admitting proper-class many distinct Quine atoms",
+      "key": "v-bafa",
+      "latex": "\\ensuremath{V_{\\mathsf{BAFA}}}",
+      "node_id": "sym:boffa-decalage"
+    },
+    {
+      "description": "Well-founded cumulative ZF universe isomorphic to mu P_S",
+      "key": "v-zf",
+      "latex": "\\ensuremath{V_{\\mathsf{ZF}}}",
+      "node_id": "sym:boffa-decalage"
+    },
+    {
+      "description": "Vopenka's Principle",
+      "key": "vp",
+      "latex": "\\ensuremath{\\mathsf{VP}}",
+      "node_id": "sym:large-doctrines"
+    },
+    {
+      "description": "Voevodsky-style univalence V-type glueing an equivalence along a dimension",
+      "key": "vtype",
+      "latex": "\\ensuremath{\\mathsf{V}}",
+      "node_id": "sym:cubical-2ltt"
+    },
+    {
+      "description": "Yoneda embedding of Cartesian cubes into Cartesian cubical presheaves",
+      "key": "yoneda-cube",
+      "latex": "\\ensuremath{\\mathbf{y}}",
+      "node_id": "sym:cset-soundness"
+    },
+    {
+      "description": "Constructive Zariski radical frame / locale of a commutative ring",
+      "key": "zar-loc",
+      "latex": "\\ensuremath{\\mathcal{L}_{\\mathrm{Zar}}}",
+      "node_id": "sym:ast-schemes"
+    },
+    {
+      "description": "Zermelo-Fraenkel set theory with Choice minus the Power Set axiom",
+      "key": "zfc-minus",
+      "latex": "\\ensuremath{\\mathsf{ZFC}^-}",
+      "node_id": "sym:ast-schemes"
+    },
+    {
+      "description": "Foundation-free ZFC set theory (with Collection)",
+      "key": "zfc-noreg",
+      "latex": "\\ensuremath{\\mathsf{ZFC}_{\\neg\\mathrm{Reg}}}",
+      "node_id": "sym:piset-transgression"
+    }
+  ]
+}

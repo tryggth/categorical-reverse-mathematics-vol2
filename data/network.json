@@ -4,7 +4,8 @@
     "working_title": "Categorical Reverse Mathematics \u2014 Volume II",
     "working_subtitle": "Universes, Classes, and Higher Fixed Points",
     "title_locked": true,
-    "version": "1.0.1",
+    "version": "1.0.2",
+    "citation_date": "2026-12-20",
     "author": "James F. Walters",
     "location": "Port Townsend, Washington",
     "license": "CC BY 4.0",
@@ -15,8 +16,8 @@
     "vol1_concept_doi": "10.5281/zenodo.24238086",
     "zenodo_concept_doi": "10.5281/zenodo.25460784",
     "zenodo_github_badge_id": "1472558555",
-    "phase": "Point Release v1.0.1 (Zenodo Concept DOI Stamped)",
-    "active_slice": "Monograph Title Locked & Zenodo Concept DOI Stamped (v1.0.1)",
+    "phase": "Point Release v1.0.2 (Yoneda AI Capsule & Discovery Hooks)",
+    "active_slice": "Yoneda AI Capsule, Self-Hosted Badge, & AI Math Search Discovery Hooks (v1.0.2)",
     "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
     "repo_url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2",
     "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
@@ -10053,7 +10054,7 @@
       "cert_path": "",
       "cert_sha256": "",
       "verified_at_utc": "",
-      "spec_hash": "fccb83a028d798902b9bf10c894daee46757aa15e2fe4219a01a6c106e381210",
+      "spec_hash": "781fe8a103bb18773531dbbffe6298169b3221719751bffc62434cbdedea0170",
       "body_hash": "6e864faf974a4055f08aa74b00c13a74789946a33ab199716f636d718b6f6b0f",
       "grounding_hash": "0ac689f7c498f3dbee304dbd36dd54f8fa5b52560f085a74807cc568ea00a21f",
       "taint_status": "CLEAN",
@@ -10076,7 +10077,8 @@
           "README.md",
           "PROCESS.md",
           "ROADMAP.md",
-          "CITATION.cff"
+          "CITATION.cff",
+          "llms.txt"
         ]
       },
       "issue": null
@@ -10101,7 +10103,7 @@
       "cert_path": "",
       "cert_sha256": "",
       "verified_at_utc": "",
-      "spec_hash": "f466917e90791cfede2140c38e2ce6b720b79cc15b745abf005b51359c71c408",
+      "spec_hash": "93a2182d6c0ccf37187d48f36d638d60a5f7b10d366f4eef91ed56bf9a27d29c",
       "body_hash": "6e864faf974a4055f08aa74b00c13a74789946a33ab199716f636d718b6f6b0f",
       "grounding_hash": "0ac689f7c498f3dbee304dbd36dd54f8fa5b52560f085a74807cc568ea00a21f",
       "taint_status": "CLEAN",
@@ -10123,7 +10125,14 @@
         "published_paths": [
           "index.html",
           "data/network.json",
-          "badges/observatory.svg"
+          "badges/observatory.svg",
+          "badges/ai_capsule.svg",
+          "llms.txt",
+          "ai/CAPSULE_INDEX.json",
+          "ai/claims.skeleton.jsonl",
+          "ai/declarations.lean4.jsonl",
+          "ai/touchstones.yoneda.jsonl",
+          "ai/croissant.json"
         ],
         "outputs": [
           "build/gh_pages/index.html",
@@ -10131,6 +10140,14 @@
           "build/gh_pages/app.js",
           "build/gh_pages/data/network.json",
           "build/gh_pages/badges/observatory.svg",
+          "build/gh_pages/badges/ai_capsule.svg",
+          "build/gh_pages/llms.txt",
+          "build/gh_pages/ai/CAPSULE_INDEX.json",
+          "build/gh_pages/ai/claims.skeleton.jsonl",
+          "build/gh_pages/ai/declarations.lean4.jsonl",
+          "build/gh_pages/ai/touchstones.yoneda.jsonl",
+          "build/gh_pages/ai/croissant.json",
+          "build/crm_vol2_yoneda_ai_capsule.tar.gz",
           "build/gh_pages/.nojekyll"
         ]
       },
@@ -25767,10 +25784,11 @@
         "README.md",
         "PROCESS.md",
         "ROADMAP.md",
-        "CITATION.cff"
+        "CITATION.cff",
+        "llms.txt"
       ],
-      "cone_hash": "d4b19c7a69b6a6f937d691b25fab4ab728968a227f7f01c5eac1eb87a31bfecb",
-      "locked_cone_hash": "d4b19c7a69b6a6f937d691b25fab4ab728968a227f7f01c5eac1eb87a31bfecb",
+      "cone_hash": "a5927f96ef1a9fe84b2f293b3994aa0d6c2460ce481f82284a629c081e7b9436",
+      "locked_cone_hash": "a5927f96ef1a9fe84b2f293b3994aa0d6c2460ce481f82284a629c081e7b9436",
       "pub_status": "CLEAN",
       "pub_reason": "",
       "published_paths": []
@@ -25786,16 +25804,31 @@
         "build/gh_pages/app.js",
         "build/gh_pages/data/network.json",
         "build/gh_pages/badges/observatory.svg",
+        "build/gh_pages/badges/ai_capsule.svg",
+        "build/gh_pages/llms.txt",
+        "build/gh_pages/ai/CAPSULE_INDEX.json",
+        "build/gh_pages/ai/claims.skeleton.jsonl",
+        "build/gh_pages/ai/declarations.lean4.jsonl",
+        "build/gh_pages/ai/touchstones.yoneda.jsonl",
+        "build/gh_pages/ai/croissant.json",
+        "build/crm_vol2_yoneda_ai_capsule.tar.gz",
         "build/gh_pages/.nojekyll"
       ],
-      "cone_hash": "b3249cd854bfea8a02c6a48eeea73552b040f3a4d27e5da490155264f9083dcb",
-      "locked_cone_hash": "b3249cd854bfea8a02c6a48eeea73552b040f3a4d27e5da490155264f9083dcb",
+      "cone_hash": "98b1316a4aebb9356ccb3227e319c028e5fc60a19165d25483ee5e7b3cc98f7f",
+      "locked_cone_hash": "98b1316a4aebb9356ccb3227e319c028e5fc60a19165d25483ee5e7b3cc98f7f",
       "pub_status": "CLEAN",
       "pub_reason": "",
       "published_paths": [
         "index.html",
         "data/network.json",
-        "badges/observatory.svg"
+        "badges/observatory.svg",
+        "badges/ai_capsule.svg",
+        "llms.txt",
+        "ai/CAPSULE_INDEX.json",
+        "ai/claims.skeleton.jsonl",
+        "ai/declarations.lean4.jsonl",
+        "ai/touchstones.yoneda.jsonl",
+        "ai/croissant.json"
       ]
     },
     {
@@ -25807,8 +25840,8 @@
         "build/tex/crm_vol2_monograph.pdf",
         "build/gh_pages/pdfs/crm_vol2_monograph.pdf"
       ],
-      "cone_hash": "a388038e43d59cfbfe6d2027f20c1ae7f971dec546877f447338e070200aecf6",
-      "locked_cone_hash": "a388038e43d59cfbfe6d2027f20c1ae7f971dec546877f447338e070200aecf6",
+      "cone_hash": "5fd23e0037aacec8de5f7f624c42ac2cf0292527c70ddd39164e45d59ae22f20",
+      "locked_cone_hash": "5fd23e0037aacec8de5f7f624c42ac2cf0292527c70ddd39164e45d59ae22f20",
       "pub_status": "CLEAN",
       "pub_reason": "",
       "published_paths": [
@@ -25824,8 +25857,8 @@
         "build/tex/crm_vol2_claims_ledger.pdf",
         "build/gh_pages/pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "cone_hash": "c9874a36419bcc69b86a2a6f173a86215368b6c190ddcca28fb7a6277b893a71",
-      "locked_cone_hash": "c9874a36419bcc69b86a2a6f173a86215368b6c190ddcca28fb7a6277b893a71",
+      "cone_hash": "910b48fcf16ce8b4c264408747678c8036b70451ddaefaaccba75ef13017d5b8",
+      "locked_cone_hash": "910b48fcf16ce8b4c264408747678c8036b70451ddaefaaccba75ef13017d5b8",
       "pub_status": "CLEAN",
       "pub_reason": "",
       "published_paths": [
