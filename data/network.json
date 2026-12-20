@@ -21,7 +21,7 @@
     "repo_url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2",
     "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
     "lean_export_branch_url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/tree/lean-export",
-    "lean_export_commit": "0d0f9028fde03317e80d7f4b52821329dca03875"
+    "lean_export_commit": "d978d2185cca984c1e75f06b9aefc6443f952ec1"
   },
   "metrics": {
     "total_nodes": 213,
