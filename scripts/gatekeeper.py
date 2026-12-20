@@ -385,12 +385,14 @@ def write_sync_digest(compile_report: dict[str, Any], gate_report: dict[str, Any
 
     state_tag = f"v{manifest['version']}" if str(manifest.get("version", "")).strip() else manifest["phase"]
     title_label = "Title (Locked)" if manifest.get("title_locked") else "Working Title (Unlocked)"
+    zenodo_concept_doi = str(manifest.get("zenodo_concept_doi", "")).strip()
 
     lines = [
         f"[STATE: Vol II | {state_tag} | Active slice: {manifest['active_slice']} | Tainted nodes: {len(tainted)}]",
         "",
         f"- **Updated:** {dt.datetime.now(dt.timezone.utc).isoformat()}",
         f"- **{title_label}:** {manifest['working_title']} — *{manifest['working_subtitle']}*",
+        *([f"- **Zenodo Concept DOI:** https://doi.org/{zenodo_concept_doi}"] if zenodo_concept_doi else []),
         f"- **Volume I Read-Only Fence:** `{'PASS' if gate_report.get('fence_ok') else 'FAIL'}` (`{vol1_display} (HEAD {vol1_head})`)",
         (
             f"- **Network Graph (`build/vol2.duckdb`):** {compile_report['node_count']} nodes "

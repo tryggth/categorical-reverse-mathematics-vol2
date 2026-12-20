@@ -1017,7 +1017,8 @@ def emit_monograph(
     subtitle = manifest["working_subtitle"]
     author = manifest["author"]
     location = manifest["location"]
-    vol1_doi = manifest["vol1_zenodo_doi"]
+    vol1_doi = str(manifest.get("vol1_concept_doi") or manifest["vol1_zenodo_doi"]).strip()
+    vol2_doi = str(manifest.get("zenodo_concept_doi", "")).strip()
     title_locked = bool(manifest.get("title_locked", False))
     version = str(manifest.get("version", "")).strip()
     cdate = str(manifest.get("citation_date", "")).strip()
@@ -1027,6 +1028,19 @@ def emit_monograph(
     else:
         edition_line = f"  {{\\large {tex_escape(manifest['phase'])} ({tex_escape(manifest['active_slice'])})\\par}}"
         colophon_ver_line = ""
+    title_doi_lines = (
+        [
+            r"  \vspace{0.45em}",
+            f"  {{\\footnotesize Zenodo Concept DOI: \\href{{https://doi.org/{vol2_doi}}}{{\\texttt{{{tex_escape(vol2_doi)}}}}}\\par}}",
+        ]
+        if vol2_doi
+        else []
+    )
+    colophon_doi_lines = (
+        [f"Zenodo Concept DOI: \\href{{https://doi.org/{vol2_doi}}}{{\\texttt{{{tex_escape(vol2_doi)}}}}}.\\\\"]
+        if vol2_doi
+        else []
+    )
 
     lines: list[str] = [
         r"\documentclass[10pt,twoside,openright]{book}",
@@ -1064,6 +1078,7 @@ def emit_monograph(
         f"  {{\\normalsize {location}\\par}}",
         r"  \vspace{0.6em}",
         edition_line,
+        *title_doi_lines,
         r"  \vspace*{0.05\textheight}\par}",
         r"\clearpage",
         "",
@@ -1073,7 +1088,8 @@ def emit_monograph(
         f"\\textbf{{{title}: {subtitle}}}\\\\",
         f"By {author} ({location}). Licensed under CC BY 4.0.\\\\",
         *([colophon_ver_line] if colophon_ver_line else []),
-        f"Companion to Volume~I (Zenodo DOI: \\texttt{{{vol1_doi}}}).\\\\",
+        *colophon_doi_lines,
+        f"Companion to Volume~I (Zenodo Concept DOI: \\href{{https://doi.org/{vol1_doi}}}{{\\texttt{{{tex_escape(vol1_doi)}}}}}).\\\\",
         r"Typeset in \LaTeXe\ via \texttt{pdfLaTeX} in Royal Octavo ($6.14\,\mathrm{in} \times 9.21\,\mathrm{in}$) with a Two-Package Trusted Computing Base (\texttt{KernelArena} 2LTT + \texttt{HomotopyCRMVol2} Lean~4 / \texttt{mathlib4}).",
         r"\endgroup\clearpage",
         "",
@@ -1236,6 +1252,23 @@ def emit_claims_ledger(
                 bits.append(f"\\textbf{{{pk}}}: \\texttt{{{pref}}}")
         return "; ".join(bits)
 
+    ledger_vol1_doi = str(manifest.get("vol1_concept_doi") or manifest["vol1_zenodo_doi"]).strip()
+    ledger_vol2_doi = str(manifest.get("zenodo_concept_doi", "")).strip()
+    ledger_doi_lines = (
+        [
+            r"  \vspace{0.45em}",
+            f"  {{\\footnotesize Zenodo Concept DOI: \\href{{https://doi.org/{ledger_vol2_doi}}}{{\\texttt{{{tex_escape(ledger_vol2_doi)}}}}}\\par}}",
+        ]
+        if ledger_vol2_doi
+        else []
+    )
+    ledger_doi_lines.extend(
+        [
+            r"  \vspace{0.25em}",
+            f"  {{\\footnotesize Companion to Volume~I (Zenodo Concept DOI: \\href{{https://doi.org/{ledger_vol1_doi}}}{{\\texttt{{{tex_escape(ledger_vol1_doi)}}}}})\\par}}",
+        ]
+    )
+
     lines: list[str] = [
         r"\documentclass[10pt,twoside,openany]{book}",
         r"\input{preamble_vol2}",
@@ -1255,6 +1288,7 @@ def emit_claims_ledger(
             if manifest.get("title_locked") and str(manifest.get("version", "")).strip()
             else f"  {{\\normalsize {tex_escape(manifest['author'])} \\quad|\\quad {tex_escape(manifest['phase'])}: {tex_escape(manifest['active_slice'])}\\par}}"
         ),
+        *ledger_doi_lines,
         r"\end{center}",
         r"\clearpage",
         r"\mainmatter",

@@ -1,12 +1,17 @@
 cff-version: 1.2.0
 message: "If you cite this monograph or Lean 4 / 2LTT formalization, please cite this release and companion Volume I."
 title: "Categorical Reverse Mathematics — Volume II: Universes, Classes, and Higher Fixed Points"
-version: 1.0.0
+version: "1.0.1"
 type: software
+doi: "10.5281/zenodo.25460784"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25460784"
+    description: "Zenodo Concept DOI (all versions of Categorical Reverse Mathematics — Volume II)"
 authors:
   - family-names: "Walters"
     given-names: "James F."
-date-released: "2026-12-19"
+date-released: "2026-12-20"
 license: "CC-BY-4.0"
 repository-code: "https://github.com/tryggth/categorical-reverse-mathematics-vol2"
 url: "https://tryggth.github.io/categorical-reverse-mathematics-vol2/"

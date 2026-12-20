@@ -279,6 +279,9 @@ def build_network_payload() -> dict[str, Any]:
             "vol1_root_display": vol1_default,
             "vol1_pinned_head": manifest.get("vol1_pinned_head", "b849be75"),
             "vol1_zenodo_doi": manifest["vol1_zenodo_doi"],
+            "vol1_concept_doi": str(manifest.get("vol1_concept_doi") or manifest["vol1_zenodo_doi"]).strip(),
+            "zenodo_concept_doi": str(manifest.get("zenodo_concept_doi", "")).strip(),
+            "zenodo_github_badge_id": str(manifest.get("zenodo_github_badge_id", "")).strip(),
             "phase": manifest["phase"],
             "active_slice": manifest["active_slice"],
             "github_repo": gh_repo,
@@ -1678,7 +1681,8 @@ def render_index_html(payload: dict[str, Any]) -> str:
         <span><strong>Toolchain:</strong> <code>{html.escape(m['lean_toolchain'])}</code></span>
         <span><strong>GitHub:</strong> <a href="{html.escape(m['repo_url'])}" target="_blank" rel="noopener">{html.escape(m['github_repo'])}</a></span>
         <span><strong>Standalone Lean:</strong> <a href="{html.escape(m['lean_export_branch_url'])}" target="_blank" rel="noopener"><code>lean-export</code></a>{lean_commit_note}</span>
-        <span><strong>Vol I DOI:</strong> <a href="https://doi.org/{html.escape(m['vol1_zenodo_doi'])}" target="_blank" rel="noopener">{html.escape(m['vol1_zenodo_doi'])}</a></span>
+        {f'<span><strong>Zenodo Concept DOI:</strong> <a href="https://doi.org/{html.escape(m["zenodo_concept_doi"])}" target="_blank" rel="noopener">{html.escape(m["zenodo_concept_doi"])}</a></span>' if m.get("zenodo_concept_doi") else ""}
+        <span><strong>Vol I DOI:</strong> <a href="https://doi.org/{html.escape(m.get('vol1_concept_doi') or m['vol1_zenodo_doi'])}" target="_blank" rel="noopener">{html.escape(m.get('vol1_concept_doi') or m['vol1_zenodo_doi'])}</a></span>
       </div>
     </div>
   </header>

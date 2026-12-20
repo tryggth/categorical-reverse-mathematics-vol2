@@ -255,25 +255,35 @@ def render_readme(ctx: dict[str, Any]) -> str:
     lean_decls = ctx["decl_counts"].get("lean_decl", 0)
     certs_count = ctx["decl_counts"].get("twoltt_cert", 0)
     active_wi = next((w for w in wis if w["status"] == "ACTIVE"), None)
+    zenodo_doi = str(m.get("zenodo_concept_doi", "")).strip()
+    vol1_doi = str(m.get("vol1_concept_doi") or m["vol1_zenodo_doi"]).strip()
+    badge_line = (
+        f"[![Glass-Box Observatory]({badge_img})]({obs_href}) "
+        f"[![DOI](https://zenodo.org/badge/DOI/{zenodo_doi}.svg)](https://doi.org/{zenodo_doi})"
+        if zenodo_doi
+        else f"[![Glass-Box Observatory]({badge_img})]({obs_href})"
+    )
+    version_line = (
+        f"**Version:** `v{m['version']}` · **Title Locked:** `true`"
+        if m.get("title_locked") and m.get("version")
+        else f"**Working Title Locked:** `{str(m.get('title_locked', False)).lower()}`"
+    )
+    if zenodo_doi:
+        version_line += f" · **Zenodo Concept DOI:** [`{zenodo_doi}`](https://doi.org/{zenodo_doi})"
 
     lines = [
         f"# {m['working_title']}",
         f"### *{m['working_subtitle']}*",
         "",
-        f"[![Glass-Box Observatory]({badge_img})]({obs_href})",
+        badge_line,
         "",
         f"> **[Live Interactive Glass-Box Observatory (GitHub Pages)]({obs_href})** · **[How This Book Is Built (`PROCESS.md`)](PROCESS.md)** · **[14-Slice Project Plan (`ROADMAP.md`)](ROADMAP.md)**  ",
         f"> **Live Royal Octavo PDFs:** {inline_pdf_links}  ",
         f"> **Synced Engineering & Open-Problem Backlog:** [GitHub Issues]({repo_url}/issues) · [Milestones]({repo_url}/milestones)",
         "",
         f"> **Glass-Box 5-Fiber Formalization & Monograph Network (`{m['phase']}`)**  ",
-        f"> **Author:** {m['author']} ({m['location']}) · **License:** {m['license']} · "
-        + (
-            f"**Version:** `v{m['version']}` · **Title Locked:** `true`  "
-            if m.get("title_locked") and m.get("version")
-            else f"**Working Title Locked:** `{str(m.get('title_locked', False)).lower()}`  "
-        ),
-        f"> **Companion to Volume I:** `{m['vol1_root_default']} (HEAD {m['vol1_pinned_head']})` · Zenodo Concept DOI [`{m['vol1_zenodo_doi']}`](https://doi.org/{m['vol1_zenodo_doi']})",
+        f"> **Author:** {m['author']} ({m['location']}) · **License:** {m['license']} · {version_line}  ",
+        f"> **Companion to Volume I:** `{m['vol1_root_default']} (HEAD {m['vol1_pinned_head']})` · Zenodo Concept DOI [`{vol1_doi}`](https://doi.org/{vol1_doi})",
         "",
         "Volume II is developed as a **single-network, machine-checked mathematical and monograph architecture**. Every mathematical definition, theorem, counterexample, 2LTT certificate, LaTeX section, roadmap slice, and publication sink compiles into `build/vol2.duckdb` across five orthogonal fibers (`logical_dep`, `lean_dep`, `prose_paraphrase`, `notation`, `curriculum`) with zero cycles, disjoint 1-to-1 declaration ownership, and strict separation between **formal statement integrity (`spec_hash`)** and **proof/exposition edits (`body_hash`, `grounding_hash`)**.",
         "",
@@ -304,6 +314,7 @@ def render_readme(ctx: dict[str, Any]) -> str:
         f"| **Source Repository (`main`)** | GitHub | [{gh_repo}]({repo_url}) |",
         f"| **Glass-Box Interactive Observatory** | `gh-pages` | [{obs_href}]({obs_href}) |",
         f"| **Standalone Lean 4 + KernelArena Workspace** | `lean-export` | [branch `lean-export`]({lean_export_url}) |",
+        *([f"| **Zenodo Concept Archive (All Versions)** | Zenodo DOI | [{zenodo_doi}](https://doi.org/{zenodo_doi}) |"] if zenodo_doi else []),
         *table_pdf_rows,
         "| **Glass-Box Methodology & Taint Engine Guide** | Repository Doc | [PROCESS.md](PROCESS.md) |",
         "| **14-Slice Volume II Project Plan** | Repository Doc | [ROADMAP.md](ROADMAP.md) |",
@@ -565,16 +576,30 @@ def render_citation(ctx: dict[str, Any]) -> str:
 
     title_locked = bool(m.get("title_locked", False))
     version = str(m.get("version", "")).strip()
+    zenodo_doi = str(m.get("zenodo_concept_doi", "")).strip()
+    vol1_doi = str(m.get("vol1_concept_doi") or m["vol1_zenodo_doi"]).strip()
     if title_locked and version:
         cff_message = 'If you cite this monograph or Lean 4 / 2LTT formalization, please cite this release and companion Volume I.'
         cff_title = f'{m["working_title"]}: {m["working_subtitle"]}'
         vol1_notes = f'Pinned companion repository at {m["vol1_root_default"]} (HEAD {m["vol1_pinned_head"]}).'
-        version_lines = [f"version: {version}"]
+        version_lines = [f'version: "{version.lstrip("v")}"']
     else:
         cff_message = 'If you cite this formalization or monograph draft, please note that the working title is unlocked (title_locked = false) and also cite Volume I.'
         cff_title = f'{m["working_title"]}: {m["working_subtitle"]} (Working Title, title_locked = false)'
         vol1_notes = f'Pinned companion repository at {m["vol1_root_default"]} (HEAD {m["vol1_pinned_head"]}); Volume II working title_locked = false.'
         version_lines = []
+
+    doi_lines = (
+        [
+            f'doi: "{zenodo_doi}"',
+            "identifiers:",
+            "  - type: doi",
+            f'    value: "{zenodo_doi}"',
+            f'    description: "Zenodo Concept DOI (all versions of {m["working_title"]})"',
+        ]
+        if zenodo_doi
+        else []
+    )
 
     return "\n".join(
         [
@@ -583,6 +608,7 @@ def render_citation(ctx: dict[str, Any]) -> str:
             f'title: "{cff_title}"',
             *version_lines,
             "type: software",
+            *doi_lines,
             "authors:",
             f'  - family-names: "{family}"',
             f'    given-names: "{given}"',
@@ -602,7 +628,7 @@ def render_citation(ctx: dict[str, Any]) -> str:
             "    authors:",
             f'      - family-names: "{family}"',
             f'        given-names: "{given}"',
-            f'    doi: "{m["vol1_zenodo_doi"]}"',
+            f'    doi: "{vol1_doi}"',
             f'    notes: "{vol1_notes}"',
             "",
         ]
