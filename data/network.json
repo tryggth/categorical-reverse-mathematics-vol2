@@ -4,7 +4,7 @@
     "working_title": "Categorical Reverse Mathematics \u2014 Volume II",
     "working_subtitle": "Universes, Classes, and Higher Fixed Points",
     "title_locked": true,
-    "version": "1.0.0",
+    "version": "1.0.1",
     "author": "James F. Walters",
     "location": "Port Townsend, Washington",
     "license": "CC BY 4.0",
@@ -12,8 +12,11 @@
     "vol1_root_display": "../categorical-reverse-mathematics",
     "vol1_pinned_head": "61de48cd",
     "vol1_zenodo_doi": "10.5281/zenodo.24238086",
-    "phase": "Phase 13B (v1.0.0 Release)",
-    "active_slice": "Monograph Title Locked & All 14 Slices Verified (v1.0.0)",
+    "vol1_concept_doi": "10.5281/zenodo.24238086",
+    "zenodo_concept_doi": "10.5281/zenodo.25460784",
+    "zenodo_github_badge_id": "1472558555",
+    "phase": "Point Release v1.0.1 (Zenodo Concept DOI Stamped)",
+    "active_slice": "Monograph Title Locked & Zenodo Concept DOI Stamped (v1.0.1)",
     "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
     "repo_url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2",
     "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
@@ -25766,8 +25769,8 @@
         "ROADMAP.md",
         "CITATION.cff"
       ],
-      "cone_hash": "4ec7853cc02b336b4179a9dce2bfe627ef53fa7e7ddec0f932fb25717bc1fe42",
-      "locked_cone_hash": "4ec7853cc02b336b4179a9dce2bfe627ef53fa7e7ddec0f932fb25717bc1fe42",
+      "cone_hash": "d4b19c7a69b6a6f937d691b25fab4ab728968a227f7f01c5eac1eb87a31bfecb",
+      "locked_cone_hash": "d4b19c7a69b6a6f937d691b25fab4ab728968a227f7f01c5eac1eb87a31bfecb",
       "pub_status": "CLEAN",
       "pub_reason": "",
       "published_paths": []
@@ -25785,8 +25788,8 @@
         "build/gh_pages/badges/observatory.svg",
         "build/gh_pages/.nojekyll"
       ],
-      "cone_hash": "38cc90020b34399da8d73f833d2a17cdf91e8e2e238c886dc92c2bf778f9ee72",
-      "locked_cone_hash": "38cc90020b34399da8d73f833d2a17cdf91e8e2e238c886dc92c2bf778f9ee72",
+      "cone_hash": "b3249cd854bfea8a02c6a48eeea73552b040f3a4d27e5da490155264f9083dcb",
+      "locked_cone_hash": "b3249cd854bfea8a02c6a48eeea73552b040f3a4d27e5da490155264f9083dcb",
       "pub_status": "CLEAN",
       "pub_reason": "",
       "published_paths": [
@@ -25804,8 +25807,8 @@
         "build/tex/crm_vol2_monograph.pdf",
         "build/gh_pages/pdfs/crm_vol2_monograph.pdf"
       ],
-      "cone_hash": "7ca4413c559f796d6b9de966fc0560ee60eaffa2c7c480e9a0de3c07876397af",
-      "locked_cone_hash": "7ca4413c559f796d6b9de966fc0560ee60eaffa2c7c480e9a0de3c07876397af",
+      "cone_hash": "a388038e43d59cfbfe6d2027f20c1ae7f971dec546877f447338e070200aecf6",
+      "locked_cone_hash": "a388038e43d59cfbfe6d2027f20c1ae7f971dec546877f447338e070200aecf6",
       "pub_status": "CLEAN",
       "pub_reason": "",
       "published_paths": [
@@ -25821,8 +25824,8 @@
         "build/tex/crm_vol2_claims_ledger.pdf",
         "build/gh_pages/pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "cone_hash": "d0b4395d5e2ac6bf7cef186f659c54a9baa95d9e3940a9a692181cbb27f8ba6f",
-      "locked_cone_hash": "d0b4395d5e2ac6bf7cef186f659c54a9baa95d9e3940a9a692181cbb27f8ba6f",
+      "cone_hash": "c9874a36419bcc69b86a2a6f173a86215368b6c190ddcca28fb7a6277b893a71",
+      "locked_cone_hash": "c9874a36419bcc69b86a2a6f173a86215368b6c190ddcca28fb7a6277b893a71",
       "pub_status": "CLEAN",
       "pub_reason": "",
       "published_paths": [
@@ -30921,7 +30924,7 @@
       "label": "Royal Octavo Monograph",
       "description": "Complete 9-chapter Volume II monograph with Preface, Master Notation & Stratification Glossary, Overture + Parts I\u2013IV (Chs. 1\u20139 \u00a7\u00a79.1\u20139.6), Four-Color Stratum badges, cross-volume guardrails, Epilogue, and two-column Subject Index.",
       "available": true,
-      "size_kb": 1263.7
+      "size_kb": 1263.9
     },
     {
       "filename": "crm_vol2_claims_ledger.pdf",
@@ -30929,7 +30932,7 @@
       "label": "4-Part Master Claims & Grounding Ledger",
       "description": "Complete Cohorts I\u2013IV audit ledger, paraphrase lock matrix, and disjoint declaration ownership census.",
       "available": true,
-      "size_kb": 417.1
+      "size_kb": 417.3
     },
     {
       "filename": "course_pack_ch01_probe_calibration.pdf",
