@@ -27,6 +27,7 @@
     "HomotopyCRM.Vol2.PointillistContinua",
     "HomotopyCRM.Vol2.PotentialistOverspill",
     "HomotopyCRM.Vol2.ProbeSuite",
+    "HomotopyCRM.Vol2.ProofLevelCohomology",
     "HomotopyCRM.Vol2.ProofTomographyBench",
     "HomotopyCRM.Vol2.RiegerBernaysTorsors",
     "HomotopyCRM.Vol2.SchemeResiduum",
@@ -34,6 +35,7 @@
     "HomotopyCRM.Vol2.SmallnessValves",
     "HomotopyCRM.Vol2.TransfiniteClassDoctrines",
     "HomotopyCRM.Vol2.TwoLTTSoundness",
+    "HomotopyCRM.Vol2.UniverseHierarchyShift",
     "HomotopyCRM.Vol2.VerticalKaleidoscope",
     "HomotopyCRM.Vol2.VopenkaLocalizationWall",
     "HomotopyCRM.Vol2.ZeroGiraud"
@@ -46,7 +48,7 @@
     "certs/tcb_r2_nu_boffa_twocycle_bisim_quine.2ltt.json",
     "certs/tcb_r2_wanima_elim_compute.2ltt.json"
   ],
-  "formal_node_count": 83,
+  "formal_node_count": 85,
   "formal_nodes": [
     {
       "id": "ch01:def:essential-fiber-trident",
@@ -2075,6 +2077,29 @@
       "body_hash": "7b0396b6d50dffb9d1d8e2b73f953a7b433af31571b363a0e9a7cc365f0d66a4"
     },
     {
+      "id": "ch09:prop:universe-hierarchy-shift-noninjectivity",
+      "kind": "proposition",
+      "title": "Cumulative Universe Hierarchy Shift Non-Injectivity and Finite-k Boundary",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.UniverseHierarchyShift",
+      "decl_names": [
+        "HomotopyCRM.Vol2.CumulUnivHierarchy",
+        "HomotopyCRM.Vol2.HasEnoughUniverses",
+        "HomotopyCRM.Vol2.shiftHierarchy",
+        "HomotopyCRM.Vol2.iterPowSize",
+        "HomotopyCRM.Vol2.IterPow",
+        "HomotopyCRM.Vol2.iterPowHierarchy",
+        "HomotopyCRM.Vol2.FiniteUnivHierarchy",
+        "HomotopyCRM.Vol2.restrictFin",
+        "HomotopyCRM.Vol2.universe_hierarchy_shift_noninjectivity"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "41fa89b5f65b0b874f3a92cb6d4703d2ef71e24a358393f835f81ca6a3d217bf",
+      "body_hash": "cffea669db7d5da2382109e4ad901886a9e48977e1ae7ff9b7df463897b37744"
+    },
+    {
       "id": "ch09:thm:nonminimal-transversal-compression-and-scotoma",
       "kind": "theorem",
       "title": "Strict Weight Compression of Non-Minimal Transversals and Single-Probe Deletion Scotoma",
@@ -2109,6 +2134,46 @@
       "cert_path": null,
       "spec_hash": "3a9889cc88ed39d1d5be5d85a2f6e4d2372f2e7f31eebd2925fb35448742f277",
       "body_hash": "b1a740d591a9243e077aa5b861264f7104e7920463635c6364bfc2598d4fcb98"
+    },
+    {
+      "id": "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+      "kind": "theorem",
+      "title": "2-CRM Non-Principality Z/2Z Cocycle, Four-Point Poset Circle Collapse, and Quotient-Free Baer Synthesis",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "module": "HomotopyCRM.Vol2.ProofLevelCohomology",
+      "decl_names": [
+        "HomotopyCRM.Vol2.PosSockStruct",
+        "HomotopyCRM.Vol2.PosSockHom",
+        "HomotopyCRM.Vol2.sockM1",
+        "HomotopyCRM.Vol2.sockM22",
+        "HomotopyCRM.Vol2.sockM2",
+        "HomotopyCRM.Vol2.sockI1",
+        "HomotopyCRM.Vol2.sockI2",
+        "HomotopyCRM.Vol2.sockSwap12",
+        "HomotopyCRM.Vol2.fSwap",
+        "HomotopyCRM.Vol2.fId",
+        "HomotopyCRM.Vol2.PosetQY",
+        "HomotopyCRM.Vol2.qyLe",
+        "HomotopyCRM.Vol2.PShQY",
+        "HomotopyCRM.Vol2.GammaQY",
+        "HomotopyCRM.Vol2.mobiusPSh",
+        "HomotopyCRM.Vol2.mobiusHolonomy",
+        "HomotopyCRM.Vol2.TwoSheet",
+        "HomotopyCRM.Vol2.baerSum",
+        "HomotopyCRM.Vol2.HasFixedSection",
+        "HomotopyCRM.Vol2.expSplitTo",
+        "HomotopyCRM.Vol2.expSplitInv",
+        "HomotopyCRM.Vol2.v4Mul",
+        "HomotopyCRM.Vol2.sheetR",
+        "HomotopyCRM.Vol2.sheetB",
+        "HomotopyCRM.Vol2.sheetRB",
+        "HomotopyCRM.Vol2.two_crm_nonprincipal_cocycle_and_baer_synthesis"
+      ],
+      "expected_axioms": [],
+      "cert_path": null,
+      "spec_hash": "f94256fc2b1132efe616bb881828c8dff37bcd61e1af14cb87ddea27cd271e51",
+      "body_hash": "690dfe63168d54191946def491f93d602dcb0ebb454671474ed0fdb33dcb9075"
     }
   ]
 }

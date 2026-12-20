@@ -1630,6 +1630,26 @@
       ]
     },
     {
+      "id": "ch09:prop:universe-hierarchy-shift-noninjectivity",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.CumulUnivHierarchy",
+        "HomotopyCRM.Vol2.HasEnoughUniverses",
+        "HomotopyCRM.Vol2.shiftHierarchy",
+        "HomotopyCRM.Vol2.iterPowSize",
+        "HomotopyCRM.Vol2.IterPow",
+        "HomotopyCRM.Vol2.iterPowHierarchy",
+        "HomotopyCRM.Vol2.FiniteUnivHierarchy",
+        "HomotopyCRM.Vol2.restrictFin",
+        "HomotopyCRM.Vol2.universe_hierarchy_shift_noninjectivity"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch09:prop:universe-hierarchy-shift-noninjectivity"
+      ]
+    },
+    {
       "id": "ch09:prop:wanima-wellfounded-separation-cert",
       "formal_pkg": "kernel_arena",
       "stratum": "emerald",
@@ -1871,6 +1891,43 @@
       ],
       "allowed_ancestors": [
         "ch09:thm:pi0-pullback-delooping-defect"
+      ]
+    },
+    {
+      "id": "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+      "formal_pkg": "mathlib_vol2",
+      "stratum": "emerald",
+      "decl_names": [
+        "HomotopyCRM.Vol2.PosSockStruct",
+        "HomotopyCRM.Vol2.PosSockHom",
+        "HomotopyCRM.Vol2.sockM1",
+        "HomotopyCRM.Vol2.sockM22",
+        "HomotopyCRM.Vol2.sockM2",
+        "HomotopyCRM.Vol2.sockI1",
+        "HomotopyCRM.Vol2.sockI2",
+        "HomotopyCRM.Vol2.sockSwap12",
+        "HomotopyCRM.Vol2.fSwap",
+        "HomotopyCRM.Vol2.fId",
+        "HomotopyCRM.Vol2.PosetQY",
+        "HomotopyCRM.Vol2.qyLe",
+        "HomotopyCRM.Vol2.PShQY",
+        "HomotopyCRM.Vol2.GammaQY",
+        "HomotopyCRM.Vol2.mobiusPSh",
+        "HomotopyCRM.Vol2.mobiusHolonomy",
+        "HomotopyCRM.Vol2.TwoSheet",
+        "HomotopyCRM.Vol2.baerSum",
+        "HomotopyCRM.Vol2.HasFixedSection",
+        "HomotopyCRM.Vol2.expSplitTo",
+        "HomotopyCRM.Vol2.expSplitInv",
+        "HomotopyCRM.Vol2.v4Mul",
+        "HomotopyCRM.Vol2.sheetR",
+        "HomotopyCRM.Vol2.sheetB",
+        "HomotopyCRM.Vol2.sheetRB",
+        "HomotopyCRM.Vol2.two_crm_nonprincipal_cocycle_and_baer_synthesis"
+      ],
+      "expected_axioms": [],
+      "allowed_ancestors": [
+        "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
       ]
     },
     {

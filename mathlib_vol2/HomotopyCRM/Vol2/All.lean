@@ -19,6 +19,7 @@ import HomotopyCRM.Vol2.PiSetTransgression
 import HomotopyCRM.Vol2.PointillistContinua
 import HomotopyCRM.Vol2.PotentialistOverspill
 import HomotopyCRM.Vol2.ProbeSuite
+import HomotopyCRM.Vol2.ProofLevelCohomology
 import HomotopyCRM.Vol2.ProofTomographyBench
 import HomotopyCRM.Vol2.RiegerBernaysTorsors
 import HomotopyCRM.Vol2.SchemeResiduum
@@ -26,6 +27,7 @@ import HomotopyCRM.Vol2.SmallDoctrinalCompletions
 import HomotopyCRM.Vol2.SmallnessValves
 import HomotopyCRM.Vol2.TransfiniteClassDoctrines
 import HomotopyCRM.Vol2.TwoLTTSoundness
+import HomotopyCRM.Vol2.UniverseHierarchyShift
 import HomotopyCRM.Vol2.VerticalKaleidoscope
 import HomotopyCRM.Vol2.VopenkaLocalizationWall
 import HomotopyCRM.Vol2.ZeroGiraud
