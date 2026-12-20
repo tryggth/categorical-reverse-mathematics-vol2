@@ -8,12 +8,15 @@ axis = "2ltt_tcb"
 grounding_tier = "external_theorem"
 formal_pkg = "none"
 stratum = "none"
-cite_keys = ["kihara_ng2026", "kajikawa_kaku_kihara_nakata2026", "kihara2023", "maschio_trotta2026"]
+cite_keys = ["kihara_ng2026", "kajikawa_kaku_kihara_nakata2026", "kihara2023", "maschio_trotta2026", "higuchi_pauly2013", "sorbi1996_medvedev", "nakata2024_local_ops"]
 
 [spec]
 statement = "By Kihara-Ng (arXiv:2602.08138, Feb 2026) and Kajikawa-Kaku-Kihara-Nakata (arXiv:2608.02133, Aug 2026), building on Kihara (2023) and Maschio-Trotta (2026): total Weihrauch reducibility and Katetov morphisms organize the fine lattice structure of subtoposes and Lawvere-Tierney topologies in LTT(Eff) and extended Weihrauch degrees, strictly obeying Guardrail 3 (ltt_eff_muchnik_meets: j_{O_1} /\\ j_{O_2} > id_Omega for Turing-incomparable noncomputable oracles)."
 
 [body]
+index_entries = [
+  "Kat\\v{e}tov order!total Weihrauch degrees"
+]
 tex = """
 \\begin{inlineclaim}[Total Weihrauch and Kat\\v{e}tov Morphisms on $\\mathbf{LTT}(\\Eff)$ under Guardrail~3]\\label{ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov}%
 \\uses{ch01:claim:kihara-ew-weihrauch-ltt-duality}%
@@ -22,6 +25,7 @@ Extending the Weihrauch--Lawvere--Tierney correspondence of Claim~\\ref{ch01:cla
   j_{\\mathcal{O}_1} \\wedge j_{\\mathcal{O}_2} > \\mathrm{id}_\\Omega
   \\qquad \\text{in } \\mathbf{LTT}(\\Eff).
 \\]
+As in Chapter~1, these 1-CRM subtopos classifications keep non-Brouwerian Weihrauch degrees~\\cite{higuchi_pauly2013} strictly separate from Brouwerian index-tagged Medvedev doctrines~\\cite{sorbi1996_medvedev} (failing only Heyting implication and posetally collapsing $U \\times U \\equiv U$), and confine least local-operator principality~\\cite{nakata2024_local_ops} to the geometric, $j$-transparent setting (cf.\\ Claim~\\ref{ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology}).
 \\end{inlineclaim}
 """
 

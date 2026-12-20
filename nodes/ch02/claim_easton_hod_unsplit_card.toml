@@ -14,6 +14,9 @@ cite_keys = ["easton1970", "makkai1996", "felgner1971"]
 statement = "By homogeneity of tail Easton class-forcing extensions (Easton 1970, pp. 139-178), there exist models M |= ZFC + forall p (V != HOD({p})) in which no set parameter p defines a global well-ordering; consequently (M, Def(M)) |= GBC + ~GC leaves Makkai's large weak categorical equivalence Card >-> Set unsplit (Makkai 1996; Felgner 1971). Crucially, bare V != HOD is insufficient because adding a single Cohen real c over L yields L[c] |= V != HOD yet <_{L[c]} in Def(L[c]) still splits Card >-> Set."
 
 [body]
+index_entries = [
+  "Easton class forcing!$V \\neq \\mathrm{HOD}(\\{p\\})$"
+]
 tex = """
 \\begin{inlineclaim}[Easton Tail Homogeneity and Unsplit $\\mathbf{Card} \\hookrightarrow \\mathbf{Set}$ Under {{sym:def-functor}}(M)]\\label{ch02:claim:easton-hod-unsplit-card}%
 \\uses{ch02:thm:def-left-adjoint-coreflection,ch02:prop:los-unbundling-independence}%

@@ -18,6 +18,9 @@ hypotheses = [
 ]
 
 [body]
+index_entries = [
+  "Efimov--Ramzi non-compactness of Motloc@Efimov--Ramzi non-compactness of $\\mathbf{Mot}^{\\mathrm{loc}}$"
+]
 tex = """
 \\begin{inlineclaim}[Efimov--Ramzi--Lehner {{sym:mot-loc}} Barriers: Non-Compactness \\& Brauer Duality Blindness]\\label{ch06:claim:efimov-ramzi-lehner-motloc-barriers}%
 \\uses{ch06:prop:triviality-trap-and-chirality-obstruction,ch06:thm:orthogonality-reflector-vopenka-equivalence}%

@@ -11,6 +11,9 @@ stratum = "none"
 cite_keys = ["felgner1971", "fujimoto2012", "gitman2020", "maclane1998"]
 
 [body]
+index_entries = [
+  "Vertical class spectrum!along piSet@along $\\pi_{\\mathrm{Set}}$"
+]
 tex = """
 \\begin{table}[htbp]
 \\centering

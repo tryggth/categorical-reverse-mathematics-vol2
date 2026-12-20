@@ -30,7 +30,7 @@ TOMOGRAPHY_PATH = REPO_ROOT / "logs" / "tomography_report.json"
 TRANSVERSAL_PATH = BUILD_DIR / "transversal_tomography.json"
 
 PDF_FILES = [
-    ("crm_vol2_monograph.pdf", "Royal Octavo Monograph", "Complete 9-chapter Volume II monograph (Overture + Parts I–IV, Chs. 1–9 §§9.1–9.6) with Four-Color Stratum badges, proofs, cross-volume guardrails, and Epilogue."),
+    ("crm_vol2_monograph.pdf", "Royal Octavo Monograph", "Complete 9-chapter Volume II monograph with Preface, Master Notation & Stratification Glossary, Overture + Parts I–IV (Chs. 1–9 §§9.1–9.6), Four-Color Stratum badges, cross-volume guardrails, Epilogue, and two-column Subject Index."),
     ("crm_vol2_claims_ledger.pdf", "4-Part Master Claims & Grounding Ledger", "Complete Cohorts I–IV audit ledger, paraphrase lock matrix, and disjoint declaration ownership census."),
     ("course_pack_ch01_probe_calibration.pdf", "Standalone Ch. 1 Course Pack", "Curriculum-cone extract terminating at Table 1.1 (Epistemic Probe Regimes), excluding out-of-slice nodes."),
     ("course_pack_ch02_class_set_kaleidoscope.pdf", "Standalone Ch. 2 Course Pack", "Curriculum-cone extract terminating at Table 2.1 (Vertical Class Spectrum) across §§2.1–2.4."),
@@ -1890,7 +1890,7 @@ def render_index_html(payload: dict[str, Any]) -> str:
               <text x="22" y="72" font-size="11" fill="#166534">spec_hash (VOL2_SPEC_V1)</text>
               <text x="22" y="92" font-size="11" fill="#1d4ed8">body_hash (VOL2_BODY_V1)</text>
               <text x="22" y="112" font-size="11" fill="#b45309">grounding_hash</text>
-              <text x="22" y="135" font-size="10" fill="#475569">nodes/ch01-09, sym, plan, pub</text>
+              <text x="22" y="135" font-size="10" fill="#475569">nodes/front, ch01-09, sym, plan, pub</text>
 
               <line x1="175" y1="90" x2="220" y2="90" stroke="#1b365d" stroke-width="1.8" marker-end="url(#proc-arrow)"/>
 

@@ -1,0 +1,97 @@
+id = "ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology"
+kind = "inline_claim"
+title = "2-CRM Ghost Scars, Lax Comma Descent, Bitorsors, and Proof-Mining Scope Boundaries"
+chapter = "ch09"
+section = "9.5"
+seq_order = 985
+axis = "2ltt_tcb"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "makkai_reyes1977",
+  "pitts1987_open",
+  "joyal_tierney1984",
+  "moerdijk_vermeulen2000",
+  "breen2006_bitorsors",
+  "skorobogatov2001",
+  "kmrt1998_involutions",
+  "higuchi_pauly2013",
+  "sorbi1996_medvedev",
+  "nakata2024_local_ops",
+  "rathjen2016_barr",
+  "coste_lombardi_roy2001",
+  "hutzler2022_glued",
+  "mumford1965_mordell",
+  "luckhardt1989_roth",
+  "kohlenbach2008_proof_mining",
+  "niemiro2026_nielsen_schreier"
+]
+
+[spec]
+statement = "External Cohort III benchmark synthesizing the literature foundations and exact scope boundaries of Proof-Level 2-CRM auditing: (a) 1-CRM geometric/j-transparent principality (nakata2024_local_ops) vs. 2-CRM upper-set quantale enrichment U(Ext(T_0)), non-Brouwerian Weihrauch degrees (higuchi_pauly2013) vs. Brouwerian index-tagged Medvedev doctrines (sorbi1996_medvedev); (b) 1-conservative geometric surjections vs. connected/hyperconnected 2-conservativity (makkai_reyes1977, pitts1987_open, joyal_tierney1984, rathjen2016_barr, coste_lombardi_roy2001, hutzler2022_glued), directed lax comma descent (p downarrow p) (moerdijk_vermeulen2000), and universal comonadic Giraud kernel H^0(E_0, (p_* p^* G)/G) / H^0(E_aux, p^* G); and (c) degree-2 Baer group vs. degree-n >= 3 inner-twisted (Aut(U_2), Aut(U_1))-bitorsors (breen2006_bitorsors, skorobogatov2001), coherent discriminant Disc(U) = Fr_n(U)/A_n (kmrt1998_involutions), A_5/A_4 frame scars, and off-diagonal Conf_2(U) count bounds vs. diagonal Delta_U Sigma^0_1-LEM height ineffectivity (mumford1965_mordell, luckhardt1989_roth, kohlenbach2008_proof_mining, niemiro2026_nielsen_schreier)."
+
+[body]
+index_entries = [
+  "Proof-level 2-CRM!ghost scars and comonadic Giraud kernel",
+  "Bitorsor!degree-$n \\ge 3$ inner-twisted obstruction",
+  "Proof mining!off-diagonal $\\mathrm{Conf}_2(U)$ vs. diagonal $\\Delta_U$"
+]
+tex = """
+\\begin{inlineclaim}[2-CRM Ghost Scars, Lax Comma Descent, Bitorsors, and Proof-Mining Scope Boundaries]\\label{ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology}%
+\\uses{ch09:rem:proof-tomography-genre-signpost,ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis,ch01:claim:kihara-ew-weihrauch-ltt-duality,ch08:prop:guardrail1-discrete-a5-iac-separation}%
+Under the Genre Signpost of Remark~\\ref{ch09:rem:proof-tomography-genre-signpost}, the mechanized pillars of Theorem~\\ref{ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis} sit inside three calibrated literature boundaries separating 1-CRM from Proof-Level 2-CRM:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Principality, Quantale Enrichment, and Weihrauch vs.\\ Medvedev:} In 1-CRM, Nakata's least dense local operators~\\cite[CSL 2024]{nakata2024_local_ops} govern geometric / $j$-transparent axioms cleanly. Proof-level 2-CRM enriches over the upper-set quantale $\\mathcal{U}(\\mathrm{Ext}(T_0))$: Weihrauch reducibility $\\mathcal{W}$ is non-Brouwerian~\\cite[pp.~1--17]{higuchi_pauly2013}, whereas index-tagged Medvedev doctrines $\\mathfrak{M}$ form Brouwerian lattices (failing only Heyting implication and posetally collapsing $U \\times U \\equiv U$)~\\cite[pp.~289--312]{sorbi1996_medvedev}.
+  \\item \\textbf{2-Conservativity, Lax Comma Descent, and the Comonadic Giraud Kernel:} First-order conceptual and geometric completeness~\\cite[Chs.~6--7]{makkai_reyes1977}, open-map interpolation~\\cite[pp.~301--327]{pitts1987_open}, and Galois descent~\\cite[Chs.~IV--V]{joyal_tierney1984} separate $1$-conservative geometric surjections (compare Barr's theorem~\\cite[\\S\\S 2--4]{rathjen2016_barr} and dynamical algebra~\\cite[pp.~203--256]{coste_lombardi_roy2001}) from connected/hyperconnected $2$-conservativity and non-open $\\Pi_2$-quotient glued subtopos joins~\\cite[Chs.~3--4]{hutzler2022_glued}. Replacing collapsed symmetric $2$-pullbacks by directed lax comma descent $(p \\downarrow p)$~\\cite[Chs.~I--II]{moerdijk_vermeulen2000} exposes the universal comonadic Giraud kernel $H^0(\\mathcal{E}_0, (p_* p^* G)/G) / H^0(\\mathcal{E}_{\\mathrm{aux}}, p^* G)$.
+  \\item \\textbf{Degree-$n \\ge 3$ Bitorsors, Discriminants, and Proof-Mining Ineffectivity:} Beyond the abelian degree-$2$ Baer group ($S_2 \\cong \\mathbb{Z}/2\\mathbb{Z}$), degree-$n \\ge 3$ transfers require inner-twisted $(\\underline{\\mathrm{Aut}}(U_2), \\underline{\\mathrm{Aut}}(U_1))$-bitorsors~\\cite[\\S\\S 1--3]{breen2006_bitorsors} and twisted torsor descent~\\cite[Chs.~2--4]{skorobogatov2001}, governed by the coherent discriminant $\\mathrm{Disc}(U) = \\mathrm{Fr}_n(U)/A_n$~\\cite[Ch.~IV]{kmrt1998_involutions} and $A_5/A_4$ frame scars in $\\mathbf{B}A_5$ (echoing Proposition~\\ref{ch08:prop:guardrail1-discrete-a5-iac-separation}). Finally, proof mining~\\cite[Chs.~10--15]{kohlenbach2008_proof_mining} separates effective off-diagonal $\\mathrm{Conf}_2(U)$ count bounds (Mumford~\\cite[pp.~1007--1016]{mumford1965_mordell}, Luckhardt~\\cite[pp.~234--263]{luckhardt1989_roth}) from diagonal $\\Delta_U$ $\\Sigma^0_1$-$\\mathsf{LEM}$ height ineffectivity and cohomological choice strength in Nielsen--Schreier~\\cite[\\S\\S 1--4]{niemiro2026_nielsen_schreier}.
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Cohomological / Spectral Obstruction", "Duality", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "moerdijk_vermeulen2000"
+locator = "Chs. I--II, pp. 1--45"
+purpose = "Proper/open geometric morphisms and lax comma descent beyond symmetric 2-pullbacks"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "breen2006_bitorsors"
+locator = "Sec. 1--3 (arXiv:math/0611317)"
+purpose = "Inner-twisted bitorsors and non-abelian gerbes for degree n >= 3 obstructions"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "nakata2024_local_ops"
+locator = "CSL 2024, pp. 41:1--41:17"
+purpose = "Geometric / j-transparent least dense local operators in 1-CRM"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kohlenbach2008_proof_mining"
+locator = "Ch. 10--15"
+purpose = "Applied proof theory separating effective count bounds from non-effective height extraction"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "niemiro2026_nielsen_schreier"
+locator = "Sec. 1--4 (arXiv:2612.02977v1)"
+purpose = "First-cohomology choice quantification linking Nielsen-Schreier to AC"
+
+[edges]
+logical_dep = [
+  "ch09:rem:proof-tomography-genre-signpost",
+  "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+  "ch01:claim:kihara-ew-weihrauch-ltt-duality",
+  "ch08:prop:guardrail1-discrete-a5-iac-separation"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

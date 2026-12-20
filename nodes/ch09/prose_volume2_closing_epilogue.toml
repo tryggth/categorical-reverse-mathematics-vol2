@@ -8,17 +8,24 @@ axis = "2ltt_tcb"
 grounding_tier = "expository"
 formal_pkg = "none"
 stratum = "none"
-cite_keys = []
+cite_keys = ["petrowitsch2026_eltop", "maruyama2026_eltop", "moerdijk_vermeulen2000", "breen2006_bitorsors"]
 
 [spec]
 statement = "Closing Epilogue of Categorical Reverse Mathematics -- Volume II: synthesizes the unified nine-chapter arc across (C, S) and (C_infty, S_infty), the Four-Color Stratum Spectrometer (Emerald, Sapphire, Amber, Crimson), the Two-Package Trusted Computing Base (KernelArena + HomotopyCRMVol2), six dual hypergraph incidence matrices, and the seven open horizon problems."
 
 [body]
+index_entries = [
+  "Epilogue!unified nine-chapter arc",
+  "CIC-vs.-2LTT obstruction sandwich@$\\mathrm{CIC}$-vs.-$\\mathrm{2LTT}_k$ obstruction sandwich",
+  "Proof tomography!transversal compression",
+  "ElTop-infty@$\\mathbf{ElTop}_\\infty$!chosen vs. existential universes",
+  "Proof-level 2-CRM!non-principality and $\\mathbb{Z}/2\\mathbb{Z}$ cocycle"
+]
 tex = """
 \\section*{Epilogue: From Probe Trichotomies to Two-Level Horizons}
 \\addcontentsline{toc}{section}{Epilogue: From Probe Trichotomies to Two-Level Horizons}
 
-Across nine chapters and four parts, \\emph{Categorical Reverse Mathematics --- Volume~II} has traced a single structural question from finite poset probes up to univalent hypersets and higher-categorical universes: \\emph{how much class comprehension, foundation, and choice must an ambient mathematical universe pay to sustain a given categorical equivalence?}
+Across nine chapters and four parts, \\emph{Categorical Reverse Mathematics --- Volume~II} has answered the question posed in the Preface by stepping outside fixed small sets across $(\\mathcal{C}, \\mathcal{S})$ and $(\\mathcal{C}_\\infty, \\mathcal{S}_\\infty)$: \\emph{how much class comprehension, foundation, and choice must an ambient mathematical universe pay to sustain a given categorical equivalence?}
 
 In the \\textbf{Overture} (Chapter~1), the epistemic probe calculus replaced informal independence remarks with a dual hypergraph invariants engine: Theorem~\\ref{ch01:thm:scotoma-pareto-trichotomy} partitioned every well-founded probe regime into Scotoma, Unique Residuum, or Pareto Schism, Theorem~\\ref{ch01:thm:zero-giraud-representation} banished unmotivated dogma via intrinsic $0$-Giraud axioms, and Theorem~\\ref{ch01:thm:morita-resource-interleaving} calibrated operational currencies up to quasi-isometric Morita interleaving.
 
@@ -28,7 +35,7 @@ In the \\textbf{Overture} (Chapter~1), the epistemic probe calculus replaced inf
 
 \\textbf{Part~III} (Chapters~6--7) priced $2$-categorical and $(\\infty,\\infty)$-categorical doctrines without universes. Theorem~\\ref{ch06:thm:adamek-chain-initial-algebra-calibration} placed Ad\\'amek initial-algebra stabilization across $\\mathsf{GBC} \\subsetneq \\mathsf{NBG} \\subsetneq {{sym:etr-ord}}$, Theorem~\\ref{ch06:thm:orthogonality-reflector-vopenka-equivalence} calibrated the Vop\\v{e}nka localization wall, Theorem~\\ref{ch07:thm:cat-le-omega-gbc-zero-step-sufficiency} proved zero-step $\\mathsf{GBC}$ stabilization on ${{sym:cat-le-omega}}$, and Theorem~\\ref{ch07:thm:directed-loop-truncation-dichotomy} separated positive-degree directed loops in ${{sym:catsp}}$ from $\\pi_0$ Grothendieck collapse.
 
-Finally, \\textbf{Part~IV} (Chapters~8--9) crossed into Axis~VII coalgebras and reflexive Two-Level Type Theory. Chapter~8 proved Rieger--Bernays Guardrail~1 separation (Theorem~\\ref{ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma}) and established equivariant d\\'ecalage from ${{sym:nu-anima}}$ onto ${{sym:cont-sym}}$ (Theorem~\\ref{ch08:thm:nu-anima-rieger-bernays-decalage}). Chapter~9 then built the zero-\\texttt{Mathlib} \\texttt{KernelArena} Rungs~1--3 stack (Theorems~\\ref{ch09:thm:bool-univalence-holonomy-cert}, \\ref{ch09:thm:nu-anima-quine-double-loop-cert}, \\ref{ch09:thm:cset-2ltt-univalence-and-consistency}, and \\ref{ch09:thm:verified-cert-suite-presheaf-bridge}), proved via Theorems~\\ref{ch09:thm:uip-blocks-bool-univalence}, \\ref{ch09:thm:pi0-pullback-delooping-defect}, \\ref{ch09:thm:el-skeleton-descent-iff-global-choice}, and Proposition~\\ref{ch09:prop:singleton-quarantine-and-resizing-gap} why single-level {{sym:cic}} forces a four-layer obstruction sandwich resolved cleanly by {{sym:twoltt-k}}, and closed with genre-signposted transversal compression (Theorems~\\ref{ch09:thm:nonminimal-transversal-compression-and-scotoma} and \\ref{ch09:prop:seesaw-frame-aperture-and-stasis-models}) and the seven open horizon problems indexed in Table~\\ref{ch09:tab:cic-2ltt-and-volume2-atlas}.
+Finally, \\textbf{Part~IV} (Chapters~8--9) crossed into Axis~VII coalgebras and reflexive Two-Level Type Theory. Chapter~8 proved Rieger--Bernays Guardrail~1 separation (Theorem~\\ref{ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma}) and established equivariant d\\'ecalage from ${{sym:nu-anima}}$ onto ${{sym:cont-sym}}$ (Theorem~\\ref{ch08:thm:nu-anima-rieger-bernays-decalage}). Chapter~9 then built the zero-\\texttt{Mathlib} \\texttt{KernelArena} Rungs~1--3 stack (Theorems~\\ref{ch09:thm:bool-univalence-holonomy-cert}, \\ref{ch09:thm:nu-anima-quine-double-loop-cert}, \\ref{ch09:thm:cset-2ltt-univalence-and-consistency}, and \\ref{ch09:thm:verified-cert-suite-presheaf-bridge}), proved via Theorems~\\ref{ch09:thm:uip-blocks-bool-univalence}, \\ref{ch09:thm:pi0-pullback-delooping-defect}, \\ref{ch09:thm:el-skeleton-descent-iff-global-choice}, and Proposition~\\ref{ch09:prop:singleton-quarantine-and-resizing-gap} why single-level {{sym:cic}} forces a four-layer obstruction sandwich resolved cleanly by {{sym:twoltt-k}}, and closed with genre-signposted transversal compression (Theorems~\\ref{ch09:thm:nonminimal-transversal-compression-and-scotoma} and \\ref{ch09:prop:seesaw-frame-aperture-and-stasis-models}), the $\\mathbf{ElTop}_\\infty$ universe-hierarchy shift bridge (Proposition~\\ref{ch09:prop:universe-hierarchy-shift-noninjectivity} and Claim~\\ref{ch09:claim:petrowitsch-maruyama-eltop-internal-language}~\\cite{petrowitsch2026_eltop,maruyama2026_eltop}), the Proof-Level 2-CRM non-principality, lax-comma, and quotient-free Baer synthesis bridge (Theorem~\\ref{ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis} and Claim~\\ref{ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology}~\\cite{moerdijk_vermeulen2000,breen2006_bitorsors}), and the nine open horizon problems (seeding Volume~III) indexed in Table~\\ref{ch09:tab:cic-2ltt-and-volume2-atlas} alongside the Master Notation and Stratification Glossary.
 """
 
 [edges]
@@ -145,6 +152,16 @@ scope_note = "Epilogue summary of Ch. 9 Obstruction IIb: ElSkeletonDescent iff G
 target_id = "ch09:thm:nonminimal-transversal-compression-and-scotoma"
 locked_spec_hash = "11a2f652d0235b09ee99f14a902e21f76a9a1512f801149aa3cbcf4117d922de"
 scope_note = "Epilogue summary of Ch. 9 Section 9.5 transversal compression and scotoma"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:prop:universe-hierarchy-shift-noninjectivity"
+locked_spec_hash = "41fa89b5f65b0b874f3a92cb6d4703d2ef71e24a358393f835f81ca6a3d217bf"
+scope_note = "Epilogue summary of Ch. 9 ElTop_infty universe-hierarchy shift non-injectivity"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+locked_spec_hash = "f94256fc2b1132efe616bb881828c8dff37bcd61e1af14cb87ddea27cd271e51"
+scope_note = "Epilogue summary of Ch. 9 Proof-Level 2-CRM non-principality, poset collapse, and Baer synthesis"
 
 [grounding]
 primary_category = "Verified paraphrase container"

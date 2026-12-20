@@ -14,6 +14,9 @@ cite_keys = ["kraus_dejong2025_2ltt", "acks2023"]
 statement = "By Kraus and de Jong (TYPES 2025), building on Annenkov-Capriotti-Kraus-Sattler (2023), enriching the strict outer layer U^s of Two-Level Type Theory with strict-layer cofibrations and extension types enables internalizing Reedy and semi-simplicial diagram strictness without collapsing the fibrant universe U^f into U^s (avoiding Obstruction I while keeping coherent diagram combinatorics inside the outer layer)."
 
 [body]
+index_entries = [
+  "Kraus--de Jong strict cofibrations in 2LTT"
+]
 tex = """
 \\begin{inlineclaim}[Kraus--de Jong Strict-Layer Cofibrations and Extension Types in {{sym:twoltt-k}}]\\label{ch09:claim:kraus-dejong-2ltt-strict-cofibrations}%
 \\uses{ch09:def:cartesian-2ltt-cofibration-calculus,ch09:thm:uip-blocks-bool-univalence}%

@@ -1,0 +1,286 @@
+id = "front:tab:notation-stratification-glossary"
+kind = "summary_table"
+title = "Master Notation and Foundational Stratification Glossary"
+chapter = 0
+section = "0.2"
+seq_order = 2
+axis = "front_matter"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = []
+
+[spec]
+statement = "Master Notation and Foundational Stratification Glossary for Volume II: indexes all 82 closed-world sym:* macros across Chapters 1-9, the set- and class-theoretic foundational stratification ladders (Mac < ZC < ZFC; GB_0 < GBC_0 < GBC < NBG < ETR_Ord < ETR < KM < VP), the four CRM Operational Currencies, and the Four-Color Stratum Spectrometer (Emerald, Sapphire, Amber, Crimson) with Two-Tier Blueprint standards."
+
+[body]
+index_entries = [
+  "Notation glossary",
+  "Set-theoretic rungs!MacZCZFC@$\\mathsf{Mac} \\subsetneq \\mathsf{ZC} \\subsetneq \\mathsf{ZFC}$",
+  "Class-theoretic rungs!GB0toVP@$\\mathsf{GB}_0 \\subsetneq \\cdots \\subsetneq \\mathsf{VP}$",
+  "Operational currency!Four-currency taxonomy",
+  "Four-Color Stratum Spectrometer!Emerald",
+  "Four-Color Stratum Spectrometer!Sapphire",
+  "Four-Color Stratum Spectrometer!Amber",
+  "Four-Color Stratum Spectrometer!Crimson",
+  "Two-Tier Blueprint Standard"
+]
+tex = """
+\\chapter{Master Notation and Foundational Stratification Glossary}\\label{ch:notation-glossary}
+
+This glossary indexes every closed-world symbol macro (\\texttt{sym:*}) compiled into \\texttt{build/vol2.duckdb} across Chapters~1--9, together with Volume~II's set- and class-theoretic stratification ladders, four Operational Currencies, and Four-Color Stratum Spectrometer.
+
+\\section*{1. Closed-World Symbol Registry: Overture and Part~I (Chapters~1--3)}
+\\noindent{\\scriptsize\\setlength{\\tabcolsep}{2.6pt}\\renewcommand{\\arraystretch}{1.13}%
+\\begin{xltabular}{\\textwidth}{@{}>{\\bfseries}P{0.25\\textwidth}YP{0.19\\textwidth}@{}}
+\\toprule
+Symbol & Mathematical Meaning & Primary Locus \\\\
+\\midrule
+\\endfirsthead
+\\toprule
+Symbol & Mathematical Meaning & Primary Locus \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
+{{sym:probe-suite}},\\, {{sym:pareto-res}} & Calibrated epistemic probe suite and inclusion-maximal minimal Pareto residuum frontier & Ch.~1, \\S 1.1 \\\\
+{{sym:twake}},\\, {{sym:tdogma}} & First filtration index opening an Aperture ($t_{\\mathrm{wake}}$) and collapsing Assertoric Closure into Dogma ($t_{\\mathrm{dogma}}$) & Ch.~1, \\S 1.1 \\\\
+{{sym:hofib}},\\, {{sym:phil-cat}} & Essential / homotopy fiber functor and category of doctrinal philosophies with $2$-Chu morphisms & Ch.~1, \\S 1.1--1.2 \\\\
+{{sym:apodictic}},\\, {{sym:spec-grav}},\\, {{sym:proj-sub}} & Modal $\\mathsf{S4}$ Apodictic Closure under stability monoid $\\Sigma$, Touchstone Specific Gravity, and hereditary subterminal projectivity & Ch.~1, \\S 1.1--1.3 \\\\
+{{sym:j-ext}} & Extensivity Grothendieck topology / finite-product multiplicativity regime & Ch.~1, \\S 1.4 \\\\
+{{sym:ef-comonad}},\\, {{sym:pebble-comonad}},\\, {{sym:ef-equiv}} & $k$-round Ehrenfeucht--Fra\\\"iss\\'e and $k$-pebble game comonads and $k$-round equivalence & Ch.~1, \\S 1.5 \\\\
+{{sym:gb0}},\\, {{sym:gbc0}},\\, {{sym:gbc}} & Replacement-free Bernays--G\\\"odel ($\\mathsf{GB}_0$, $\\mathsf{GBC}_0$) and Bernays--G\\\"odel with Replacement + set Choice ($\\mathsf{GBC}$) & Ch.~2, \\S 2.1; Ch.~3 \\\\
+{{sym:nbg}},\\, {{sym:etr-ord}},\\, {{sym:km}} & von Neumann--Bernays--G\\\"odel ($\\mathsf{GBC}+\\mathsf{GC}$), Elementary Transfinite Recursion along $\\mathrm{Ord}$, and Kelley--Morse & Ch.~2, \\S 2.3--2.4 \\\\
+{{sym:def-functor}},\\, {{sym:piset}},\\, {{sym:mod-gb0}} & Minimal parameter-definable expansion left adjoint (${{sym:def-functor}} \\dashv {{sym:piset}}$), class-to-set base projection, and two-sorted $\\mathsf{GB}_0$ model category & Ch.~2, \\S 2.1--2.2 \\\\
+{{sym:card-cat}},\\, {{sym:dset}},\\, {{sym:uleak}} & Skeletal category of small cardinals, Lindenbaum--Stone transgression operator, and open horizontal leakage locus & Ch.~3, \\S 3.1, \\S 3.3 \\\\
+{{sym:dc-ord}},\\, {{sym:zfc-noreg}},\\, {{sym:nbg-noreg}} & Ordinal-length Dependent Choice schema and Foundation-free set/class theories ($\\mathsf{ZFC}_{\\neg\\mathrm{Reg}}$, $\\mathsf{NBG}_{\\neg\\mathrm{Reg}}$) & Ch.~3, \\S 3.2, \\S 3.4 \\\\
+\\end{xltabular}\\par}
+
+\\vspace{0.8em}
+\\section*{2. Closed-World Symbol Registry: Parts~II and~III (Chapters~4--7)}
+\\noindent{\\scriptsize\\setlength{\\tabcolsep}{2.6pt}\\renewcommand{\\arraystretch}{1.13}%
+\\begin{xltabular}{\\textwidth}{@{}>{\\bfseries}P{0.25\\textwidth}YP{0.19\\textwidth}@{}}
+\\toprule
+Symbol & Mathematical Meaning & Primary Locus \\\\
+\\midrule
+\\endfirsthead
+\\toprule
+Symbol & Mathematical Meaning & Primary Locus \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
+{{sym:ast-pair}},\\, {{sym:ps-func}} & Joyal--Moerdijk predicative class--set ambient (regular class category $\\mathcal{C}$ with small-map ideal $\\mathcal{S}$) and small-powerclass functor & Ch.~4, \\S 4.1 \\\\
+{{sym:zfc-minus}},\\, {{sym:czf}} & Power-Set-free $\\mathsf{ZFC}$ (with Collection) and Aczel--Myhill Constructive Zermelo--Fraenkel set theory & Ch.~4, \\S 4.2; Ch.~5 \\\\
+{{sym:zar-loc}},\\, {{sym:fpqc}} & Constructive pointfree Zariski radical frame / locale and faithfully flat quasi-compact Grothendieck topology & Ch.~4, \\S 4.3--4.4 \\\\
+{{sym:modal-comonad}},\\, {{sym:em-cat}} & Depth-$k$ modal bisimulation game comonad and Eilenberg--Moore category of coalgebras & Ch.~5, \\S 5.1 \\\\
+{{sym:kappa-det}},\\, {{sym:sigma-borel}} & Class-to-set strategy descent comparison map for Martin unraveling coalgebras and boldface Borel pointclass prefix & Ch.~5, \\S 5.2--5.3 \\\\
+{{sym:box-ext}},\\, {{sym:istd}} & Modal $\\mathsf{S4}$ potentialist necessity across end-/top-extensions and standard well-founded initial cut & Ch.~5, \\S 5.4 \\\\
+{{sym:doct-2cat}},\\, {{sym:ex-lex}} & $2$-category of large categorical doctrines and Carboni--Vitale pseudo-equivalence exact completion & Ch.~6, \\S 6.1 \\\\
+{{sym:lan}},\\, {{sym:ran}} & Pointwise left and right Kan extensions along large diagrams & Ch.~6, \\S 6.3 \\\\
+{{sym:mot-loc}},\\, {{sym:vp}} & Efimov--Ramzi category of localizing motives of dualizable stable categories and Vop\\v{e}nka's Principle & Ch.~6, \\S 6.4 \\\\
+{{sym:cat-l}},\\, {{sym:cat-omega}} & Tier~1 Postnikov-complete ($\\mathcal{C} \\simeq RL(\\mathcal{C})$) and Tier~2 Street--Verity $\\omega$-complete $(\\infty,\\infty)$-categories & Ch.~7, \\S 7.1--7.2 \\\\
+{{sym:cat-coind}},\\, {{sym:cat-r}} & Tier~3 coinductively complete ($\\mathbf{ICaTT}$ $\\mathcal{E}_1$-local) and Tier~4 right-truncation inductive limit $\\varprojlim_n \\mathrm{Cat}_{(\\infty,n)}$ & Ch.~7, \\S 7.2--7.3 \\\\
+{{sym:cat-le-omega}},\\, {{sym:catsp}},\\, {{sym:omega-dir}} & Locally finite-dimensional $(\\infty,\\infty)$-categories, directed categorical spectra, and directed loop functor & Ch.~7, \\S 7.1, \\S 7.4 \\\\
+\\end{xltabular}\\par}
+
+\\vspace{0.8em}
+\\section*{3. Closed-World Symbol Registry: Part~IV (Chapters~8--9)}
+\\noindent{\\scriptsize\\setlength{\\tabcolsep}{2.6pt}\\renewcommand{\\arraystretch}{1.13}%
+\\begin{xltabular}{\\textwidth}{@{}>{\\bfseries}P{0.25\\textwidth}YP{0.19\\textwidth}@{}}
+\\toprule
+Symbol & Mathematical Meaning & Primary Locus \\\\
+\\midrule
+\\endfirsthead
+\\toprule
+Symbol & Mathematical Meaning & Primary Locus \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
+{{sym:v-zf}},\\, {{sym:v-afa}},\\, {{sym:v-bafa}} & Well-founded $\\mu\\mathcal{P}_{\\mathcal{S}}$, Aczel Anti-Foundation $\\nu\\mathcal{P}_{\\mathcal{S}}$, and Boffa Anti-Foundation universes & Ch.~8, \\S 8.1 \\\\
+{{sym:izf-nonext}} & Friedman's non-extensional intuitionistic Zermelo--Fraenkel set theory & Ch.~8, \\S 8.1 \\\\
+{{sym:cont-sym}} & Schanuel / Rieger--Bernays permutation topos of continuous $\\mathrm{Sym}(Q_0)$-sets & Ch.~8, \\S 8.2--8.3 \\\\
+{{sym:twin-cover}},\\, {{sym:t-odd}} & Ordered Quine-twin double cover over $[Q_0]^2$ and odd-cardinality Quine-atom parity torsor & Ch.~8, \\S 8.2--8.3 \\\\
+{{sym:univ-f}},\\, {{sym:univ-s}},\\, {{sym:cofib-lat}} & Inner fibrant univalent universe, outer strict $\\mathsf{UIP}^s$ universe, and Cartesian cofibration lattice & Ch.~9, \\S 9.1 \\\\
+{{sym:kan-coe}},\\, {{sym:kan-hcom}},\\, {{sym:vtype}} & Cartesian Kan line coercion, homogeneous Kan composition, and Voevodsky univalence $\\mathsf{V}$-type & Ch.~9, \\S 9.1 \\\\
+{{sym:p-anima}},\\, {{sym:mu-anima}} & Small-branching polynomial container $\\Sigma^f(A : \\mathcal{U}^f_\\ell),(A \\to^f X)$ and well-founded initial algebra (\\texttt{WAnima}) & Ch.~9, \\S 9.2 \\\\
+{{sym:nu-anima}},\\, {{sym:quine-pair}} & Non-well-founded univalent multiset terminal coalgebra (\\texttt{NuAnima}) and two-fold Quine pair witnessing $\\mathbb{Z}/2\\mathbb{Z}$ holonomy & Ch.~8, \\S 8.3; Ch.~9, \\S 9.2 \\\\
+{{sym:box-cart}},\\, {{sym:cset}},\\, {{sym:psh-cart}} & Cartesian cube site, category of Cartesian cubical sets, and presheaf topos $\\mathbf{PSh}(\\square_{\\mathrm{cart}})$ & Ch.~9, \\S 9.3 \\\\
+{{sym:sem-l}}\\,-\\,{{sym:sem-r}},\\, {{sym:yoneda-cube}} & Semantic denotation brackets into Cartesian cubical presheaves and Yoneda cube embedding & Ch.~9, \\S 9.3 \\\\
+{{sym:cic}},\\, {{sym:twoltt-k}} & Single-level Calculus of Inductive Constructions (with $\\mathsf{UIP}$) and depth-$k$ two-level type theory & Ch.~9, \\S 9.4 \\\\
+{{sym:pi0}},\\, {{sym:skel-type}},\\, {{sym:bz2}},\\, {{sym:omega-f}} & Path-component truncation, skeletal representative descent, classifying groupoid $B(\\mathbb{Z}/2\\mathbb{Z})$, and predicative inner proposition classifier & Ch.~9, \\S 9.4 \\\\
+\\end{xltabular}\\par}
+
+\\vspace{0.8em}
+\\section*{4. Set-Theoretic and Class-Theoretic Stratification Rungs}
+\\noindent{\\scriptsize\\setlength{\\tabcolsep}{2.6pt}\\renewcommand{\\arraystretch}{1.13}%
+\\begin{xltabular}{\\textwidth}{@{}>{\\bfseries}P{0.25\\textwidth}YP{0.19\\textwidth}@{}}
+\\toprule
+Rung / System & Defining Strength and Calibration Role & Volume~II Locus \\\\
+\\midrule
+\\endfirsthead
+\\toprule
+Rung / System & Defining Strength and Calibration Role & Volume~II Locus \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
+$\\mathsf{Mac} \\simeq \\mathsf{ETCS}$ & Bounded Zermelo / Mac~Lane set theory ($\\Delta_0$-Separation, Power Set, Choice); lacks unbounded Separation and Replacement ($\\mathsf{GB}_0$ already leaks over $\\mathsf{Mac}$) & Ch.~3, \\S 3.2; Ch.~4 \\\\
+$\\mathsf{ZC} \\subsetneq \\mathsf{ZFC}$ & Full-Separation Zermelo set theory with Choice ($V_{\\omega+\\omega} \\models \\mathsf{ZC}$); separates from $\\mathsf{ZFC}$ via Axis~VI Replacement, Glazer's $\\theta_{\\mathrm{Glz}}$, and $\\omega$-stage Borel unraveling & Ch.~3, \\S 3.2; Ch.~4--5 \\\\
+{{sym:zfc-minus}},\\, {{sym:czf}},\\, {{sym:zfc-noreg}} & Orthogonal set-floor relaxations dropping Power Set ($\\mathsf{ZFC}^-$), classical logic + Power Set ($\\mathsf{CZF}$), or Foundation ($\\mathsf{ZFC}_{\\neg\\mathrm{Reg}}$) & Ch.~3--5, Ch.~8 \\\\
+${{sym:gb0}} \\subsetneq {{sym:gbc0}} \\subsetneq {{sym:gbc}}$ & Predicative first-order class theories over $\\mathsf{Z}$, $\\mathsf{ZC}$, and $\\mathsf{ZFC}$; $\\mathsf{GBC}$ suffices for anafunctorial localization, finite-depth $\\mathrm{Cat}_{\\le \\omega}$ stabilization, and bounded Ad\\'amek stages & Ch.~2--3, Ch.~6--7 \\\\
+${{sym:gbc}} \\subsetneq {{sym:nbg}}$ & Adjoins Global Choice ($\\mathsf{GC}$); bi-definably equivalent to functorial splitting of $\\mathbf{Card} \\hookrightarrow \\mathbf{Set}$ and conservative over $\\mathsf{ZFC}$ (failing over $\\mathsf{ZC}$ and $\\mathsf{ZFC}_{\\neg\\mathrm{Reg}}$) & Ch.~2--3, Ch.~7 \\\\
+${{sym:nbg}} \\subsetneq {{sym:etr-ord}} \\subsetneq \\mathsf{ETR}$ & Transfinite class recursion along set-like $\\mathrm{Ord}$-spines ($\\mathsf{ETR}_{\\mathrm{Ord}}$, crossing $\\mathrm{Con}(\\mathsf{ZFC})$ at $\\mathsf{ETR}_\\omega$) versus non-set-like $\\mathrm{Ord} \\oplus \\mathrm{Ord}$ spines ($\\mathsf{ETR}$) & Ch.~2, \\S 2.4; Ch.~6--7 \\\\
+$\\mathsf{ETR} \\subsetneq {{sym:km}} \\subsetneq {{sym:vp}}$ & Impredicative $\\Pi^1_1$-comprehension / Kelley--Morse (pointwise large $\\mathrm{Ran}$) ascending through supercompact L\\'evy levels to Vop\\v{e}nka's Principle (all orthogonal subcategories reflective) & Ch.~2, \\S 2.4; Ch.~6--7 \\\\
+$0 / 1 / \\omega$-inaccessible strictification & $\\mathbf{ElTop}_\\infty$ internal-language strictification ladder separating explicit cumulative hierarchies $(S_n, u_n)$ from existential ``enough universes'' (Mode-(iii) shift non-injectivity) & Ch.~9, \\S 9.4 \\\\
+\\end{xltabular}\\par}
+
+\\vspace{0.8em}
+\\section*{5. Operational Currencies and the Four-Color Stratum Spectrometer}
+\\noindent{\\scriptsize\\setlength{\\tabcolsep}{2.6pt}\\renewcommand{\\arraystretch}{1.13}%
+\\begin{xltabular}{\\textwidth}{@{}>{\\bfseries}P{0.25\\textwidth}YP{0.19\\textwidth}@{}}
+\\toprule
+Currency / Stratum & Operational Semantics and Formal Kernel Signature & Primary Locus \\\\
+\\midrule
+\\endfirsthead
+\\toprule
+Currency / Stratum & Operational Semantics and Formal Kernel Signature & Primary Locus \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
+Zero-Oracle Gauge Cost & Coherence, symmetry, or bisimulation obstruction persisting without any Choice or size oracle (e.g., $\\mathcal{Q} \\in RL(\\mathcal{Q}) \\setminus \\mathcal{Q}$, $\\mathcal{T}_{\\mathrm{odd}}$, $\\Omega(\\nu\\mathcal{P}_{\\mathrm{Anima}}, [q,q]) \\cong \\mathbb{Z}/2\\mathbb{Z}$) & Ch.~1, \\S 1.5; Ch.~7--8 \\\\
+Oracle / Choice Cost & Non-constructive choice or transfinite recursion oracle required to split a bundle or unwind a tower ($\\mathsf{DC}$, $\\mathsf{AC}$, $\\mathsf{GC}$, $\\mathsf{ETR}_{\\mathrm{Ord}}$, $\\mathsf{KM}$) & Ch.~1, \\S 1.5; Ch.~3, 6--7 \\\\
+Rank-Compression Cost & Size-escape or smallness-descent charge when a colimit or covering family exits $\\mathcal{S}$ ($V_{\\omega+\\omega}$, Waterhouse $\\mathrm{fpqc}$, Martin unraveling, large $\\mathrm{Ran}$) & Ch.~1, \\S 1.5; Ch.~4--6 \\\\
+Inverted Clamping Cost & Cost of forcing a structure into a rigid or group-completed corner, erasing higher isotropy or direction ($\\pi_{\\le 0}$ on $\\mathbf{CatSp}$, $\\mathsf{AFA}$ quotient, abelianization at $D_2$) & Ch.~1, \\S 1.5; Ch.~7--8 \\\\
+\\midrule
+\\textcolor{CRMEmerald}{Emerald} & Axiom-free Lean~4 (\\texttt{[]}) or pure-Kan / well-founded \\texttt{KernelArena} certificate verified by \\texttt{rfl} with zero axioms & All Chapters (TCB) \\\\
+\\textcolor{CRMSapphire}{Sapphire} & Safe two-level cubical extensions (\\texttt{inner\\_univalence\\_V} or \\texttt{inner\\_coalgebra\\_nu}) certified inside zero-\\texttt{Mathlib} \\texttt{KernelArena} & Ch.~8--9 (TCB) \\\\
+\\textcolor{CRMAmber}{Amber} & Choice-free Lean~4 using only \\texttt{propext} and/or \\texttt{Quot.sound} (e.g., $\\mathsf{AFAQuot}$, $\\mathbf{cSet}$ presheaf soundness, $\\pi_0$ pullback defect) & Ch.~1, 3, 8--9 (TCB) \\\\
+\\textcolor{CRMCrimson}{Crimson} & Classical choice-dependent Lean~4 using \\texttt{Classical.choice} (e.g., Zorn Living-Zone, Krull $\\mathrm{Spec}(R)$, Gale--Stewart, \\texttt{Quotient.out} skeleton descent) & Ch.~1, 3--5, 9 (TCB) \\\\
+\\texttt{\\textbackslash leanok} / \\texttt{\\textbackslash leanwitness} & Two-Tier Blueprint discipline separating full kernel-checked theorems (\\texttt{\\textbackslash leanok}, \\texttt{\\textbackslash twolttok}) from scoped computational witnesses paired with monograph proofs (\\texttt{\\textbackslash leanwitness}, \\texttt{\\textbackslash twolttwitness}) & Claims Ledger; All Chs. \\\\
+Proof-Level 2-CRM & Upper-set quantales $\\mathcal{U}(\\mathrm{Ext}(T_0))$, directed lax comma descent $(p \\downarrow p)$ avoiding symmetric $2$-pullback collapse, and degree-$2$ Baer sums vs.\\ degree-$n \\ge 3$ inner-twisted bitorsors & Ch.~9, \\S 9.5 \\\\
+\\end{xltabular}\\par}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:probe-suite"
+locked_spec_hash = "069b4c14ccf72941ebf4d343136bb113105d4d8540ed0b9dab8dfa777efb5769"
+scope_note = "Glossary entry for calibrated probe suite P"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:adm-pareto-frontier"
+locked_spec_hash = "c4f63751392bc419219648b7581d835b066eda107c1e29119a8094a78b886dfa"
+scope_note = "Glossary entry for Pareto residuum frontier and Flow F1 thresholds"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:def:operational-currencies"
+locked_spec_hash = "a127c15046ab71079b31e1123d72f98e2855e0af14db8549628bc4d1a902fdea"
+scope_note = "Glossary table of the four CRM Operational Currencies"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:def:gb0-model-category"
+locked_spec_hash = "865bbb4013d18cb87ccc3a4601ba6a010a677f45b67fe450e8dfedb023bbe9b8"
+scope_note = "Glossary entry for GB_0, Mod(GB_0), Def, and pi_Set"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:prop:los-unbundling-independence"
+locked_spec_hash = "76e42f76458dfc406a5dc866fd88e9cdafa08510ae66a62419566b6a11229fc5"
+scope_note = "Glossary calibration of GB_0 / GBC / NBG stratification"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:two-valve-transgression-dichotomy"
+locked_spec_hash = "081b56a7d8ac0576ca4121d16cda4cb18ff11400f842323560ecea039af74d1e"
+scope_note = "Glossary entry for d_Set, U_leak, ZFC_{not Reg}, and two-valve dichotomy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:replacement-iff-covariant-powerset"
+locked_spec_hash = "8f64a9af3b9a3cb201c7bc650616626563ee374da20823a5b50ff06e31f07701"
+scope_note = "Glossary entry for (C, S), P_S, ZFC^-, CZF, L_Zar, and fpqc"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:def:class-coalgebra-unraveling-system"
+locked_spec_hash = "ff57207b4d9c8a633ce5d917dec5ce6aa7ab9f93c7e04d7293bdb465911c3835"
+scope_note = "Glossary entry for game comonads, kappa_Det, Box_ext, and I_std"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:adamek-chain-initial-algebra-calibration"
+locked_spec_hash = "5afbef8eaeb9e5dd9a3fa248957a01f9c08ce7e5e0da86d1519cb4bf13fb774c"
+scope_note = "Glossary entry for Doct, (-)_{ex/lex}, and GBC < NBG < ETR_Ord calibration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:orthogonality-reflector-vopenka-equivalence"
+locked_spec_hash = "d0d3be529bb3daecc756f22dfe81e9ff88abebe011a8687cba94d66d583f6e76"
+scope_note = "Glossary entry for Lan, Ran, Mot^loc, KM, and VP"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:def:guarded-hom-rank-system"
+locked_spec_hash = "eb97afb4fe58d3cf9ade3d82d9b7bebebbf80548b0b5759fce1146cddf75625a"
+scope_note = "Glossary entry for four-tier (infty,infty)-ladder, Cat_{<= omega}, CatSp, and Omega^dir"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:wellfounded-initial-vs-terminal-bisimulation"
+locked_spec_hash = "db4570e58500c3ef79c908a37226ddd585d0c8bb924fe7207a45240ed652a476"
+scope_note = "Glossary entry for V_ZF, V_AFA, V_BAFA, and IZF_{non-ext}"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:nu-anima-rieger-bernays-decalage"
+locked_spec_hash = "b4e0edfb9c8011b8b5f700e9fa0520a38200a3e6d06a9b224fd1d4d5417c865d"
+scope_note = "Glossary entry for Cont(Sym(Q_0)), twin cover, T_odd, and nu P_Anima decalage"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:def:cartesian-2ltt-cofibration-calculus"
+locked_spec_hash = "7444c7c4b9ac18de381c19382f9c5d813c3c1f441c6aff88c2fe0a73f0e33f0f"
+scope_note = "Glossary entry for U^f, U^s, F, coe, hcom, and V-univalence"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:def:polynomial-anima-fixed-points"
+locked_spec_hash = "07d290da5cf1a5a07ce4f0407ba3abbc4067d931cd02bf83202b8243c936b9ab"
+scope_note = "Glossary entry for P_Anima, mu P_Anima, nu P_Anima, and [q, q]"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:cset-2ltt-univalence-and-consistency"
+locked_spec_hash = "4d3b0050f0a47b796d6d5bafe3d69fe053b63b78b422fc5f6b36b1b993294a75"
+scope_note = "Glossary entry for Box_cart, cSet, PSh(Box_cart), semantic brackets, and Four-Color strata"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:uip-blocks-bool-univalence"
+locked_spec_hash = "38fd030f961bc20845e86c6da40ee3067ab3b74a6ddcbc210e03704a3e48f4c9"
+scope_note = "Glossary entry for CIC, 2LTT_k, pi_0, Skeleton, B(Z/2Z), and Omega^f"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:prop:universe-hierarchy-shift-noninjectivity"
+locked_spec_hash = "41fa89b5f65b0b874f3a92cb6d4703d2ef71e24a358393f835f81ca6a3d217bf"
+scope_note = "Glossary §4 entry for ElTop_infty chosen vs. existential cumulative universe hierarchies"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+locked_spec_hash = "f94256fc2b1132efe616bb881828c8dff37bcd61e1af14cb87ddea27cd271e51"
+scope_note = "Glossary §5 entry for Proof-Level 2-CRM, directed lax comma descent, and Baer synthesis"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Framework Definition", "Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch01:def:operational-currencies"
+purpose = "Master glossary synthesis of the four CRM Operational Currencies"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch02:prop:los-unbundling-independence"
+purpose = "Master glossary synthesis of set- and class-theoretic stratification rungs"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch09:thm:cset-2ltt-univalence-and-consistency"
+purpose = "Master glossary synthesis of Two-Package TCB and Four-Color Stratum Spectrometer"

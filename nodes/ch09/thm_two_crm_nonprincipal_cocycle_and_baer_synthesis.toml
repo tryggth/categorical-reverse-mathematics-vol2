@@ -1,0 +1,347 @@
+id = "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+kind = "theorem"
+title = "2-CRM Non-Principality Z/2Z Cocycle, Four-Point Poset Circle Collapse, and Quotient-Free Baer Synthesis"
+chapter = "ch09"
+section = "9.5"
+seq_order = 982
+axis = "2ltt_tcb"
+grounding_tier = "lean_ok"
+formal_pkg = "mathlib_vol2"
+stratum = "emerald"
+cite_keys = ["moerdijk_vermeulen2000", "breen2006_bitorsors", "kmrt1998_involutions"]
+
+[spec]
+statement = "Strictly axiom-free (stratum Emerald, 0 axioms): mechanizes the three foundational pillars of Proof-Level 2-CRM auditing: (1) 2-CRM Non-Principality and Overlap Z/2Z Cocycle (Claim #9): over positive relational structures PosSockStruct (Sigma = {D, L, B, S, Left, Neq}), constructs M_1 (Fin 2, Left={0}), M_22 (Fin 2, Left={0,1}), and M_2 (Fin 3, Left={0,1,2}) with positive homomorphisms i_1 : M_1 -> M_22, i_2 : M_22 -> M_2, and swap12 in Aut_Sigma(M_2), verifies local sections f_swap = Bool.not on M_1, M_22 and f_id = id on M_22, M_2 with overlap transition f_id^-1 o f_swap = Bool.not != id, and proves no positive-homomorphism-covariant relation family is simultaneously total/typed Left -> B on M_1 and single-valued on M_2; (2) Four-Point Poset Circle Collapse of Symmetric 2-Pullback Descent (Claim #11 Counterexample 4.1): defines the Mobius Z/2Z-presheaf mobiusPSh on Q_Y = {u_1, u_2 <= f_1, f_2} (three id restrictions and one Bool.not), proves empty global sections GammaQY mobiusPSh -> False, vertex splitting on Set^4, stalkwise-bijection rigidity across four finite {Empty, Unit, Bool} test presheaves (forcing y_1 = y_2 and collapsing symmetric 2-pullback descent), and recovery of non-trivial Bool.not holonomy along directed specialization arrows; (3) Quotient-Free Degree-2 Exponential Splitting, Borromean V_4 Cancellation, and Diagonal Involution Descent (Claim #12): on 2-sheeted G-covers TwoSheet G (rho : G -> Bool homomorphism with canonical involution tau x = !x), defines quotient-free baerSum U_1 U_2, proves G-equivariant exponential decomposition (Bool -> Bool) ~= U_2 + (baerSum U_1 U_2) (so when U_2 has no G-fixed section, every G-equivariant map U_1 -> U_2 is bijective and exists iff baerSum U_1 U_2 has a G-fixed section, i.e., rho_1 = rho_2), proves Borromean triple cancellation over V_4 = Bool x Bool (all three factors have 0 fixed sections while their triple Baer sum has 2), and proves G-equivariant coupled synthesis mu : Bool x Bool -> W descends through q (x_1, x_2) = xor x_1 x_2 (yielding a G-fixed point in W when rho_1 = rho_2) iff forall x_1 x_2, mu (!x_1, !x_2) = mu (x_1, x_2)."
+hypotheses = [
+  "Purely constructive Lean 4 Init with zero axioms (no funext, propext, or Classical.choice)"
+]
+
+[spec.mathlib]
+module = "HomotopyCRM.Vol2.ProofLevelCohomology"
+imports = []
+decl_names = [
+  "HomotopyCRM.Vol2.PosSockStruct",
+  "HomotopyCRM.Vol2.PosSockHom",
+  "HomotopyCRM.Vol2.sockM1",
+  "HomotopyCRM.Vol2.sockM22",
+  "HomotopyCRM.Vol2.sockM2",
+  "HomotopyCRM.Vol2.sockI1",
+  "HomotopyCRM.Vol2.sockI2",
+  "HomotopyCRM.Vol2.sockSwap12",
+  "HomotopyCRM.Vol2.fSwap",
+  "HomotopyCRM.Vol2.fId",
+  "HomotopyCRM.Vol2.PosetQY",
+  "HomotopyCRM.Vol2.qyLe",
+  "HomotopyCRM.Vol2.PShQY",
+  "HomotopyCRM.Vol2.GammaQY",
+  "HomotopyCRM.Vol2.mobiusPSh",
+  "HomotopyCRM.Vol2.mobiusHolonomy",
+  "HomotopyCRM.Vol2.TwoSheet",
+  "HomotopyCRM.Vol2.baerSum",
+  "HomotopyCRM.Vol2.HasFixedSection",
+  "HomotopyCRM.Vol2.expSplitTo",
+  "HomotopyCRM.Vol2.expSplitInv",
+  "HomotopyCRM.Vol2.v4Mul",
+  "HomotopyCRM.Vol2.sheetR",
+  "HomotopyCRM.Vol2.sheetB",
+  "HomotopyCRM.Vol2.sheetRB",
+  "HomotopyCRM.Vol2.two_crm_nonprincipal_cocycle_and_baer_synthesis"
+]
+expected_axioms = []
+lean_signature = """
+/-- Positive relational structure for the Russell's-socks signature `{D, L, B, S, Left, Neq}`. -/
+structure PosSockStruct where
+  Carrier : Type
+  D : Carrier → Prop
+  L : Carrier → Prop
+  B : Carrier → Prop
+  S : Carrier → Prop
+  Left : Carrier → Prop
+  Neq : Carrier → Carrier → Prop
+/-- Positive `Σ`-homomorphism preserving all six relations. -/
+structure PosSockHom (M N : PosSockStruct) where
+  fn : M.Carrier → N.Carrier
+  mapD : ∀ x, M.D x → N.D (fn x)
+  mapL : ∀ x, M.L x → N.L (fn x)
+  mapB : ∀ x, M.B x → N.B (fn x)
+  mapS : ∀ x, M.S x → N.S (fn x)
+  mapLeft : ∀ x, M.Left x → N.Left (fn x)
+  mapNeq : ∀ x y, M.Neq x y → N.Neq (fn x) (fn y)
+/-- Structure `M₁`: `Fin 2` with `Left = {0}`, `B = {1}`. -/
+def sockM1 : PosSockStruct :=
+  ⟨Fin 2, fun _ => True, fun x => x.val = 0, fun x => x.val = 1, fun _ => True, fun x => x.val = 0, (· ≠ ·)⟩
+/-- Structure `M₂₂`: `Fin 2` with `Left = L = {0, 1}`, `B = {1}`. -/
+def sockM22 : PosSockStruct :=
+  ⟨Fin 2, fun _ => True, fun _ => True, fun x => x.val = 1, fun _ => True, fun _ => True, (· ≠ ·)⟩
+/-- Structure `M₂`: `Fin 3` with `Left = L = {0, 1, 2}`, `B = {1, 2}`. -/
+def sockM2 : PosSockStruct :=
+  ⟨Fin 3, fun _ => True, fun _ => True, fun x => x.val ≠ 0, fun _ => True, fun _ => True, (· ≠ ·)⟩
+/-- Positive inclusion `i₁ : M₁ → M₂₂`. -/
+def sockI1 : PosSockHom sockM1 sockM22 :=
+  ⟨id, fun _ h => h, fun _ _ => trivial, fun _ h => h, fun _ h => h, fun _ _ => trivial, fun _ _ h => h⟩
+/-- Positive inclusion `i₂ : M₂₂ → M₂`. -/
+def sockI2 : PosSockHom sockM22 sockM2 :=
+  ⟨Fin.castSucc, fun _ h => h, fun _ _ => trivial, fun x h => by change x.val ≠ 0; rw [h]; decide,
+   fun _ h => h, fun _ _ => trivial, fun _ _ h eq => h (Fin.ext (congrArg (Fin.val (n := 3)) eq))⟩
+private def swapFn (x : Fin 3) : Fin 3 :=
+  match x.val with
+  | 0 => ⟨0, Nat.succ_pos 2⟩ | 1 => ⟨2, Nat.lt_succ_self 2⟩
+  | _ + 2 => ⟨1, Nat.lt_succ_of_lt (Nat.lt_succ_self 1)⟩
+private theorem swapFn_invol : ∀ x : Fin 3, swapFn (swapFn x) = x
+  | ⟨0, _⟩ => rfl | ⟨1, _⟩ => rfl | ⟨2, _⟩ => rfl
+  | ⟨_ + 3, h⟩ => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)
+private theorem swapFn_ne0 : ∀ x : Fin 3, x.val ≠ 0 → (swapFn x).val ≠ 0
+  | ⟨0, _⟩, h => absurd rfl h | ⟨1, _⟩, _ => Nat.noConfusion | ⟨2, _⟩, _ => Nat.noConfusion
+  | ⟨_ + 3, h⟩, _ => False.elim (Nat.not_lt_of_le (Nat.le_add_left 3 _) h)
+/-- Automorphism swapping `1 ↔ 2` in `M₂` while fixing `0`. -/
+def sockSwap12 : PosSockHom sockM2 sockM2 :=
+  ⟨swapFn, fun _ h => h, fun _ _ => trivial, swapFn_ne0, fun _ h => h, fun _ _ => trivial,
+   fun x y h eq => h (by rw [← swapFn_invol x, ← swapFn_invol y, eq])⟩
+/-- Local swap section `F_swap = Bool.not` on `M₁, M₂₂`. -/
+def fSwap : Bool → Bool := Bool.not
+/-- Local identity section `F_id = id` on `M₂₂, M₂`. -/
+def fId : Bool → Bool := id
+/-- Four-point circle poset `Q_Y = {u₁, u₂ ≤ f₁, f₂}`. -/
+inductive PosetQY | u1 | u2 | f1 | f2
+/-- Specialization partial order on `Q_Y`: `u_i ≤ f_j` plus reflexivity. -/
+def qyLe (a b : PosetQY) : Prop := a = b ∨ ((a = .u1 ∨ a = .u2) ∧ (b = .f1 ∨ b = .f2))
+/-- Presheaf on `Q_Y` (`Set^{Q_Y^{op}}`). -/
+structure PShQY where
+  obj : PosetQY → Type
+  res : ∀ {a b : PosetQY}, qyLe a b → obj b → obj a
+  res_id : ∀ (a : PosetQY) (x : obj a), res (Or.inl rfl) x = x
+  res_comp : ∀ {a b c : PosetQY} (h1 : qyLe a b) (h2 : qyLe b c) (h13 : qyLe a c) (x : obj c),
+    res h1 (res h2 x) = res h13 x
+/-- Global section of a presheaf on `Q_Y`. -/
+structure GammaQY (F : PShQY) where
+  sec : ∀ y : PosetQY, F.obj y
+  compat : ∀ {a b : PosetQY} (h : qyLe a b), F.res h (sec b) = sec a
+private theorem qyLe_step {a b c : PosetQY} (h1 : qyLe a b) (h2 : qyLe b c) : a = b ∨ b = c :=
+  match h1, h2 with
+  | .inl e, _ => .inl e | _, .inl e => .inr e
+  | .inr p, .inr q => by rcases p.2 with rfl | rfl <;> rcases q.1 with h | h <;> cases h
+private def mobRes : PosetQY → PosetQY → Bool → Bool
+  | .u2, .f2 => Bool.not | .u2, .u1 => id | .u2, .u2 => id | .u2, .f1 => id
+  | .u1, _ => id | .f1, _ => id | .f2, _ => id
+/-- Möbius `ℤ/2ℤ`-presheaf on `Q_Y`: three `id` restrictions and one `Bool.not` on `u₂ ≤ f₂`. -/
+def mobiusPSh : PShQY :=
+  ⟨fun _ => Bool, fun {a b} _ => mobRes a b, fun a _ => by cases a <;> rfl,
+   fun {a b _} h1 h2 _ _ => by cases qyLe_step h1 h2 with | inl e => subst e; cases a <;> rfl | inr e => subst e; cases b <;> rfl⟩
+/-- Directed loop holonomy around `f₁ → u₁ ← f₂ → u₂ ← f₁` of `mobiusPSh`. -/
+def mobiusHolonomy (b : Bool) : Bool :=
+  mobiusPSh.res (a := .u2) (b := .f1) (Or.inr ⟨Or.inr rfl, Or.inl rfl⟩)
+    (mobiusPSh.res (a := .u2) (b := .f2) (Or.inr ⟨Or.inr rfl, Or.inr rfl⟩)
+      (mobiusPSh.res (a := .u1) (b := .f2) (Or.inr ⟨Or.inl rfl, Or.inr rfl⟩)
+        (mobiusPSh.res (a := .u1) (b := .f1) (Or.inr ⟨Or.inl rfl, Or.inl rfl⟩) b)))
+private def downFib : PosetQY → PosetQY → Type
+  | .u1, .u1 => Bool | .u1, .u2 => Empty | .u1, .f1 => Unit | .u1, .f2 => Unit
+  | .u2, .u1 => Empty | .u2, .u2 => Bool | .u2, .f1 => Unit | .u2, .f2 => Unit
+  | .f1, .u1 => Empty | .f1, .u2 => Empty | .f1, .f1 => Bool | .f1, .f2 => Empty
+  | .f2, .u1 => Empty | .f2, .u2 => Empty | .f2, .f1 => Empty | .f2, .f2 => Bool
+private def downRes {a b : PosetQY} (c : PosetQY) (h : qyLe a b) (x : downFib b c) : downFib a c := by
+  cases a <;> cases b <;> first
+    | exact x
+    | (cases c <;> first | exact () | exact Empty.elim x)
+    | (exfalso; cases h with | inl e => contradiction | inr pq => rcases pq with ⟨p, q⟩; rcases p with hp | hp <;> rcases q with hq | hq <;> contradiction)
+private def downPSh (c : PosetQY) : PShQY :=
+  ⟨fun y => downFib y c, fun h x => downRes c h x, fun a _ => by cases a <;> rfl,
+   fun {a b _} h1 h2 _ _ => by cases qyLe_step h1 h2 with | inl e => subst e; cases a <;> rfl | inr e => subst e; cases b <;> rfl⟩
+/-- Degree-2 `G`-cover determined by a homomorphism `ρ : G → Bool` (`xor` action). -/
+structure TwoSheet (G : Type) (mul : G → G → G) (one : G) where
+  rho : G → Bool
+  rho_one : rho one = false
+  rho_mul : ∀ g h, rho (mul g h) = xor (rho g) (rho h)
+/-- Quotient-free Baer sum `U₁ + U₂` of degree-2 covers (`ρ₁ ⊕ ρ₂`). -/
+def baerSum {G : Type} {mul : G → G → G} {one : G}
+    (U₁ U₂ : TwoSheet G mul one) : TwoSheet G mul one where
+  rho g := xor (U₁.rho g) (U₂.rho g)
+  rho_one := by rw [U₁.rho_one, U₂.rho_one]; rfl
+  rho_mul g h := by
+    rw [U₁.rho_mul g h, U₂.rho_mul g h]
+    cases U₁.rho g <;> cases U₁.rho h <;> cases U₂.rho g <;> cases U₂.rho h <;> rfl
+/-- Existence of a `G`-fixed global section in a degree-2 cover. -/
+def HasFixedSection {G : Type} {mul : G → G → G} {one : G} (U : TwoSheet G mul one) : Prop :=
+  ∃ x : Bool, ∀ g : G, xor (U.rho g) x = x
+/-- Pointwise exponential splitting `(Bool → Bool) → Bool ⊕ Bool`: even/odd fibers. -/
+def expSplitTo (f : Bool → Bool) : Bool ⊕ Bool :=
+  match f false, f true with
+  | false, false => Sum.inl false | true, true => Sum.inl true
+  | false, true => Sum.inr false | true, false => Sum.inr true
+/-- Inverse of `expSplitTo`. -/
+def expSplitInv : Bool ⊕ Bool → (Bool → Bool)
+  | Sum.inl b => fun _ => b | Sum.inr b => fun x => xor x b
+private theorem expSplit_aux (a b x y : Bool) :
+    (match xor b (cond a y x), xor b (cond a x y) with
+      | false, false => Sum.inl false | true, true => Sum.inl true
+      | false, true => Sum.inr false | true, false => Sum.inr true) =
+    match (match x, y with
+      | false, false => Sum.inl false | true, true => Sum.inl true
+      | false, true => Sum.inr false | true, false => Sum.inr true) with
+    | Sum.inl v => Sum.inl (xor b v) | Sum.inr v => Sum.inr (xor (xor a b) v) := by
+  cases a <;> cases b <;> cases x <;> cases y <;> rfl
+/-- Multiplication on the Klein four-group `V₄ = Bool × Bool`. -/
+def v4Mul (a b : Bool × Bool) : Bool × Bool := (xor a.1 b.1, xor a.2 b.2)
+/-- First Borromean sheet over `V₄` (`π₁`). -/
+def sheetR : TwoSheet (Bool × Bool) v4Mul (false, false) := ⟨Prod.fst, rfl, fun _ _ => rfl⟩
+/-- Second Borromean sheet over `V₄` (`π₂`). -/
+def sheetB : TwoSheet (Bool × Bool) v4Mul (false, false) := ⟨Prod.snd, rfl, fun _ _ => rfl⟩
+/-- Third Borromean sheet over `V₄` (`π₁ ⊕ π₂`). -/
+def sheetRB : TwoSheet (Bool × Bool) v4Mul (false, false) := baerSum sheetR sheetB
+
+/-- **2-CRM Non-Principality, Four-Point Poset Circle Collapse, & Quotient-Free Baer Synthesis (Emerald, 0 axioms).** -/
+theorem two_crm_nonprincipal_cocycle_and_baer_synthesis :
+    ((∀ x, sockSwap12.fn (sockSwap12.fn x) = x) ∧
+     (∀ b, fId (fSwap b) = Bool.not b) ∧ (fId (fSwap false) ≠ id false) ∧
+     (∀ R : (M : PosSockStruct) → M.Carrier → M.Carrier → Prop,
+      (∀ {M N} (φ : PosSockHom M N) x y, R M x y → R N (φ.fn x) (φ.fn y)) →
+      (∀ x, sockM1.Left x → ∃ y, sockM1.B y ∧ R sockM1 x y) →
+      ¬ ∀ x y₁ y₂, R sockM2 x y₁ → R sockM2 x y₂ → y₁ = y₂)) ∧
+    ((GammaQY mobiusPSh → False) ∧
+     (∃ s : ∀ y : PosetQY, mobiusPSh.obj y, ∀ y, s y = false) ∧
+     (∀ y₁ y₂ : PosetQY,
+      (∀ F : PShQY, ∃ (f : F.obj y₁ → F.obj y₂) (g : F.obj y₂ → F.obj y₁),
+        (∀ x, g (f x) = x) ∧ (∀ y, f (g y) = y)) → y₁ = y₂) ∧
+     ((∀ b, mobiusHolonomy b = Bool.not b) ∧ mobiusHolonomy false ≠ id false)) ∧
+    ((∀ {G : Type} {mul : G → G → G} {one : G} (U₁ U₂ : TwoSheet G mul one),
+      (∀ s, expSplitTo (expSplitInv s) = s) ∧
+      (∀ f x, expSplitInv (expSplitTo f) x = f x) ∧
+      (∀ g (f : Bool → Bool),
+        expSplitTo (fun x => xor (U₂.rho g) (f (xor (U₁.rho g) x))) =
+        match expSplitTo f with
+        | Sum.inl b => Sum.inl (xor (U₂.rho g) b)
+        | Sum.inr b => Sum.inr (xor (xor (U₁.rho g) (U₂.rho g)) b)) ∧
+      (HasFixedSection (baerSum U₁ U₂) ↔ ∀ g, U₁.rho g = U₂.rho g) ∧
+      ((¬ HasFixedSection U₂) → ∀ f : Bool → Bool,
+        (∀ g x, f (xor (U₁.rho g) x) = xor (U₂.rho g) (f x)) →
+        (∀ x₁ x₂, f x₁ = f x₂ → x₁ = x₂) ∧ (∀ y, ∃ x, f x = y)) ∧
+      (∀ (W : Type) (actW : G → W → W) (μ : Bool × Bool → W),
+        ((∃ desc : Bool → W, ∀ x₁ x₂, desc (xor x₁ x₂) = μ (x₁, x₂)) ↔
+         (∀ x₁ x₂, μ (!x₁, !x₂) = μ (x₁, x₂))) ∧
+        ((∀ g x₁ x₂, μ (xor (U₁.rho g) x₁, xor (U₂.rho g) x₂) = actW g (μ (x₁, x₂))) →
+         (∀ g, U₁.rho g = U₂.rho g) → (∀ x₁ x₂, μ (!x₁, !x₂) = μ (x₁, x₂)) →
+         ∃ w : W, ∀ g, actW g w = w))) ∧
+     (¬ HasFixedSection sheetR ∧ ¬ HasFixedSection sheetB ∧ ¬ HasFixedSection sheetRB ∧
+      (∃ x₁ x₂ : Bool, x₁ ≠ x₂ ∧
+        (∀ g, xor ((baerSum (baerSum sheetR sheetB) sheetRB).rho g) x₁ = x₁) ∧
+        (∀ g, xor ((baerSum (baerSum sheetR sheetB) sheetRB).rho g) x₂ = x₂)))) := by
+  {{LEAN_BODY}}
+"""
+guard_axiom_stanzas = [
+  "/-- info: 'HomotopyCRM.Vol2.two_crm_nonprincipal_cocycle_and_baer_synthesis' does not depend on any axioms -/\n#guard_msgs in\n#print axioms two_crm_nonprincipal_cocycle_and_baer_synthesis"
+]
+
+[body]
+lean_body = """
+  refine ⟨?_, ?_, ?_⟩
+  · refine ⟨swapFn_invol, fun _ => rfl, Bool.noConfusion, fun R hCov hTot hSingle => ?_⟩
+    rcases hTot ⟨0, by decide⟩ rfl with ⟨⟨y, hy⟩, hyB, hR1⟩; have hy1 : y = 1 := hyB; subst hy1
+    have hR2 : R sockM2 ⟨0, by decide⟩ ⟨1, by decide⟩ := hCov sockI2 _ _ (hCov sockI1 _ _ hR1)
+    exact absurd (congrArg (Fin.val (n := 3)) (hSingle _ _ _ hR2 (hCov sockSwap12 _ _ hR2))) (by decide)
+  · refine ⟨?_, ⟨fun _ => false, fun _ => rfl⟩, ?_, fun b => by cases b <;> rfl, Bool.noConfusion⟩
+    · intro ⟨s, hc⟩
+      have h1 : s .f1 = s .u1 := hc (Or.inr ⟨Or.inl rfl, Or.inl rfl⟩)
+      have h2 : s .f1 = s .u2 := hc (Or.inr ⟨Or.inr rfl, Or.inl rfl⟩)
+      have h3 : s .f2 = s .u1 := hc (Or.inr ⟨Or.inl rfl, Or.inr rfl⟩)
+      have h4 : (!(s .f2)) = s .u2 := hc (Or.inr ⟨Or.inr rfl, Or.inr rfl⟩)
+      have hC : (!(s .u1)) = s .u1 :=
+        (congrArg Bool.not h3.symm).trans (h4.trans (h2.symm.trans h1))
+      cases h : s .u1 <;> rw [h] at hC <;> exact Bool.noConfusion hC
+    · intro y₁ y₂ hBij
+      have no21 : ∀ (f : Bool → Unit) (g : Unit → Bool), (∀ x, g (f x) = x) → False :=
+        fun f g h => Bool.noConfusion ((h false).symm.trans (h true))
+      have no10 : (Unit → Empty) → False := fun f => Empty.elim (f ())
+      have no20 : (Bool → Empty) → False := fun f => Empty.elim (f false)
+      cases y₁ <;> cases y₂ <;> first
+        | rfl
+        | (rcases hBij (downPSh .u1) with ⟨f, g, hgf, hfg⟩; first | exact False.elim (no21 f g hgf) | exact False.elim (no20 f) | exact False.elim (no10 f) | exact False.elim (no21 g f hfg) | exact False.elim (no20 g) | exact False.elim (no10 g))
+        | (rcases hBij (downPSh .u2) with ⟨f, g, hgf, hfg⟩; first | exact False.elim (no21 f g hgf) | exact False.elim (no20 f) | exact False.elim (no10 f) | exact False.elim (no21 g f hfg) | exact False.elim (no20 g) | exact False.elim (no10 g))
+        | (rcases hBij (downPSh .f1) with ⟨f, g, hgf, hfg⟩; first | exact False.elim (no21 f g hgf) | exact False.elim (no20 f) | exact False.elim (no10 f) | exact False.elim (no21 g f hfg) | exact False.elim (no20 g) | exact False.elim (no10 g))
+  · refine ⟨?_, ?_, ?_, ?_, ?_⟩
+    · intro G mul one U₁ U₂
+      refine ⟨fun s => by cases s with | inl b | inr b => cases b <;> rfl,
+              fun f x => by dsimp only [expSplitTo]; cases h0 : f false <;> cases h1 : f true <;> cases x <;> dsimp only [expSplitInv, Bool.xor] <;> first | exact h0.symm | exact h1.symm,
+              fun g f => by cases U₁.rho g; exact expSplit_aux false (U₂.rho g) (f false) (f true); exact expSplit_aux true (U₂.rho g) (f false) (f true),
+              ⟨fun ⟨x, hx⟩ g => by
+                 have h := hx g; dsimp only [baerSum] at h
+                 cases h1 : U₁.rho g <;> cases h2 : U₂.rho g <;> rw [h1, h2] at h <;>
+                   first | rfl | (cases x <;> exact Bool.noConfusion h),
+               fun h => ⟨false, fun g => by show xor (xor (U₁.rho g) (U₂.rho g)) false = false; rw [h g]; cases U₂.rho g <;> rfl⟩⟩,
+              ?_, ?_⟩
+      · intro hNoSec f hEq
+        have hConst : ¬ (f false = f true) := fun hc => hNoSec ⟨f false, fun g => by
+          have h := hEq g false; cases hg : U₁.rho g with
+          | false => rw [hg] at h; exact h.symm
+          | true => rw [hg] at h; change f true = xor (U₂.rho g) (f false) at h; rw [← hc] at h; exact h.symm⟩
+        cases h0 : f false <;> cases h1 : f true
+        · exact False.elim (hConst (h0.trans h1.symm))
+        · exact ⟨fun x₁ x₂ hx => by cases x₁ <;> cases x₂ <;> first | rfl | (rw [h0, h1] at hx; exact Bool.noConfusion hx),
+                 fun y => by cases y; exact ⟨false, h0⟩; exact ⟨true, h1⟩⟩
+        · exact ⟨fun x₁ x₂ hx => by cases x₁ <;> cases x₂ <;> first | rfl | (rw [h0, h1] at hx; exact Bool.noConfusion hx),
+                 fun y => by cases y; exact ⟨true, h1⟩; exact ⟨false, h0⟩⟩
+        · exact False.elim (hConst (h0.trans h1.symm))
+      · intro W actW μ
+        refine ⟨⟨fun ⟨d, hd⟩ x₁ x₂ => (hd (!x₁) (!x₂)).symm.trans ((congrArg d (by cases x₁ <;> cases x₂ <;> rfl)).trans (hd x₁ x₂)),
+                 fun hInv => ⟨fun b => μ (false, b), fun x₁ x₂ => by cases x₁ <;> cases x₂ <;> first | rfl | exact (hInv _ _).symm⟩⟩,
+                fun hMuEq hRho hInv => ⟨μ (false, false), fun g => by
+                  have h := (hMuEq g false false).symm; rw [hRho g] at h
+                  cases h2 : U₂.rho g <;> rw [h2] at h <;> dsimp only [Bool.xor] at h
+                  · exact h
+                  · exact h.trans (hInv false false)⟩⟩
+    · rintro ⟨x, hx⟩; have := hx (true, false); cases x <;> exact Bool.noConfusion this
+    · rintro ⟨x, hx⟩; have := hx (false, true); cases x <;> exact Bool.noConfusion this
+    · rintro ⟨x, hx⟩; have := hx (true, false); cases x <;> exact Bool.noConfusion this
+    · refine ⟨false, true, Bool.noConfusion, ?_, ?_⟩ <;> intro ⟨a, b⟩ <;> cases a <;> cases b <;> rfl
+"""
+index_entries = [
+  "Proof-level 2-CRM!non-principality and $\\mathbb{Z}/2\\mathbb{Z}$ cocycle",
+  "Lax comma descent!four-point poset circle collapse",
+  "Baer sum!quotient-free degree-2 exponential splitting",
+  "Borromean $V_4$ cancellation"
+]
+tex = """
+\\begin{theorem}[2-CRM Non-Principality $\\mathbb{Z}/2\\mathbb{Z}$ Cocycle, Four-Point Poset Circle Collapse, and Quotient-Free Baer Synthesis]\\label{ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis}%
+\\uses{ch09:rem:proof-tomography-genre-signpost,ch01:cex:russells-socks-levelwise-morita-failure,ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma}%
+Purely constructively (stratum \\textbf{Emerald}, $0$ axioms), the three foundational pillars of Proof-Level 2-CRM hold simultaneously:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{2-CRM Non-Principality \\& Overlap $\\mathbb{Z}/2\\mathbb{Z}$ Cocycle:} Over positive relational structures $\\Sigma = \\{D, L, B, S, \\mathrm{Left}, \\mathrm{Neq}\\}$ (\\texttt{PosSockStruct}), define $M_1$ ($\\mathrm{Fin}\\,2$, $\\mathrm{Left}=\\{0\\}$), $M_{22}$ ($\\mathrm{Fin}\\,2$, $\\mathrm{Left}=\\{0,1\\}$), and $M_2$ ($\\mathrm{Fin}\\,3$, $\\mathrm{Left}=\\{0,1,2\\}$) with positive inclusions $i_1 : M_1 \\to M_{22}$, $i_2 : M_{22} \\to M_2$, and the involutive automorphism $\\mathtt{swap12} \\in \\mathrm{Aut}_\\Sigma(M_2)$. Local sections $F_{\\mathrm{swap}} = \\mathtt{Bool.not}$ and $F_{\\mathrm{id}} = \\mathtt{id}$ exhibit the non-trivial overlap transition $F_{\\mathrm{id}}^{-1} \\circ F_{\\mathrm{swap}} = \\mathtt{Bool.not} \\neq \\mathtt{id}$, and no positive-homomorphism-covariant relation family ($\\mathcal{L}_{\\infty\\omega}^g$) is simultaneously total/typed $\\mathrm{Left} \\to B$ on $M_1$ and single-valued on $M_2$.
+  \\item \\textbf{Four-Point Poset Circle Collapse of Symmetric 2-Pullback Descent:} On presheaves over $Q_Y = \\{u_1, u_2 \\le f_1, f_2\\}$, the M\\\"obius $\\mathbb{Z}/2\\mathbb{Z}$-presheaf \\texttt{mobiusPSh} (three $\\mathtt{id}$ restrictions, one $\\mathtt{Bool.not}$) has no global section yet splits pointwise on $\\mathbf{Set}^4$. Using four finite $\\{\\emptyset, \\mathbf{1}, \\mathbf{2}\\}$ test presheaves, any stalkwise bijection family $F(y_1) \\simeq F(y_2)$ forces $y_1 = y_2$ (collapsing symmetric $2$-pullback descent), whereas directed specialization arrows $(f_j \\ge u_i)$ recover the non-trivial $\\mathtt{Bool.not}$ holonomy~\\cite{moerdijk_vermeulen2000}.
+  \\item \\textbf{Quotient-Free Degree-2 Exponential Splitting, Borromean $V_4$ Cancellation, \\& Diagonal Involution Descent:} On $2$-sheeted $G$-covers \\texttt{TwoSheet}\\,$G$ ($\\rho : G \\to \\mathbf{2}$ with involution $\\tau(x) = \\neg x$), define the quotient-free Baer sum $U_1 + U_2$ ($\\rho_1 \\oplus \\rho_2$). Then $(\\mathbf{2} \\to \\mathbf{2}) \\simeq_G U_2 \\oplus (U_1 + U_2)$ (forcing any $G$-equivariant $U_1 \\to U_2$ to be bijective whenever $U_2$ lacks a $G$-fixed section, existing iff $\\rho_1 = \\rho_2$); over $V_4 = \\mathbf{2} \\times \\mathbf{2}$, all three Borromean factors $U_R, U_B, U_{RB}$ have zero fixed sections while $U_R + U_B + U_{RB}$ has two; and a $G$-equivariant synthesis $\\mu : \\mathbf{2} \\times \\mathbf{2} \\to W$ descends through $q(x_1, x_2) = x_1 \\oplus x_2$ iff $\\mu(\\neg x_1, \\neg x_2) = \\mu(x_1, x_2)$~\\cite{breen2006_bitorsors,kmrt1998_involutions}.
+\\end{enumerate}
+\\end{theorem}
+\\begin{proof}
+Part~(1) pushes a witness $R(M_1, 0, 1)$ forward along $i_1, i_2$ and applies $\\mathtt{swap12}$ to obtain $R(M_2, 0, 2)$, contradicting $1 = 2$. Part~(2) traces the $4$-cycle in \\texttt{mobiusPSh} for $\\neg\\Gamma(Q_Y, \\mathtt{mobiusPSh})$ and rules out every off-diagonal pair $(y_1, y_2)$ via cardinalities $0, 1, 2$ on the four downward test presheaves. Part~(3) splits $\\mathbf{2} \\to \\mathbf{2}$ into constant (even) and affine-flip (odd) fibers without \\texttt{funext}, checks $V_4$ directly by cases, and constructs the descended map $b \\mapsto \\mu(\\mathsf{false}, b)$ from diagonal involution invariance.
+\\end{proof}
+"""
+
+[grounding]
+primary_category = "Proved by Lean code"
+blueprint_tier = "lean_ok"
+characterization_types = ["Cohomological / Spectral Obstruction", "Duality", "Counterexample / Disproof"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "lean_decl"
+ref = "HomotopyCRM.Vol2.two_crm_nonprincipal_cocycle_and_baer_synthesis"
+purpose = "Zero-axiom Lean 4 mechanization of 2-CRM non-principality, four-point poset circle collapse, and quotient-free Baer synthesis"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "moerdijk_vermeulen2000"
+locator = "Chs. I--II, pp. 1--45"
+purpose = "Directed lax comma descent and proper/open geometric morphisms motivating Q_Y circle collapse"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "breen2006_bitorsors"
+locator = "Sec. 1--3 (arXiv:math/0611317)"
+purpose = "Torsor, bitorsor, and gerbe framework generalizing degree-2 Baer sums"
+
+[edges]
+logical_dep = [
+  "ch09:rem:proof-tomography-genre-signpost",
+  "ch01:cex:russells-socks-levelwise-morita-failure",
+  "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

@@ -18,6 +18,9 @@ hypotheses = [
 ]
 
 [body]
+index_entries = [
+  "Friedman--Martin--Montalb\\'an--Shore calibration"
+]
 tex = """
 \\begin{inlineclaim}[Friedman--Martin--Montalb\\'an--Shore Calibration and Parity Guardrail]\\label{ch05:claim:friedman-martin-montalban-shore-calibration}%
 \\uses{vol1:claim:martin-borel-zc-zfcminus-pincer,ch05:thm:borel-unraveling-residuum-dichotomy}%

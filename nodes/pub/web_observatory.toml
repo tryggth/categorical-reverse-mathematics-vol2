@@ -24,6 +24,8 @@ outputs = [
 
 [edges]
 logical_dep = [
+  "front:prose:preface",
+  "front:tab:notation-stratification-glossary",
   "ch01:prose:meta-crm-roadmap",
   "ch01:tab:epistemic-probe-regimes",
   "plan:ch01-p1a",
@@ -49,6 +51,10 @@ logical_dep = [
   "plan:tcb-rung2-nu-anima",
   "ch09:prose:ch09-tcb-r2-containers",
   "ch09:thm:nu-anima-quine-double-loop-cert",
+  "ch09:prop:universe-hierarchy-shift-noninjectivity",
+  "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+  "ch09:prob:strictification-inaccessible-reversal",
+  "ch09:prob:two-crm-class-unraveling-and-lax-descent",
   "ch09:tab:cic-2ltt-and-volume2-atlas",
   "ch09:prose:volume2-closing-epilogue"
 ]

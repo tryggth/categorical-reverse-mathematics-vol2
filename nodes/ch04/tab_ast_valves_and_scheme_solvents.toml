@@ -11,15 +11,20 @@ stratum = "none"
 cite_keys = ["joyal_moerdijk1995", "aczel1978", "lawvere2007", "johnstone1982", "blechschmidt2017", "borger2011", "waterhouse1975"]
 
 [body]
+index_entries = [
+  "Constructive Zermelo--Fraenkel set theory!CZF@$\\mathsf{CZF}$",
+  "Lawvere cohesion!Aristotle--Weyl vs. Cantor continuum",
+  "Ultrafilter corona!Puritz--Shelah--Blass skies"
+]
 tex = """
 \\begin{table}[htbp]
 \\centering
 \\scriptsize
-\\setlength{\\tabcolsep}{2.3pt}
+\\setlength{\\tabcolsep}{2.2pt}
 \\renewcommand{\\arraystretch}{1.14}
-\\begin{tabularx}{\\textwidth}{@{}P{0.18\\textwidth}P{0.16\\textwidth}P{0.13\\textwidth}YY@{}}
+\\begin{tabularx}{\\textwidth}{@{}P{0.17\\textwidth}P{0.18\\textwidth}P{0.12\\textwidth}YP{0.13\\textwidth}@{}}
 \\toprule
-\\textbf{Valve / Solvent} & \\textbf{Ambient Site} & \\textbf{Stratum} & \\textbf{Residuum / Separating Witness} & \\textbf{Volume~II Node} \\\\
+\\textbf{Valve / Solvent} & \\textbf{Ambient Site} & \\textbf{Stratum} & \\textbf{Residuum / Separating Witness} & \\textbf{Node} \\\\
 \\midrule
 Axis~VI Image Descent & {{sym:ast-pair}} + Union & Emerald & Covariant {{sym:ps-func}} $\\iff$ Family Union~\\cite{joyal_moerdijk1995} & {{ref:ch04:thm:replacement-iff-covariant-powerset}} \\\\
 Guardrail~5 Escape & $(V_{\\omega+\\omega}, \\mathrm{Def})$ & Emerald & $\\bigcup_n \\mathcal{P}^n(\\mathbb{N}) \\subsetneq \\bigcup_n \\mathcal{P}^n(V_\\omega)$ ($V_\\omega$ witness) & {{ref:ch04:prop:iterated-powerset-escape-guardrail}} \\\\
@@ -30,7 +35,7 @@ Ultrafilter Corona & $\\mathbb{N}^* = \\beta\\mathbb{N}\\setminus\\mathbb{N}$ & 
 Zariski Locale {{sym:zar-loc}} & Commutative $R$ & Emerald & Radical nucleus $\\sqrt{P}$, $1 \\in \\sqrt{P} \\iff 1 \\in P$ (choice-free)~\\cite{johnstone1982} & {{ref:ch04:prop:zariski-radical-frame-constructive}} \\\\
 Krull Prime Spectrum & $\\mathrm{Spec}(R)$ points & Crimson & $\\mathrm{Nonempty}(\\mathrm{Spec}\\,R) \\iff \\mathrm{Nontrivial}\\,R$ crosses Choice gate & {{ref:ch04:thm:prime-spectrum-krull-choice-gate}} \\\\
 Internal Zariski / Serre & $\\mathbf{Sh}(X_{\\mathrm{Zar}})$ & External & $\\mathrm{Pic}(X) \\cong H^1(\\mathcal{O}_X^\\times)$; qcqs $H^1(X;\\mathcal{I})$~\\cite{blechschmidt2017} & {{ref:ch04:claim:blechschmidt-internal-zariski-serre-affineness}} \\\\
-Borger $\\Lambda$-Lifts & $\\mathbb{N}, \\mathbb{Z}/12\\mathbb{Z}$ vs.\\ $(\\mathbb{Z}/12\\mathbb{Z})[\\varepsilon_2,\\varepsilon_3]/\\mathfrak{m}^2$ & Emerald & Fermat $\\delta_2,\\delta_3$ on $\\mathbb{N}, \\mathbb{Z}/12\\mathbb{Z}$; $\\psi_2\\psi_3 \\neq \\psi_3\\psi_2$ on dual ring~\\cite{borger2011} & {{ref:ch04:prop:borger-lambda-delta-two-prime}} \\\\
+Borger $\\Lambda$-Lifts & $\\mathbb{N}, \\mathbb{Z}/12\\mathbb{Z}$ vs.\\ $(\\mathbb{Z}/12\\mathbb{Z})[\\varepsilon_2,\\allowbreak\\varepsilon_3]/\\mathfrak{m}^2$ & Emerald & Fermat $\\delta_2,\\delta_3$ on $\\mathbb{N}, \\mathbb{Z}/12\\mathbb{Z}$; $\\psi_2\\psi_3 \\neq \\psi_3\\psi_2$ on dual ring~\\cite{borger2011} & {{ref:ch04:prop:borger-lambda-delta-two-prime}} \\\\
 {{sym:fpqc}} Smallness Cutoff & Affine $J_{\\mathrm{Zar}} \\subsetneq J_{\\mathrm{fpqc}}$ & Emerald & Unbounded cover escape vs.\\ $\\kappa$-cutoff restoration~\\cite{waterhouse1975} & {{ref:ch04:thm:waterhouse-fpqc-smallness-escape}} \\\\
 \\bottomrule
 \\end{tabularx}

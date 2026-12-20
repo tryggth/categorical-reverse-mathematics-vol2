@@ -18,6 +18,9 @@ hypotheses = [
 ]
 
 [body]
+index_entries = [
+  "Woodin--Hamkins--Moerdijk overspill spectrum"
+]
 tex = """
 \\begin{inlineclaim}[Universal Finite Sequences, Top-Extension $\\Sigma_2$ Plasticity, and Filter-Topos NNOs]\\label{ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum}%
 \\uses{ch05:thm:potentialist-cut-isolation-and-overspill,ch04:claim:puritz-shelah-ultrafilter-sky-spectrum}%

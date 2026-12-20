@@ -1,0 +1,63 @@
+id = "ch09:prob:two-crm-class-unraveling-and-lax-descent"
+kind = "problem"
+title = "Open Problem 9.4: Proof-Level 2-CRM Across Proper-Class AST Extensions, Lax-Comma pi_Set Transgression, and Higher Anima Gerbe Scars"
+chapter = "ch09"
+section = "9.6"
+seq_order = 994
+axis = "2ltt_tcb"
+grounding_tier = "open_problem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "moerdijk_vermeulen2000",
+  "breen2006_bitorsors",
+  "kohlenbach2008_proof_mining",
+  "niemiro2026_nielsen_schreier"
+]
+
+[spec]
+statement = "Open Problem 9.4: Lift Proof-Level 2-CRM (Theorem ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis and Claim ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology) across proper-class AST extensions and Morleyized classifying-topos transgression along pi_Set (linking directly to Open Problem 3.1 / ch03:prob:morleyized-classifying-topos-transgression, Issue #14): characterize the universal comonadic Giraud kernel under directed lax comma descent (p downarrow p), classify higher anima gerbe and degree-n >= 3 inner-twisted bitorsor scars over univalent multiset covers, and extract effective proof-mining bounds separating off-diagonal Conf_2(U) counting from diagonal Delta_U Sigma^0_1-LEM ineffectivity (seeding Volume III)."
+
+[body]
+index_entries = [
+  "Open research horizons!Problem 9.4 (2-CRM class unraveling and lax descent)"
+]
+tex = """
+\\begin{problem}[Open Problem~9.4: Proof-Level 2-CRM Across Proper-Class $\\mathsf{AST}$ Extensions, Lax-Comma {{sym:piset}} Transgression, and Higher Anima Gerbe Scars]\\label{ch09:prob:two-crm-class-unraveling-and-lax-descent}%
+\\uses{ch03:prob:morleyized-classifying-topos-transgression,ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis,ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology}%
+Linking Proof-Level 2-CRM (Theorem~\\ref{ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis} and Claim~\\ref{ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology}) directly to Volume~II's Morleyized classifying-topos transgression problem (Open Problem~3.1, \\ref{ch03:prob:morleyized-classifying-topos-transgression}, \\texttt{Issue \\#14}) and seeding Volume~III:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item lift directed lax comma descent $(p \\downarrow p)$~\\cite{moerdijk_vermeulen2000} and the universal comonadic Giraud kernel $H^0(\\mathcal{E}_0, (p_* p^* G)/G) / H^0(\\mathcal{E}_{\\mathrm{aux}}, p^* G)$ to proper-class $\\mathsf{AST}$ extensions and {{sym:piset}} transgression;
+  \\item classify higher anima gerbe and degree-$n \\ge 3$ inner-twisted bitorsor scars~\\cite{breen2006_bitorsors} beyond the abelian degree-$2$ Baer group; and
+  \\item establish proof-mining extraction criteria~\\cite{kohlenbach2008_proof_mining,niemiro2026_nielsen_schreier} calibrating off-diagonal $\\mathrm{Conf}_2(U)$ quantitative bounds against diagonal $\\Delta_U$ $\\Sigma^0_1$-$\\mathsf{LEM}$ height ineffectivity.
+\\end{enumerate}
+\\end{problem}
+"""
+
+[grounding]
+primary_category = "Open problem"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Cohomological / Spectral Obstruction", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "moerdijk_vermeulen2000"
+locator = "Chs. I--II, pp. 1--45"
+purpose = "Lax comma descent (p downarrow p) framework for proper/open maps of classifying topoi"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "breen2006_bitorsors"
+locator = "Sec. 1--3 (arXiv:math/0611317)"
+purpose = "Higher gerbe and inner-twisted bitorsor scars beyond degree-2 Baer groups"
+
+[edges]
+logical_dep = [
+  "ch03:prob:morleyized-classifying-topos-transgression",
+  "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+  "ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

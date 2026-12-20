@@ -18,6 +18,9 @@ hypotheses = [
 ]
 
 [body]
+index_entries = [
+  "Subgeometric mirror symmetry!Di Liberti--Tarantino--Ye"
+]
 tex = """
 \\begin{inlineclaim}[Makkai Point-Based Completeness vs.\\ Generic Subgeometric Mirror Symmetry]\\label{ch06:claim:makkai-diliberti-conceptual-completeness-split}%
 \\uses{ch06:thm:pseudo-exact-completion-coshep-reversal,ch06:prop:pointbased-vs-generic-conceptual-completeness}%

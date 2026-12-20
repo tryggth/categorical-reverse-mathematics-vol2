@@ -8,9 +8,12 @@ axis = "meta_crm"
 grounding_tier = "expository"
 formal_pkg = "none"
 stratum = "none"
-cite_keys = []
+cite_keys = ["higuchi_pauly2013", "sorbi1996_medvedev"]
 
 [body]
+index_entries = [
+  "Operational currency!Morita resource distortion ledger"
+]
 tex = """
 \\begin{table}[htbp]
 \\centering
@@ -22,7 +25,7 @@ tex = """
 \\textbf{Operational Currency} & \\textbf{Resource Parameter} & \\textbf{Translation / Morita Calibration Law} & \\textbf{Formal Anchor} \\\\
 \\midrule
 Zero-Oracle Gauge Cost & Finite groupoid symmetry ($\\mathrm{Stab}_G$, Species) & Computable orbit-stabilizer accounting ($1+1+3+3+6+2=16$ for $M_2(\\mathbb{F}_2)$) with zero non-computable oracles. & {{ref:ch01:def:operational-currencies}}, {{ref:ch01:thm:mode3-orbit-stabilizer-exactness}} \\\\
-Oracle Cost & Weihrauch / Muchnik LTT $j_{\\mathcal{O}}$ & Realizability oracle strength metered in $\\mathbf{LTT}(\\Eff) \\cong \\mathcal{W}_{\\mathrm{gen,ext}}$. & {{ref:ch01:def:operational-currencies}} \\\\
+Oracle Cost & Weihrauch / Muchnik LTT $j_{\\mathcal{O}}$ & Realizability oracle strength metered in $\\mathbf{LTT}(\\Eff) \\cong \\mathcal{W}_{\\mathrm{gen,ext}}$; non-Brouwerian Weihrauch $\\mathcal{W}$~\\cite{higuchi_pauly2013} is distinct from Brouwerian index-tagged Medvedev $\\mathfrak{M}$~\\cite{sorbi1996_medvedev} (failing Heyting implication and collapsing $U\\times U \\equiv U$). & {{ref:ch01:def:operational-currencies}} \\\\
 Rank-Compression Cost & {{sym:ef-comonad}} ($\\kappa^{\\mathbb{E}} = \\mathrm{td}$), {{sym:pebble-comonad}} ($\\kappa^{\\mathbb{P}} = \\mathrm{tw}+1$) & Two-sided quasi-isometric interleaving $(\\equiv_{ak+b}^{T_1}) \\subseteq I^*(\\equiv_k^{T_2})$ and $I^*(\\equiv_{a'm+b'}^{T_2}) \\subseteq (\\equiv_m^{T_1})$ with exact $k = \\infty$ invariance. & {{ref:ch01:claim:abramsky-arboreal-coalgebra-numbers}}, {{ref:ch01:thm:morita-resource-interleaving}} \\\\
 Levelwise Morita Failure & Additive shift $b = 1$ (Russell's Socks) & Quotient predicate $\\mathrm{Mis}(q)$ separates models at $k=1$ in $T_2$ while $T_1$ requires $k=2$ ($M_{\\mathrm{match}} {{sym:ef-equiv}} M_{\\mathrm{mis}}$ at $k=1$). & {{ref:ch01:cex:russells-socks-levelwise-morita-failure}} \\\\
 Inverted Clamping Cost & L\\'evy-rank / small-site valve & Bounded $\\Sigma_1$ / size-valve ceilings preventing Vop\\v{e}nka reflection leaks across universe strata. & {{ref:ch01:def:operational-currencies}} \\\\

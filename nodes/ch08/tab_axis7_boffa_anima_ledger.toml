@@ -11,22 +11,26 @@ stratum = "none"
 cite_keys = ["aczel1988", "boffa1969", "friedman1973_izf", "gylterud2018", "gylterud_stenholm_veltri2026", "kihara2026_perm", "wall1965_finiteness", "bbmn2023_relgap"]
 
 [body]
+index_entries = [
+  "Friedman IZFnon-ext@Friedman $\\mathsf{IZF}_{\\mathrm{non\\text{-}ext}}$",
+  "Parity torsor!Todd@$\\mathcal{T}_{\\mathrm{odd}}(Q_0)$"
+]
 tex = """
 \\begin{table}[htbp]
 \\centering
 \\scriptsize
-\\setlength{\\tabcolsep}{2.2pt}
+\\setlength{\\tabcolsep}{2.0pt}
 \\renewcommand{\\arraystretch}{1.14}
-\\begin{tabularx}{\\textwidth}{@{}P{0.15\\textwidth}P{0.14\\textwidth}P{0.18\\textwidth}P{0.17\\textwidth}YY@{}}
+\\begin{tabularx}{\\textwidth}{@{}P{0.16\\textwidth}P{0.14\\textwidth}P{0.17\\textwidth}P{0.15\\textwidth}YP{0.13\\textwidth}@{}}
 \\toprule
-\\textbf{Universe / Stratum} & \\textbf{Badge / Axioms} & \\textbf{Canonical Touchstone} & \\textbf{Active Operational Currency} & \\textbf{Symmetry / Choice Mechanism} & \\textbf{Key Reference} \\\\
+\\textbf{Universe / Stratum} & \\textbf{Badge / Axioms} & \\textbf{Canonical Touchstone} & \\textbf{Operational Currency} & \\textbf{Symmetry / Choice Mechanism} & \\textbf{Ref.} \\\\
 \\midrule
 ${{sym:v-zf}} \\simeq \\mu{{sym:ps-func}}$ & \\textbf{Emerald} (\\texttt{[]}) & Well-founded graphs; $\\mathrm{natChainGraph}$ & Zero-Oracle Gauge + Axis~VI $\\mathbb{N}$-union & Rigid $\\in$-induction; excludes Quine $q$ and $2$-cycles & {{ref:vol1:thm:axis-vii-foundation}}, {{ref:ch08:thm:wellfounded-initial-vs-terminal-bisimulation}} \\\\
 ${{sym:izf-nonext}}$ / \\texttt{PSet} & \\textbf{Emerald} / Prose & Pre-quotient trees; $V_{\\mathsf{ZF}}$ equiv & Inverted Clamping Cost (quotient gap) & Equiconsistent with $\\mathsf{ZF}$, lacks direct quotient elimination~\\cite{friedman1973_izf} & {{ref:ch08:claim:friedman1973-izf-nonext-and-bafa-models}} \\\\
 ${{sym:v-afa}} \\simeq \\nu{{sym:ps-func}}$ & \\textbf{Amber} (\\texttt{Quot.sound, propext}) & $\\mathsf{AFAQuot}$, unique Quine $q = \\{q\\}$ & Inverted Clamping Cost & Collapses Boffa $2$-cycles and $[q,q]$ multiplicity without Choice~\\cite{aczel1988} & {{ref:ch08:prop:apg-bisimulation-quotient-afa-gate}} \\\\
-${{sym:v-bafa}}$ / {{sym:cont-sym}} & \\textbf{Emerald} (\\texttt{[]}) & {{sym:twin-cover}}, {{sym:t-odd}}, discrete $\\mathbf{Set}^{A_5}$ & Zero-Oracle Gauge Coherence Cost & Guardrail~1 refutes $\\mathrm{IAC}$ ($H^1=0$ globally, slice $\\mathbb{Z}/2\\mathbb{Z}$ torsor); $\\mathbf{Set}^{A_5} \\models \\mathrm{IAC} \\wedge \\neg\\mathrm{AC}$~\\cite{boffa1969,kihara2026_perm} & {{ref:ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma}}, {{ref:ch08:prop:guardrail1-discrete-a5-iac-separation}}, {{ref:ch08:claim:schreier-ulam-kihara-permutation-atlas}} \\\\
+${{sym:v-bafa}}$ / $\\mathbf{Cont}(\\allowbreak\\mathrm{Sym}(Q_0))$ & \\textbf{Emerald} (\\texttt{[]}) & {{sym:twin-cover}}, {{sym:t-odd}}, discrete $\\mathbf{Set}^{A_5}$ & Zero-Oracle Gauge Coherence Cost & Guardrail~1 refutes $\\mathrm{IAC}$ ($H^1=0$ globally, slice $\\mathbb{Z}/2\\mathbb{Z}$ torsor); $\\mathbf{Set}^{A_5} \\models \\mathrm{IAC} \\wedge \\neg\\mathrm{AC}$~\\cite{boffa1969,kihara2026_perm} & {{ref:ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma}}, {{ref:ch08:prop:guardrail1-discrete-a5-iac-separation}}, {{ref:ch08:claim:schreier-ulam-kihara-permutation-atlas}} \\\\
 $M = \\mu{{sym:p-anima}}$ & \\textbf{Emerald} (\\texttt{[]}) & $[\\emptyset_W, \\emptyset_W]$ vs.\\ $\\mathsf{IsIterativeSet}$ & Zero-Oracle Gauge Cost & $0$-truncation keeps multiplicity ($\\pi_1(\\underline{\\mathbf{2}})\\cong\\mathbb{Z}/2\\mathbb{Z}$); $(-1)$-truncation restores rigid sets~\\cite{gylterud2018} & {{ref:ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity}} \\\\
-${{sym:nu-anima}}$ + Dim-2 $D_2$ & \\textbf{Sapphire} + \\textbf{Emerald} & ${{sym:quine-pair}}$ ($\\mathbb{Z}/2\\mathbb{Z}$), $c_2$ ($D_4$), $A_5$ in $Y^+$ & Zero-Oracle + Inverted Clamping & Equivariant d\\'ecalage $\\Omega({{sym:nu-anima}}, {{sym:quine-pair}}) \\to {{sym:twin-cover}}$; abelianization scotoma at $D_2$~\\cite{gylterud_stenholm_veltri2026,wall1965_finiteness,bbmn2023_relgap} & {{ref:ch09:thm:nu-anima-quine-double-loop-cert}}, {{ref:ch08:thm:nu-anima-rieger-bernays-decalage}}, {{ref:ch08:rem:problem-17b-resolution-audit}}, {{ref:ch08:prop:perfect-kernel-abelianization-scotoma}}, {{ref:ch08:claim:wall-d2-relation-gap-linearization-residuum}}, {{ref:ch08:prob:higher-rieger-bernays-wreath-decalage}} \\\\
+${{sym:nu-anima}}$ + Dim-2 $D_2$ & \\textbf{Sapphire} + \\textbf{Emerald} & ${{sym:quine-pair}}$ ($\\mathbb{Z}/2\\mathbb{Z}$), $c_2$ ($D_4$), $A_5$ in $Y^+$ & Zero-Oracle + Inverted Clamping & Equivariant d\\'ecalage $\\Omega({{sym:nu-anima}},\\allowbreak {{sym:quine-pair}}) \\to\\allowbreak {{sym:twin-cover}}$; abelianization scotoma at $D_2$~\\cite{gylterud_stenholm_veltri2026,wall1965_finiteness,bbmn2023_relgap} & {{ref:ch09:thm:nu-anima-quine-double-loop-cert}}, {{ref:ch08:thm:nu-anima-rieger-bernays-decalage}}, {{ref:ch08:rem:problem-17b-resolution-audit}}, {{ref:ch08:prop:perfect-kernel-abelianization-scotoma}}, {{ref:ch08:claim:wall-d2-relation-gap-linearization-residuum}}, {{ref:ch08:prob:higher-rieger-bernays-wreath-decalage}} \\\\
 \\bottomrule
 \\end{tabularx}
 \\caption{Chapter~8 master ledger calibrating Axis~VII coalgebraic hypersets, Friedman's quotient cost, Rieger--Bernays permutation topoi under Guardrail~1, Gylterud's univalent multisets, Problem~17b d\\'ecalage from ${{sym:nu-anima}}$, and Wall's $D_2$ perfect-kernel linearization cliff across \\textbf{Emerald}, \\textbf{Amber}, and \\textbf{Sapphire} strata.}

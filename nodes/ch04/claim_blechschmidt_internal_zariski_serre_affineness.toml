@@ -18,6 +18,10 @@ hypotheses = [
 ]
 
 [body]
+index_entries = [
+  "Blechschmidt internal Zariski topos",
+  "Serre affineness!internal $H^1$ solvent"
+]
 tex = """
 \\begin{inlineclaim}[Blechschmidt Internal Zariski Topos and Serre Affineness Criterion]\\label{ch04:claim:blechschmidt-internal-zariski-serre-affineness}%
 \\uses{ch04:prop:zariski-radical-frame-constructive,ch04:thm:prime-spectrum-krull-choice-gate}%

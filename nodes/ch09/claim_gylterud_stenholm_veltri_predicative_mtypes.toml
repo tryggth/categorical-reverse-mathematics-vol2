@@ -14,6 +14,9 @@ cite_keys = ["gylterud_stenholm_veltri2026", "gylterud2018", "ahrens_capriotti_s
 statement = "By Gylterud, Stenholm, and Veltri (LMCS 22(2), June 2026; arXiv:2001.06696v8), building on Ahrens-Capriotti-Spadotti (TLCA 2015) and Gylterud (2018/2020), the univalent polynomial container terminal coalgebra nu P_{Anima,l} := M_{U^f_l} is constructed predicatively in U^f_{l+1} via sequential homotopy limits without propositional resizing, with identity equivalent to bisimulation; in particular, the 2-fold Quine loop at [q, q] retains faithful univalent automorphism structure (Omega(nu P_{Anima}, [q, q]) ~= Z/2Z). By contrast, forcing 0-truncated powerset AFA (nu P_0^U, where branching maps are restricted to embeddings / set-level subsets) requires impredicative propositional resizing, mirroring both the collapse of bisimulation simplicity and the third fixed-point obstacle of dualized V^0."
 
 [body]
+index_entries = [
+  "Predicative $M$-types!Gylterud--Stenholm--Veltri"
+]
 tex = """
 \\begin{inlineclaim}[Gylterud--Stenholm--Veltri Predicative $M$-Types vs.\\ Resizing for Powerset $\\mathsf{AFA}$]\\label{ch09:claim:gylterud-stenholm-veltri-predicative-mtypes}%
 \\uses{ch09:def:polynomial-anima-fixed-points}%

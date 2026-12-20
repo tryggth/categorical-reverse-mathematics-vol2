@@ -14,6 +14,9 @@ cite_keys = ["heine2026", "geiss2026", "masuda2026", "orw2026"]
 statement = "Lifting Volume I Open Problem 12 (prob:open-12) into the Volume II class-anima framework (C, S): classify across GBC subsetneq NBG subsetneq NBG+ETR_Ord subsetneq NBG+ETR subsetneq KM which transfinite comprehension and Enr-iteration axioms are necessary and sufficient to construct and converge directed excisive / Goodwillie calculus towers P_n F in CatSp^L subsetneq CatSp^omega subsetneq CatSp^coind subsetneq CatSp^R (and separate oriented Freudenthal suspension stabilization ranges over B^infty(FinSet^simeq) and B^infty(M_4^#)) prior to pi_{<= 0} group-completion collapse onto classical Spectra."
 
 [body]
+index_entries = [
+  "Open research horizons!Problem 7.1 (directed $\\mathbf{CatSp}$ Goodwillie calculus)"
+]
 tex = """
 \\begin{problem}[Open Problem~7.1: Class-Theoretic Calibration of Directed Goodwillie Towers in {{sym:catsp}}]\\label{ch07:prob:directed-catsp-goodwillie-class-calibration}%
 \\uses{ch07:thm:directed-loop-truncation-dichotomy,ch07:claim:heine-geiss-masuda-bpq-catsp-collapse,ch07:thm:enr-iteration-etr-ord-vs-km-threshold}%

@@ -14,6 +14,10 @@ cite_keys = ["abcfhl2021", "acks2023", "gylterud_stenholm_veltri2026", "kraus_de
 statement = "Open Problem 9.2: Extend the presheaf soundness bridge (Theorem ch09:thm:verified-cert-suite-presheaf-bridge) and the predicative Omega^f_l resizing barrier (Proposition ch09:prop:singleton-quarantine-and-resizing-gap) to prove full synthetic Tait-gluing homotopy canonicity (normalization for every closed fibrant term including WAnima, NuAnima, and V-types) inside container-extended Cartesian 2LTT_k, and calibrate the exact class-theoretic residuum (GBC vs. ETR_Ord vs. KM) required for inner propositional resizing Omega^f_l : U^f_l in univalent M-type models."
 
 [body]
+index_entries = [
+  "Open research horizons!Problem 9.2 (predicative 2LTT Tait-gluing canonicity)",
+  "Propositional resizing!predicative $\\Omega^f$ obstruction"
+]
 tex = """
 \\begin{problem}[Open Problem~9.2: Synthetic Tait-Gluing Homotopy Canonicity and Inner Propositional Resizing in {{sym:twoltt-k}}]\\label{ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing}%
 \\uses{ch09:thm:verified-cert-suite-presheaf-bridge,ch09:claim:gylterud-stenholm-veltri-predicative-mtypes,ch09:prop:singleton-quarantine-and-resizing-gap}%

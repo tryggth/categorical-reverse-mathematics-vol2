@@ -34,7 +34,6 @@ STRATUM_STYLES = {
 CHAPTER_HEADERS = {
     "ch01": [
         r"\part*{Overture}",
-        r"\addcontentsline{toc}{part}{Overture}",
         r"\chapter{Epistemic Probe Calibration and the Meta-CRM Residuum Calculus}\label{ch:probe-calibration}",
         r"\chapterepigraph{Measure what is measurable, and make measurable what is not so.}{Attributed to Galileo Galilei}",
         "",
@@ -338,12 +337,352 @@ def tex_escape(s: str) -> str:
 
 
 def tex_code_break(s: str) -> str:
-    """Escape identifier/code text and allow line breaks after ':', '_', and '.'."""
+    """Escape identifier/code text and allow line breaks after ':', '_', '.', '/', single '-', and long CamelCase."""
     esc = tex_escape(s)
     esc = esc.replace(":", r":\allowbreak{}")
     esc = esc.replace(r"\_", r"\_\allowbreak{}")
     esc = esc.replace(".", r".\allowbreak{}")
+    esc = esc.replace("/", r"/\allowbreak{}")
+    esc = re.sub(r"(?<!-)-(?!-)", lambda _m: r"-\allowbreak{}", esc)
+    if len(s) >= 20:
+        esc = re.sub(r"([a-z])([A-Z])", lambda m: m.group(1) + r"\allowbreak{}" + m.group(2), esc)
     return esc
+
+
+def _tex_escape_breakable_prose(s: str) -> str:
+    """Escape prose text while allowing line breaks inside long code-like tokens."""
+    parts = re.split(r"(\s+)", s)
+    out: list[str] = []
+    for part in parts:
+        if not part or part.isspace():
+            out.append(part)
+        elif ("_" in part or "/" in part or ("." in part and len(part) > 12)):
+            out.append(tex_code_break(part))
+        elif len(part) >= 20 and re.search(r"[a-z][A-Z]", part):
+            out.append(tex_code_break(part))
+        else:
+            out.append(tex_escape(part))
+    return "".join(out)
+
+
+def _insert_code_breaks_raw(inner: str) -> str:
+    """Insert \\allowbreak{} after code delimiters inside already-TeX \\texttt{...} content."""
+    s = re.sub(r"\\_(?!\\allowbreak)", lambda _m: r"\_\allowbreak{}", inner)
+    s = re.sub(r"/(?!\\allowbreak)", lambda _m: r"/\allowbreak{}", s)
+    s = re.sub(r":(?!\\allowbreak)", lambda _m: r":\allowbreak{}", s)
+    s = re.sub(r"\.(?!\\allowbreak)", lambda _m: r".\allowbreak{}", s)
+    s = re.sub(r"(?<!-)-(?!-)(?!\\allowbreak)", lambda _m: r"-\allowbreak{}", s)
+    return s
+
+
+def _make_texttt_breakable(tex: str) -> str:
+    """Make all balanced \\texttt{...} spans breakable at code delimiters."""
+    out: list[str] = []
+    i = 0
+    n = len(tex)
+    needle = r"\texttt{"
+    while i < n:
+        idx = tex.find(needle, i)
+        if idx == -1:
+            out.append(tex[i:])
+            break
+        out.append(tex[i:idx])
+        j = idx + len(needle)
+        depth = 1
+        while j < n and depth > 0:
+            ch = tex[j]
+            if ch == "\\" and j + 1 < n:
+                j += 2
+                continue
+            if ch == "{":
+                depth += 1
+            elif ch == "}":
+                depth -= 1
+            j += 1
+        if depth == 0:
+            inner = tex[idx + len(needle) : j - 1]
+            out.append(needle + _insert_code_breaks_raw(inner) + "}")
+            i = j
+        else:
+            out.append(tex[idx:])
+            break
+    return "".join(out)
+
+
+def _break_theorem_header_slashes(tex: str) -> str:
+    """Allow line breaks at ASCII word/word slashes inside theorem optional titles."""
+    env_pat = re.compile(
+        r"\\begin\{(?:theorem|proposition|lemma|definition|remark|problem|inlineclaim|conjecture|principle|counterexample)\}\["
+    )
+    out: list[str] = []
+    i = 0
+    n = len(tex)
+    while i < n:
+        m = env_pat.search(tex, i)
+        if not m:
+            out.append(tex[i:])
+            break
+        out.append(tex[i : m.end()])
+        j = m.end()
+        bdepth = 1
+        cdepth = 0
+        while j < n and bdepth > 0:
+            ch = tex[j]
+            if ch == "\\" and j + 1 < n:
+                j += 2
+                continue
+            if ch == "{":
+                cdepth += 1
+            elif ch == "}" and cdepth > 0:
+                cdepth -= 1
+            elif cdepth == 0:
+                if ch == "[":
+                    bdepth += 1
+                elif ch == "]":
+                    bdepth -= 1
+            j += 1
+        if bdepth == 0:
+            title_raw = tex[m.end() : j - 1]
+            # Split by inline math $...$ so we only replace slashes/hyphens in text segments
+            segs = re.split(r"(\$[^$]*\$)", title_raw)
+            fixed: list[str] = []
+            for seg in segs:
+                if seg.startswith("$"):
+                    fixed.append(seg)
+                else:
+                    s = re.sub(r"([A-Za-z])/([A-Za-z])", r"\1\\slash{}\2", seg)
+                    s = re.sub(r"--(?!\\allowbreak)", lambda _m: r"--\allowbreak{}", s)
+                    s = re.sub(r"(?<!-)-(?!-)(?!\\allowbreak)", lambda _m: r"-\allowbreak{}", s)
+                    fixed.append(s)
+            out.append("".join(fixed) + "]")
+            i = j
+        else:
+            out.append(tex[m.end() :])
+            break
+    return "".join(out)
+
+
+def _wrap_wide_display_math(tex: str) -> str:
+    """Split wide multi-clause \\[ ... \\] display equations into gather* for Royal Octavo."""
+    disp_re = re.compile(r"\\\[(.*?)\\\]", re.DOTALL)
+
+    def _rep(m: re.Match[str]) -> str:
+        inner = m.group(1)
+        if r"\begin{" in inner:
+            return m.group(0)
+        collapsed = re.sub(r"\s+", " ", inner).strip()
+        if len(collapsed) <= 95:
+            return m.group(0)
+        if r"\qquad" in inner:
+            parts = [p.strip() for p in inner.split(r"\qquad") if p.strip()]
+            if len(parts) >= 2:
+                joined = " \\\\\n  ".join(parts)
+                return f"\\begin{{gather*}}\n  {joined}\n\\end{{gather*}}"
+        if r"\quad\Longleftrightarrow\quad" in inner:
+            lhs, rhs = inner.split(r"\quad\Longleftrightarrow\quad", 1)
+            return (
+                "\\begin{gather*}\n"
+                f"  {lhs.strip()} \\\\\n"
+                f"  \\Longleftrightarrow\\quad {rhs.strip()}\n"
+                "\\end{gather*}"
+            )
+        return m.group(0)
+
+    return disp_re.sub(_rep, tex)
+
+
+def _break_inline_math_expr(inner: str) -> str:
+    """Insert safe brace-depth-0 \\allowbreak hints in long inline math formulas."""
+    if len(inner) <= 28:
+        return inner
+    long_expr = len(inner) > 40
+    out: list[str] = []
+    i = 0
+    n = len(inner)
+    depth = 0
+    rel_ops = (r"\iff", r"\cong", r"\simeq", r"\approx", r"\mapsto", r"\vdash", r"\to")
+    while i < n:
+        ch = inner[i]
+        if ch == "\\" and i + 1 < n:
+            if inner[i + 1] in ("{", "}"):
+                out.append(inner[i : i + 2])
+                i += 2
+                continue
+            if depth == 0:
+                if inner.startswith(r"\bigr)", i):
+                    out.append(r"\bigr)")
+                    i += len(r"\bigr)")
+                    if not inner.startswith(r"\allowbreak", i):
+                        out.append(r"\allowbreak ")
+                    continue
+                if long_expr and inner.startswith(r"\bigl(", i):
+                    out.append(r"\bigl(")
+                    i += len(r"\bigl(")
+                    if not inner.startswith(r"\allowbreak", i):
+                        out.append(r"\allowbreak ")
+                    continue
+                if long_expr and inner.startswith(r"\,", i):
+                    out.append(r"\,")
+                    i += 2
+                    nxt = inner[i : i + 12]
+                    if not (
+                        nxt.startswith(r"\allowbreak")
+                        or nxt.startswith(r"\bigr")
+                        or nxt.startswith(")")
+                        or nxt.startswith(",")
+                        or nxt.startswith(";")
+                        or nxt.startswith(".")
+                    ):
+                        out.append(r"\allowbreak ")
+                    continue
+                matched_op = None
+                for op in rel_ops:
+                    if inner.startswith(op, i) and not (
+                        i + len(op) < n and inner[i + len(op)].isalpha()
+                    ):
+                        matched_op = op
+                        break
+                if matched_op is not None:
+                    out.append(matched_op)
+                    i += len(matched_op)
+                    if not inner.startswith(r"\allowbreak", i):
+                        out.append(r"\allowbreak ")
+                    continue
+            out.append(inner[i : i + 2])
+            i += 2
+            continue
+        if ch == "{":
+            depth += 1
+            out.append(ch)
+            i += 1
+            continue
+        if ch == "}":
+            if depth > 0:
+                depth -= 1
+            out.append(ch)
+            i += 1
+            continue
+        if depth == 0:
+            if inner.startswith(r",\; ", i) or inner.startswith(r",\;", i):
+                tok = r",\; " if inner.startswith(r",\; ", i) else r",\;"
+                out.append(tok)
+                i += len(tok)
+                if not inner.startswith(r"\allowbreak", i):
+                    out.append(r"\allowbreak ")
+                continue
+            if inner.startswith(", ", i):
+                out.append(", ")
+                i += 2
+                if not inner.startswith(r"\allowbreak", i):
+                    out.append(r"\allowbreak ")
+                continue
+            if inner.startswith(":=", i):
+                out.append(":=")
+                i += 2
+                if long_expr and not inner.startswith(r"\allowbreak", i):
+                    out.append(r"\allowbreak ")
+                continue
+            if ch == "=" and (i == 0 or inner[i - 1] not in (":", "\\", "!", "<", ">")) and (i + 1 >= n or inner[i + 1] != "="):
+                out.append("=")
+                i += 1
+                if long_expr and not inner.startswith(r"\allowbreak", i):
+                    out.append(r"\allowbreak ")
+                continue
+            if inner.startswith(": ", i) and (i == 0 or inner[i - 1] != ":"):
+                out.append(": ")
+                i += 2
+                if not inner.startswith(r"\allowbreak", i):
+                    out.append(r"\allowbreak ")
+                continue
+            if ch == "(":
+                tail = "".join(out[-40:])
+                out.append(ch)
+                i += 1
+                if re.search(r"\\(?:mathrm|mathtt)\{[^{}]{10,}\}$", tail) and not inner.startswith(r"\allowbreak", i):
+                    out.append(r"\allowbreak ")
+                continue
+        out.append(ch)
+        i += 1
+    return "".join(out)
+
+
+def _break_long_inline_math(tex: str) -> str:
+    """Wrap long inline $...$ formulas outside tabular environments."""
+    tab_re = re.compile(
+        r"(\\begin\{(?:tabularx|xltabular|tabular)\}.*?\\end\{(?:tabularx|xltabular|tabular)\})",
+        re.DOTALL,
+    )
+    chunks = tab_re.split(tex)
+    result: list[str] = []
+    for idx, chunk in enumerate(chunks):
+        if idx % 2 == 1:
+            result.append(chunk)
+            continue
+        out: list[str] = []
+        i = 0
+        n = len(chunk)
+        while i < n:
+            if chunk[i] == "\\" and i + 1 < n:
+                out.append(chunk[i : i + 2])
+                i += 2
+                continue
+            if chunk[i] == "$":
+                if i + 1 < n and chunk[i + 1] == "$":
+                    end = chunk.find("$$", i + 2)
+                    if end == -1:
+                        out.append(chunk[i:])
+                        break
+                    out.append(chunk[i : end + 2])
+                    i = end + 2
+                    continue
+                j = i + 1
+                while j < n:
+                    if chunk[j] == "\\" and j + 1 < n:
+                        j += 2
+                        continue
+                    if chunk[j] == "$":
+                        break
+                    j += 1
+                if j < n and chunk[j] == "$":
+                    inner = chunk[i + 1 : j]
+                    out.append("$" + _break_inline_math_expr(inner) + "$")
+                    i = j + 1
+                    continue
+                out.append(chunk[i:])
+                break
+            out.append(chunk[i])
+            i += 1
+        result.append("".join(out))
+    return "".join(result)
+
+
+def _promote_mega_item_math(tex: str) -> str:
+    """Promote overly wide single-formula list items with deep subscripts to display math."""
+    pat = re.compile(r"^(\s*\\item\s+\\textbf\{.+?:\})\s+\$([^$]+)\$([;.,]?)\s*$")
+    out_lines: list[str] = []
+    for ln in tex.splitlines():
+        m = pat.match(ln)
+        if m:
+            prefix, inner, punct = m.groups()
+            if len(inner) > 125 and r"\mathrm{coe}" in inner:
+                out_lines.append(prefix)
+                out_lines.append(r"\[")
+                out_lines.append(f"  {inner}{punct}")
+                out_lines.append(r"\]")
+                continue
+        out_lines.append(ln)
+    return "\n".join(out_lines)
+
+
+def polish_royal_octavo_tex(tex: str) -> str:
+    """Apply emission-layer Royal Octavo line-breaking and display wrapping without mutating TOMLs."""
+    tex = _make_texttt_breakable(tex)
+    tex = tex.replace(r"}/\texttt{", r"}\slash{}\texttt{")
+    tex = _break_theorem_header_slashes(tex)
+    tex = _wrap_wide_display_math(tex)
+    tex = _promote_mega_item_math(tex)
+    tex = _break_long_inline_math(tex)
+    return tex
 
 
 def node_cohort(kind: str) -> str:
@@ -546,12 +885,43 @@ def render_node_tex(
     symbols: dict[str, str],
     nodes_meta: dict[str, dict[str, Any]],
     allowed_ids: set[str] | None = None,
+    emit_index: bool = False,
 ) -> str:
     raw = node["raw"]
     body = raw.get("body", {})
     raw_tex = body.get("tex", "").strip()
     expanded_tex = expand_tex_macros(raw_tex, symbols, nodes_meta, allowed_ids)
+    expanded_tex = polish_royal_octavo_tex(expanded_tex)
     bp_tier = node.get("grounding", {}).get("blueprint_tier", "")
+
+    if emit_index:
+        raw_idx = body.get("index_entries", [])
+        if raw_idx:
+            idx_cmds: list[str] = []
+            for entry in raw_idx:
+                exp_entry = SYM_RE.sub(
+                    lambda m: symbols[m.group(1)] if m.group(1) in symbols else m.group(0),
+                    str(entry).strip(),
+                )
+                if exp_entry:
+                    idx_cmds.append(f"\\index{{{exp_entry}}}%")
+            if idx_cmds:
+                idx_block = "\n".join(idx_cmds)
+                tex_lines = expanded_tex.splitlines()
+                inserted = False
+                for pos, ln in enumerate(tex_lines):
+                    if (
+                        r"\label{" in ln
+                        or ln.lstrip().startswith(r"\chapter")
+                        or ln.lstrip().startswith(r"\section*")
+                    ):
+                        tex_lines.insert(pos + 1, idx_block)
+                        inserted = True
+                        break
+                if inserted:
+                    expanded_tex = "\n".join(tex_lines)
+                else:
+                    expanded_tex = idx_block + "\n" + expanded_tex
 
     lines: list[str] = []
     if node["formal_pkg"] == "mathlib_vol2":
@@ -560,11 +930,11 @@ def render_node_tex(
         if bp_tier == "lean_witness":
             lines.append(f"\\lean{{{decls}}}\\leanwitness")
             lines.append(f"\\stratumbadge{{{color_macro}}}{{{label} [Witness]}}")
-            lines.append(f"\\formalrefline{{Lean 4 Witness}}{{{tex_escape(decls)}}}")
+            lines.append(f"\\formalrefline{{Lean 4 Witness}}{{{tex_code_break(decls)}}}")
         else:
             lines.append(f"\\lean{{{decls}}}\\leanok")
             lines.append(f"\\stratumbadge{{{color_macro}}}{{{label}}}")
-            lines.append(f"\\formalrefline{{Lean 4}}{{{tex_escape(decls)}}}")
+            lines.append(f"\\formalrefline{{Lean 4}}{{{tex_code_break(decls)}}}")
     elif node["formal_pkg"] == "kernel_arena":
         cert_rel = node.get("cert_path", "")
         decls = ", ".join(node["decl_names"])
@@ -577,7 +947,7 @@ def render_node_tex(
             badge_label = f"{short_name} (2LTT Witness)"
             lines.append(f"\\twoltt{{{decls}}}\\twolttwitness")
             lines.append(f"\\stratumbadge{{{color_macro}}}{{{badge_label}}}")
-            lines.append(f"\\formalrefline{{2LTT Witness}}{{{tex_escape(cert_rel)}}}")
+            lines.append(f"\\formalrefline{{2LTT Witness}}{{{tex_code_break(cert_rel)}}}")
         else:
             badge_label = (
                 "Sapphire (Safe 2LTT Kernel Arena)"
@@ -586,7 +956,7 @@ def render_node_tex(
             )
             lines.append(f"\\twoltt{{{decls}}}\\twolttok")
             lines.append(f"\\stratumbadge{{{color_macro}}}{{{badge_label}}}")
-            lines.append(f"\\formalrefline{{2LTT Cert}}{{{tex_escape(cert_rel)}}}")
+            lines.append(f"\\formalrefline{{2LTT Cert}}{{{tex_code_break(cert_rel)}}}")
 
     lines.append(expanded_tex)
     return "\n".join(lines).strip()
@@ -612,10 +982,25 @@ def emit_monograph(
     BUILD_TEX_DIR.mkdir(parents=True, exist_ok=True)
     SOURCEMAPS_DIR.mkdir(parents=True, exist_ok=True)
 
-    ordered_ids = [
+    front_ids = [
         nid
         for nid, _ in sorted(
-            nodes_meta.items(),
+            (
+                (nid, meta)
+                for nid, meta in nodes_meta.items()
+                if str(meta.get("chapter", "")) in ("0", "front")
+            ),
+            key=lambda kv: (kv[1].get("seq_order", 1000), kv[0]),
+        )
+    ]
+    main_ids = [
+        nid
+        for nid, _ in sorted(
+            (
+                (nid, meta)
+                for nid, meta in nodes_meta.items()
+                if str(meta.get("chapter", "")) not in ("0", "front")
+            ),
             key=lambda kv: (kv[1].get("seq_order", 1000), kv[0]),
         )
     ]
@@ -675,28 +1060,53 @@ def emit_monograph(
         r"\endgroup\clearpage",
         "",
         r"\tableofcontents",
-        r"\mainmatter",
-        r"\setcounter{secnumdepth}{2}",
         "",
     ]
 
     intervals: list[dict[str, Any]] = []
+    for nid in front_ids:
+        node = nodes_meta[nid]
+        rendered = render_node_tex(node, symbols, nodes_meta, emit_index=True)
+        start_line = len(lines) + 1
+        lines.append(f"% BEGIN_NODE {nid} [spec:{node['spec_hash'][:8]} body:{node['body_hash'][:8]}]")
+        lines.extend(rendered.splitlines())
+        lines.append(f"% END_NODE {nid}")
+        end_line = len(lines)
+        lines.append("")
+        intervals.append(
+            {
+                "node_id": nid,
+                "start_line": start_line,
+                "end_line": end_line,
+                "spec_hash": node["spec_hash"],
+                "body_hash": node["body_hash"],
+            }
+        )
+
+    lines.extend(
+        [
+            r"\mainmatter",
+            r"\setcounter{secnumdepth}{2}",
+            "",
+        ]
+    )
+
     current_chapter: str | None = None
     current_section: str | None = None
-    for nid in ordered_ids:
+    for nid in main_ids:
         node = nodes_meta[nid]
-        chap = node.get("chapter", "")
+        chap = str(node.get("chapter", ""))
         if chap and chap != current_chapter and chap in CHAPTER_HEADERS:
             lines.extend(CHAPTER_HEADERS[chap])
             current_chapter = chap
             current_section = None
-        sec = node.get("section", "")
+        sec = str(node.get("section", ""))
         if sec and sec != current_section and sec in SECTION_TITLES:
             sec_title, sec_label = SECTION_TITLES[sec]
             lines.append(f"\\section{{{sec_title}}}\\label{{{sec_label}}}")
             lines.append("")
             current_section = sec
-        rendered = render_node_tex(node, symbols, nodes_meta)
+        rendered = render_node_tex(node, symbols, nodes_meta, emit_index=True)
         start_line = len(lines) + 1
         lines.append(f"% BEGIN_NODE {nid} [spec:{node['spec_hash'][:8]} body:{node['body_hash'][:8]}]")
         lines.extend(rendered.splitlines())
@@ -730,8 +1140,10 @@ def emit_monograph(
             r"\end{enumerate}",
             "",
             r"\backmatter",
+            r"{\raggedright\sloppy",
             r"\bibliographystyle{plain}",
             r"\bibliography{references_vol2}",
+            r"}",
             r"\printindex",
             r"\end{document}",
             "",
@@ -801,7 +1213,7 @@ def emit_claims_ledger(
             pref = tex_code_break(p.get("ref", ""))
             ploc = p.get("locator", "")
             if ploc:
-                bits.append(f"\\textbf{{{pk}}}: \\texttt{{{pref}}} ({tex_escape(ploc)})")
+                bits.append(f"\\textbf{{{pk}}}: \\texttt{{{pref}}} ({tex_code_break(ploc)})")
             else:
                 bits.append(f"\\textbf{{{pk}}}: \\texttt{{{pref}}}")
         return "; ".join(bits)
@@ -857,7 +1269,7 @@ def emit_claims_ledger(
         g = n["grounding"]
         cat_tier = f"{tex_escape(g['primary_category'])} / \\texttt{{{tex_code_break(g['blueprint_tier'])}}}"
         char_str = tex_escape(", ".join(g["characterization_types"]))
-        ws = f" \\emph{{Scope:}} {tex_escape(g['witness_scope'])}" if g["witness_scope"].strip() else ""
+        ws = f" \\emph{{Scope:}} {_tex_escape_breakable_prose(g['witness_scope'])}" if g["witness_scope"].strip() else ""
         detail = f"{char_str}. {_pillars_summary(n)}.{ws}"
         lines.append(
             f"\\texttt{{{tex_code_break(nid)}}} & {cat_tier} & "
@@ -897,7 +1309,7 @@ def emit_claims_ledger(
         else:
             parts.append(_pillars_summary(n))
         if g["witness_scope"].strip():
-            parts.append(f"\\emph{{Scope:}} {tex_escape(g['witness_scope'])}")
+            parts.append(f"\\emph{{Scope:}} {_tex_escape_breakable_prose(g['witness_scope'])}")
         detail = " --- ".join(parts)
         lines.append(
             f"\\texttt{{{tex_code_break(nid)}}} & {kind_cat} & {bp_st} & "
@@ -966,7 +1378,7 @@ def emit_claims_ledger(
             lines.append(
                 f"\\texttt{{{tex_code_break(cid)}}} & \\texttt{{{tex_code_break(tid)}}} & "
                 f"\\texttt{{{locked_h[:8]}}} / \\texttt{{{actual_h[:8]}}} & "
-                f"{tex_escape(edge.get('scope_note', ''))} & \\texttt{{{match_str}}} \\\\"
+                f"{_tex_escape_breakable_prose(edge.get('scope_note', ''))} & \\texttt{{{match_str}}} \\\\"
             )
     lines.extend([r"\end{xltabular}}", ""])
 
@@ -981,7 +1393,7 @@ def emit_claims_ledger(
         [
             r"\section{Part V: Census \& Disjoint Declaration Summary}\label{sec:ledger-part5}",
             r"{\scriptsize\setlength{\tabcolsep}{3pt}\renewcommand{\arraystretch}{1.15}",
-            r"\begin{xltabular}{\textwidth}{@{}P{0.26\textwidth}P{0.44\textwidth}P{0.14\textwidth}Y@{}}",
+            r"\begin{xltabular}{\textwidth}{@{}P{0.22\textwidth}P{0.37\textwidth}P{0.09\textwidth}Y@{}}",
             r"\caption{Census by Cohort, Grounding Category, Four-Color Stratum, and Disjoint Declaration Ownership.}\label{tab:ledger-census}\\",
             r"\toprule",
             r"\textbf{Dimension} & \textbf{Bucket} & \textbf{Count} & \textbf{Notes} \\",
@@ -1008,7 +1420,7 @@ def emit_claims_ledger(
         )
     lines.append(r"\midrule")
     lines.append(
-        f"Declaration Ownership & Unique Lean Declarations & {lean_decl_count} & 1-to-1 disjoint across \\texttt{{decl\\_ownership}} \\\\"
+        f"Declaration Ownership & Unique Lean Declarations & {lean_decl_count} & 1-to-1 disjoint across \\texttt{{{tex_code_break('decl_ownership')}}} \\\\"
     )
     lines.append(
         f"Declaration Ownership & Unique 2LTT Certificates & {cert_decl_count} & 0 shared certs; 0 TCB crossings \\\\"
@@ -1026,8 +1438,10 @@ def emit_claims_ledger(
     lines.extend(
         [
             r"\end{itemize}",
+            r"{\raggedright\sloppy",
             r"\bibliographystyle{plain}",
             r"\bibliography{references_vol2}",
+            r"}",
             r"\end{document}",
             "",
         ]

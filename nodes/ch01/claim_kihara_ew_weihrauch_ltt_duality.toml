@@ -8,16 +8,20 @@ axis = "meta_crm"
 grounding_tier = "external_theorem"
 formal_pkg = "none"
 stratum = "none"
-cite_keys = ["kihara2023", "maschio_trotta2026", "LeeVanOosten13", "Hyland82"]
+cite_keys = ["kihara2023", "maschio_trotta2026", "LeeVanOosten13", "Hyland82", "higuchi_pauly2013", "sorbi1996_medvedev", "nakata2024_local_ops"]
 
 [spec]
 statement = "By Kihara (Trans. AMS Ser. B 10, 2023, Thms. 1.3 & 3.14, §4), the Lawvere-Tierney lattice LTT(Eff) is isomorphic to extended generalized Weihrauch degrees W_{gen,ext}, its proper cone {j > id_Omega} forms an upward Evanescent Residuum with no minimal element strictly above id_Omega, and Muchnik meets of Turing-incomparable non-computable oracles satisfy j_{O_1} /\\ j_{O_2} > id_Omega (Guardrail 3). Maschio-Trotta (Ann. Pure Appl. Logic 2026, §4) establish that the extended Weihrauch doctrine eW forms a tripos whose realizability topos recovers relative realizability subtoposes Sh_j."
 
 [body]
+index_entries = [
+  "Weihrauch reducibility!extended Weihrauch and LTT duality",
+  "Guardrail 3!Muchnik meets in $\\mathbf{LTT}(\\mathcal{E}\\mathrm{ff})$"
+]
 tex = """
 \\begin{inlineclaim}[Kihara--Maschio--Trotta Weihrauch--LTT Duality and Guardrail~3]\\label{ch01:claim:kihara-ew-weihrauch-ltt-duality}%
 \\uses{vol1:def:doctrinal-philosophy}%
-Inside Martin Hyland's Effective Topos $\\Eff$~\\cite{Hyland82}, Kihara~\\cite[Thms.~1.3 \\&~3.14, \\S 4]{kihara2023} proves a lattice isomorphism $\\mathbf{LTT}(\\Eff) \\cong \\mathcal{W}_{\\mathrm{gen,ext}}$ with extended generalized Weihrauch degrees, showing that the proper cone $\\{j > \\mathrm{id}_\\Omega\\}$ is an upward \\textbf{Evanescent Residuum} possessing no minimal element strictly above $\\mathrm{id}_\\Omega$ (resolving Lee--van~Oosten~\\cite{LeeVanOosten13}) while Turing-incomparable non-computable oracles satisfy the non-trivial Muchnik meet bound $j_{\\mathcal{O}_1} \\wedge j_{\\mathcal{O}_2} > \\mathrm{id}_\\Omega$ (Guardrail~3). Complementarily, Maschio and Trotta~\\cite[\\S 4]{maschio_trotta2026} show that the extended Weihrauch doctrine $\\mathsf{eW}$ forms a tripos whose topos recovers relative realizability topoi as Lawvere--Tierney sheaf subtopoi $\\mathbf{Sh}_j$.
+Inside Martin Hyland's Effective Topos $\\Eff$~\\cite{Hyland82}, Kihara~\\cite[Thms.~1.3 \\&~3.14, \\S 4]{kihara2023} proves a lattice isomorphism $\\mathbf{LTT}(\\Eff) \\cong \\mathcal{W}_{\\mathrm{gen,ext}}$ with extended generalized Weihrauch degrees, showing that the proper cone $\\{j > \\mathrm{id}_\\Omega\\}$ is an upward \\textbf{Evanescent Residuum} possessing no minimal element strictly above $\\mathrm{id}_\\Omega$ (resolving Lee--van~Oosten~\\cite{LeeVanOosten13}) while Turing-incomparable non-computable oracles satisfy the non-trivial Muchnik meet bound $j_{\\mathcal{O}_1} \\wedge j_{\\mathcal{O}_2} > \\mathrm{id}_\\Omega$ (Guardrail~3). Complementarily, Maschio and Trotta~\\cite[\\S 4]{maschio_trotta2026} show that the extended Weihrauch doctrine $\\mathsf{eW}$ forms a tripos whose topos recovers relative realizability topoi as Lawvere--Tierney sheaf subtopoi $\\mathbf{Sh}_j$. Two precision boundaries separate this 1-CRM realizability order from Proof-Level 2-CRM: (i) the classical Weihrauch lattice $\\mathcal{W}$ is non-Brouwerian~\\cite{higuchi_pauly2013} and must be distinguished from Brouwerian index-tagged Medvedev doctrines $\\mathfrak{M}$~\\cite{sorbi1996_medvedev} (which fail only Heyting implication and posetally collapse $U \\times U \\equiv U$); and (ii) least local-operator principality results such as Nakata's semi-classical characterization~\\cite{nakata2024_local_ops} operate strictly within geometric, $j$-transparent 1-CRM topologies (cf.\\ Claim~\\ref{ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology}).
 \\end{inlineclaim}
 """
 

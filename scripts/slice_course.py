@@ -205,8 +205,10 @@ def emit_course_pack(target_id: str) -> Path:
 
     lines.extend(
         [
+            r"{\raggedright\sloppy",
             r"\bibliographystyle{plain}",
             r"\bibliography{references_vol2}",
+            r"}",
             r"\end{document}",
             "",
         ]

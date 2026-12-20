@@ -19,7 +19,7 @@
   top=0.82in,
   bottom=0.92in,
   inner=0.85in,
-  headheight=14pt,
+  headheight=18.5pt,
   headsep=0.22in,
   footskip=0.36in
 ]{geometry}
@@ -62,13 +62,14 @@
 \usepackage{mdframed}
 \usepackage[noautomatic]{imakeidx}
 \makeindex[columns=2,title=Subject Index,intoc]
+\AtBeginEnvironment{theindex}{\raggedright\sloppy}
 \usepackage[colorlinks=true,linkcolor=CRMBlue,citecolor=CRMBlue,urlcolor=CRMBlue]{hyperref}
 \usepackage{bookmark}
 \pdfstringdefDisableCommands{\def\delta{delta}\def\infty{infinity}\def\mathbb#1{#1}\def\mathcal#1{#1}\def\mathbf#1{#1}\def\mathsf#1{#1}\def\mathrm#1{#1}\def\text#1{#1}\def\textsubscript#1{_#1}\def\Eff{Eff}\def\Prism{Prism}}
 
 \setlength{\parskip}{0.42em}
 \setlength{\parindent}{1.35em}
-\emergencystretch=2.5em
+\emergencystretch=5em
 \hbadness=10000
 \vbadness=10000
 
@@ -143,6 +144,7 @@
   innerleftmargin=8.5pt,innerrightmargin=0pt,%
   innertopmargin=1.5pt,innerbottommargin=1.5pt,%
   skipabove=0.55\baselineskip,skipbelow=0.55\baselineskip,%
+  settings={\emergencystretch=10em},%
   nobreak=false%
 }
 
@@ -199,7 +201,7 @@
   \noindent\begingroup\scriptsize\ttfamily\textcolor{#1}{[Stratum: #2]}\endgroup\par\vspace{0.18em}%
 }
 \newcommand{\formalrefline}[2]{%
-  \par\noindent\begingroup\scriptsize\textcolor{CRMBlue}{\textbf{#1:}} \texttt{#2}\endgroup\par\vspace{0.15em}%
+  \par\noindent\begingroup\raggedright\scriptsize\textcolor{CRMBlue}{\textbf{#1:}} \texttt{#2}\par\endgroup\vspace{0.15em}%
 }
 
 \ExplSyntaxOn

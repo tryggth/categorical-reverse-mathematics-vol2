@@ -15,7 +15,11 @@ sensitivity = "plan_and_problems"
 outputs = ["github:milestones", "github:issues"]
 
 [edges]
-logical_dep = ["plan:ch09-cic-vs-2ltt-horizons"]
+logical_dep = [
+  "plan:ch09-cic-vs-2ltt-horizons",
+  "ch09:prob:strictification-inaccessible-reversal",
+  "ch09:prob:two-crm-class-unraveling-and-lax-descent"
+]
 lean_dep = []
 curriculum = []
 prose_paraphrase = []

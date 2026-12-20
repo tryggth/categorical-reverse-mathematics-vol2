@@ -1,12 +1,12 @@
 {
   "schema": "vol2.publication_lock.v1",
-  "updated_at_utc": "2026-12-03T23:43:46.139262+00:00",
+  "updated_at_utc": "2026-12-20T04:19:48.806817+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
-  "lean_export_commit": "484f6dc3662091f247f7a3c87b540c544734185b",
+  "lean_export_commit": "97aca046a52227f08ae32559f2067f180fbfd71a",
   "pub_targets": {
     "pub:branch:lean-export": {
-      "cone_hash": "abde7212abbcf72e7eb7ac8fa903464f096ab0c3177186189c9025447c17f121",
+      "cone_hash": "577adf8922afcd843e9d2e93126e3fda3b6e2ac2a903ebd063d9eac93d614896",
       "channel": "lean_export",
       "sensitivity": "lean_only",
       "outputs": [
@@ -14,10 +14,10 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
+      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "9413f14b3da7196b76cd1d57253c87db0523f5e0e54661b6705ffdfd96e18f11",
+      "cone_hash": "f16e95acb09c3e17215678b197fe698b176231ea8c5d431d9139985f4e81d5c9",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
@@ -27,10 +27,10 @@
         "CITATION.cff"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
+      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
     },
     "pub:gh:issues-board": {
-      "cone_hash": "ca727ec3dd6ad5c4fc5adbe41c1800fd8b633dc85b8a5ba670c00adeb4b8b8b7",
+      "cone_hash": "ea89b0b8fd4e3f57e29140ad29c3a552226f0cf9a7ed5f83940141d32ff01b15",
       "channel": "gh_issues",
       "sensitivity": "plan_and_problems",
       "outputs": [
@@ -38,10 +38,10 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
+      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
     },
     "pub:pdf:claims-ledger": {
-      "cone_hash": "bd3a2f4e00e87bc836180089f12a305dc246e4986ff0b53c4794de4dbc8612d7",
+      "cone_hash": "1285565a30d7c4afd24df0bfa184f66912f0d4e966a3a90bc516edd1fed6d181",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -51,10 +51,10 @@
       "published_paths": [
         "pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
+      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
     },
     "pub:pdf:course-packs": {
-      "cone_hash": "d950f0b0a3a23bd82f77725966a4bcdaff12f9079fd9d22c219fd16da6b1c25d",
+      "cone_hash": "e7fcea568ac830aa0fac0a3a17c27cdd8471fabe1c7270c9ace14250332679f8",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -88,10 +88,10 @@
         "pdfs/course_pack_ch08_boffa_nu_anima.pdf",
         "pdfs/course_pack_ch09_cic_vs_2ltt_horizons.pdf"
       ],
-      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
+      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
     },
     "pub:pdf:monograph": {
-      "cone_hash": "ee6755a57b7e0b573953114193a585eec6a88b8bcf28cc1d13949f8115c5221c",
+      "cone_hash": "5411f8abd8bbeb4e935e21c172291754272d12bb1bbadb313e4540e649939dfb",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -101,10 +101,10 @@
       "published_paths": [
         "pdfs/crm_vol2_monograph.pdf"
       ],
-      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
+      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "e31c5bbcb4b8a2c706a1ff4937da2176661951a2f3e1623b0de15102dd09807c",
+      "cone_hash": "f8d1d5cfd232dabf57b43fe8fbfa6344a304797e4783414f6f20c2469308d8a4",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -120,7 +120,7 @@
         "data/network.json",
         "badges/observatory.svg"
       ],
-      "locked_at_utc": "2026-12-03T23:43:46.139262+00:00"
+      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
     }
   },
   "milestones": {
@@ -201,6 +201,26 @@
       "title": "[Open Problem] Open Problem 9.2: Synthetic Tait-Gluing Homotopy Canonicity for Container-Extended Cartesian 2LTT and Propositional Resizing",
       "state": "OPEN",
       "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/19",
+      "milestone": "",
+      "labels": [
+        "horizon:open-problem"
+      ]
+    },
+    "ch09:prob:strictification-inaccessible-reversal": {
+      "number": 20,
+      "title": "[Open Problem] Open Problem 9.3: Exact Large-Cardinal Reversal of infty-Type-Theory Coherence Strictification and Container-Extended 2LTT Internal Languages",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/20",
+      "milestone": "",
+      "labels": [
+        "horizon:open-problem"
+      ]
+    },
+    "ch09:prob:two-crm-class-unraveling-and-lax-descent": {
+      "number": 21,
+      "title": "[Open Problem] Open Problem 9.4: Proof-Level 2-CRM Across Proper-Class AST Extensions, Lax-Comma pi_Set Transgression, and Higher Anima Gerbe Scars",
+      "state": "OPEN",
+      "url": "https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues/21",
       "milestone": "",
       "labels": [
         "horizon:open-problem"

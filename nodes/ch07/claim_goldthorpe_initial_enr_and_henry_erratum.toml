@@ -14,6 +14,9 @@ cite_keys = ["goldthorpe2023", "gepner_haugseng2015"]
 statement = "Under Gepner-Haugseng's iterative enrichment functor Enr on presentably symmetric monoidal infinity-categories SymMon^Pres_infty (Adv. Math. 279, pp. 575-716), Goldthorpe (IMRN 2023(22), Thm. 3.3.5 & Thm. 3.2.6; arXiv:2307.00442v5 & arXiv:2403.06926v4) realizes the inductive right-truncation limit Cat^R_{(infty,infty)} := lim_kappa Cat_{(infty,n)} as the initial algebra of Enr, whereas on SymMon_infty the Adamek chain stabilizes at Cat^Noeth_{(infty,infty)} := SymMon_infty-fixed point with empty Cell_infty. Crucially, Simon Henry's published erratum withdraws Goldthorpe's earlier claim identifying a terminal coalgebra on omega-categories equipped with weakly coinductive equivalences: pi_{<= 0}(C) = |C| does not reconstruct the core anima C^simeq."
 
 [body]
+index_entries = [
+  "Weak enrichment!Goldthorpe initial $\\mathrm{Enr}$-algebra"
+]
 tex = """
 \\begin{inlineclaim}[Goldthorpe's Initial $\\mathrm{Enr}$-Algebra for {{sym:cat-r}} and Simon Henry's Erratum]\\label{ch07:claim:goldthorpe-initial-enr-and-henry-erratum}%
 \\uses{ch07:claim:orw-gepner-heine-four-tier-ladder,ch06:thm:adamek-chain-initial-algebra-calibration}%

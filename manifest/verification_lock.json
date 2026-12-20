@@ -1,6 +1,6 @@
 {
   "schema": "vol2.verification_lock.v1",
-  "updated_at_utc": "2026-12-03T20:25:45.382908+00:00",
+  "updated_at_utc": "2026-12-20T02:59:10.732346+00:00",
   "nodes": {
     "ch01:cex:flow-f1-frontier-nonmonotone": {
       "spec_hash": "08bfdee115f719228c9d87ebd728f698531f7c67a058e0aef4377a1653829c21",
@@ -9,7 +9,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:cex:p0-independent-of-p1-p5": {
@@ -19,7 +19,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:cex:russells-socks-levelwise-morita-failure": {
@@ -29,27 +29,27 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:claim:abramsky-arboreal-coalgebra-numbers": {
       "spec_hash": "8ce93afe7afd8f93a7554814a4ceb6b00c858356603cf2532a2396f7b563cd81",
-      "body_hash": "e8b38f6cdf2a07994c5237560f9f227fb802844a4a2443e23ecff18b41284df8",
+      "body_hash": "e3020181f1bb68793e068016e618589d291e64ce65715a3232411010d0dfc012",
       "grounding_hash": "f9c21ec7c94b1d4f85dadf7ffc3f88251389800f8e54a86edd4f3759d3eac885",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:claim:kihara-ew-weihrauch-ltt-duality": {
       "spec_hash": "7d8f3b09d9eb173b9e8d91399177ecdaece4b080208dab85c32a30fd5faa32d3",
-      "body_hash": "fc7d8ff10d8a23dd5a970bb36f1a82bc6a7df22db4d8f90d032c458b8ce310df",
+      "body_hash": "d900da6ddd10ab108d552e68ce7515004e329defb59fffeffaa817f6af778366",
       "grounding_hash": "d8e5d0940821b2611e6df1db19cdd6af0edb71284f4bbad33d23bf143c808084",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:def:adm-pareto-frontier": {
@@ -59,7 +59,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:def:essential-fiber-trident": {
@@ -69,7 +69,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:def:operational-currencies": {
@@ -79,7 +79,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:def:probe-suite": {
@@ -89,7 +89,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:def:touchstone-specific-gravity": {
@@ -99,17 +99,17 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:prob:two-giraud-prototopos-nerve": {
       "spec_hash": "edd573bcbc06de36aab4af22af4a62f151cadb55ce67a5ed0dbf54e0df9c913f",
-      "body_hash": "9be946ead625655065f27fcc132255ecef00955f2fd6e7befb95ad9f4dc3b1d5",
+      "body_hash": "0a6b17f7c961dfd42372905531bb0b2990fc6a31ead8861305d72d3046ec8eec",
       "grounding_hash": "59c99863abe59b2216a2e9e9f17435cda45aeb1de95ba9e0647ab77fe5711f57",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:prop:extent-transversal-galois": {
@@ -119,7 +119,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:prop:flow-f3-lt-partition-and-schism": {
@@ -129,7 +129,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:prop:lt-stability-projsub": {
@@ -139,7 +139,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:prop:topological-no-schism": {
@@ -149,17 +149,17 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:prose:meta-crm-roadmap": {
       "spec_hash": "fb0698d74023061d1e0a1db475d93a7f125160c317426b0914f5522964fc69d2",
-      "body_hash": "bff34689946ce615434a811484994715c77e2fd4f4a53ef2af4cb8787079c631",
+      "body_hash": "7c91d5616d9c5764d549f01f59c2a9f96a8cbd0652048ad554ae5115b83e4d2a",
       "grounding_hash": "89900586ad529db5f91c5951824c721a6059c25d210634f4b1192aa348a97cf9",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:rem:trident-mode3-2ltt-bootstrap": {
@@ -169,27 +169,27 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": "8b67ff241b25764b1640553b174a523816a2c221d4a14ddf115c9a87f3eb0c0c",
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:tab:currencies-morita-ledger": {
       "spec_hash": "cb660a706ce4dd92ace6458540cfaa187e44cc294489be8ea3c0a6340f7d50b6",
-      "body_hash": "51246e1e0b49a63f3473e625e0c4fbb01014dd8346c0043e34ca71ae622414cd",
+      "body_hash": "a1887c7d0b7e6dca6cfc7a4e9ceb0321af9a2ae76e1243516fb87bf5a75f70bd",
       "grounding_hash": "eaefa8668d16478847adda5a3611cfbc142d82ae51006e4c45c913d9e1945a8e",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:tab:epistemic-probe-regimes": {
       "spec_hash": "1ec9487c74270afe6f6188736def6b99e20da6329cf06d7d7e9539b452053b4b",
-      "body_hash": "b93fbd2c854ad650ac35257ecdaa9bb06d9e4d79c386a0e902303259085b60da",
+      "body_hash": "6a117c6818de45019e515a2ed36362474504cb8bfec92078de65aea741cf34c7",
       "grounding_hash": "ed935fc3c7a32c9e7e971b84ad4922e3b5e789942e69875c280e1b997317e214",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:thm:flow-f1-threshold-order": {
@@ -199,7 +199,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:thm:flow-f2-four-rung-escalation": {
@@ -209,7 +209,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:thm:flow-f4-split-polarity-transport": {
@@ -219,7 +219,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:thm:mode3-orbit-stabilizer-exactness": {
@@ -232,7 +232,7 @@
         "propext"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:thm:morita-resource-interleaving": {
@@ -242,7 +242,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:thm:scotoma-pareto-trichotomy": {
@@ -256,7 +256,7 @@
         "propext"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:thm:zero-giraud-living-zone-zorn": {
@@ -270,7 +270,7 @@
         "propext"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch01:thm:zero-giraud-representation": {
@@ -280,37 +280,37 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch02:claim:easton-hod-unsplit-card": {
       "spec_hash": "618067851cfbe9070fd35b4c55f77e44db15434c81851c9a8a306c4a528662b3",
-      "body_hash": "4b064543ea6e79495d91cd41e9741eef561fd4876e1b315045b5df3b7e07fcef",
+      "body_hash": "b88562f144152410a22b9fb13d35c98f97453c967a9ab7339d4e299a8f085998",
       "grounding_hash": "ceb2001cb1214b5e4d4040730a073e7f8ac29d33188dbd02c07d9d6da0946119",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch02:claim:gitman-etr-ord-fujimoto-contrast": {
       "spec_hash": "c5d45830c1ca53420d4f057a814d98c88d937c1626e3a473b3a5e4fdcf65e7e8",
-      "body_hash": "5e499090ad18d92846d737624b6db264edca24aee4ec82831b0af036bc061b59",
+      "body_hash": "65810ab4a2e1423c39fc5fa37f87c148cc99cebbeda0d47336f3d1b901ea59ef",
       "grounding_hash": "95d0f61cdf85c689f0e762ff717c03dd3c4e8d34387417cd452a789c1464922c",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch02:claim:kelley-morse-freyd-kan-barrier": {
       "spec_hash": "7bc4d67805db42b59d0a1a45e58bd9e7eed708380fc2e7be8cb1fc3b940b7e7c",
-      "body_hash": "0a9d49adb4f65456347ec43fe384848564092f2cf200cf3a36ab98bb28ad772a",
+      "body_hash": "aa1637832f243254c1bfe71c4089743671e70f4d6e7c568307a1e836febdb802",
       "grounding_hash": "4dfcab61748544a994097b9a0dfa36eacfeccd4ab27e167838a16518c162989f",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch02:def:gb0-model-category": {
@@ -320,7 +320,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch02:prop:los-unbundling-independence": {
@@ -330,7 +330,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch02:prop:syntactic-conservative-pullback": {
@@ -340,27 +340,27 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch02:prose:part1-ch02-roadmap": {
       "spec_hash": "14a253b93ebabaf49dc36fa4376fd6854ec4cfc11d78326d3077ca4dfeefaf2e",
-      "body_hash": "1f932db3f8a63fd8cb0c23c2034e154cd1a3cb4737cbf46a72d70ffd9254155d",
+      "body_hash": "f87144b4541cc85539f3eb396896d86491ce42aa49638487335cd0dd7053f9e7",
       "grounding_hash": "ed77bf87af491a831396028ea11806c1d0d448a5186e5f2cec4b439c5a2e9e99",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch02:tab:vertical-class-spectrum": {
       "spec_hash": "7e799cb74763b9614cfda413bd7562f3305ea7e4d6b3d65e1c8a6dcdddd7f8dd",
-      "body_hash": "47f3e2d3dec911e8e4ca1692c72bfd49a99a0e019a0ea9c30cd02fc4441b9cfc",
+      "body_hash": "1d84e39518a072a5c3ee2113d2d5b7c006780a54705ee36216a27c9f6826cf40",
       "grounding_hash": "7e34e23d801ade70696a707928ac6db3772d65e432ffe2f7aabd00f75d9764ed",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch02:thm:def-left-adjoint-coreflection": {
@@ -370,7 +370,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch02:thm:three-way-pullback-failure": {
@@ -380,7 +380,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch02:thm:williams-fixed-set-kaleidoscope": {
@@ -390,37 +390,37 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch03:claim:felgner76-foundation-free-dc-ord-leak": {
       "spec_hash": "99dc356a233c03152d0425bd8e4c61a4013bb43aa930a5b884838fe8e144fc64",
-      "body_hash": "3ba20227f0ca017cbab7cfd0c7f691dbe85377db1e4ad5d45dd421b01711aa3f",
+      "body_hash": "9cd51d67038b5581a5b54e2154d0a29c8b05b7760886c1b41ba68b24d517006b",
       "grounding_hash": "7f4f37d30074a228c5927000f9ebca35dd1ddb8a69f64ddb0ea6e0678ff4486c",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch03:claim:mathias-gb0-nonconservative-over-mac": {
       "spec_hash": "f17a07851988eaf43996e36edb0615908396fc2a788c32a4c76805ca29e58c29",
-      "body_hash": "01159d3a1d29207ffc64cd9c2620ce9014dbd0dc29ed45d53b93306d78434a31",
+      "body_hash": "e16e77927e25a7823c1ac66ce2b1fd8865b601fc27fec8bd4df81900bb9602bb",
       "grounding_hash": "04fe9b4251e86fd88c97deb0c8be7e559bb8b330b4abf00c06b1f17b518bac6e",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch03:prob:morleyized-classifying-topos-transgression": {
       "spec_hash": "0980128e81f33cbb9874def61ee61289c8f1982fe93e637fddef8b80ba01e502",
-      "body_hash": "9224a03759cfb4f959389781c28a9c658cd2bbeb565788045913533812fb1b62",
+      "body_hash": "3cf7913fe9238eb4725288848362545240b4895883df1b5c99f089d6ddac6bbc",
       "grounding_hash": "64d900dba557d9f91c577ea9d592e02b7e18a361cad72f44585193b8a5143ab4",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch03:prop:glazer-hartogs-scott-surjection": {
@@ -430,7 +430,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch03:prop:skeleton-quotient-choice-stratum": {
@@ -444,27 +444,27 @@
         "propext"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch03:prose:ch03-transgression-roadmap": {
       "spec_hash": "2becd9214916ce919b73118c7f8b456127abd1e83d21a27033f2c196936ab098",
-      "body_hash": "43af4dfd015fde95f50099504f84ca0206a3473087256fdc0e4eef4a7c08b182",
+      "body_hash": "8087e592b5ca3be3e74cad223985130814b0697d5ca9123dccf5f868b1ab08e5",
       "grounding_hash": "ec96195c17d0aed90d317c3d96e5fe01799401d9ebf70999a0e8490e3396a09a",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch03:tab:piset-four-quadrant-ledger": {
       "spec_hash": "201253252650a84c7fe6cc52a0a0bba4ca63cecdb2df576cc8bf6f34d230f699",
-      "body_hash": "920fae398ae42a93c9f9d7721528af7785056f0b2007b7a449d904353a708dcd",
+      "body_hash": "f9b9f99dcc6d7f928c98a4ee16035cd9c4095ca7417c9f25e3d221c21521c0b8",
       "grounding_hash": "e39347c81a9972e4b4f1872c988cafedf8b4cdb25d36474d29fa7cc896ac47bf",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch03:thm:anafunctor-vs-functorial-gc-splitting": {
@@ -474,7 +474,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch03:thm:felgner-kappa-closed-membrane": {
@@ -484,7 +484,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch03:thm:piset-transgression-exactness": {
@@ -494,7 +494,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch03:thm:two-valve-transgression-dichotomy": {
@@ -504,27 +504,27 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:claim:aczel-czf-kp-conservativity": {
       "spec_hash": "7556c9da3c4c26cf0585ec18367feea88dbff16a1042a73a57f27ca0ceb4546e",
-      "body_hash": "af6ce975171de8a2384bff6832e732c9f3086087651b712b26e4faeea86331cb",
+      "body_hash": "0cbb93d7e086d8156b3c973bf3eb2fb15634242dce70bb3c66ce1b776f40a07c",
       "grounding_hash": "58cb250c645f3bef6e75c64a32be115c463084d58b17a02d40bca65d2292fcdb",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:claim:blechschmidt-internal-zariski-serre-affineness": {
       "spec_hash": "65d8adb718bc403049af366cac2577b8ead4d8d8e9f306cba82cde2455a0b420",
-      "body_hash": "4556f168447daed4cb1cf872ee48c275abaad0b31d6c8b9360c8df7d7e7e38ed",
+      "body_hash": "777c9462d4bf04c52cca741dfb9e0f030142a9efc555076a1c4715c9fb5214df",
       "grounding_hash": "8756ea5cf0f17f2d171b6c26fd3e375f2be74fdb38f65590b074948aaf833d31",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:claim:puritz-shelah-ultrafilter-sky-spectrum": {
@@ -534,7 +534,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:prop:borger-lambda-delta-two-prime": {
@@ -544,7 +544,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:prop:cohesive-aristotle-cantor-adjudication": {
@@ -554,7 +554,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:prop:iterated-powerset-escape-guardrail": {
@@ -564,7 +564,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:prop:zariski-radical-frame-constructive": {
@@ -574,27 +574,27 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:prose:part2-ch04-roadmap": {
       "spec_hash": "208064ee070ff7835310f3862d91532df089965c76d167b1dccd8d000c2c2256",
-      "body_hash": "68f3fec5b0348a85bb1c5df4fb239db3d2500bbed6627ff718ba63b29567bee9",
+      "body_hash": "932d1301c285f29c6e6f3ccc355c5ac2562c067fbedcd7cb374aae3657bf519f",
       "grounding_hash": "949cae4d82535142aac5b5688f6a41e0b7cb31c5efbb2d50a5a95d5dc3c781bc",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:tab:ast-valves-and-scheme-solvents": {
       "spec_hash": "5b33e200d560cc74f244061cbea56a6f7d17be23058aec4e1cab9d587c06ec64",
-      "body_hash": "dd28f846203f5c26645e1b9d3a151bd8d1a78c03afbf2bf183a8e218904f997b",
+      "body_hash": "2f7d76dffa835240be6aceef762801b3d3b19ceb000e0bd4d589e8f005b4e369",
       "grounding_hash": "bc0288f4b9e3ad36524fb1cedd6e4f400735e43e9cdbe1af986a296f0c095850",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:thm:pointillist-continuum-and-czf-split": {
@@ -604,7 +604,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:thm:prime-spectrum-krull-choice-gate": {
@@ -618,7 +618,7 @@
         "propext"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:thm:replacement-iff-covariant-powerset": {
@@ -628,7 +628,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch04:thm:waterhouse-fpqc-smallness-escape": {
@@ -638,47 +638,47 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:claim:abramsky-laure-reggio-em-unraveling": {
       "spec_hash": "d479fb1747bcd3d2ff1fac673c06b3d62aea4cfb78bdf088261d6205806d9c19",
-      "body_hash": "5c13e34ccaf28b0bea8ae8706da0edd359bd98268246b902d0841f2cb5bd9e96",
+      "body_hash": "c01bd2f4014d0e47b089e438efe103cc8f8840b959d5a559d967d7a7537621b4",
       "grounding_hash": "adb2b1d85a63767545d5858443bbf8d3cd7d50aa1411c8ea04b28eacc67c18ec",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:claim:friedman-martin-montalban-shore-calibration": {
       "spec_hash": "6a76ff0992a1d57f315f2815e24e205854e905eeec03b9e166bda6d7f5c2ba60",
-      "body_hash": "1b947e9038757f15285008cc3e2b3c0358678b121bc74988be91359773347ab1",
+      "body_hash": "6887c22fc039b81a0b59bceeed458bf1f03fca3fcb83199e03f9570ffdcf2f78",
       "grounding_hash": "acfdfb56e058fa94e832519dded8410ec7f71ff5f016d4400dac2fda22dc99d3",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:claim:oconghaile-cohomological-k-consistency": {
       "spec_hash": "ee2bce81dd21956d67fcce03f4acf9344714d9d21b9cc6ca4dab2973913c6307",
-      "body_hash": "6f2a7358b3450af6b6a708a280438b953ed5c8b698ef1110e3bcc8ececb53300",
+      "body_hash": "1d529c25a3bc2b831c5ed5bdbe29538385c0167c9652a269289e8be3bf947ef9",
       "grounding_hash": "eaa5441914b2cca0f5e2accb816b0d90daf4255288573f4726939801e8755076",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum": {
       "spec_hash": "47864d1fbd65e7c9c8504f905ce9da68b650ab851b86ca77e908e7212292d02b",
-      "body_hash": "882729621f289131239f33279570890e532530bf9eff8a09c8705cb9c3f4fbd6",
+      "body_hash": "8af8e50bdc6018619027e5a531d8ed99cd05192d6d4cecc5bb3f62a7b616e83e",
       "grounding_hash": "2848529f255f5049f49d1efad3db7da88153077141039f6f1464be93ba17788e",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:def:class-coalgebra-unraveling-system": {
@@ -688,7 +688,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:prop:open-game-determinacy-choice-gate": {
@@ -702,37 +702,37 @@
         "propext"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:prose:ch05-borel-unraveling-roadmap": {
       "spec_hash": "064f52121df0d3d5afae5e4de37853b2696b650075faa008ecc2b5fd42644624",
-      "body_hash": "35789895ce03be92b429e2a0d905cc10fb0a912a544418b7a684d15d7d17292d",
+      "body_hash": "4830bd37e2831f388b70872cd772a5fb87937bf9295ee7973228ba84796eda1a",
       "grounding_hash": "2954b073187887e902db6b21e298636c53c2cbd348f1d834619b270c2aa05274",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:rem:problem-15-resolution-audit": {
       "spec_hash": "730d74245b6553e0ec375d57361feac31611394d44307ee5203a7c9a8b884c30",
-      "body_hash": "fb30ad2a549c9e86bb91c03184126976a77cf24a6385a0426ae72c44bd7e4f95",
+      "body_hash": "f1b279d3b36d365307d019dee1a663b86f835d90dbf12d297c20244608562c19",
       "grounding_hash": "dd3e263f6591315fe36f4dcfd9950ab89b96972c3101733021fe15774d4bd208",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:tab:borel-unraveling-and-overspill-ledger": {
       "spec_hash": "7fc9fc8b545d965159148389fbe0ac2b9803d5395616d9ef3eabe1b84cde4043",
-      "body_hash": "8e721b5340af0953a27ed90f9d1a9e5ce294b15d8fd5dfc05e7815a80b7a301f",
+      "body_hash": "4301bb1ea59656e069c63afec79a22bfe01ade5b58f1703ac3a3b00a7801d212",
       "grounding_hash": "d6f194f3fcb79d31974c09fff3123f7d020afab1bdb05b87b359035075d22565",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:thm:borel-unraveling-residuum-dichotomy": {
@@ -742,7 +742,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:thm:covering-clopen-strategy-transfer": {
@@ -752,7 +752,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch05:thm:potentialist-cut-isolation-and-overspill": {
@@ -762,57 +762,57 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder": {
       "spec_hash": "e36583fd78ec6dc29ec95e50d5d0868a92e74172670c334dccf313cf486e9915",
-      "body_hash": "1bdd49a54d96d46f5855cb1f1abc588340b44a1c3a38d13ba90b4434aa50bebc",
+      "body_hash": "1d259eb62d03eb06a14bd236ab5fb770a493a4254ff3248fcd7cb0484089a391",
       "grounding_hash": "87659c39a9df61f788f1943733e56964eb26bdb3b7966f14d901dad3832d1d00",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:claim:chorny-rosicky-class-accessible-gbc": {
       "spec_hash": "35feeaa6bd7ec73cab097bbf2869c221c61cf9af8f84057980a9257d20ebe309",
-      "body_hash": "1405084aaed3f96ed23f07e3a31a423b4410ca36b6451bf92fd3241edaf3b5aa",
+      "body_hash": "452a7e77670e97f569de80a74487fec11fd5fd33ac9a6bb8f47e1c661d1baacf",
       "grounding_hash": "bae61dcdd077dbf90bcfaadf588662200b18642b73413b8dcb1e20cc8915aa05",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:claim:efimov-ramzi-lehner-motloc-barriers": {
       "spec_hash": "1e0012812661b7b82c3c1a83638fef051dda1b093bd1499baf8f44279b8da8e3",
-      "body_hash": "bfb08b943d6be7c1cd575f1f87d7abc89f4ec3d28a57b8aa57d48b78c3607d40",
+      "body_hash": "7709fe3ecfaed44ba2b224d694d0c920a7ae3d000f79f0aa5d2b44a241852937",
       "grounding_hash": "7d0218e976e2215177d8acae66e73f2aa88b3ea5a1abe9943c672d640c851bab",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:claim:makkai-diliberti-conceptual-completeness-split": {
       "spec_hash": "195ba7a5088056f95c462db83fe2555111cbaf0d36daf20f0c39356d828a7b38",
-      "body_hash": "d6bb30acd0db819cf3e404db9bcfebb2fde748f3cf4537eacb093196c65ee061",
+      "body_hash": "2365285997075d4cb1ce73f0343a6d1cf0a631ca143c324059f5ed6be84938dc",
       "grounding_hash": "47eb18751c8a2b08dc6755c105e31230ab672c77dba6e911d2ded7d56de10e11",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:prob:class-bousfield-pi11-calibration": {
       "spec_hash": "ae755cf4bdffd78d5fcf57f83bc56396a9cc4beb31c15f70964e3f72decfc978",
-      "body_hash": "29d19f259090e896813b67ed328e49f42cad7acba46c724140194bb7492141f2",
+      "body_hash": "811167a7f224b4dbc811b94f4fa462e40bc5dd08090127ae5d3608b7fb144a06",
       "grounding_hash": "d3cdde803dfdb0bcb3d56282761bf4b50c7e4e7f5c7af65aa13232625b7f8b32",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:prop:pointbased-vs-generic-conceptual-completeness": {
@@ -822,7 +822,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:prop:triviality-trap-and-chirality-obstruction": {
@@ -832,27 +832,27 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:prose:part3-ch06-roadmap": {
       "spec_hash": "7fe39dc591363533207ce343a5a9ff64dfbf558e6b1c53e00ca7de90983a79dd",
-      "body_hash": "a9cfd7f95250b02372a7ccbc9ebdd902c7719df5e9eccf9a8402f326a2b9e02c",
+      "body_hash": "513238b133fdd537249eac02ff557d7e6ba411afbaf6f183870e75e4424353a9",
       "grounding_hash": "0a1035a77df796693c8882d8ac456cbb74b84bb9ad8e5bf2165e9b241475a01c",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:tab:large-doctrines-vopenka-ledger": {
       "spec_hash": "4dd3addeedb5f3a93acbcb47163302da963e1b8cd37848ffcd55d34eac4604d6",
-      "body_hash": "4e74fb6cc2e5c868d1d6cf8d28bd9b41daaae58858155b4b7435225ad6f060ae",
+      "body_hash": "eec17a3efc77e68eca4a0f6010fe805c8f4ad1581c5d11132509a144e7252291",
       "grounding_hash": "de3347cb2cc3cd1c4c32f749ca25f5c954c09843fc132fa730b5a6d5a4ae320a",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:thm:adamek-chain-initial-algebra-calibration": {
@@ -862,7 +862,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:thm:large-kan-impredicative-comprehension-barrier": {
@@ -872,7 +872,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:thm:orthogonality-reflector-vopenka-equivalence": {
@@ -882,7 +882,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch06:thm:pseudo-exact-completion-coshep-reversal": {
@@ -892,37 +892,37 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:claim:goldthorpe-initial-enr-and-henry-erratum": {
       "spec_hash": "0262496e804fb30cd46cc8bd2a3257d0d1de2646a54a1d7ce0aeedbdc6f7d431",
-      "body_hash": "8df30b26318693b2563dee594ca5e86252af6ee5573cbd6ca1151b988558921e",
+      "body_hash": "8ba16335223b2ad6156d913624de4278097559580ec2e079b9f8ac0d5c71eba9",
       "grounding_hash": "ee74fb0edb5178c3093796aff9f34188f57f4476d848e6e3a7d25bbd36450c45",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:claim:heine-geiss-masuda-bpq-catsp-collapse": {
       "spec_hash": "8637b6ceda57f2999188f20146bf7331bf8c194cf45c4b9794a20c0bd6b4eb83",
-      "body_hash": "58918cd5a03fd3b50f566d9ba7a4e1fb18a36348c778548b7d55f54031d88991",
+      "body_hash": "ee351fbf341786fff9271e18b713ffbf4970015c0ebdb0145719f8aadb46d773",
       "grounding_hash": "d20a06e19f1a25d3ebee9f4ed6785e3dbccbbbb351dec09e05061177ef01a9fd",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:claim:orw-gepner-heine-four-tier-ladder": {
       "spec_hash": "894d1eb7f3fdd72ef7f53054e33ae832eb6b8fa4aba648558fa2b73387318819",
-      "body_hash": "853f2f8b354e3c3cf015f03875da5de7b0c6b87c227a42619a3376ae80c31789",
+      "body_hash": "58ad191a715d81b716369e702730a36088f40c763cde6a0d2e18491efbfb9d5e",
       "grounding_hash": "c56483fc3b530d5332e179a3a482f1f455578caf15079b7cafa9cd92c7aaf236",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:def:guarded-hom-rank-system": {
@@ -932,17 +932,17 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:prob:directed-catsp-goodwillie-class-calibration": {
       "spec_hash": "855aebd3b663a9d5b970251a59f278e98c854f8c97c2d1e881ef235194deccd9",
-      "body_hash": "9ce2ee67602840866dd15e5e54f958ccc0f5d586b1a69e4978406b5f3f79d8bf",
+      "body_hash": "78fce245aab736e47853a1352c90909780bae5d6dc673db1e0e77787ff85f32d",
       "grounding_hash": "973b16c203279250cb8d578cc48774c1a61b0f976e306612aa5a42762cad70e3",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:prop:rank-omega-plus-one-requires-transfinite-step": {
@@ -952,37 +952,37 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:prose:ch07-inf-inf-calibration-roadmap": {
       "spec_hash": "91c6e5706adefc1a4df2fc5d4e44daa4d329d56b3b7f1a42b68c0e0c03ce0923",
-      "body_hash": "2333dd3690687bcd594f89b6c6e0bbe8f4fdea430782ada64543e9a51e66f18c",
+      "body_hash": "fce5ff5d643e14991f2b39c99f43cc0312f63fc7b48e426a3cbdd0276ea51ef8",
       "grounding_hash": "684eaa1ab01169b8e02be9aa8699c2dfa283828b05c2e7ef4d9671cf0773d6d6",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:rem:problem-16-resolution-audit": {
       "spec_hash": "128c12e47c4df87ebf12dfd9f53fa8c35d40bfb0a82fb7648f28a1d5abb430e8",
-      "body_hash": "30d64cd0b7f91cf29db16894add716f6f23eba379e01856baeb3b730b19118fb",
+      "body_hash": "3bfeeb280a563100ef97f2d39535e18f9164c1d9d66e560b0e34cd22c95fbd89",
       "grounding_hash": "6043e1af52b68e18794295fc9d3c180dfcea6735c7a2716de4127057afea712a",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:tab:four-tier-class-calibration-ledger": {
       "spec_hash": "34608b3f10007e3e682e24e0b4a7f58bb2de9b9c26b658b8b519d4f716b68c75",
-      "body_hash": "b0b7a17d9242a3955310cf4bf5a701408cb453edbb2b1c60cdfdbe6a32dc504a",
+      "body_hash": "a2304c73b451917aa42d4ad51821d2d5e5beac91044b94c8b7b675b8b8c0d7d0",
       "grounding_hash": "a8f72768dbbc4834b7586e3d39d0163801a5fa23ac48ec727e5eaf98f2e13e9a",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency": {
@@ -992,7 +992,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:thm:coinductive-invertibility-dc-and-gc-split": {
@@ -1002,7 +1002,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:thm:directed-loop-truncation-dichotomy": {
@@ -1012,7 +1012,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch07:thm:enr-iteration-etr-ord-vs-km-threshold": {
@@ -1022,47 +1022,47 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:claim:friedman1973-izf-nonext-and-bafa-models": {
       "spec_hash": "a6a630f8952580fdc0bfdb6b50bd85c9bad79e6164557e2ee3d81ce5dbc8631d",
-      "body_hash": "8437d4405e10ecd64f7e993794757dc0ad98f4bfc9f90780813ddfd41d3158fa",
+      "body_hash": "9e3fd1e865aaa410f2ea1bca37ad302ab3e791aa33b23a76c91ab5a7d610e8b5",
       "grounding_hash": "fe2c962465ca1c0e40a6ee89d06257da86bbdc349d0906adf40706f471176e1e",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:claim:schreier-ulam-kihara-permutation-atlas": {
       "spec_hash": "7eff731aada4289a17611af7275962356eb5974bbad184ccacb3e040d48f94de",
-      "body_hash": "0a0a7ac546529c67212bf0f887fc3b99b914a23537e71016a083d52db93bf6e9",
+      "body_hash": "334a6c92c4bceb5ea49780f891c7c3e4108bb579038fd537b8128db12b012e4e",
       "grounding_hash": "1fa027c56d639ce5f9d80d78b469239acb61ce7d545346f3e3be390c821967a9",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:claim:wall-d2-relation-gap-linearization-residuum": {
       "spec_hash": "286f21f6a92a05e7ced3bc26f5f98d16e0793f744328b265288ffeb0d5dcc48f",
-      "body_hash": "2c9f702dd93bb6799076fd46b5977123cfa11d2b977143cce8da8e1f1e6735c1",
+      "body_hash": "26cf37d703a0f32a0d4e6497b87a9f6b6003d913e8ad8661b209039bb17364e1",
       "grounding_hash": "8e88d051440ccaa6cb6834f7b5a73e7bd4b59da0068251c91dc9c394dda6f002",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:prob:higher-rieger-bernays-wreath-decalage": {
       "spec_hash": "3bac46169c5facbbd21a24a59184690cb4f698ef1288b278af3785b1fe397b88",
-      "body_hash": "5a38f0356ad0b73c233a204a530d3e2e69f9c5f018c7b30d5c371caaeda04006",
+      "body_hash": "ddf3c9c7804d2c566dcc49595f48c8e5cf5206198109e06070f11e523b6b2cde",
       "grounding_hash": "ede53c44e52f65612936c98b5019aa5884567a96faa4e8ce8879104a7d88110d",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:prop:apg-bisimulation-quotient-afa-gate": {
@@ -1075,7 +1075,7 @@
         "propext"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:prop:guardrail1-discrete-a5-iac-separation": {
@@ -1085,7 +1085,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:prop:perfect-kernel-abelianization-scotoma": {
@@ -1095,37 +1095,37 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:prose:part4-ch08-roadmap": {
       "spec_hash": "f8176151fa899825f00f71d35d00cc13c050f77d68e34cc1ca6af7a9ce5eb088",
-      "body_hash": "1999d6b819264726c3a65e03d80e1a38978130ed19301f77667b709b2aea8f4c",
+      "body_hash": "b8d3f6d25002498b75b4ecb5aec8a0a9e3f9eff23440dc71b878cd361da2c9db",
       "grounding_hash": "1f29a5c619eaa187d35e90066cba0f1c41f3057c3a431c626b73723426775e94",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:rem:problem-17b-resolution-audit": {
       "spec_hash": "9d1353d5b4f8029578f57d19934f36c4fe88858d7469e346ee58003666c73d71",
-      "body_hash": "38fafb53c90f4bfa39437a42f3c62dd820dec79f788232e742646ed49cfce3c7",
+      "body_hash": "16c9ac5abdd2a40d552e06c7ac3a00dd6ba685c40b79a658cb0e7231b7c921d6",
       "grounding_hash": "65a685f0f3cb839e2408e521677e9d6a591a49388a3f3a516691643490626338",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:tab:axis7-boffa-anima-ledger": {
       "spec_hash": "381eb9603701e81292ec821cee72732cd747a8bccf8a41b6acd099344c1e1425",
-      "body_hash": "deea545d4682e01c7476acf0bd0156e26961557adece230f2a6c71d95b8c1f34",
+      "body_hash": "6607e0bca2ad135b18df9a3cfc6144023d81e046a978e3bca13d88f1d5c279d3",
       "grounding_hash": "4b90b50031dcafe56b58c47c2b22d42bdcdaff487194e4b02039c0746071b5f1",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:thm:gylterud-hereditary-minus1-vs-multiset-multiplicity": {
@@ -1135,7 +1135,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:thm:nu-anima-rieger-bernays-decalage": {
@@ -1145,7 +1145,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma": {
@@ -1155,7 +1155,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch08:thm:wellfounded-initial-vs-terminal-bisimulation": {
@@ -1165,47 +1165,67 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:claim:corpus-tomography-seesaw-and-schism-case-study": {
       "spec_hash": "ce1c93e6056ce3f952200c3e271d9b9e995b63e76538202d51b72cda7fb3a576",
-      "body_hash": "255b66238017be7f23c4122585dcc15cc6ced852faf0380674fe38e7450ac188",
+      "body_hash": "cd0cffad81ac592b7ba5eb0de6be38717efce5b733400f2af8d9828404123ecb",
       "grounding_hash": "41cc8d9bc23f33e8c81182697b82a7ba8b06b8950f2e9f2dc034d62363002faa",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:claim:gylterud-stenholm-veltri-predicative-mtypes": {
       "spec_hash": "ba39ae43feb66a0b40d7aebb8c9f327f0c3665a4b9523f1e8f06356417fcab46",
-      "body_hash": "417af0f23b8859fdddee7540971b2c4f0bf6ee7a75b5e0f44ec2f0a6d2d48c7b",
+      "body_hash": "8e5fa181b760eef9341a09d3c5940beaf00f758ac2168725e96434d9c92a846a",
       "grounding_hash": "7e806ee88c95a2024f62a44256ef06a9660442b4e23c5666dcf6f2afa4c856d2",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov": {
       "spec_hash": "3887b4c488dea9bce47165f05b8645e99faff111149fbe0c523c696a21a1338c",
-      "body_hash": "988a7938c08e1f98fa4511ed06396d230c2e9662fbef75692a1467a0c0f720f0",
+      "body_hash": "c61ddb084cdf1d432e35d35a3ee10339222567ad44e5b629529cb42f310b464f",
       "grounding_hash": "020dfd2bd3291ee9160393ef8a380581607110bcc2ba4a58427d07b64ac5797f",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:claim:kraus-dejong-2ltt-strict-cofibrations": {
       "spec_hash": "daa4de51190ec0e9f35bca2edaa3f707abbe8319125d62bdc765df3ec7cec812",
-      "body_hash": "f9501f0475cd3a3b63a442790e12e98d8923e13615369f81e3138222a11e4b5e",
+      "body_hash": "b1ade09c92c34fa176374ef2db79bac29598e02c7eecaea440f30bf75fa1bb7c",
       "grounding_hash": "95ae0a2cd112d77c0486dafa0b3399f5139ad8a43d7b486ba21cd991b8963268",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
+      "passed": true
+    },
+    "ch09:claim:petrowitsch-maruyama-eltop-internal-language": {
+      "spec_hash": "ee330185261d53ab10101000f2a0cd8e12b499bda0b4826512b04fb32bb49a52",
+      "body_hash": "c7855e5fdb6ecd70e607408c0406cc5a99c8b3f23518c26fd347293b40018682",
+      "grounding_hash": "b42ef228e3684eccbb7864f12d8bc810ea48f26577ae4e458ef6140917a034d8",
+      "stratum": "none",
+      "actual_axioms": [],
+      "cert_sha256": null,
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
+      "passed": true
+    },
+    "ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology": {
+      "spec_hash": "8f0cc694ac0089a0abe642f217a62ff71ca357f7c755a063b61b9a39848fc260",
+      "body_hash": "d9bf41b356e137cca1491812e38c6b0efa3a510fec546fc56857fdeb9b253be2",
+      "grounding_hash": "da70b5dbb6717b0257666b36cdd363f618ae085b5b0b6bd2489410f2f479e92a",
+      "stratum": "none",
+      "actual_axioms": [],
+      "cert_sha256": null,
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:def:cart-cube-presheaf-kan-model": {
@@ -1217,47 +1237,67 @@
         "Quot.sound"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:def:cartesian-2ltt-cofibration-calculus": {
       "spec_hash": "7444c7c4b9ac18de381c19382f9c5d813c3c1f441c6aff88c2fe0a73f0e33f0f",
-      "body_hash": "098bea6832498fa96deee92915958c01fd8aed232596972ea98ff005efd0a95c",
+      "body_hash": "5e4cb139e87cdaf06bf79ac3db0de7a95efeadac3dc1f1ccbc579b1ded39d22f",
       "grounding_hash": "53ed7b80882a90f75d60fee7e490a19824a2e4d491ad1b85e835619fdaf7e078",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:def:polynomial-anima-fixed-points": {
       "spec_hash": "07d290da5cf1a5a07ce4f0407ba3abbc4067d931cd02bf83202b8243c936b9ab",
-      "body_hash": "e32f69024f7ec62606f9db2e885f60d8b89212aeef49f71faf51f6292a369a56",
+      "body_hash": "c5add07289167b460f60e28728472c792d302fd98a0c195e757e5ad190feb3ca",
       "grounding_hash": "5a28726afd6627a9b6422e1dc7201e9001a73890ab76769d4400dbd36dabe1c3",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf": {
       "spec_hash": "177260f567f8b4a346494a8a57b7663e16b8ec153ebe26edd3208ec8af215e02",
-      "body_hash": "fcb4493120817955e74f52516da263c6551df88d24fd780fd0e8e64c27765adc",
+      "body_hash": "a224ec8547ed9669e75eabcede7f6a4df355e0c59a3929ddf7f1eace5f67c52e",
       "grounding_hash": "9d956c7843e8f6dfc3d82c1c66789e3665afa39a82ea0f5fe494e7cf4d1b115a",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing": {
       "spec_hash": "5dd99dcf842c689f86bff7a1a062584717539d95f2a70878729028dbd095b31d",
-      "body_hash": "523e6ac3634aa37d28c9f483a2808eade84af2655f38106e135014b9a5acde82",
+      "body_hash": "dfbc8c43103741a6ba82fd55e2b24762f2c1ee7c0613421262637416b442e95c",
       "grounding_hash": "ffc71daa7224f2097d1fbadc560548ffbf7d745e3601c10dc00f5a7db5f37e58",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
+      "passed": true
+    },
+    "ch09:prob:strictification-inaccessible-reversal": {
+      "spec_hash": "705e6a07fa91af029b63640bac5ea71344e5f5881cc64d70c69b52b49f133e8a",
+      "body_hash": "c452142f61d8091cbde2b0b48f7a8206e024d50f8fbb9af026ea3aacb0e0d5e1",
+      "grounding_hash": "839eac966ef1ab4417aebdb8c5a753331140120e8034ac1c9bffcf4e31161258",
+      "stratum": "none",
+      "actual_axioms": [],
+      "cert_sha256": null,
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
+      "passed": true
+    },
+    "ch09:prob:two-crm-class-unraveling-and-lax-descent": {
+      "spec_hash": "7ce5254a725e06d5201f9a4bb71dc69b17c51194623b0502769d634d021ff3c0",
+      "body_hash": "c6994d3f20cd77aa1e80777ac1f577d3b650cc5b660c61ccc831ed74a589a488",
+      "grounding_hash": "86e9cb3363b664aecdd7f4f56026cf61c09b05562138e6dd6f1dddc177cad6fb",
+      "stratum": "none",
+      "actual_axioms": [],
+      "cert_sha256": null,
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:prop:nu-anima-boffa-twocycle-bisim-cert": {
@@ -1267,7 +1307,7 @@
       "stratum": "sapphire",
       "actual_axioms": [],
       "cert_sha256": "01844da04d21b717a3b927c96e56385a8305a8a19ccfea40ac68ef54932fdb47",
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:prop:pure-kan-path-symmetry-cert": {
@@ -1277,7 +1317,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": "7497146f45293a347b329b9661492878be6725a8ee916c4657640414dc3df57a",
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:prop:seesaw-frame-aperture-and-stasis-models": {
@@ -1287,7 +1327,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:prop:singleton-quarantine-and-resizing-gap": {
@@ -1297,7 +1337,17 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
+      "passed": true
+    },
+    "ch09:prop:universe-hierarchy-shift-noninjectivity": {
+      "spec_hash": "41fa89b5f65b0b874f3a92cb6d4703d2ef71e24a358393f835f81ca6a3d217bf",
+      "body_hash": "cffea669db7d5da2382109e4ad901886a9e48977e1ae7ff9b7df463897b37744",
+      "grounding_hash": "5913472bf6ac62aea5d5d627d5aef1474ec392db34cce3af46e3f385456d095f",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "cert_sha256": null,
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:prop:wanima-wellfounded-separation-cert": {
@@ -1307,67 +1357,67 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": "19a94aefbdd07c0c11be7f1e6208de9d9827c05b3479eaffd479c58bf1811dda",
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:prose:ch09-tcb-r1-roadmap": {
       "spec_hash": "ed4cda53da661dbb76533080db33042324958e394928b788fb2d6a0b37ed8329",
-      "body_hash": "5b978592e4fafa1f255b8efbdd071ea8668a15260b128c83c761ac406d579a84",
+      "body_hash": "79bef8faaa14a09c6c77c628eac4c97098aad078aa89c4c9db32ff93bcd8692f",
       "grounding_hash": "717af4335c29dba1fec9bb061d47831bf16b0dd4f030d7647789cef85a87022d",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:prose:ch09-tcb-r2-containers": {
       "spec_hash": "efa4ba38c1ebc4081d845e9e91271a871efdfa8d889852aaa4566597bd1b1bf5",
-      "body_hash": "6c3194b4d0a07493bbfa39a5101db70f43e6856c88d573ac57da9c634b1a89a1",
+      "body_hash": "19d896b3d061fc4223e611725a7b0b4baf53eba5c4bf19fa18b094cbefa86a84",
       "grounding_hash": "f97432ece4de9c5e168b3f9cb047153e270cb65c255fa6738963ffbf7dadab1a",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:prose:ch09-tcb-r3-soundness-roadmap": {
       "spec_hash": "d4b6715eec91a5174632464f34a4742d657a8416b025b59e53e23a78e1844300",
-      "body_hash": "33e7a15064b650b1b7ad99b4ecbec9470caabe3aaeb7aaa2bc579e5cd1867b94",
+      "body_hash": "5d68b5b170e9c6eebd057fbc56610c964bd0361840cbad2166eca71b10a1dde1",
       "grounding_hash": "397407381c87055b1c2bf4d7e29dfe877b8fb4952b7e6f84d4ce30738dbf9ce0",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:prose:volume2-closing-epilogue": {
       "spec_hash": "5777f9fffa2ff5fc689de731d53b3aaa39024bcd720cee1742eb7d75b30044f1",
-      "body_hash": "4a88c0c7d5f52c7dfe1ebe0c31adc1b7cc38f748b5b7c17701be46fd2e6fb048",
+      "body_hash": "a4fe6272973be2184c30efc6cb354b04f627c04cdc0d0a387eba7fc6cfd753c1",
       "grounding_hash": "bc8eea71f1dca0e89aff6539d8d59b388a85c056aa1406b6ec71e7773d0a6261",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:rem:proof-tomography-genre-signpost": {
       "spec_hash": "5c429ea7f545404ad25e4087d27cd84ab722d4870c24b64332143e76a8919cd9",
-      "body_hash": "1f97ffae4c6e30a25615773be890737fc2b5e3b2104c96e6afd52b07a8179b6f",
+      "body_hash": "63128cf41490d9ac620374dfb721a6cc4d1550d8b4b9aa9bd489b3400b071f7b",
       "grounding_hash": "f6258d927c4f239eb4bc48cf04301736735f9df035075ef8f570e5f467e9ed66",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:tab:cic-2ltt-and-volume2-atlas": {
       "spec_hash": "6ea039a2ffbbe4c0e4c8fc0d58ba7f84a17a92ea41e727564e1bb2ec235398f4",
-      "body_hash": "ba3598fe1a149b655a43011cf8a83c5ee22f0fc74982f9ad9e6f6a5584a08db1",
+      "body_hash": "842b8bfec9117c1d75781cd053da9fed4e179f46f4583d96ec9de95c8b5343f6",
       "grounding_hash": "967e8eca2001d5cf1902eeb3bc3ed7ec8453ca15afcaca007bca46caeaaceb7e",
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:bool-univalence-holonomy-cert": {
@@ -1377,7 +1427,7 @@
       "stratum": "sapphire",
       "actual_axioms": [],
       "cert_sha256": "67dddc420e5bf4563879accab9135ac9058f05208b9cf9f5874d63b6f3c1a1a5",
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:cofib-solver-presheaf-soundness": {
@@ -1387,7 +1437,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:cset-2ltt-univalence-and-consistency": {
@@ -1399,7 +1449,7 @@
         "Quot.sound"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:cset-nu-anima-loop-zmod2": {
@@ -1412,7 +1462,7 @@
         "propext"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:el-skeleton-descent-iff-global-choice": {
@@ -1426,7 +1476,7 @@
         "propext"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:fuel-step-soundness-and-arena-consistency": {
@@ -1436,7 +1486,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:hofmann-streicher-universe-holster": {
@@ -1448,7 +1498,7 @@
         "Quot.sound"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:nonminimal-transversal-compression-and-scotoma": {
@@ -1458,7 +1508,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:nu-anima-quine-double-loop-cert": {
@@ -1468,7 +1518,7 @@
       "stratum": "sapphire",
       "actual_axioms": [],
       "cert_sha256": "6f51282bcc78a1416d1c4143e217b47815f67fa7ac61798e360aa74c9460adea",
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:pi0-pullback-delooping-defect": {
@@ -1481,7 +1531,17 @@
         "propext"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
+      "passed": true
+    },
+    "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis": {
+      "spec_hash": "f94256fc2b1132efe616bb881828c8dff37bcd61e1af14cb87ddea27cd271e51",
+      "body_hash": "690dfe63168d54191946def491f93d602dcb0ebb454671474ed0fdb33dcb9075",
+      "grounding_hash": "1a9d9357ee8a76ac48eb36f43b71d989cc65cd41bcea5c436bb8191cd9e4ac2b",
+      "stratum": "emerald",
+      "actual_axioms": [],
+      "cert_sha256": null,
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:uip-blocks-bool-univalence": {
@@ -1491,7 +1551,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "ch09:thm:verified-cert-suite-presheaf-bridge": {
@@ -1504,7 +1564,27 @@
         "propext"
       ],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
+      "passed": true
+    },
+    "front:prose:preface": {
+      "spec_hash": "0f4ecdab736f8fa132c3373060dd3d459e2c0721814fa9714c24bca6c056eaff",
+      "body_hash": "9e277e2c310b103388e68d3b657f0ec5cb8144444ae401fd487f1cdc3692a023",
+      "grounding_hash": "cce99606b8d29c8517b9b519918ae877e6e305c007fdefd44f5837c3bbc2adfb",
+      "stratum": "none",
+      "actual_axioms": [],
+      "cert_sha256": null,
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
+      "passed": true
+    },
+    "front:tab:notation-stratification-glossary": {
+      "spec_hash": "3c0005c147b3778f259b81bd1af60e77332d710799a46cc4f24a9242110aaf1b",
+      "body_hash": "60da6fddf529e6ad27b7abb09bb39a0f26b00eae7bb55f66bab263ecf1fbb271",
+      "grounding_hash": "910a37628c461937c5e385a671c71e052ef768e526cf3c4db797c887899350a8",
+      "stratum": "none",
+      "actual_axioms": [],
+      "cert_sha256": null,
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:anima-containers": {
@@ -1514,7 +1594,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:ast-schemes": {
@@ -1524,7 +1604,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:boffa-decalage": {
@@ -1534,7 +1614,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:borel-unraveling": {
@@ -1544,7 +1624,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:cic-obstruction": {
@@ -1554,7 +1634,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:class-set": {
@@ -1564,7 +1644,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:cset-soundness": {
@@ -1574,7 +1654,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:cubical-2ltt": {
@@ -1584,7 +1664,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:giraud-morita": {
@@ -1594,7 +1674,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:inf-inf-ladder": {
@@ -1604,7 +1684,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:large-doctrines": {
@@ -1614,7 +1694,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:piset-transgression": {
@@ -1624,7 +1704,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:probe-suite": {
@@ -1634,7 +1714,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "sym:trident-flows": {
@@ -1644,7 +1724,7 @@
       "stratum": "none",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:claim:martin-borel-zc-zfcminus-pincer": {
@@ -1654,7 +1734,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:def:axis-vi-replacement": {
@@ -1664,7 +1744,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:def:comparison-triple": {
@@ -1674,7 +1754,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:def:doctrinal-philosophy": {
@@ -1684,7 +1764,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:def:residuum": {
@@ -1694,7 +1774,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:def:set-projection-fibration": {
@@ -1704,7 +1784,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:def:small-map-ambient": {
@@ -1714,7 +1794,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:prob:open-15-borel-determinacy": {
@@ -1724,7 +1804,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:prob:open-16-inf-inf-ladder": {
@@ -1734,7 +1814,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:prob:open-17-piset-and-nu-anima": {
@@ -1744,7 +1824,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:prop:boffa-torsors": {
@@ -1754,7 +1834,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:prop:etcs-colimit-escape": {
@@ -1764,7 +1844,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:prop:large-equiv-splitting": {
@@ -1774,7 +1854,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:prop:los-smuggles-gc": {
@@ -1784,7 +1864,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:prop:pointillist-continuum": {
@@ -1794,7 +1874,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:rem:framed-equipments": {
@@ -1804,7 +1884,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:rem:panorama-genre-signpost": {
@@ -1814,7 +1894,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:thm:axis-vii-foundation": {
@@ -1824,7 +1904,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:thm:coshep-svc": {
@@ -1834,7 +1914,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:thm:glazer-nonconservativity": {
@@ -1844,7 +1924,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:thm:ordinal-rank-completeness": {
@@ -1854,7 +1934,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:thm:permutation-topos": {
@@ -1864,7 +1944,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:thm:quantitative-conservation": {
@@ -1874,7 +1954,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     },
     "vol1:thm:step-product-counterexample": {
@@ -1884,7 +1964,7 @@
       "stratum": "emerald",
       "actual_axioms": [],
       "cert_sha256": null,
-      "verified_at_utc": "2026-12-03T20:25:45.382908+00:00",
+      "verified_at_utc": "2026-12-20T02:59:10.732346+00:00",
       "passed": true
     }
   }

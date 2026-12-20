@@ -14,6 +14,9 @@ cite_keys = ["moerdijk1995", "hamkins_woodin2017", "hamkins2018_potentialism", "
 statement = "Open Problem 9.1: Construct a unified geometric/modal morphism linking Moerdijk's Choiceless filter-topos nonstandard arithmetic N_F (APAL 73(1), 1995, pp. 37-51) with the Hamkins-Woodin potentialist S4 top-extension sheaf over ZFC/ZF universes (arXiv:1711.07952; Hamkins arXiv:1801.04599; Woodin 2011), determining how S4 cut-isolation of the standard cut I_std interacts with constructive filter-quotient nonstandard NNOs when Axiom of Choice is absent in the ambient base."
 
 [body]
+index_entries = [
+  "Open research horizons!Problem 9.1 (Moerdijk filter NNO potentialist sheaf)"
+]
 tex = """
 \\begin{problem}[Open Problem~9.1: Moerdijk Filter-Topos $\\mathrm{NNO}$ and Hamkins--Woodin Potentialist $\\mathsf{S4}$ Top-Extension Sheaf]\\label{ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf}%
 \\uses{ch05:thm:potentialist-cut-isolation-and-overspill,ch05:claim:woodin-hamkins-moerdijk-overspill-spectrum}%

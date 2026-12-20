@@ -14,6 +14,9 @@ cite_keys = ["kudla1984_seesaw", "behrend1946", "ferrero_washington1979", "Bhatt
 statement = "Under the Section 9.5 Genre Signpost (ch09:rem:proof-tomography-genre-signpost), synthesizes how external corpus-scale proof tomography applies the invariants of Volume I/II and Theorems ch09:thm:nonminimal-transversal-compression-and-scotoma and ch09:prop:seesaw-frame-aperture-and-stasis-models across Kudla seesaw dual pairs (1984, pp. 244-268), Behrend arithmetic-progression bounds (1946, pp. 331-332), Ferrero-Washington mu_p = 0 vanishing (1979, pp. 377-395), Bhatt-Scholze prismatic cohomology (2022, Secs. 2-3 & 12), and preliminary November 2026 corpus-tomography benchmarks (zhang2026_tomography_note, alpoge2026_proposed), illustrating local-Scotoma vs. global-conjugation Pareto Schisms (Stickelberger s_l^- vs. integral Hecke congruence s_l^+) while maintaining strict scientific neutrality regarding preliminary preprints."
 
 [body]
+index_entries = [
+  "Seesaw mate duality!Kudla--Stepanov stasis models"
+]
 tex = """
 \\begin{inlineclaim}[External Benchmark: Corpus-Scale Proof Tomography, Seesaw Duality, and Pareto Schism]\\label{ch09:claim:corpus-tomography-seesaw-and-schism-case-study}%
 \\uses{ch09:rem:proof-tomography-genre-signpost,ch09:thm:nonminimal-transversal-compression-and-scotoma,ch09:prop:seesaw-frame-aperture-and-stasis-models}%

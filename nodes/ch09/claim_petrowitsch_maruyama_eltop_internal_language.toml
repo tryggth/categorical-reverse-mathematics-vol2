@@ -1,0 +1,97 @@
+id = "ch09:claim:petrowitsch-maruyama-eltop-internal-language"
+kind = "inline_claim"
+title = "Petrowitsch-Maruyama ElTop_infty Internal Language Conjecture and Strictification Ladder"
+chapter = "ch09"
+section = "9.4"
+seq_order = 973
+axis = "2ltt_tcb"
+grounding_tier = "external_theorem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "petrowitsch2026_eltop",
+  "apol_petrowitsch2026",
+  "maruyama2026_eltop",
+  "maruyama2026_tripos",
+  "nguyen_uemura2025",
+  "kapulkin_lumsdaine2018",
+  "shulman2019_strict_universes"
+]
+
+[spec]
+statement = "External Cohort III synthesis indexing petrowitsch2026_eltop (arXiv:2612.10708v1, Dec 2026), apol_petrowitsch2026 (arXiv:2512.18891v4, Jul 2026), maruyama2026_eltop (arXiv:2612.00624v1, Dec 2026), maruyama2026_tripos (arXiv:2610.27163v1, Oct 2026), nguyen_uemura2025 (Higher Structures 9(1), 2025, pp. 179-226), kapulkin_lumsdaine2018 (Adv. Math. 337, 2018, pp. 1-38), and shulman2019_strict_universes (arXiv:1904.07004, 2019) across the 0/1/omega-inaccessible strictification ladder, fibered-diagonal closure and (infty,1) r_n-inversion vs. 1-categorical UIP collapse (ch09:thm:uip-blocks-bool-univalence), and levelwise omega_{p_n} vs. Propositional Resizing (ch09:prop:singleton-quarantine-and-resizing-gap) and chosen-hierarchy non-injectivity (ch09:prop:universe-hierarchy-shift-noninjectivity)."
+
+[body]
+index_entries = [
+  "ElTop-infty@$\\mathbf{ElTop}_\\infty$!Internal Language Conjecture (Petrowitsch--Maruyama)",
+  "Strictification ladder!$0 / 1 / \\omega$-inaccessible cardinals"
+]
+tex = """
+\\begin{inlineclaim}[Petrowitsch--Maruyama $\\mathbf{ElTop}_\\infty$ Internal Language Ladder and Strictification]\\label{ch09:claim:petrowitsch-maruyama-eltop-internal-language}%
+\\uses{ch09:thm:uip-blocks-bool-univalence,ch09:prop:singleton-quarantine-and-resizing-gap,ch09:prop:universe-hierarchy-shift-noninjectivity}%
+Synthesizing seven milestones toward the Internal Language Conjecture for elementary $\\infty$-toposes ($\\mathbf{ElTop}_\\infty$):
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{The $0 / 1 / \\omega$-Inaccessible Strictification Ladder:} Starting from the homotopy theory of intensional type theories (Kapulkin--Lumsdaine~\\cite[pp.~1--38]{kapulkin_lumsdaine2018}) and $\\infty$-type theories proving the $(\\infty,1)$-category equivalence (Nguyen--Uemura~\\cite[pp.~179--226]{nguyen_uemura2025}), Shulman~\\cite[\\S\\S 1--3]{shulman2019_strict_universes} strictifies univalent universes in Grothendieck $(\\infty,1)$-toposes via inaccessible cardinals. Apol and Petrowitsch~\\cite[\\S\\S 2--5]{apol_petrowitsch2026} build elementary $\\infty$-toposes from univalent tribes, while Petrowitsch~\\cite[\\S\\S 1--4]{petrowitsch2026_eltop} and Maruyama~\\cite[\\S\\S 1--4]{maruyama2026_eltop} (alongside higher tripos-to-topos constructions~\\cite[\\S\\S 2--4]{maruyama2026_tripos}) establish the $\\mathbf{ElTop}_\\infty$ internal-language equivalence assuming enough (up to $\\omega$-many) inaccessible cardinals for cumulative universe strictification.
+  \\item \\textbf{Fibered-Diagonal Closure \\& $r_n$-Inversion vs.\\ $\\mathsf{UIP}$ Collapse:} Whereas $(\\infty,1)$-localizations invert type-theoretic equivalences $r_n$ while preserving fibered-diagonal closure and non-trivial homotopy fibers, collapsing ${{sym:univ-f}}_\\ell \\Rightarrow {{sym:univ-s}}_\\ell$ into a $1$-categorical $\\mathsf{UIP}$ setting destroys Boolean univalence immediately (Theorem~\\ref{ch09:thm:uip-blocks-bool-univalence}).
+  \\item \\textbf{Levelwise $\\omega_{p_n}$, Resizing, and Chosen Hierarchies:} Predicative levelwise proposition classifiers $\\omega_{p_n}$ sit strictly above level~$n$ rather than yielding impredicative Propositional Resizing (Proposition~\\ref{ch09:prop:singleton-quarantine-and-resizing-gap}), and the shift non-injectivity theorem (Proposition~\\ref{ch09:prop:universe-hierarchy-shift-noninjectivity}) pins down why the equivalence tracks explicit cumulative universe hierarchies rather than merely existential sufficiency.
+\\end{enumerate}
+\\end{inlineclaim}
+"""
+
+[grounding]
+primary_category = "External theorem"
+blueprint_tier = "none"
+characterization_types = ["Categorical Equivalence", "Duality", "Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "petrowitsch2026_eltop"
+locator = "Sec. 1--4 (arXiv:2612.10708v1, Dec 2026)"
+purpose = "Internal Language Conjecture equivalence between HoTT models with cumulative univalent universes and ElTop_infty"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "apol_petrowitsch2026"
+locator = "Sec. 2--5 (arXiv:2512.18891v4, Jul 2026)"
+purpose = "Univalent tribes and elementary infinity-toposes from categorical models of dependent type theory"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "maruyama2026_eltop"
+locator = "Sec. 1--4 (arXiv:2612.00624v1, Dec 2026)"
+purpose = "Equivalence of infinity-categories via context localization for HoTT and ElTop_infty"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "maruyama2026_tripos"
+locator = "Sec. 2--4 (arXiv:2610.27163v1, Oct 2026)"
+purpose = "Higher tripos-to-topos construction producing elementary infinity-toposes with bounded univalent hierarchies"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "nguyen_uemura2025"
+locator = "Higher Structures 9(1), pp. 179--226"
+purpose = "Infinity-type theories internal-language equivalence resolving Kapulkin-Lumsdaine"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "kapulkin_lumsdaine2018"
+locator = "Adv. Math. 337, pp. 1--38"
+purpose = "Homotopy theory and model structure of intensional type theories"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "shulman2019_strict_universes"
+locator = "Sec. 1--3 (arXiv:1904.07004)"
+purpose = "Strict univalent universes in Grothendieck (infty,1)-toposes via inaccessible cardinals"
+
+[edges]
+logical_dep = [
+  "ch09:thm:uip-blocks-bool-univalence",
+  "ch09:prop:singleton-quarantine-and-resizing-gap",
+  "ch09:prop:universe-hierarchy-shift-noninjectivity"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

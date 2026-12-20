@@ -14,6 +14,9 @@ cite_keys = ["heine2026", "geiss2026", "masuda2026", "barratt_priddy1972", "quil
 statement = "Across the four-tier stabilization CatSp^L subsetneq CatSp^omega subsetneq CatSp^coind subsetneq CatSp^R (Heine 2026, arXiv:2605.05195v2; Geiss 2026, arXiv:2610.38949; Masuda 2026, arXiv:2605.03114v2), directed suspension-loop stabilization preserves all directed cell orientations and commutes with positive truncations n >= 1, whereas applying pi_{<= 0} group completion incurs strict Inverted Clamping Cost: it sends the finite-rank Noetherian delooping B^infty(FinSet^simeq) in CatSp^L via the Barratt-Priddy-Quillen theorem (Barratt-Priddy 1972, Quillen 1971) to the topological sphere spectrum S_top (rendering #P-hard stable homotopy stems pi_*^s(S_top)), and collapses Wall's oriented stable diffeomorphism invariants of B^infty(M_4^#) in CatSp^R prior to group completion, while square-zero monoid algebras transport all four strict inclusions from Cat_{(infty,infty)} into CatSp."
 
 [body]
+index_entries = [
+  "Oriented Freudenthal Suspension!Gei\\ss--Heine--Masuda"
+]
 tex = """
 \\begin{inlineclaim}[Directed {{sym:catsp}} Four-Tier Stabilization and Barratt--Priddy--Quillen Collapse]\\label{ch07:claim:heine-geiss-masuda-bpq-catsp-collapse}%
 \\uses{ch07:thm:directed-loop-truncation-dichotomy,ch07:claim:orw-gepner-heine-four-tier-ladder}%

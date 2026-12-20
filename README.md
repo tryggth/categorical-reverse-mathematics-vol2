@@ -7,7 +7,7 @@
 > **Live Royal Octavo PDFs:** [Monograph PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_monograph.pdf) · [4-Part Master Claims Ledger PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_claims_ledger.pdf) · [Ch. 1 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch01_probe_calibration.pdf) · [Ch. 2 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch02_class_set_kaleidoscope.pdf) · [Ch. 3 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch03_piset_transgression.pdf) · [Ch. 4 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch04_smallness_and_schemes.pdf) · [Ch. 5 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch05_borel_unraveling.pdf) · [Ch. 6 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf) · [Ch. 7 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch07_inf_inf_calibration.pdf) · [Ch. 8 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch08_boffa_nu_anima.pdf) · [Ch. 9 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch09_cic_vs_2ltt_horizons.pdf)  
 > **Synced Engineering & Open-Problem Backlog:** [GitHub Issues](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues) · [Milestones](https://github.com/tryggth/categorical-reverse-mathematics-vol2/milestones)
 
-> **Glass-Box 5-Fiber Formalization & Monograph Network (`Phase 12`)**  
+> **Glass-Box 5-Fiber Formalization & Monograph Network (`Phase 13A`)**  
 > **Author:** James F. Walters (Port Townsend, Washington) · **License:** CC BY 4.0 · **Working Title Locked:** `false`  
 > **Companion to Volume I:** `../categorical-reverse-mathematics (HEAD 61de48cd)` · Zenodo Concept DOI [`10.5281/zenodo.24238086`](https://doi.org/10.5281/zenodo.24238086)
 
@@ -56,12 +56,12 @@ flowchart LR
 
 ## Current Verification Telemetry
 
-- **Core Mathematical, Prose, & Symbol Nodes:** `184` (`184` CLEAN, `0` TAINTED across `1556` directed edges)
+- **Core Mathematical, Prose, & Symbol Nodes:** `192` (`192` CLEAN, `0` TAINTED across `1693` directed edges)
 - **14-Slice Blueprint (`nodes/plan/*.toml`):** `14 VERIFIED`, `0 ACTIVE`, `0 PLANNED` — all 14 roadmap slices verified
 - **Publication Sinks (`nodes/pub/*.toml`):** `7` sinks (`main_docs`, `gh_pages`, `lean_export`, `gh_issues`) with `0` edges into core/plan nodes (`pub_target -> pub_target` endpoint links allowed)
-- **Two-Package TCB (`leanprover/lean4:v4.28.0`):** `855` disjoint Lean 4 declarations (`HomotopyCRMVol2` + `AuditEnv`) + `6` zero-`Mathlib` `KernelArena` 2LTT certificates (`0` `mathlib_vol2 -> kernel_arena` `lean_dep` edges)
-- **Four-Color Stratum Spectrometer:** Emerald=90, Sapphire=3, Amber=8, Crimson=6, Prose/Symbol=77
-- **Four-Part Grounding Cohorts:** Cohort I=73, Cohort II=61, Cohort III=28, Cohort IV=22
+- **Two-Package TCB (`leanprover/lean4:v4.28.0`):** `890` disjoint Lean 4 declarations (`HomotopyCRMVol2` + `AuditEnv`) + `6` zero-`Mathlib` `KernelArena` 2LTT certificates (`0` `mathlib_vol2 -> kernel_arena` `lean_dep` edges)
+- **Four-Color Stratum Spectrometer:** Emerald=92, Sapphire=3, Amber=8, Crimson=6, Prose/Symbol=83
+- **Four-Part Grounding Cohorts:** Cohort I=75, Cohort II=63, Cohort III=30, Cohort IV=24
 
 ## Headline Verified Nodes (Locked via `prose_paraphrase`)
 
@@ -121,7 +121,9 @@ flowchart LR
 | `ch09:thm:uip-blocks-bool-univalence` | Obstruction I: Global UIP Blocks Non-Trivial Bool Univalence and Collapses U^f_l into U^s_l | Emerald (Axiom-Free) | `lean_ok` | `38fd030f` |
 | `ch09:thm:pi0-pullback-delooping-defect` | Obstruction IIa: pi_0 Homotopy Pullback Defect Over B(Z/2Z) (Amber, Zero Choice) | Amber (`propext` / `Quot.sound`) | `lean_ok` | `df356cb3` |
 | `ch09:thm:el-skeleton-descent-iff-global-choice` | Obstruction IIb: Universe Skeleton Descent ElSkel Iff Uniform Global Choice (Crimson) | Crimson (`Classical.choice`) | `lean_ok` | `c11d1a57` |
+| `ch09:prop:universe-hierarchy-shift-noninjectivity` | Cumulative Universe Hierarchy Shift Non-Injectivity and Finite-k Boundary | Emerald (Axiom-Free) | `lean_ok` | `41fa89b5` |
 | `ch09:thm:nonminimal-transversal-compression-and-scotoma` | Strict Weight Compression of Non-Minimal Transversals and Single-Probe Deletion Scotoma | Emerald (Axiom-Free) | `lean_ok` | `11a2f652` |
+| `ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis` | 2-CRM Non-Principality Z/2Z Cocycle, Four-Point Poset Circle Collapse, and Quotient-Free Baer Synthesis | Emerald (Axiom-Free) | `lean_ok` | `f94256fc` |
 
 ## Quickstart & Local Verification
 

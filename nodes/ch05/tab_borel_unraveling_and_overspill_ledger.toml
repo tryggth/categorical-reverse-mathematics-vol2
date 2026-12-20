@@ -11,6 +11,9 @@ stratum = "none"
 cite_keys = ["abramsky_laure_reggio2025", "oconghaile2022", "gale_stewart1953", "friedman1971", "martin1975", "montalban_shore2012", "hamkins2018_potentialism", "hamkins_woodin2017", "moerdijk1995"]
 
 [body]
+index_entries = [
+  "Borel determinacy!unraveling and overspill ledger"
+]
 tex = """
 \\begin{table}[htbp]
 \\centering

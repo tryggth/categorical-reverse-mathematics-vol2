@@ -11,6 +11,9 @@ stratum = "none"
 cite_keys = ["carboni_vitale1998", "makkai1987", "diliberti_tarantino_ye2026_subgeom", "adamek1974", "chorny_rosicky2012", "simpson2009", "gitman2020", "bcmr2015", "css2005", "ramzi2026_motloc", "lehner2026_duality"]
 
 [body]
+index_entries = [
+  "Large doctrines!Vop\\v{e}nka localization ledger"
+]
 tex = """
 \\begin{table}[htbp]
 \\centering

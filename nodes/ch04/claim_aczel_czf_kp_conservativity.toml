@@ -18,6 +18,9 @@ hypotheses = [
 ]
 
 [body]
+index_entries = [
+  "Kripke--Platek set theory!CZF conservativity over KPomega@$\\mathsf{CZF}$ conservativity over $\\mathsf{KP}\\omega$"
+]
 tex = """
 \\begin{inlineclaim}[Aczel--Maietti Proof-Theoretic Conservativity of {{sym:czf}} Over $\\mathsf{KP}\\omega$]\\label{ch04:claim:aczel-czf-kp-conservativity}%
 \\uses{ch04:thm:pointillist-continuum-and-czf-split}%

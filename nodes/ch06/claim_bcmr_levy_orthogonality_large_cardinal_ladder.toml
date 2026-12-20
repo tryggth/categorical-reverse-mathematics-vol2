@@ -17,6 +17,9 @@ hypotheses = [
 ]
 
 [body]
+index_entries = [
+  "Supercompact cardinals!BCMR orthogonality ladder"
+]
 tex = """
 \\begin{inlineclaim}[Bagaria--Casacuberta--Mathias--Rosick\\'y L\\'evy Orthogonality Ladder]\\label{ch06:claim:bcmr-levy-orthogonality-large-cardinal-ladder}%
 \\uses{ch06:thm:orthogonality-reflector-vopenka-equivalence}%

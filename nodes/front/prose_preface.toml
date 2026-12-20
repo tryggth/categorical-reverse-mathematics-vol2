@@ -1,0 +1,258 @@
+id = "front:prose:preface"
+kind = "prose_block"
+title = "Preface: Stepping Outside Small Sets"
+chapter = 0
+section = "0.1"
+seq_order = 1
+axis = "front_matter"
+grounding_tier = "expository"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "Shulman20",
+  "abramsky2022",
+  "joyal_moerdijk1995",
+  "williams2018",
+  "felgner1971",
+  "glazer2023",
+  "martin1975",
+  "friedman1971",
+  "adamek1974",
+  "bcmr2015",
+  "orw2026",
+  "gepner_heine2026",
+  "boffa1969",
+  "gylterud_stenholm_veltri2026",
+  "acks2023",
+  "abcfhl2021",
+  "petrowitsch2026_eltop",
+  "maruyama2026_eltop",
+  "moerdijk_vermeulen2000",
+  "breen2006_bitorsors"
+]
+
+[spec]
+statement = "Monograph Preface of Categorical Reverse Mathematics -- Volume II: frames the passage from Volume I (internal to a fixed small-map universe) to Volume II across Joyal-Moerdijk (C, S) and higher-AST (C_infty, S_infty), outlines the resolution of Horizon VIII Problems 15-17, explains the Two-Package Trusted Computing Base (HomotopyCRMVol2 + zero-Mathlib KernelArena 2LTT) and Four-Color Stratum Spectrometer, and guides the reader across the Overture and Parts I-IV."
+
+[body]
+index_entries = [
+  "Two-Package TCB",
+  "Four-Color Stratum Spectrometer",
+  "Class--set ambient!CS@$(\\mathcal{C}, \\mathcal{S})$",
+  "Class--anima ambient!CinftySinfty@$(\\mathcal{C}_\\infty, \\mathcal{S}_\\infty)$",
+  "Horizon VIII Open Problems",
+  "Cross-Volume Precision Guardrails",
+  "KernelArena@\\texttt{KernelArena} 2LTT kernel",
+  "ElTop-infty@$\\mathbf{ElTop}_\\infty$!chosen vs. existential universes",
+  "Proof-level 2-CRM!non-principality and $\\mathbb{Z}/2\\mathbb{Z}$ cocycle"
+]
+tex = """
+\\chapter{Preface: Stepping Outside Small Sets}\\label{ch:preface}
+\\chapterepigraph{``What is at stake is not whether one has enough sets, but which structural invariants survive when the universe stops collapsing classes into sets.''}{Volume~II Leitmotif}
+
+In \\emph{Categorical Reverse Mathematics --- Volume~I: Obstructions, Residuums, and the Geometry of Necessity} (Zenodo Concept DOI \\texttt{10.5281/zenodo.24238086}), the ambient universe of ``small sets'' remained fixed in the background until the closing threshold of Chapter~7. Working inside elementary and Grothendieck topoi, $\\delta$-rings, light condensed sets, permutation topoi, and weak $(\\infty,\\infty)$-categories, Volume~I demonstrated that turning off classical axioms does not leave a featureless void: it precipitates explicit geometric invariants---torsors, chiral perfection shifts, definable $\\varprojlim^1$ obstructions, Postnikov phantoms, and directed amalgamation walls---governed by Base--Fiber Conservation and the doctrinal philosophy framework (Definition~\\ref{vol1:def:doctrinal-philosophy}).
+
+Yet Volume~I concluded with three open frontiers in Horizon~VIII (Problems~\\ref{vol1:prob:open-15-borel-determinacy}, \\ref{vol1:prob:open-16-inf-inf-ladder}, and~\\ref{vol1:prob:open-17-piset-and-nu-anima}) whose obstructions live \\emph{outside} any single fixed universe of small sets: Martin's Borel determinacy unraveling across iterated powersets, the second-order class calibration of the four-tier $(\\infty,\\infty)$-localization ladder, and the dual transgression and coalgebraic d\\'ecalage problems along $\\pi_{\\mathrm{Set}}$ and $\\nu\\mathcal{P}_{\\mathrm{Anima}}$. \\textbf{Volume~II steps outside fixed small sets.} By placing both classical and constructive set theories inside Joyal--Moerdijk small-map ambients {{sym:ast-pair}}~\\cite{joyal_moerdijk1995} and higher class--anima ambients $(\\mathcal{C}_\\infty, \\mathcal{S}_\\infty)$, this monograph treats size, class comprehension, transfinite recursion, anti-foundation, and two-level type theory as measurable coordinates of necessity.
+
+\\section*{1. Resolution of Horizon~VIII Problems~15--17}
+
+Three architectural achievements anchor Volume~II and close Horizon~VIII of Volume~I:
+\\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
+  \\item \\textbf{Problem~15 --- Martin's Borel Unraveling Residuum (Chapter~5):} Lifting finitary game comonads~\\cite{abramsky2022} to inverse-limit class coalgebras in {{sym:ast-pair}}, Theorem~\\ref{ch05:thm:borel-unraveling-residuum-dichotomy} extracts $\\mathrm{Res}({{sym:kappa-det}})$ and proves constructively that class-level strategy synthesis succeeds unconditionally inside $\\mathcal{C}$ while Lawvere diagonalization isolates the sharp {{sym:zfc-minus}} (Power-Set breakdown at stage~$1$ / ${{sym:sigma-borel}}_4$) versus $\\mathsf{ZC}$ (Replacement breakdown at the $\\omega$-limit) pincer~\\cite{martin1975,friedman1971}, reinforced by $\\mathsf{S4}$ potentialist cut-isolation.
+  \\item \\textbf{Problem~16 --- Four-Tier $(\\infty,\\infty)$-Ladder Calibration (Chapters~6--7):} Pricing large doctrines without Grothendieck universes across ${{sym:gbc}} \\subsetneq {{sym:nbg}} \\subsetneq {{sym:etr-ord}} \\subsetneq \\mathsf{ETR} \\subsetneq {{sym:km}} \\subsetneq {{sym:vp}}$~\\cite{adamek1974,bcmr2015,orw2026,gepner_heine2026}, Theorem~\\ref{ch07:thm:cat-le-omega-gbc-zero-step-sufficiency} establishes single-pass $\\alpha = 0$ stabilization on {{sym:cat-le-omega}} inside choiceless {{sym:gbc}} (pricing the gaunt step-product phantom $\\mathcal{Q}$ in Zero-Oracle Gauge Cost), while Sections~7.2--7.4 calibrate coinductive $\\mathsf{DC}$/Global Choice splitting, transfinite $\\mathrm{Enr}$-iteration thresholds, and the directed-loop versus $\\pi_{\\le 0}$ collapse cliff in {{sym:catsp}} (Theorem~\\ref{ch07:thm:directed-loop-truncation-dichotomy}).
+  \\item \\textbf{Problem~17 --- $\\pi_{\\mathrm{Set}}$ Transgression and $\\nu\\mathcal{P}_{\\mathrm{Anima}}$ D\\'ecalage (Chapters~3, 8, and~9):} Part~17a is resolved in Chapter~3 by Lindenbaum--Stone transgression ${{sym:dset}}$ (Theorem~\\ref{ch03:thm:piset-transgression-exactness}) and the exact $2 \\times 2$ $(\\mathrm{Replacement} \\times \\mathrm{Foundation})$ dichotomy (Theorem~\\ref{ch03:thm:two-valve-transgression-dichotomy}) unifying Felgner's $\\kappa$-closed membrane~\\cite{felgner1971} and Glazer's Hartogs--Scott leak~\\cite{glazer2023}. Part~17b is resolved across Chapters~8--9 by pairing Boffa's Quine-atom permutation topoi~\\cite{boffa1969} under Guardrail~1 (Theorem~\\ref{ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma}) with a machine-checked $\\mathbb{Z}/2\\mathbb{Z}$ swap loop on {{sym:quine-pair}} in {{sym:nu-anima}}~\\cite{gylterud_stenholm_veltri2026} (Theorem~\\ref{ch09:thm:nu-anima-quine-double-loop-cert}) and an equivariant d\\'ecalage functor into {{sym:cont-sym}} (Theorem~\\ref{ch08:thm:nu-anima-rieger-bernays-decalage}).
+\\end{enumerate}
+
+\\section*{2. The Two-Package Trusted Computing Base and Four-Color Spectrometer}
+
+A distinctive feature of Volume~II is its \\textbf{Two-Package Trusted Computing Base (TCB)}, engineered to keep classical set-theoretic proofs and constructive univalent computations strictly separated while remaining machine-checked end-to-end:
+\\begin{itemize}[leftmargin=1.8em]
+  \\item \\textbf{\\texttt{HomotopyCRMVol2} (Lean~4 / \\texttt{mathlib4} + \\texttt{AuditEnv}):} Classical and constructive categorical proofs are compiled from declarative node specifications and audited automatically via \\texttt{Lean.CollectAxioms.collect}, classifying every formal declaration onto the \\textbf{Four-Color Stratum Spectrometer}: \\textbf{Emerald} (zero axioms), \\textbf{Amber} (\\texttt{propext} / \\texttt{Quot.sound}, choice-free), and \\textbf{Crimson} (\\texttt{Classical.choice}).
+  \\item \\textbf{\\texttt{KernelArena} (Zero-\\texttt{Mathlib} Cartesian Cubical 2LTT):} Because Lean~4's single-level Calculus of Inductive Constructions ({{sym:cic}}) enforces global $\\mathsf{UIP}$ and blocks internal univalence (Theorem~\\ref{ch09:thm:uip-blocks-bool-univalence}), univalent transport and coalgebraic fixed points are certified inside a standalone zero-\\texttt{Mathlib} two-level type-theory checker~\\cite{acks2023,abcfhl2021} verified both externally and by kernel \\texttt{rfl} reduction (activating the \\textbf{Sapphire} stratum for safe inner {{sym:vtype}}-univalence and {{sym:nu-anima}} coalgebras, Theorems~\\ref{ch09:thm:bool-univalence-holonomy-cert} and~\\ref{ch09:thm:nu-anima-quine-double-loop-cert}), and interpreted soundly in Cartesian cubical presheaves {{sym:cset}} (Theorem~\\ref{ch09:thm:verified-cert-suite-presheaf-bridge}).
+\\end{itemize}
+
+Every formal claim carries an explicit Two-Tier Blueprint badge (\\texttt{\\textbackslash leanok} / \\texttt{\\textbackslash twolttok} for full formalization versus \\texttt{\\textbackslash leanwitness} / \\texttt{\\textbackslash twolttwitness} for scoped computational witnesses paired with monograph proofs) and enforces the five Cross-Volume Precision Guardrails collected in Appendix~\\ref{app:guardrails}.
+
+\\section*{3. Architecture and How to Read Volume~II}
+
+Immediately following this Preface, the \\textbf{Master Notation and Foundational Stratification Glossary} indexes every closed-world symbol macro, set- and class-theoretic rung, operational currency, and verification stratum used throughout the monograph. The main text then unfolds across an Overture and four Parts:
+\\begin{itemize}[leftmargin=1.8em]
+  \\item \\textbf{Overture (Chapter~1):} Upgrades Volume~I's doctrinal philosophies into a calibrated epistemic probe calculus~\\cite{Shulman20}, proving the Scotoma--Pareto Trichotomy (Theorem~\\ref{ch01:thm:scotoma-pareto-trichotomy}), intrinsic $0$-Giraud representation (Theorem~\\ref{ch01:thm:zero-giraud-representation}), and quasi-isometric Morita Resource Interleaving (Theorem~\\ref{ch01:thm:morita-resource-interleaving}) across four Operational Currencies.
+  \\item \\textbf{Part~I (Chapters~2--3):} Analyzes the class--set projection {{sym:piset}}, establishing the coreflective adjunction ${{sym:def-functor}} \\dashv {{sym:piset}}$ (Theorem~\\ref{ch02:thm:def-left-adjoint-coreflection}), Williams's fixed-set kaleidoscope~\\cite{williams2018} (Theorem~\\ref{ch02:thm:williams-fixed-set-kaleidoscope}), and horizontal transgression ${{sym:dset}}$ (Theorems~\\ref{ch03:thm:piset-transgression-exactness} and~\\ref{ch03:thm:two-valve-transgression-dichotomy}).
+  \\item \\textbf{Part~II (Chapters~4--5):} Dissects Axis~VI inside {{sym:ast-pair}}, equating Replacement with covariant powerset descent (Theorem~\\ref{ch04:thm:replacement-iff-covariant-powerset}), exposing Waterhouse's {{sym:fpqc}} smallness escape (Theorem~\\ref{ch04:thm:waterhouse-fpqc-smallness-escape}), and closing Problem~15 via Borel unraveling and potentialist overspill (Chapter~5).
+  \\item \\textbf{Part~III (Chapters~6--7):} Calibrates universe-free $2$-categorical and $(\\infty,\\infty)$-categorical doctrines from Stratum~I exact completions through Ad\\'amek chains (Theorem~\\ref{ch06:thm:adamek-chain-initial-algebra-calibration}) and the Vop\\v{e}nka localization wall (Theorem~\\ref{ch06:thm:orthogonality-reflector-vopenka-equivalence}) to Problem~16's four-tier ladder and {{sym:catsp}} (Chapter~7).
+  \\item \\textbf{Part~IV (Chapters~8--9):} Resolves Axis~VII coalgebraic hypersets and Problem~17b d\\'ecalage (Chapter~8), then constructs and verifies \\texttt{KernelArena} Rungs~1--3, proves the four-layer {{sym:cic}}-vs.-{{sym:twoltt-k}} obstruction sandwich, audits transversal compression (Theorem~\\ref{ch09:thm:nonminimal-transversal-compression-and-scotoma}), adds the closing gateway bridges into $\\mathbf{ElTop}_\\infty$ (Proposition~\\ref{ch09:prop:universe-hierarchy-shift-noninjectivity}~\\cite{petrowitsch2026_eltop,maruyama2026_eltop} and Claim~\\ref{ch09:claim:petrowitsch-maruyama-eltop-internal-language}) and Proof-Level 2-CRM (Theorem~\\ref{ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis}~\\cite{moerdijk_vermeulen2000,breen2006_bitorsors} and Claim~\\ref{ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology}), and charts nine open research horizons completing the three-tier arc from Volume~I (fixed-universe 1-CRM) through Volume~II (variable-universe $(\\mathcal{C},\\mathcal{S})$ and $(\\mathcal{C}_\\infty,\\mathcal{S}_\\infty)$ CRM plus self-verified 2LTT) to $\\mathbf{ElTop}_\\infty$ and Proof-Level 2-CRM (Chapter~9).
+\\end{itemize}
+
+Readers seeking a self-contained single-chapter entry point may consult any of the nine standalone Royal Octavo Course Packs sliced directly from the monograph's curriculum fiber; specialists auditing formal provenance may inspect the companion \\emph{Four-Part Master Claims \\& Grounding Ledger} alongside the interactive Glass-Box Observatory.
+
+\\bigskip
+\\noindent\\emph{James F.\\ Walters}\\\\
+\\emph{Port Townsend, Washington, December 2026}
+"""
+
+[edges]
+logical_dep = []
+lean_dep = []
+curriculum = []
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:def:doctrinal-philosophy"
+locked_spec_hash = "262565cd6aa5e2be3467bf68fb4f54b3dff521a4fd07a3e152ef209a05afcad7"
+scope_note = "Preface anchor to Volume I doctrinal philosophy framework"
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:prob:open-15-borel-determinacy"
+locked_spec_hash = "12190dce75955ef2e51e9e2fa71c8c89d24a7e708f8c4ccdc0740baf3e4b23d9"
+scope_note = "Preface framing of Volume I Horizon VIII Problem 15 (resolved in Ch. 5)"
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:prob:open-16-inf-inf-ladder"
+locked_spec_hash = "b7b60f874bc7c2267797dfbddde56e44c7b6009f425251fb1a6534e3729f356c"
+scope_note = "Preface framing of Volume I Horizon VIII Problem 16 (resolved in Chs. 6-7)"
+
+[[edges.prose_paraphrase]]
+target_id = "vol1:prob:open-17-piset-and-nu-anima"
+locked_spec_hash = "8a36096be6b2cdb3b448aca7ce22df10ea6d5120832ff81ec96fb22bd886736f"
+scope_note = "Preface framing of Volume I Horizon VIII Problem 17a-b (resolved in Chs. 3, 8, 9)"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:scotoma-pareto-trichotomy"
+locked_spec_hash = "73d0580b8dfec86cca711b79a3255f80d4e086b2df7cdaad7274c0a873cff4ea"
+scope_note = "Preface overview of Ch. 1 Scotoma-Pareto Trichotomy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:zero-giraud-representation"
+locked_spec_hash = "af254dbfa502f23f81df026ab8957350468b8ff9048c7584e7c96e16dc89997e"
+scope_note = "Preface overview of Ch. 1 intrinsic 0-Giraud representation"
+
+[[edges.prose_paraphrase]]
+target_id = "ch01:thm:morita-resource-interleaving"
+locked_spec_hash = "b120a3e9ace7518ef503485e16f387288e1941cab64946841471f67866a67480"
+scope_note = "Preface overview of Ch. 1 Morita resource interleaving"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:def-left-adjoint-coreflection"
+locked_spec_hash = "57ef42522900fc9bce187a5f63f183d9df817281f98e9931bdff9a72a7edc833"
+scope_note = "Preface overview of Ch. 2 coreflective adjunction Def -| pi_Set"
+
+[[edges.prose_paraphrase]]
+target_id = "ch02:thm:williams-fixed-set-kaleidoscope"
+locked_spec_hash = "a3c7fbe25b9d836a818e0eacb4682066a672628f6889d7da6415f975a4da7bfa"
+scope_note = "Preface overview of Ch. 2 Williams fixed-set kaleidoscope"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:piset-transgression-exactness"
+locked_spec_hash = "f3f02470f7d2438bb8f215ce45a276575846c5839e17fcc11221b21441acce87"
+scope_note = "Preface overview of Ch. 3 Lindenbaum-Stone transgression d_Set"
+
+[[edges.prose_paraphrase]]
+target_id = "ch03:thm:two-valve-transgression-dichotomy"
+locked_spec_hash = "081b56a7d8ac0576ca4121d16cda4cb18ff11400f842323560ecea039af74d1e"
+scope_note = "Preface overview of Ch. 3 two-valve (Replacement x Foundation) dichotomy"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:replacement-iff-covariant-powerset"
+locked_spec_hash = "8f64a9af3b9a3cb201c7bc650616626563ee374da20823a5b50ff06e31f07701"
+scope_note = "Preface overview of Ch. 4 Axis VI Replacement and covariant powerset equivalence"
+
+[[edges.prose_paraphrase]]
+target_id = "ch04:thm:waterhouse-fpqc-smallness-escape"
+locked_spec_hash = "3ab58d389b4676acbbc0063c67a20aecc72bd69c27ca17fc7d295321f6a47fed"
+scope_note = "Preface overview of Ch. 4 Waterhouse fpqc smallness escape"
+
+[[edges.prose_paraphrase]]
+target_id = "ch05:thm:borel-unraveling-residuum-dichotomy"
+locked_spec_hash = "6d1641b8a64dd3758f8edc3d397c8186b544b69e9dde05f8512d702744453fa4"
+scope_note = "Preface overview of Ch. 5 Borel unraveling Res(kappa_Det) ZFC^-/ZC pincer"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:adamek-chain-initial-algebra-calibration"
+locked_spec_hash = "5afbef8eaeb9e5dd9a3fa248957a01f9c08ce7e5e0da86d1519cb4bf13fb774c"
+scope_note = "Preface overview of Ch. 6 Adamek chain GBC vs. ETR_Ord calibration"
+
+[[edges.prose_paraphrase]]
+target_id = "ch06:thm:orthogonality-reflector-vopenka-equivalence"
+locked_spec_hash = "d0d3be529bb3daecc756f22dfe81e9ff88abebe011a8687cba94d66d583f6e76"
+scope_note = "Preface overview of Ch. 6 Vopenka localization wall"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"
+locked_spec_hash = "9af612e55743b9616672a39ce2fb763ecf7ea2c002836c1ddf492b4963a6b0a2"
+scope_note = "Preface overview of Ch. 7 single-pass GBC stabilization on Cat_{<= omega}"
+
+[[edges.prose_paraphrase]]
+target_id = "ch07:thm:directed-loop-truncation-dichotomy"
+locked_spec_hash = "8738b79137f941183864af737b9a23fa11f1840620486316b8ed92e970a8e95e"
+scope_note = "Preface overview of Ch. 7 CatSp directed loop vs. pi_0 collapse"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma"
+locked_spec_hash = "eeee58e088d669840c3be4e0552a94376e86adf0767250fbc219a66fa683ad4e"
+scope_note = "Preface overview of Ch. 8 Guardrail 1 Rieger-Bernays slice twin torsor"
+
+[[edges.prose_paraphrase]]
+target_id = "ch08:thm:nu-anima-rieger-bernays-decalage"
+locked_spec_hash = "b4e0edfb9c8011b8b5f700e9fa0520a38200a3e6d06a9b224fd1d4d5417c865d"
+scope_note = "Preface overview of Ch. 8 nu P_Anima equivariant decalage into Cont(Sym(Q_0))"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:bool-univalence-holonomy-cert"
+locked_spec_hash = "da782c71fc6e1c3018b755f8f67685e020b81681636fafc353ce64630c7545ec"
+scope_note = "Preface overview of Ch. 9 Sapphire V-univalence holonomy certificate"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:nu-anima-quine-double-loop-cert"
+locked_spec_hash = "819541389be8f4e45589ec2a6d24dedfcbb4380f4ec094a622da4023b2485b2c"
+scope_note = "Preface overview of Ch. 9 Sapphire Quine double-loop Z/2Z certificate"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:verified-cert-suite-presheaf-bridge"
+locked_spec_hash = "1ba7ed71110fb2dba4a25b52a847633e824a5bcf0a51d1d59f6302fc93c67b1c"
+scope_note = "Preface overview of Ch. 9 Rung 3 cSet presheaf soundness bridge"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:uip-blocks-bool-univalence"
+locked_spec_hash = "38fd030f961bc20845e86c6da40ee3067ab3b74a6ddcbc210e03704a3e48f4c9"
+scope_note = "Preface overview of Ch. 9 Obstruction I: global UIP blocks Bool univalence in CIC"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:nonminimal-transversal-compression-and-scotoma"
+locked_spec_hash = "11a2f652d0235b09ee99f14a902e21f76a9a1512f801149aa3cbcf4117d922de"
+scope_note = "Preface overview of Ch. 9 transversal compression and deletion scotoma"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:prop:universe-hierarchy-shift-noninjectivity"
+locked_spec_hash = "41fa89b5f65b0b874f3a92cb6d4703d2ef71e24a358393f835f81ca6a3d217bf"
+scope_note = "Preface gateway overview of Ch. 9 ElTop_infty universe-hierarchy shift non-injectivity"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+locked_spec_hash = "f94256fc2b1132efe616bb881828c8dff37bcd61e1af14cb87ddea27cd271e51"
+scope_note = "Preface gateway overview of Ch. 9 Proof-Level 2-CRM non-principality, poset collapse, and Baer synthesis"
+
+[grounding]
+primary_category = "Verified paraphrase container"
+blueprint_tier = "none"
+characterization_types = ["Metamathematical Principle", "Conservation / Solvency"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch05:thm:borel-unraveling-residuum-dichotomy"
+purpose = "Preface framing of Volume I Horizon VIII Problem 15 resolution"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch07:thm:cat-le-omega-gbc-zero-step-sufficiency"
+purpose = "Preface framing of Volume I Horizon VIII Problem 16 resolution"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch08:thm:nu-anima-rieger-bernays-decalage"
+purpose = "Preface framing of Volume I Horizon VIII Problem 17 resolution"
+
+[[grounding.dual_pillars]]
+kind = "prose_paraphrase"
+ref = "ch09:thm:verified-cert-suite-presheaf-bridge"
+purpose = "Preface framing of the Two-Package KernelArena + cSet TCB"

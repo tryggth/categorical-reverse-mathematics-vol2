@@ -14,6 +14,9 @@ cite_keys = ["wall1965_finiteness", "stallings1968_torsionfree", "quillen1971_pl
 statement = "External Cohort III synthesis of Wall (1965, Ann. of Math. 81, pp. 56-69), Stallings (1968, Ann. of Math. 88, pp. 312-334), Quillen (1971, ICM Nice 1970, pp. 47-51), and Bartholdi-Bridson-Mikhailov-Nicholson (arXiv:2610.23637, §§1-4): cohomological finiteness dimension D_n matches geometric CW dimension <= n for n = 0, 1 (Stallings-Swan) and n >= 3 (Wall's cell-elimination theorem), whereas at n = 2 abelianized local systems blind themselves to perfect kernels (as in Quillen Y -> Y^+) and 2-generator relation-gap presentations yield sharp D_2 counterexamples."
 
 [body]
+index_entries = [
+  "Relation gap!perfect-kernel abelianization blindness"
+]
 tex = """
 \\begin{inlineclaim}[{Wall's $D_2$ Linearization Cliff, Quillen $Y^+$, and Relation-Gap Counterexamples}]\\label{ch08:claim:wall-d2-relation-gap-linearization-residuum}%
 \\uses{ch08:prop:perfect-kernel-abelianization-scotoma}%

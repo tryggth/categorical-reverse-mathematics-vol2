@@ -11,6 +11,9 @@ stratum = "none"
 cite_keys = ["felgner1971", "felgner1976", "glazer2023", "mathias2001", "cole1973", "osius1974", "giraud1971"]
 
 [body]
+index_entries = [
+  "Four-quadrant transgression ledger!(Replacement x Foundation)@$(\\mathrm{Replacement} \\times \\mathrm{Foundation})$"
+]
 tex = """
 \\begin{table}[htbp]
 \\centering

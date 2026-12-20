@@ -1,0 +1,59 @@
+id = "ch09:prob:strictification-inaccessible-reversal"
+kind = "problem"
+title = "Open Problem 9.3: Exact Large-Cardinal Reversal of infty-Type-Theory Coherence Strictification and Container-Extended 2LTT Internal Languages"
+chapter = "ch09"
+section = "9.6"
+seq_order = 993
+axis = "2ltt_tcb"
+grounding_tier = "open_problem"
+formal_pkg = "none"
+stratum = "none"
+cite_keys = [
+  "petrowitsch2026_eltop",
+  "apol_petrowitsch2026",
+  "maruyama2026_eltop",
+  "nguyen_uemura2025",
+  "shulman2019_strict_universes"
+]
+
+[spec]
+statement = "Open Problem 9.3: Determine the exact large-cardinal reversal calibrating the 0/1/omega-inaccessible threshold required to strictify cumulative hierarchies of univalent universes in infinity-type theories and elementary infinity-toposes (Claim ch09:claim:petrowitsch-maruyama-eltop-internal-language), separating coherence strictification from chosen-hierarchy shift non-injectivity (Proposition ch09:prop:universe-hierarchy-shift-noninjectivity) and extending the internal-language equivalence to container-extended Cartesian 2LTT_k with primitive WAnima, NuAnima, and levelwise omega_{p_n}."
+
+[body]
+index_entries = [
+  "Open research horizons!Problem 9.3 (strictification inaccessible reversal)"
+]
+tex = """
+\\begin{problem}[Open Problem~9.3: Exact Large-Cardinal Reversal of $\\infty$-Type-Theory Coherence Strictification and Container-Extended {{sym:twoltt-k}} Internal Languages]\\label{ch09:prob:strictification-inaccessible-reversal}%
+\\uses{ch09:prop:universe-hierarchy-shift-noninjectivity,ch09:claim:petrowitsch-maruyama-eltop-internal-language,ch09:prop:singleton-quarantine-and-resizing-gap}%
+Building on the $\\mathbf{ElTop}_\\infty$ internal-language bridge (Claim~\\ref{ch09:claim:petrowitsch-maruyama-eltop-internal-language})~\\cite{petrowitsch2026_eltop,apol_petrowitsch2026,maruyama2026_eltop,nguyen_uemura2025,shulman2019_strict_universes} and the shift non-injectivity theorem (Proposition~\\ref{ch09:prop:universe-hierarchy-shift-noninjectivity}): determine the sharp reverse-mathematical / large-cardinal reversal calibrating the $0 / 1 / \\omega$-inaccessible threshold for strictifying cumulative univalent universe hierarchies without invoking unnecessary Grothendieck universes, and extend the equivalence to container-extended Cartesian {{sym:twoltt-k}} carrying primitive {{sym:mu-anima}}, {{sym:nu-anima}}, and predicative levelwise proposition classifiers $\\omega_{p_n}$ (Proposition~\\ref{ch09:prop:singleton-quarantine-and-resizing-gap}).
+\\end{problem}
+"""
+
+[grounding]
+primary_category = "Open problem"
+blueprint_tier = "none"
+characterization_types = ["Open Problem", "Categorical Equivalence", "Metamathematical Principle"]
+witness_scope = ""
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "petrowitsch2026_eltop"
+locator = "Sec. 1--4 (arXiv:2612.10708v1, Dec 2026)"
+purpose = "Inaccessible-cardinal hypothesis in cumulative HoTT / ElTop_infty internal-language equivalence"
+
+[[grounding.dual_pillars]]
+kind = "external_cite"
+ref = "shulman2019_strict_universes"
+locator = "Sec. 1--3 (arXiv:1904.07004)"
+purpose = "Upper-bound strictification of univalent universes via inaccessible cardinals"
+
+[edges]
+logical_dep = [
+  "ch09:prop:universe-hierarchy-shift-noninjectivity",
+  "ch09:claim:petrowitsch-maruyama-eltop-internal-language",
+  "ch09:prop:singleton-quarantine-and-resizing-gap"
+]
+lean_dep = []
+curriculum = []
+prose_paraphrase = []

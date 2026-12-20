@@ -14,6 +14,9 @@ cite_keys = ["gitman2020", "fujimoto2012", "williams2018"]
 statement = "By Gitman, Hamkins, Holy, Schlicht, and Williams (J. Symbolic Logic 85, 2020, Thm. 1.2, pp. 869-905; noting that Gitman et al. write GBC for NBG = GBC + GC), over NBG the Class Forcing Theorem (definability of the forcing relation and Truth Lemma for proper-class forcing) is equivalent to Elementary Transfinite Recursion of length Ord (ETR_Ord), whereas strictly stronger full ETR proves Con(NBG + ETR_Ord). Already at ETR_omega, Tarskian truth predicates relative to arbitrary class parameters prove Con(ZFC), breaking L_in-conservativity over ZFC (conservative only over T* := Th_{L_in}(NBG + ETR_Ord)), contrasting sharply with Fujimoto's (APAL 163, 2012, pp. 1484-1523) L_in-conservative compositional truth theory CT^-[ZFC] (which only exhibits countable model non-expandability)."
 
 [body]
+index_entries = [
+  "Tarskian truth predicate!ETRomega vs. CT-@$\\mathsf{ETR}_\\omega$ vs.\\ $\\mathsf{CT}^-[\\mathsf{ZFC}]$"
+]
 tex = """
 \\begin{inlineclaim}[Class Forcing {{sym:etr-ord}}, Full $\\mathsf{ETR}$ Reflection, and Fujimoto's $\\mathsf{CT}^-{[}\\mathsf{ZFC}{]}$ Contrast]\\label{ch02:claim:gitman-etr-ord-fujimoto-contrast}%
 \\uses{ch02:thm:williams-fixed-set-kaleidoscope}%

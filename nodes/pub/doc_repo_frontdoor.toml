@@ -312,3 +312,13 @@ scope_note = "Front-door summary of Crimson Obstruction IIb: universe skeleton d
 target_id = "ch09:thm:nonminimal-transversal-compression-and-scotoma"
 locked_spec_hash = "11a2f652d0235b09ee99f14a902e21f76a9a1512f801149aa3cbcf4117d922de"
 scope_note = "Front-door summary of Emerald Section 9.5 strict weight compression and single-probe deletion scotoma"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:prop:universe-hierarchy-shift-noninjectivity"
+locked_spec_hash = "41fa89b5f65b0b874f3a92cb6d4703d2ef71e24a358393f835f81ca6a3d217bf"
+scope_note = "Front-door summary of Emerald Section 9.4 ElTop_infty universe-hierarchy shift non-injectivity and finite-k boundary"
+
+[[edges.prose_paraphrase]]
+target_id = "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
+locked_spec_hash = "f94256fc2b1132efe616bb881828c8dff37bcd61e1af14cb87ddea27cd271e51"
+scope_note = "Front-door summary of Emerald Section 9.5 Proof-Level 2-CRM non-principality, poset collapse, and Baer synthesis"

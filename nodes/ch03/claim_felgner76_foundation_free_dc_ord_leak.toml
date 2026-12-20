@@ -14,6 +14,9 @@ cite_keys = ["felgner1976", "felgner1971"]
 statement = "Over Foundation-free set theory ZFC_{~Reg} + Collection (where V != U_{alpha in Ord} V_alpha), adjoining Global Choice (NBG_{~Reg}) breaks L_in-conservativity by implying proper-length transfinite Dependent Choice DC_Ord (formulated via Guardrail 4 epic first projections pr_1 : R ->> X across ill-founded classes outside the well-founded spine), whereas ZFC_{~Reg} admits Fraenkel-Mostowski / Rieger-Bernays models refuting DC_Ord (Felgner 1976, pp. 217-255; contrast Felgner 1971)."
 
 [body]
+index_entries = [
+  "Foundation-free set theory!Felgner 1976 DCOrd leak@Felgner (1976) $\\mathsf{DC}_{\\mathrm{Ord}}$ leak"
+]
 tex = """
 \\begin{inlineclaim}[Felgner's 1976 Foundation-Free Leak: {{sym:nbg-noreg}} Forces {{sym:dc-ord}} Over {{sym:zfc-noreg}}]\\label{ch03:claim:felgner76-foundation-free-dc-ord-leak}%
 \\uses{ch03:thm:felgner-kappa-closed-membrane}%

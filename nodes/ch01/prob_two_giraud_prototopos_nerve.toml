@@ -8,16 +8,19 @@ axis = "meta_crm"
 grounding_tier = "open_problem"
 formal_pkg = "none"
 stratum = "none"
-cite_keys = ["shulman2020", "diliberti_ramos2019", "diliberti_tarantino_ye2026", "diliberti_ye2026"]
+cite_keys = ["shulman2020", "diliberti_ramos2019", "diliberti_tarantino_ye2026", "diliberti_ye2026", "hutzler2022_glued"]
 
 [spec]
 statement = "Formulate intrinsic 2-Giraud / prototopos nerve axioms (2-categorical analogues of (P0)-(P5)) characterizing when a 2-Chu doctrinal philosophy over a 2-category of doctrines arises as the calibrated probe-sheaf nerve of a kappa-prototopos or subgeometric mirror-symmetry site, preserving the Core-Target Aperture (P0) while classifying multi-dimensional higher Pareto Schisms."
 
 [body]
+index_entries = [
+  "Open research horizons!Problem 1.1 (2-Giraud prototopos nerve)"
+]
 tex = """
 \\begin{problem}[Categorified $2$-Giraud / Prototopos Nerve Characterization]\\label{ch01:prob:two-giraud-prototopos-nerve}%
 \\uses{ch01:thm:zero-giraud-representation,ch01:thm:zero-giraud-living-zone-zorn,ch01:cex:p0-independent-of-p1-p5}%
-Lift the $0$-Giraud characterization ({{ref:ch01:thm:zero-giraud-representation}}--{{ref:ch01:cex:p0-independent-of-p1-p5}}) from set-theoretic extent lattices $\\mathcal{M} \\subseteq \\wp(\\mathbb{D})$ to $2$-categorical doctrinal philosophies in {{sym:phil-cat}}~\\cite{shulman2020}: determine intrinsic $2$-Giraud axioms (corresponding to $\\kappa$-prototopos extensivity and pro-exactness in Gabriel--Ulmer duality~\\cite{diliberti_ramos2019} and subgeometric mirror symmetry between doctrines and logics~\\cite{diliberti_tarantino_ye2026,diliberti_ye2026}) characterizing exactly which $2$-Chu doctrinal residuum classes arise from a calibrated {{sym:j-ext}}-probe $2$-site while preserving the Core--Target Aperture~\\textup{(P0)} and classifying higher Pareto Schisms.
+Lift the $0$-Giraud characterization ({{ref:ch01:thm:zero-giraud-representation}}--{{ref:ch01:cex:p0-independent-of-p1-p5}}) from set-theoretic extent lattices $\\mathcal{M} \\subseteq \\wp(\\mathbb{D})$ to $2$-categorical doctrinal philosophies in {{sym:phil-cat}}~\\cite{shulman2020}: determine intrinsic $2$-Giraud axioms (corresponding to $\\kappa$-prototopos extensivity and pro-exactness in Gabriel--Ulmer duality~\\cite{diliberti_ramos2019} and subgeometric mirror symmetry between doctrines and logics~\\cite{diliberti_tarantino_ye2026,diliberti_ye2026}) characterizing exactly which $2$-Chu doctrinal residuum classes arise from a calibrated {{sym:j-ext}}-probe $2$-site while preserving the Core--Target Aperture~\\textup{(P0)} and classifying higher Pareto Schisms. In doing so, open/\\'etale Giraud descent must be kept strictly separate from non-open $\\Pi_2$-quotient glued subtopos joins~\\cite{hutzler2022_glued}, which fail to preserve open pullback stability.
 \\end{problem}
 """
 

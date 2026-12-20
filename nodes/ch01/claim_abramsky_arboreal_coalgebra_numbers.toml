@@ -21,6 +21,9 @@ cite_keys = [
 statement = "By Abramsky (arXiv:2206.07393, §§3-6, pp. 6-20), Abramsky-Shah (JLC 31, 2021), Abramsky-Marsden (LICS 2021), Abramsky-Reggio (ICALP 2021, §§3-4), Dawar-Jakl-Reggio (LICS 2021, Thm. 11), and Reggio (arXiv:2110.11061, Thm. 4.6), finite-model-theoretic combinatorial games organize into a three-tier game-comonad hierarchy (Ehrenfeucht-Fraisse E_k, pebbling P_k, and modal/guarded/hybrid comonads) in arboreal and polyadic categories whose coalgebra numbers recover tree-depth kappa^E = td and tree-width kappa^P = tw + 1 and admit Lovasz-type homomorphism-counting probes."
 
 [body]
+index_entries = [
+  "Game comonad!coalgebra numbers (tree-depth and tree-width)"
+]
 tex = """
 \\begin{inlineclaim}[Game-Comonad Hierarchy, Coalgebra Numbers, and Polyadic Lov\\'asz Probes]\\label{ch01:claim:abramsky-arboreal-coalgebra-numbers}%
 \\uses{ch01:def:operational-currencies}%

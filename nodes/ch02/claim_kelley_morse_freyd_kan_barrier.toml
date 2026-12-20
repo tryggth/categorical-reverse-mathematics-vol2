@@ -14,6 +14,9 @@ cite_keys = ["maclane1998", "simpson2009", "gitman2020"]
 statement = "Impredicative Kelley-Morse class theory (KM, modeled by (V_kappa, V_{kappa+1}) for an inaccessible cardinal kappa, proving Con(NBG + ETR) and hence Con(NBG + ETR_Ord), and paralleling the classical second-order arithmetic climb ACA_0 < ATR_0 < Pi^1_1-CA_0 < Z_2 of Simpson 2009) calibrates full Pi^1_infty class comprehension over V. Nevertheless, by Freyd's product-collapse theorem (Mac Lane 1998, Ch. V, §2, Prop. 3, p. 114), even KM cannot endow Set with arbitrary proper-class-indexed limits, colimits, or unrestricted internal large Kan extensions without passing to a strictly larger Grothendieck universe V_lambda ni V_kappa."
 
 [body]
+index_entries = [
+  "Freyd large-limit barrier"
+]
 tex = """
 \\begin{inlineclaim}[Kelley--Morse {{sym:km}} Comprehension and Freyd's Large-Limit Barrier]\\label{ch02:claim:kelley-morse-freyd-kan-barrier}%
 \\uses{ch02:claim:gitman-etr-ord-fujimoto-contrast}%

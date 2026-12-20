@@ -508,6 +508,15 @@ def compile_network() -> dict[str, Any]:
             if key not in local_bib_keys:
                 unresolved_errors.append(f"UNRESOLVED_BIBKEY: {nid} cite_keys contains '{key}'")
 
+        idx_entries = node.get("body", {}).get("index_entries")
+        if idx_entries is not None:
+            if not isinstance(idx_entries, list) or not all(
+                isinstance(x, str) and x.strip() for x in idx_entries
+            ):
+                unresolved_errors.append(
+                    f"INVALID_INDEX_ENTRIES: {nid} body.index_entries must be a list of non-empty strings"
+                )
+
     # 3. Populate DuckDB and execute structural & honesty SQL gates
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
     if DB_PATH.exists():
@@ -573,8 +582,8 @@ def compile_network() -> dict[str, Any]:
                 nid,
                 kind,
                 node["title"],
-                node.get("chapter", ""),
-                node.get("section", ""),
+                str(node.get("chapter", "")),
+                str(node.get("section", "")),
                 node["_seq_order"],
                 node["axis"],
                 node["grounding_tier"],

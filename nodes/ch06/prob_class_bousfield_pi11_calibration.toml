@@ -14,6 +14,9 @@ cite_keys = ["chorny_rosicky2012", "diliberti_meadows2026", "bcmr2015"]
 statement = "Locate the exact Pi^1_n second-order class comprehension reversal between NBG + ETR_Ord and impredicative Kelley-Morse KM for Chorny-Rosicky left Bousfield localizations of locally class-presentable infinity-categories and Di Liberti-Meadows weighted-limit classifying infinity-topoi when explicit small/class cosolution-set witnesses are replaced by Sigma^1_1-definable class generators."
 
 [body]
+index_entries = [
+  "Open research horizons!Problem 6.1 (class Bousfield $\\Pi^1_1$ calibration)"
+]
 tex = """
 \\begin{problem}[Second-Order Class Calibration of Class-Combinatorial Bousfield Localization]\\label{ch06:prob:class-bousfield-pi11-calibration}%
 \\uses{ch06:claim:chorny-rosicky-class-accessible-gbc,ch06:thm:large-kan-impredicative-comprehension-barrier}%

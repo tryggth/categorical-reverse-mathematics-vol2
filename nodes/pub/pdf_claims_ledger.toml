@@ -69,7 +69,13 @@ logical_dep = [
   "ch09:claim:corpus-tomography-seesaw-and-schism-case-study",
   "ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov",
   "ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf",
-  "ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing"
+  "ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing",
+  "ch09:prop:universe-hierarchy-shift-noninjectivity",
+  "ch09:claim:petrowitsch-maruyama-eltop-internal-language",
+  "ch09:prob:strictification-inaccessible-reversal",
+  "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+  "ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology",
+  "ch09:prob:two-crm-class-unraveling-and-lax-descent"
 ]
 lean_dep = []
 curriculum = []

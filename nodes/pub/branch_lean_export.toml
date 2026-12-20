@@ -84,7 +84,9 @@ lean_dep = [
   "ch09:thm:el-skeleton-descent-iff-global-choice",
   "ch09:prop:singleton-quarantine-and-resizing-gap",
   "ch09:thm:nonminimal-transversal-compression-and-scotoma",
-  "ch09:prop:seesaw-frame-aperture-and-stasis-models"
+  "ch09:prop:seesaw-frame-aperture-and-stasis-models",
+  "ch09:prop:universe-hierarchy-shift-noninjectivity",
+  "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis"
 ]
 curriculum = []
 prose_paraphrase = []

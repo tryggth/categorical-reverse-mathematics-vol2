@@ -14,6 +14,9 @@ cite_keys = ["friedman1973_izf", "aczel1988", "boffa1969", "bernays1954", "riege
 statement = "External Cohort III synthesis of Friedman (1973, JSL 38(2), pp. 315-319), Aczel (1988, Chs. 1-2 & 6-7), Boffa (1969, pp. 16-56), Bernays (1954, pp. 81-96), and Rieger (1957, pp. 323-357): classical ZF, intuitionistic IZF, and non-extensional IZF_non-ext are equiconsistent via Friedman's recursive double-negation translation, yet IZF is not directly set-interpretable in IZF_non-ext without quotient or Collection elimination (constructive failure of Scott's trick); in parallel, Boffa's BAFA superuniverses support Rieger-Bernays permutation extensions sending Sym(Q_0) to in-automorphisms of V_BAFA fixing V_ZF pointwise."
 
 [body]
+index_entries = [
+  "Rieger--Bernays permutation model!BAFA Quine atoms"
+]
 tex = """
 \\begin{inlineclaim}[{Friedman $\\mathsf{IZF}_{\\mathrm{non\\text{-}ext}}$ Quotient Cost and Rieger--Bernays $\\mathsf{BAFA}$ Extensions}]\\label{ch08:claim:friedman1973-izf-nonext-and-bafa-models}%
 \\uses{vol1:thm:axis-vii-foundation,vol1:prop:boffa-torsors,ch08:prop:apg-bisimulation-quotient-afa-gate}%

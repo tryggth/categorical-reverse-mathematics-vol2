@@ -17,6 +17,9 @@ hypotheses = [
 ]
 
 [body]
+index_entries = [
+  "Class-accessible categories!Chorny--Rosick\\'y Bousfield localization"
+]
 tex = """
 \\begin{inlineclaim}[Chorny--Rosick\\'y Class-Accessible Localizations Inside {{sym:gbc}}/{{sym:nbg}}]\\label{ch06:claim:chorny-rosicky-class-accessible-gbc}%
 \\uses{ch06:thm:adamek-chain-initial-algebra-calibration}%

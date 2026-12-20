@@ -20,6 +20,8 @@ outputs = [
 
 [edges]
 logical_dep = [
+  "front:prose:preface",
+  "front:tab:notation-stratification-glossary",
   "ch01:prose:meta-crm-roadmap",
   "ch01:thm:flow-f4-split-polarity-transport",
   "ch01:thm:mode3-orbit-stabilizer-exactness",
@@ -44,6 +46,10 @@ logical_dep = [
   "ch09:prose:ch09-tcb-r3-soundness-roadmap",
   "ch09:thm:verified-cert-suite-presheaf-bridge",
   "ch09:thm:hofmann-streicher-universe-holster",
+  "ch09:prop:universe-hierarchy-shift-noninjectivity",
+  "ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis",
+  "ch09:prob:strictification-inaccessible-reversal",
+  "ch09:prob:two-crm-class-unraveling-and-lax-descent",
   "ch09:tab:cic-2ltt-and-volume2-atlas",
   "ch09:prose:volume2-closing-epilogue"
 ]

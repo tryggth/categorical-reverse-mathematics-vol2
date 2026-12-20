@@ -18,6 +18,9 @@ hypotheses = [
 ]
 
 [body]
+index_entries = [
+  "Eilenberg--Moore category!game-comonadic unraveling"
+]
 tex = """
 \\begin{inlineclaim}[Abramsky--Laur\\'e--Reggio Existential--Positive Game Comonads]\\label{ch05:claim:abramsky-laure-reggio-em-unraveling}%
 \\uses{vol1:prob:open-15-borel-determinacy,ch01:claim:abramsky-arboreal-coalgebra-numbers}%

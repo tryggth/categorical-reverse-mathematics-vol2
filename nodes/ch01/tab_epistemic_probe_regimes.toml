@@ -10,6 +10,9 @@ stratum = "none"
 cite_keys = []
 
 [body]
+index_entries = [
+  "Epistemic probe regimes!Flow F1 summary"
+]
 tex = """
 \\begin{table}[htbp]
 \\centering

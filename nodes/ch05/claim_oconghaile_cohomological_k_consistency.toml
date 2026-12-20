@@ -17,6 +17,9 @@ hypotheses = [
 ]
 
 [body]
+index_entries = [
+  "Cohomological $k$-consistency!sheaf $H^1$ obstruction"
+]
 tex = """
 \\begin{inlineclaim}[\\'O~Conghaile Cohomological $k$-Consistency and Presheaf $H^1$ Obstructions]\\label{ch05:claim:oconghaile-cohomological-k-consistency}%
 \\uses{ch05:claim:abramsky-laure-reggio-em-unraveling}%

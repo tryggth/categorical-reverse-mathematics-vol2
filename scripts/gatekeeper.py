@@ -242,7 +242,16 @@ def run_mathlib_build_and_audit() -> tuple[bool, list[dict[str, Any]], dict[str,
     return audit_ok, mapped_diags, audit_json
 
 
-def compile_pdf(stem: str, tex_map_name: str | None = None, run_index: bool = False) -> dict[str, Any]:
+OVERFULL_RE = re.compile(r"Overfull \\(?:hbox|vbox)")
+MAKEINDEX_SUMMARY_RE = re.compile(r"\((\d+)\s+entries accepted,\s+(\d+)\s+rejected\)")
+
+
+def compile_pdf(
+    stem: str,
+    tex_map_name: str | None = None,
+    run_index: bool = False,
+    require_zero_overfull: bool = False,
+) -> dict[str, Any]:
     env = os.environ.copy()
     env["TEXINPUTS"] = f".:{REPO_ROOT / 'tex'}:{REPO_ROOT}:"
     env["BIBINPUTS"] = f".:{REPO_ROOT}:"
@@ -255,6 +264,17 @@ def compile_pdf(stem: str, tex_map_name: str | None = None, run_index: bool = Fa
             env=env,
         )
 
+    def _run_makeindex() -> tuple[int, str]:
+        rc_i, out_i = run_logged(
+            ["makeindex", f"{stem}.idx"],
+            LOGS_DIR / f"makeindex_{stem}.log",
+            cwd=BUILD_TEX_DIR,
+            env=env,
+        )
+        if stem == "crm_vol2_monograph":
+            (LOGS_DIR / "makeindex.log").write_text(out_i, encoding="utf-8")
+        return rc_i, out_i
+
     rc1, _ = _pdflatex(1)
     rc_bib, bib_out = run_logged(
         ["bibtex", stem],
@@ -262,19 +282,34 @@ def compile_pdf(stem: str, tex_map_name: str | None = None, run_index: bool = Fa
         cwd=BUILD_TEX_DIR,
         env=env,
     )
+    makeindex_rc = 0
+    makeindex_out = ""
     if run_index and (BUILD_TEX_DIR / f"{stem}.idx").exists():
-        run_logged(
-            ["makeindex", f"{stem}.idx"],
-            LOGS_DIR / f"makeindex_{stem}.log",
-            cwd=BUILD_TEX_DIR,
-            env=env,
-        )
+        makeindex_rc, makeindex_out = _run_makeindex()
     rc2, _ = _pdflatex(2)
+    if run_index and (BUILD_TEX_DIR / f"{stem}.idx").exists():
+        makeindex_rc, makeindex_out = _run_makeindex()
     rc3, log3 = _pdflatex(3)
+
+    makeindex_accepted = 0
+    makeindex_rejected = 0
+    if run_index:
+        m_idx = MAKEINDEX_SUMMARY_RE.search(makeindex_out)
+        if m_idx:
+            makeindex_accepted = int(m_idx.group(1))
+            makeindex_rejected = int(m_idx.group(2))
+        else:
+            makeindex_rejected = -1
+    makeindex_ok = (not run_index) or (
+        makeindex_rc == 0 and makeindex_rejected == 0 and makeindex_accepted > 0
+    )
 
     pdf_path = BUILD_TEX_DIR / f"{stem}.pdf"
     diagnostics: list[dict[str, Any]] = []
+    overfull_lines: list[str] = []
     for line in log3.splitlines():
+        if OVERFULL_RE.search(line):
+            overfull_lines.append(line.strip())
         m = TEX_ERROR_RE.match(line)
         if m:
             fn, ln_s, msg = m.groups()
@@ -294,11 +329,14 @@ def compile_pdf(stem: str, tex_map_name: str | None = None, run_index: bool = Fa
         ln for ln in bib_out.splitlines() if "Warning--" in ln or "I found no" in ln or "I couldn't" in ln
     ]
     has_undef_ref = ("There were undefined references" in log3) or ("There were undefined citations" in log3)
+    overfull_ok = (len(overfull_lines) == 0) if require_zero_overfull else True
     passed = (
         rc1 == 0
         and rc_bib == 0
         and rc2 == 0
         and rc3 == 0
+        and makeindex_ok
+        and overfull_ok
         and pdf_path.exists()
         and not has_undef_ref
         and len(bib_warnings) == 0
@@ -310,6 +348,11 @@ def compile_pdf(stem: str, tex_map_name: str | None = None, run_index: bool = Fa
         "passed": passed,
         "bibtex_warnings": bib_warnings,
         "has_undefined_refs": has_undef_ref,
+        "makeindex_ok": makeindex_ok,
+        "makeindex_accepted": makeindex_accepted,
+        "makeindex_rejected": makeindex_rejected,
+        "overfull_boxes": len(overfull_lines),
+        "overfull_details": overfull_lines[:25],
         "diagnostics": diagnostics,
     }
 
@@ -384,8 +427,15 @@ def write_sync_digest(compile_report: dict[str, Any], gate_report: dict[str, Any
     lines.append("")
     lines.append("## Royal Octavo PDF Artifacts")
     for _, pinfo in pdfs.items():
+        idx_extra = (
+            f", idx={pinfo.get('makeindex_accepted', 0)}/{pinfo.get('makeindex_rejected', 0)}"
+            if pinfo.get("stem") == "crm_vol2_monograph"
+            else ""
+        )
         lines.append(
-            f"- `{pinfo['pdf']}`: `{'PASS' if pinfo['passed'] else 'FAIL'}` (undef_refs={pinfo['has_undefined_refs']}, bib_warns={len(pinfo['bibtex_warnings'])})"
+            f"- `{pinfo['pdf']}`: `{'PASS' if pinfo['passed'] else 'FAIL'}` "
+            f"(undef_refs={pinfo['has_undefined_refs']}, bib_warns={len(pinfo['bibtex_warnings'])}, "
+            f"overfull={pinfo.get('overfull_boxes', 0)}{idx_extra})"
         )
 
     lines.extend(
@@ -541,7 +591,12 @@ def main() -> int:
     emit_course_pack("ch09:tab:cic-2ltt-and-volume2-atlas")
 
     pdfs = {
-        "crm_vol2_monograph": compile_pdf("crm_vol2_monograph", "monograph.tex.map.json", run_index=True),
+        "crm_vol2_monograph": compile_pdf(
+            "crm_vol2_monograph",
+            "monograph.tex.map.json",
+            run_index=True,
+            require_zero_overfull=True,
+        ),
         "crm_vol2_claims_ledger": compile_pdf("crm_vol2_claims_ledger", None, run_index=False),
         "course_pack_ch01_probe_calibration": compile_pdf(
             "course_pack_ch01_probe_calibration",
