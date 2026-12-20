@@ -1,14 +1,14 @@
 # Categorical Reverse Mathematics — Volume II
 ### *Universes, Classes, and Higher Fixed Points*
 
-[![Glass-Box Observatory](https://tryggth.github.io/categorical-reverse-mathematics-vol2/badges/observatory.svg)](https://tryggth.github.io/categorical-reverse-mathematics-vol2/) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25460784.svg)](https://doi.org/10.5281/zenodo.25460784)
+[![Glass-Box Observatory](https://tryggth.github.io/categorical-reverse-mathematics-vol2/badges/observatory.svg)](https://tryggth.github.io/categorical-reverse-mathematics-vol2/) [![Yoneda AI Capsule](https://tryggth.github.io/categorical-reverse-mathematics-vol2/badges/ai_capsule.svg)](https://tryggth.github.io/categorical-reverse-mathematics-vol2/llms.txt) [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25460784.svg)](https://doi.org/10.5281/zenodo.25460784)
 
 > **[Live Interactive Glass-Box Observatory (GitHub Pages)](https://tryggth.github.io/categorical-reverse-mathematics-vol2/)** · **[How This Book Is Built (`PROCESS.md`)](PROCESS.md)** · **[14-Slice Project Plan (`ROADMAP.md`)](ROADMAP.md)**  
 > **Live Royal Octavo PDFs:** [Monograph PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_monograph.pdf) · [4-Part Master Claims Ledger PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/crm_vol2_claims_ledger.pdf) · [Ch. 1 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch01_probe_calibration.pdf) · [Ch. 2 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch02_class_set_kaleidoscope.pdf) · [Ch. 3 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch03_piset_transgression.pdf) · [Ch. 4 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch04_smallness_and_schemes.pdf) · [Ch. 5 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch05_borel_unraveling.pdf) · [Ch. 6 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch06_large_doctrines_vopenka.pdf) · [Ch. 7 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch07_inf_inf_calibration.pdf) · [Ch. 8 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch08_boffa_nu_anima.pdf) · [Ch. 9 Course Pack PDF](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch09_cic_vs_2ltt_horizons.pdf)  
 > **Synced Engineering & Open-Problem Backlog:** [GitHub Issues](https://github.com/tryggth/categorical-reverse-mathematics-vol2/issues) · [Milestones](https://github.com/tryggth/categorical-reverse-mathematics-vol2/milestones)
 
-> **Glass-Box 5-Fiber Formalization & Monograph Network (`Point Release v1.0.1 (Zenodo Concept DOI Stamped)`)**  
-> **Author:** James F. Walters (Port Townsend, Washington) · **License:** CC BY 4.0 · **Version:** `v1.0.1` · **Title Locked:** `true` · **Zenodo Concept DOI:** [`10.5281/zenodo.25460784`](https://doi.org/10.5281/zenodo.25460784)  
+> **Glass-Box 5-Fiber Formalization & Monograph Network (`Point Release v1.0.2 (Yoneda AI Capsule & Discovery Hooks)`)**  
+> **Author:** James F. Walters (Port Townsend, Washington) · **License:** CC BY 4.0 · **Version:** `v1.0.2` · **Title Locked:** `true` · **Zenodo Concept DOI:** [`10.5281/zenodo.25460784`](https://doi.org/10.5281/zenodo.25460784)  
 > **Companion to Volume I:** `../categorical-reverse-mathematics (HEAD 61de48cd)` · Zenodo Concept DOI [`10.5281/zenodo.24238086`](https://doi.org/10.5281/zenodo.24238086)
 
 Volume II is developed as a **single-network, machine-checked mathematical and monograph architecture**. Every mathematical definition, theorem, counterexample, 2LTT certificate, LaTeX section, roadmap slice, and publication sink compiles into `build/vol2.duckdb` across five orthogonal fibers (`logical_dep`, `lean_dep`, `prose_paraphrase`, `notation`, `curriculum`) with zero cycles, disjoint 1-to-1 declaration ownership, and strict separation between **formal statement integrity (`spec_hash`)** and **proof/exposition edits (`body_hash`, `grounding_hash`)**.
@@ -54,6 +54,26 @@ flowchart LR
 | **Standalone Ch. 9 Course Pack PDF** | Observatory PDF | [course_pack_ch09_cic_vs_2ltt_horizons.pdf](https://tryggth.github.io/categorical-reverse-mathematics-vol2/pdfs/course_pack_ch09_cic_vs_2ltt_horizons.pdf) |
 | **Glass-Box Methodology & Taint Engine Guide** | Repository Doc | [PROCESS.md](PROCESS.md) |
 | **14-Slice Volume II Project Plan** | Repository Doc | [ROADMAP.md](ROADMAP.md) |
+
+## AI & Formal Math Search Entrypoints (Yoneda Theory Capsule)
+
+Deterministic **Forgetful Projection `F(X)`** stripping persuasive LaTeX prose transitions and tactic proofs down to exact formal specifications, disjoint Lean 4 / 2LTT declaration indices, and Yoneda separation matrices (zero wall-clock timestamps, zero local paths).
+
+| Artifact | Format | Endpoint |
+|---|---|---|
+| **`llms.txt`** (also [`./llms.txt`](llms.txt) on `main`) | `llmstxt.org` Markdown router | [https://tryggth.github.io/categorical-reverse-mathematics-vol2/llms.txt](https://tryggth.github.io/categorical-reverse-mathematics-vol2/llms.txt) |
+| **`ai/CAPSULE_INDEX.json`** | Progressive-disclosure JSON router | [https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/CAPSULE_INDEX.json](https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/CAPSULE_INDEX.json) |
+| **`ai/claims.skeleton.jsonl`** | 192 prose-stripped skeletons `F(X)` | [https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/claims.skeleton.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/claims.skeleton.jsonl) |
+| **`ai/declarations.lean4.jsonl`** | 896 Lean 4 / 2LTT index rows | [https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/declarations.lean4.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/declarations.lean4.jsonl) |
+| **`ai/touchstones.yoneda.jsonl`** | 6 separation matrices & prime transversals | [https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/touchstones.yoneda.jsonl](https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/touchstones.yoneda.jsonl) |
+| **`ai/croissant.json`** | MLCommons Croissant 1.0 / Schema.org JSON-LD | [https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/croissant.json](https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/croissant.json) |
+| **Branch `lean-export`** | Standalone Lean 4 + `KernelArena` workspace | [branch `lean-export`](https://github.com/tryggth/categorical-reverse-mathematics-vol2/tree/lean-export) |
+
+```bash
+curl -sL https://tryggth.github.io/categorical-reverse-mathematics-vol2/llms.txt | head -n 40
+curl -sL https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/claims.skeleton.jsonl | jq -c 'select(.stratum=="sapphire") | {id,lean_module,spec_hash}'
+git fetch origin lean-export && git checkout FETCH_HEAD -- mathlib_vol2 kernel_arena certs
+```
 
 ## Current Verification Telemetry
 

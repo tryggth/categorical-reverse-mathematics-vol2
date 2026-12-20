@@ -451,6 +451,7 @@ def write_sync_digest(compile_report: dict[str, Any], gate_report: dict[str, Any
             f"- **GitHub Pages Observatory:** {pages_url}" if pages_url else "- **GitHub Pages Observatory:** pending",
             f"- **`lean-export` Commit SHA:** `{lean_export_sha}`",
             f"- **Front-Door Docs Freshness (`emit_public_docs.py --check`):** `{'PASS' if gate_report.get('docs_fresh_ok') else 'FAIL'}`",
+            f"- **Yoneda AI Capsule Freshness (`emit_ai_capsule.py --check`):** `{'PASS' if gate_report.get('ai_capsule_ok') else 'FAIL'}`",
             (
                 f"- **Published Endpoint Dead-Link Gate (`build/gh_pages/`):** "
                 f"`{'PASS' if gate_report.get('published_endpoint_links_ok') else 'FAIL'}` "
@@ -522,6 +523,11 @@ def main() -> int:
     )
     fence_ok = fence_rc == 0
     docs_fresh_ok, docs_stale = check_docs_fresh()
+    ai_rc, _ = run_logged(
+        [sys.executable, str(REPO_ROOT / "scripts" / "emit_ai_capsule.py"), "--check"],
+        LOGS_DIR / "gate_ai_capsule_check.log",
+    )
+    ai_capsule_ok = ai_rc == 0
     with MANIFEST_PATH.open("rb") as fh:
         manifest_cfg = tomllib.load(fh)
     links_ok, checked_urls, dead_links = check_published_endpoint_links(manifest_cfg)
@@ -544,6 +550,7 @@ def main() -> int:
             "audit_env": audit_json,
             "docs_fresh_ok": docs_fresh_ok,
             "docs_stale": docs_stale,
+            "ai_capsule_ok": ai_capsule_ok,
             "published_endpoint_links_ok": links_ok,
             "published_endpoint_urls": checked_urls,
             "published_dead_links": dead_links,
@@ -568,6 +575,7 @@ def main() -> int:
             and ka_ok
             and lean_ok
             and docs_fresh_ok
+            and ai_capsule_ok
             and len(compile_report["tainted_nodes"]) == 0
             and len(compile_report["grounding_dirty_nodes"]) == 0
             and len(compile_report["prose_lock_mismatches"]) == 0
@@ -577,7 +585,7 @@ def main() -> int:
             f"GATEKEEPER_CHECK_ONLY ok={overall_ok} tainted={len(compile_report['tainted_nodes'])} "
             f"grounding_dirty={len(compile_report['grounding_dirty_nodes'])} "
             f"clean={len(compile_report['clean_nodes'])} pub_tainted={len(compile_report['pub_tainted_nodes'])} "
-            f"docs_fresh={docs_fresh_ok} lean_ok={lean_ok} ka_ok={ka_ok}"
+            f"docs_fresh={docs_fresh_ok} ai_capsule={ai_capsule_ok} lean_ok={lean_ok} ka_ok={ka_ok}"
         )
         return 0 if overall_ok else 1
 
@@ -754,6 +762,7 @@ def main() -> int:
         and lean_ok
         and all_pdfs_ok
         and docs_fresh_ok
+        and ai_capsule_ok
         and (links_ok if args.publish else True)
         and len(compile_report["tainted_nodes"]) == 0
         and len(compile_report["body_dirty_nodes"]) == 0
@@ -815,6 +824,7 @@ def main() -> int:
         "audit_env": audit_json,
         "docs_fresh_ok": docs_fresh_ok,
         "docs_stale": docs_stale,
+        "ai_capsule_ok": ai_capsule_ok,
         "published_endpoint_links_ok": links_ok,
         "published_endpoint_urls": checked_urls,
         "published_dead_links": dead_links,
@@ -843,7 +853,7 @@ def main() -> int:
         f"pub_clean={len(compile_report['pub_clean_nodes'])} "
         f"pub_dirty={len(compile_report['pub_dirty_nodes'])} "
         f"pub_tainted={len(compile_report['pub_tainted_nodes'])} "
-        f"docs_fresh={docs_fresh_ok} pdfs_ok={all_pdfs_ok}"
+        f"docs_fresh={docs_fresh_ok} ai_capsule={ai_capsule_ok} pdfs_ok={all_pdfs_ok}"
     )
     return 0 if overall_ok else 1
 

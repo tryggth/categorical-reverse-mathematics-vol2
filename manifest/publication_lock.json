@@ -1,9 +1,9 @@
 {
   "schema": "vol2.publication_lock.v1",
-  "updated_at_utc": "2026-12-20T19:51:18.965350+00:00",
+  "updated_at_utc": "2026-12-20T20:51:53.752830+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
-  "lean_export_commit": "d978d2185cca984c1e75f06b9aefc6443f952ec1",
+  "lean_export_commit": "97c31343849ac07c6f79c8c1b6b21df2a603d7bc",
   "pub_targets": {
     "pub:branch:lean-export": {
       "cone_hash": "577adf8922afcd843e9d2e93126e3fda3b6e2ac2a903ebd063d9eac93d614896",
@@ -14,20 +14,21 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-20T19:51:18.965350+00:00"
+      "locked_at_utc": "2026-12-20T20:51:53.752830+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "d4b19c7a69b6a6f937d691b25fab4ab728968a227f7f01c5eac1eb87a31bfecb",
+      "cone_hash": "a5927f96ef1a9fe84b2f293b3994aa0d6c2460ce481f82284a629c081e7b9436",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
         "README.md",
         "PROCESS.md",
         "ROADMAP.md",
-        "CITATION.cff"
+        "CITATION.cff",
+        "llms.txt"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-20T19:51:18.965350+00:00"
+      "locked_at_utc": "2026-12-20T20:51:53.752830+00:00"
     },
     "pub:gh:issues-board": {
       "cone_hash": "ea89b0b8fd4e3f57e29140ad29c3a552226f0cf9a7ed5f83940141d32ff01b15",
@@ -38,10 +39,10 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-20T19:51:18.965350+00:00"
+      "locked_at_utc": "2026-12-20T20:51:53.752830+00:00"
     },
     "pub:pdf:claims-ledger": {
-      "cone_hash": "c9874a36419bcc69b86a2a6f173a86215368b6c190ddcca28fb7a6277b893a71",
+      "cone_hash": "910b48fcf16ce8b4c264408747678c8036b70451ddaefaaccba75ef13017d5b8",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -51,7 +52,7 @@
       "published_paths": [
         "pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-12-20T19:51:18.965350+00:00"
+      "locked_at_utc": "2026-12-20T20:51:53.752830+00:00"
     },
     "pub:pdf:course-packs": {
       "cone_hash": "cf7a9b8ea2235e184bec9aa7084731e8fc758d6a67c4327b7348b27e16db871d",
@@ -88,10 +89,10 @@
         "pdfs/course_pack_ch08_boffa_nu_anima.pdf",
         "pdfs/course_pack_ch09_cic_vs_2ltt_horizons.pdf"
       ],
-      "locked_at_utc": "2026-12-20T19:51:18.965350+00:00"
+      "locked_at_utc": "2026-12-20T20:51:53.752830+00:00"
     },
     "pub:pdf:monograph": {
-      "cone_hash": "a388038e43d59cfbfe6d2027f20c1ae7f971dec546877f447338e070200aecf6",
+      "cone_hash": "5fd23e0037aacec8de5f7f624c42ac2cf0292527c70ddd39164e45d59ae22f20",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -101,10 +102,10 @@
       "published_paths": [
         "pdfs/crm_vol2_monograph.pdf"
       ],
-      "locked_at_utc": "2026-12-20T19:51:18.965350+00:00"
+      "locked_at_utc": "2026-12-20T20:51:53.752830+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "b3249cd854bfea8a02c6a48eeea73552b040f3a4d27e5da490155264f9083dcb",
+      "cone_hash": "98b1316a4aebb9356ccb3227e319c028e5fc60a19165d25483ee5e7b3cc98f7f",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -113,14 +114,29 @@
         "build/gh_pages/app.js",
         "build/gh_pages/data/network.json",
         "build/gh_pages/badges/observatory.svg",
+        "build/gh_pages/badges/ai_capsule.svg",
+        "build/gh_pages/llms.txt",
+        "build/gh_pages/ai/CAPSULE_INDEX.json",
+        "build/gh_pages/ai/claims.skeleton.jsonl",
+        "build/gh_pages/ai/declarations.lean4.jsonl",
+        "build/gh_pages/ai/touchstones.yoneda.jsonl",
+        "build/gh_pages/ai/croissant.json",
+        "build/crm_vol2_yoneda_ai_capsule.tar.gz",
         "build/gh_pages/.nojekyll"
       ],
       "published_paths": [
         "index.html",
         "data/network.json",
-        "badges/observatory.svg"
+        "badges/observatory.svg",
+        "badges/ai_capsule.svg",
+        "llms.txt",
+        "ai/CAPSULE_INDEX.json",
+        "ai/claims.skeleton.jsonl",
+        "ai/declarations.lean4.jsonl",
+        "ai/touchstones.yoneda.jsonl",
+        "ai/croissant.json"
       ],
-      "locked_at_utc": "2026-12-20T19:51:18.965350+00:00"
+      "locked_at_utc": "2026-12-20T20:51:53.752830+00:00"
     }
   },
   "milestones": {

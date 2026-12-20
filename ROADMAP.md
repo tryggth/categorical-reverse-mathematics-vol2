@@ -1,6 +1,6 @@
 # Volume II Project Roadmap — 14-Slice Blueprint (`ROADMAP.md`)
 
-Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Point Release v1.0.1 (Zenodo Concept DOI Stamped)`).
+Generated deterministically from `build/vol2.duckdb` (`work_items` table) and `manifest/publication_lock.json` for **Categorical Reverse Mathematics — Volume II** (`Point Release v1.0.2 (Yoneda AI Capsule & Discovery Hooks)`).
 
 ## Progress Summary
 

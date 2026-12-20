@@ -15,6 +15,7 @@ from typing import Any
 
 import duckdb
 
+from emit_ai_capsule import emit_or_check as emit_ai_capsule
 from export_lean_branch import commit_stage_to_branch
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -272,6 +273,7 @@ def build_network_payload() -> dict[str, Any]:
             "working_subtitle": manifest["working_subtitle"],
             "title_locked": bool(manifest.get("title_locked", False)),
             "version": str(manifest.get("version", "")).strip(),
+            "citation_date": str(manifest.get("citation_date", "2026-12-20")).strip(),
             "author": manifest["author"],
             "location": manifest["location"],
             "license": manifest["license"],
@@ -1654,8 +1656,50 @@ def render_app_js() -> str:
 def render_index_html(payload: dict[str, Any]) -> str:
     m = payload["meta"]
     metrics = payload["metrics"]
-    wi_counts = metrics["work_items_counts"]
     lean_commit_note = f" (commit <code>{html.escape(m['lean_export_commit'][:8])}</code>)" if m.get("lean_export_commit") else ""
+    wi_counts = metrics["work_items_counts"]
+    pages_base = m["pages_url"].rstrip("/")
+    v2_doi = m.get("zenodo_concept_doi", "")
+    v1_doi = m.get("vol1_concept_doi") or m["vol1_zenodo_doi"]
+    jsonld = {
+        "@context": "https://schema.org",
+        "@type": "Dataset",
+        "name": f"{m['working_title']}: {m['working_subtitle']} — Yoneda AI Capsule",
+        "description": (
+            f"Machine-verified 5-fiber categorical reverse mathematics corpus "
+            f"({metrics['core_nodes']} core nodes, {metrics['decl_ownership_count']} disjoint Lean 4/2LTT declarations)."
+        ),
+        "version": m["version"],
+        "datePublished": m.get("citation_date", "2026-12-20"),
+        "license": "https://creativecommons.org/licenses/by/4.0/",
+        "identifier": f"https://doi.org/{v2_doi}" if v2_doi else m["pages_url"],
+        "url": m["pages_url"],
+        "sameAs": [m["repo_url"], *([f"https://doi.org/{v2_doi}"] if v2_doi else [])],
+        "isPartOf": {
+            "@type": "CreativeWorkSeries",
+            "name": "Categorical Reverse Mathematics (Volumes I-II)",
+            "identifier": f"https://doi.org/{v1_doi}",
+            "url": f"https://doi.org/{v1_doi}",
+        },
+        "creator": {"@type": "Person", "name": m["author"]},
+        "keywords": [
+            "categorical reverse mathematics", "lean4", "mathlib4", "formal mathematics",
+            "category theory", "topos theory", "homotopy type theory", "two-level type theory",
+            "reverse mathematics", "llms-txt", "croissant-ml",
+        ],
+        "distribution": [
+            {"@type": "DataDownload", "name": rel, "encodingFormat": mime, "contentUrl": f"{pages_base}/{rel}"}
+            for rel, mime in (
+                ("llms.txt", "text/markdown"),
+                ("ai/CAPSULE_INDEX.json", "application/json"),
+                ("ai/claims.skeleton.jsonl", "application/x-ndjson"),
+                ("ai/declarations.lean4.jsonl", "application/x-ndjson"),
+                ("ai/touchstones.yoneda.jsonl", "application/x-ndjson"),
+                ("ai/croissant.json", "application/ld+json"),
+            )
+        ],
+    }
+    jsonld_str = json.dumps(jsonld, sort_keys=True, indent=2, ensure_ascii=False).replace("</", "<\\/")
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -1663,6 +1707,11 @@ def render_index_html(payload: dict[str, Any]) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{html.escape(m['working_title'])} — Glass-Box Observatory</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="alternate" type="text/markdown" href="llms.txt">
+  <link rel="describedby" type="application/ld+json" href="ai/croissant.json">
+  <script type="application/ld+json">
+{jsonld_str}
+  </script>
 </head>
 <body>
   <header class="site-header">
@@ -1681,6 +1730,7 @@ def render_index_html(payload: dict[str, Any]) -> str:
         <span><strong>Toolchain:</strong> <code>{html.escape(m['lean_toolchain'])}</code></span>
         <span><strong>GitHub:</strong> <a href="{html.escape(m['repo_url'])}" target="_blank" rel="noopener">{html.escape(m['github_repo'])}</a></span>
         <span><strong>Standalone Lean:</strong> <a href="{html.escape(m['lean_export_branch_url'])}" target="_blank" rel="noopener"><code>lean-export</code></a>{lean_commit_note}</span>
+        <span><strong>AI Capsule:</strong> <a href="llms.txt">AI Capsule (llms.txt)</a> · <a href="ai/croissant.json">Croissant JSON-LD</a></span>
         {f'<span><strong>Zenodo Concept DOI:</strong> <a href="https://doi.org/{html.escape(m["zenodo_concept_doi"])}" target="_blank" rel="noopener">{html.escape(m["zenodo_concept_doi"])}</a></span>' if m.get("zenodo_concept_doi") else ""}
         <span><strong>Vol I DOI:</strong> <a href="https://doi.org/{html.escape(m.get('vol1_concept_doi') or m['vol1_zenodo_doi'])}" target="_blank" rel="noopener">{html.escape(m.get('vol1_concept_doi') or m['vol1_zenodo_doi'])}</a></span>
       </div>
@@ -2088,6 +2138,8 @@ def emit_observatory() -> dict[str, Any]:
     (GH_PAGES_DIR / "badges" / "observatory.svg").write_text(
         render_observatory_badge_svg(payload), encoding="utf-8"
     )
+    if emit_ai_capsule(check=False) != 0:
+        raise RuntimeError("emit_ai_capsule failed")
 
     copied_pdfs: list[str] = []
     for fname, _, _ in PDF_FILES:

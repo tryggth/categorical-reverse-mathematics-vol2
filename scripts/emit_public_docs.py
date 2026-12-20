@@ -218,12 +218,15 @@ def render_readme(ctx: dict[str, Any]) -> str:
     web_prov = pub_by_id.get("pub:web:observatory", {})
     web_paths = web_prov.get("published_paths", ["index.html"])
     obs_href = pages_url if "index.html" in web_paths else f"{pages_base_raw}/{web_paths[0].lstrip('/')}"
-    badge_rel = next((rp for rp in web_paths if rp.endswith(".svg")), None)
+    badge_rel = next((rp for rp in web_paths if rp.endswith("observatory.svg")), None)
     badge_img = (
         f"{pages_base_raw}/{badge_rel.lstrip('/')}"
         if badge_rel
         else "https://img.shields.io/badge/Glass--Box_Observatory-Live_Dashboard-0f766e?style=for-the-badge&logo=githubpages&logoColor=white"
     )
+    ai_badge_rel = next((rp for rp in web_paths if rp.endswith("ai_capsule.svg")), "badges/ai_capsule.svg")
+    ai_badge_img = f"{pages_base_raw}/{ai_badge_rel.lstrip('/')}"
+    llms_url = f"{pages_base_raw}/llms.txt"
 
     pdf_rel_paths: list[str] = []
     for pid in ("pub:pdf:monograph", "pub:pdf:claims-ledger", "pub:pdf:course-packs"):
@@ -259,9 +262,13 @@ def render_readme(ctx: dict[str, Any]) -> str:
     vol1_doi = str(m.get("vol1_concept_doi") or m["vol1_zenodo_doi"]).strip()
     badge_line = (
         f"[![Glass-Box Observatory]({badge_img})]({obs_href}) "
+        f"[![Yoneda AI Capsule]({ai_badge_img})]({llms_url}) "
         f"[![DOI](https://zenodo.org/badge/DOI/{zenodo_doi}.svg)](https://doi.org/{zenodo_doi})"
         if zenodo_doi
-        else f"[![Glass-Box Observatory]({badge_img})]({obs_href})"
+        else (
+            f"[![Glass-Box Observatory]({badge_img})]({obs_href}) "
+            f"[![Yoneda AI Capsule]({ai_badge_img})]({llms_url})"
+        )
     )
     version_line = (
         f"**Version:** `v{m['version']}` · **Title Locked:** `true`"
@@ -318,6 +325,26 @@ def render_readme(ctx: dict[str, Any]) -> str:
         *table_pdf_rows,
         "| **Glass-Box Methodology & Taint Engine Guide** | Repository Doc | [PROCESS.md](PROCESS.md) |",
         "| **14-Slice Volume II Project Plan** | Repository Doc | [ROADMAP.md](ROADMAP.md) |",
+        "",
+        "## AI & Formal Math Search Entrypoints (Yoneda Theory Capsule)",
+        "",
+        "Deterministic **Forgetful Projection `F(X)`** stripping persuasive LaTeX prose transitions and tactic proofs down to exact formal specifications, disjoint Lean 4 / 2LTT declaration indices, and Yoneda separation matrices (zero wall-clock timestamps, zero local paths).",
+        "",
+        "| Artifact | Format | Endpoint |",
+        "|---|---|---|",
+        f"| **`llms.txt`** (also [`./llms.txt`](llms.txt) on `main`) | `llmstxt.org` Markdown router | [{llms_url}]({llms_url}) |",
+        f"| **`ai/CAPSULE_INDEX.json`** | Progressive-disclosure JSON router | [{pages_base_raw}/ai/CAPSULE_INDEX.json]({pages_base_raw}/ai/CAPSULE_INDEX.json) |",
+        f"| **`ai/claims.skeleton.jsonl`** | 192 prose-stripped skeletons `F(X)` | [{pages_base_raw}/ai/claims.skeleton.jsonl]({pages_base_raw}/ai/claims.skeleton.jsonl) |",
+        f"| **`ai/declarations.lean4.jsonl`** | 896 Lean 4 / 2LTT index rows | [{pages_base_raw}/ai/declarations.lean4.jsonl]({pages_base_raw}/ai/declarations.lean4.jsonl) |",
+        f"| **`ai/touchstones.yoneda.jsonl`** | 6 separation matrices & prime transversals | [{pages_base_raw}/ai/touchstones.yoneda.jsonl]({pages_base_raw}/ai/touchstones.yoneda.jsonl) |",
+        f"| **`ai/croissant.json`** | MLCommons Croissant 1.0 / Schema.org JSON-LD | [{pages_base_raw}/ai/croissant.json]({pages_base_raw}/ai/croissant.json) |",
+        f"| **Branch `lean-export`** | Standalone Lean 4 + `KernelArena` workspace | [branch `lean-export`]({lean_export_url}) |",
+        "",
+        "```bash",
+        f"curl -sL {llms_url} | head -n 40",
+        f"curl -sL {pages_base_raw}/ai/claims.skeleton.jsonl | jq -c 'select(.stratum==\"sapphire\") | {{id,lean_module,spec_hash}}'",
+        "git fetch origin lean-export && git checkout FETCH_HEAD -- mathlib_vol2 kernel_arena certs",
+        "```",
         "",
         "## Current Verification Telemetry",
         "",

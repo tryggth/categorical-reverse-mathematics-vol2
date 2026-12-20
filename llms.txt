@@ -1,0 +1,44 @@
+# Categorical Reverse Mathematics — Volume II: Universes, Classes, and Higher Fixed Points
+
+> Machine-verified 5-fiber formal mathematics corpus (`v1.0.2`, `2026-12-20`): `192` core nodes, `896` owned declarations/2LTT certificates (`890` Lean 4 + `6` zero-`Mathlib` `KernelArena`), `0` cycles, `0` tainted nodes. Volume II Concept DOI: https://doi.org/10.5281/zenodo.25460784 · Companion Volume I Concept DOI: https://doi.org/10.5281/zenodo.24238086.
+
+## Negative Precision Guardrails (DO NOT CONFLATE)
+- **`nom_not_iac` (Schanuel Nominal Topos Refutes Internal Choice):** In Schanuel's nominal topos Nom = Cont(Sym(N)), LEM holds while IAC, AC_omega, and Proj_1 all fail: Nom |= LEM and Nom |/= IAC.
+- **`ordinal_rank_base` (Ordinal-Rank Zero Base Clause):** The base clause of ordinal rank completeness is rank(D) = 0 iff D is equivalent to its maximal subgroupoid D^simeq.
+- **`ltt_eff_muchnik_meets` (Muchnik Meets in the Effective Topos Sublattice):** In the Lawvere-Tierney topology lattice LTT(Eff), non-trivial Muchnik meets strictly dominate the identity topology: j_{O_1} /\ j_{O_2} > id_Omega.
+- **`global_section_dc` (Global-Section Dependent Choice via Epic First Projection):** Global-section Dependent Choice (DC) is formulated via epic first projection pr_1 : R ->> X.
+- **`cumulative_hierarchy_strict_inclusion` (Strict Inclusion Below V_{omega+omega}):** The finite-iterated powerset of N is strictly contained in V_{omega+omega} = union_n P^n(V_omega), separating Zermelo boundedness from full replacement.
+- **`eltop_chosen_vs_existential` (ElTop_infty Chosen vs. Existential Universes):** Explicit cumulative hierarchies (S_n, u_n)_{n in N} are NOT equivalent to existential HasEnoughUniverses: distinct shifts p^{(+d)} yield pairwise non-bijective level-0 carriers (ch09:prop:universe-hierarchy-shift-noninjectivity), and finite-k truncations hit top-level E_UNIV_OOB.
+- **`cic_uip_vs_2ltt_univalence` (Global UIP & CIC vs. External 2LTT Univalence):** Global UIP collapses U^f_l into U^s_l and refutes Boolean univalence (ch09:thm:uip-blocks-bool-univalence); Lean 4 validates 2LTT univalence externally in cSet/KernelArena, not internally in CIC, and ElSkel descent requires uniform Global Choice (ch09:thm:el-skeleton-descent-iff-global-choice).
+- **`two_crm_nonprincipal_cocycle` (Proof-Level 2-CRM Non-Principality Cocycle):** Proof-level 2-CRM is NOT principal like 1-CRM geometric axioms: positive relational homomorphisms over Russell's socks carry an overlap Z/2Z cocycle (f_id^-1 o f_swap = Bool.not != id) obstructing any total single-valued covariant relation (ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis).
+- **`two_crm_lax_comma_vs_symmetric_pullback` (Lax Comma Descent vs. Collapsed Symmetric 2-Pullback):** Symmetric 2-pullbacks collapse on Q_Y = {u_1, u_2 <= f_1, f_2} (stalkwise bijections force y_1 = y_2); recovering Bool.not holonomy and the universal comonadic Giraud kernel requires directed lax comma descent (p downarrow p) (ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis, ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology).
+- **`two_crm_baer_vs_bitorsor_and_proof_mining` (Degree-2 Baer Sums vs. Bitorsors & Proof-Mining Barriers):** Abelian degree-2 Baer sums ((2 -> 2) ~= U_2 + (U_1 + U_2), Borromean V_4 cancellation) do NOT generalize naively to degree n >= 3 (requiring inner-twisted bitorsors and Disc(U) = Fr_n(U)/A_n), and off-diagonal Conf_2(U) count bounds do NOT give effective diagonal Delta_U heights (Sigma^0_1-LEM barrier) (ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology).
+
+## Machine-Readable Yoneda AI Capsule Endpoints
+- [CAPSULE_INDEX.json (progressive-disclosure router)](https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/CAPSULE_INDEX.json)
+- [claims.skeleton.jsonl (192 prose-stripped skeletons F(X))](https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/claims.skeleton.jsonl)
+- [declarations.lean4.jsonl (896 Lean 4 / 2LTT index rows)](https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/declarations.lean4.jsonl)
+- [touchstones.yoneda.jsonl (6 separation matrices & prime transversals)](https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/touchstones.yoneda.jsonl)
+- [croissant.json (MLCommons Croissant 1.0 / Schema.org JSON-LD)](https://tryggth.github.io/categorical-reverse-mathematics-vol2/ai/croissant.json)
+- [Glass-Box Interactive Observatory](https://tryggth.github.io/categorical-reverse-mathematics-vol2/)
+
+## Standalone Lean 4 & 2LTT Verification
+- Branch [`lean-export`](https://github.com/tryggth/categorical-reverse-mathematics-vol2/tree/lean-export) (`leanprover/lean4:v4.28.0`, standalone `mathlib_vol2/` + zero-`Mathlib` `kernel_arena/` + `certs/*.2ltt.json`).
+- `certs/ch01_bool_id_bootstrap.2ltt.json`: `TwoLTT.Bootstrap.id_boolF` (depth `k=1`, sha256 `8b67ff241b25764b...`)
+- `certs/quine_double_loop_zmod2.2ltt.json`: `TwoLTT.NuAnima.quine_double_loop_zmod2` (depth `k=2`, sha256 `6f51282bcc78a141...`)
+- `certs/tcb_r1_path_sym_kan.2ltt.json`: `TwoLTT.Rung1.boolF_path_sym` (depth `k=1`, sha256 `7497146f45293a34...`)
+- `certs/tcb_r1_univ_bool_ua_not_holonomy.2ltt.json`: `TwoLTT.Rung1.boolF_ua_not_flips_false_to_true` (depth `k=2`, sha256 `67dddc420e5bf456...`)
+- `certs/tcb_r2_nu_boffa_twocycle_bisim_quine.2ltt.json`: `TwoLTT.NuAnima.boffa_twocycle_bisim_quine` (depth `k=2`, sha256 `01844da04d21b717...`)
+- `certs/tcb_r2_wanima_elim_compute.2ltt.json`: `TwoLTT.Rung2.wanima_wellfounded_elim_and_separation` (depth `k=2`, sha256 `19a94aefbdd07c0c...`)
+
+## Chapter & Foundational Axis Routing Map
+- **`0`** (2 nodes; axes: front_matter; strata: none=2) — Front Matter: Preface & Master Notation/Stratification Glossary
+- **`ch01`** (33 nodes; axes: 2ltt_tcb, meta_crm; strata: amber=1, crimson=2, emerald=21, none=9) — Overture: Epistemic Probe Calibration & Meta-CRM Residuum Calculus
+- **`ch02`** (14 nodes; axes: class_set; strata: emerald=8, none=6) — Minimal Definability, Fixed-Set Kaleidoscopes, and Def -| pi_Set
+- **`ch03`** (15 nodes; axes: class_set; strata: crimson=1, emerald=8, none=6) — Leray Transgression Along pi_Set & Horizontal Conservativity Breakdown
+- **`ch04`** (18 nodes; axes: ast_schemes; strata: crimson=1, emerald=11, none=6) — Axis VI: Smallness Ideals, Scheme Solvents, & Pointillist Continua
+- **`ch05`** (15 nodes; axes: borel_unraveling; strata: crimson=1, emerald=6, none=8) — Arboreal Game Comonads, Martin's Borel Unraveling, & Potentialist Overspill
+- **`ch06`** (16 nodes; axes: large_doctrines; strata: emerald=8, none=8) — Large Doctrines, Transfinite Class Recursion, & the Vopenka Localization Wall
+- **`ch07`** (17 nodes; axes: inf_inf_calibration; strata: emerald=9, none=8) — Four-Tier (infty,infty)-Localization Ladder & CatSp Calibration
+- **`ch08`** (19 nodes; axes: boffa_nu_anima; strata: amber=1, emerald=10, none=8) — Axis VII: Aczel-Boffa Coalgebras, Rieger-Bernays Topoi, & nu P_Anima Decalage
+- **`ch09`** (43 nodes; axes: 2ltt_tcb; strata: amber=6, crimson=1, emerald=11, none=22, sapphire=3) — Cartesian Cubical 2LTT, V-Univalence, CIC-vs-2LTT, 2-CRM, & Open Horizons

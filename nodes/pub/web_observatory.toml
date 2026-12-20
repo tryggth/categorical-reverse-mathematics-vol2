@@ -12,13 +12,32 @@ stratum = "none"
 [pub]
 channel = "gh_pages"
 sensitivity = "spec_body_and_grounding"
-published_paths = ["index.html", "data/network.json", "badges/observatory.svg"]
+published_paths = [
+  "index.html",
+  "data/network.json",
+  "badges/observatory.svg",
+  "badges/ai_capsule.svg",
+  "llms.txt",
+  "ai/CAPSULE_INDEX.json",
+  "ai/claims.skeleton.jsonl",
+  "ai/declarations.lean4.jsonl",
+  "ai/touchstones.yoneda.jsonl",
+  "ai/croissant.json"
+]
 outputs = [
   "build/gh_pages/index.html",
   "build/gh_pages/styles.css",
   "build/gh_pages/app.js",
   "build/gh_pages/data/network.json",
   "build/gh_pages/badges/observatory.svg",
+  "build/gh_pages/badges/ai_capsule.svg",
+  "build/gh_pages/llms.txt",
+  "build/gh_pages/ai/CAPSULE_INDEX.json",
+  "build/gh_pages/ai/claims.skeleton.jsonl",
+  "build/gh_pages/ai/declarations.lean4.jsonl",
+  "build/gh_pages/ai/touchstones.yoneda.jsonl",
+  "build/gh_pages/ai/croissant.json",
+  "build/crm_vol2_yoneda_ai_capsule.tar.gz",
   "build/gh_pages/.nojekyll"
 ]
 

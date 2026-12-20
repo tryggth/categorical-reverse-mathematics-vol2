@@ -12,7 +12,7 @@ stratum = "none"
 [pub]
 channel = "main_docs"
 sensitivity = "spec_and_metrics"
-outputs = ["README.md", "PROCESS.md", "ROADMAP.md", "CITATION.cff"]
+outputs = ["README.md", "PROCESS.md", "ROADMAP.md", "CITATION.cff", "llms.txt"]
 
 [edges]
 logical_dep = [
