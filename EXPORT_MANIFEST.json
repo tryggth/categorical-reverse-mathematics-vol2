@@ -3,7 +3,7 @@
   "working_title": "Categorical Reverse Mathematics \u2014 Volume II",
   "working_subtitle": "Universes, Classes, and Higher Fixed Points",
   "title_locked": true,
-  "version": "1.0.1",
+  "version": "1.0.2",
   "zenodo_concept_doi": "10.5281/zenodo.25460784",
   "lean_toolchain": "leanprover/lean4:v4.28.0",
   "vol1_zenodo_doi": "10.5281/zenodo.24238086",
