@@ -7,10 +7,10 @@ axis = "meta_crm"
 grounding_tier = "vol1_external"
 formal_pkg = "none"
 stratum = "emerald"
-cite_keys = ["Shulman08", "Shulman20", "HHLN23"]
+cite_keys = ["Shulman08", "shulman2020", "HHLN23"]
 
 [spec]
-vol1_root = "/home/tryggth2009/categorical-reverse-mathematics"
+vol1_root = "../categorical-reverse-mathematics"
 vol1_tex_anchor = "docs/categorical_reverse_mathematics.tex:790"
 vol1_label = "def:doctrinal-philosophy"
 vol1_lean_symbol = "HomotopyCRM.DoctrinalPhilosophy"
@@ -26,7 +26,7 @@ and hard obstructions W := H \\ C.
 tex = """
 \\begin{definition}[Volume~I Grounding Contract: Doctrinal Philosophy]\\label{vol1:def:doctrinal-philosophy}%
 \\lean{HomotopyCRM.DoctrinalPhilosophy}\\leanok%
-Pinned read-only to Volume~I (\\texttt{def:doctrinal-philosophy}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:790}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{Shulman08,Shulman20,HHLN23}. A \\textbf{doctrinal philosophy}\\index{Doctrinal philosophy} is a pairing $\\mathfrak{P} = (\\mathbb{D}, \\mathcal{P}, \\langle -, - \\rangle)$ together with a transition polarity $(H, C, T, K)$ on $\\mathbb{D}$ where $K \\subseteq H \\cap C$ is the non-vacuity core,
+Pinned read-only to Volume~I (\\texttt{def:doctrinal-philosophy}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:790}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{Shulman08,shulman2020,HHLN23}. A \\textbf{doctrinal philosophy}\\index{Doctrinal philosophy} is a pairing $\\mathfrak{P} = (\\mathbb{D}, \\mathcal{P}, \\langle -, - \\rangle)$ together with a transition polarity $(H, C, T, K)$ on $\\mathbb{D}$ where $K \\subseteq H \\cap C$ is the non-vacuity core,
 \\[
   T := (\\mathbb{D} \\setminus H) \\cup C \\quad (\\text{Assertoric Closure}), \\qquad
   W := H \\setminus C \\quad (\\text{Hard Obstructions}),
@@ -55,7 +55,7 @@ purpose = "Pinned read-only Volume I contract for DoctrinalPhilosophy, Assertori
 
 [[grounding.dual_pillars]]
 kind = "external_cite"
-ref = "Shulman20"
+ref = "shulman2020"
 locator = "TAC 35 (2020), §§2–4, pp. 89–136"
 purpose = "2-Chu-Dialectica pairing construction underlying doctrinal philosophies"
 

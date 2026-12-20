@@ -23,7 +23,7 @@ Calibrate across GBC subsetneq NBG subsetneq ETR subsetneq KM which axioms are n
 [body]
 tex = """
 \\begin{problem}[Volume~I Grounding Contract: Open Problem~16 --- \\texttt{prob:open-16}]\\label{vol1:prob:open-16-inf-inf-ladder}%
-Pinned read-only to Volume~I (\\texttt{prob:open-16}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:3122}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{orw2026,gepner_heine2026,goldthorpe2023,gitman2020,williams2018}. Determine the exact second-order class-theoretic thresholds along $\\mathsf{GBC} \\subsetneq \\mathsf{NBG} \\subsetneq \\mathsf{NBG}+\\mathsf{ETR}_{\\mathrm{Ord}} \\subsetneq \\mathsf{NBG}+\\mathsf{ETR} \\subsetneq \\mathsf{KM}$ governing: (1)~Postnikov and $\\omega$-invertible stabilization on locally finite-dimensional $(\\infty,\\infty)$-categories $\\mathrm{Cat}_{\\le \\omega}$; (2)~coinductive invertibility streams in $\\mathrm{Cat}^{\\mathrm{coind}}_{(\\infty,\\infty)}$; and (3)~transfinite $\\mathrm{Enr}$-iteration constructing the initial-algebra right-truncation limit $\\mathrm{Cat}^R_{(\\infty,\\infty)}$.
+Pinned read-only to Volume~I (\\texttt{prob:open-16}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:3124}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{orw2026,gepner_heine2026,goldthorpe2023,gitman2020,williams2018}. Determine the exact second-order class-theoretic thresholds along $\\mathsf{GBC} \\subsetneq \\mathsf{NBG} \\subsetneq \\mathsf{NBG}+\\mathsf{ETR}_{\\mathrm{Ord}} \\subsetneq \\mathsf{NBG}+\\mathsf{ETR} \\subsetneq \\mathsf{KM}$ governing: (1)~Postnikov and $\\omega$-invertible stabilization on locally finite-dimensional $(\\infty,\\infty)$-categories $\\mathrm{Cat}_{\\le \\omega}$; (2)~coinductive invertibility streams in $\\mathrm{Cat}^{\\mathrm{coind}}_{(\\infty,\\infty)}$; and (3)~transfinite $\\mathrm{Enr}$-iteration constructing the initial-algebra right-truncation limit $\\mathrm{Cat}^R_{(\\infty,\\infty)}$.
 \\end{problem}
 """
 
@@ -42,5 +42,5 @@ witness_scope = ""
 [[grounding.dual_pillars]]
 kind = "vol1_contract"
 ref = "prob:open-16"
-locator = "docs/categorical_reverse_mathematics.tex:3122"
+locator = "docs/categorical_reverse_mathematics.tex:3124"
 purpose = "Pinned Volume I Open Problem 16 posed as the Part III closing calibration target for Chapter 7"

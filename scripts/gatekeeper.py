@@ -383,11 +383,14 @@ def write_sync_digest(compile_report: dict[str, Any], gate_report: dict[str, Any
     lean_export_sha = pub_lock.get("lean_export_commit") or "pending"
     wi_counts = compile_report.get("work_item_counts", {})
 
+    state_tag = f"v{manifest['version']}" if str(manifest.get("version", "")).strip() else manifest["phase"]
+    title_label = "Title (Locked)" if manifest.get("title_locked") else "Working Title (Unlocked)"
+
     lines = [
-        f"[STATE: Vol II | {manifest['phase']} | Active slice: {manifest['active_slice']} | Tainted nodes: {len(tainted)}]",
+        f"[STATE: Vol II | {state_tag} | Active slice: {manifest['active_slice']} | Tainted nodes: {len(tainted)}]",
         "",
         f"- **Updated:** {dt.datetime.now(dt.timezone.utc).isoformat()}",
-        f"- **Working Title (Unlocked):** {manifest['working_title']} — *{manifest['working_subtitle']}*",
+        f"- **{title_label}:** {manifest['working_title']} — *{manifest['working_subtitle']}*",
         f"- **Volume I Read-Only Fence:** `{'PASS' if gate_report.get('fence_ok') else 'FAIL'}` (`{vol1_display} (HEAD {vol1_head})`)",
         (
             f"- **Network Graph (`build/vol2.duckdb`):** {compile_report['node_count']} nodes "
@@ -597,51 +600,65 @@ def main() -> int:
             run_index=True,
             require_zero_overfull=True,
         ),
-        "crm_vol2_claims_ledger": compile_pdf("crm_vol2_claims_ledger", None, run_index=False),
+        "crm_vol2_claims_ledger": compile_pdf(
+            "crm_vol2_claims_ledger",
+            None,
+            run_index=False,
+            require_zero_overfull=True,
+        ),
         "course_pack_ch01_probe_calibration": compile_pdf(
             "course_pack_ch01_probe_calibration",
             "course_pack_ch01_probe_calibration.tex.map.json",
             run_index=False,
+            require_zero_overfull=True,
         ),
         "course_pack_ch02_class_set_kaleidoscope": compile_pdf(
             "course_pack_ch02_class_set_kaleidoscope",
             "course_pack_ch02_class_set_kaleidoscope.tex.map.json",
             run_index=False,
+            require_zero_overfull=True,
         ),
         "course_pack_ch03_piset_transgression": compile_pdf(
             "course_pack_ch03_piset_transgression",
             "course_pack_ch03_piset_transgression.tex.map.json",
             run_index=False,
+            require_zero_overfull=True,
         ),
         "course_pack_ch04_smallness_and_schemes": compile_pdf(
             "course_pack_ch04_smallness_and_schemes",
             "course_pack_ch04_smallness_and_schemes.tex.map.json",
             run_index=False,
+            require_zero_overfull=True,
         ),
         "course_pack_ch05_borel_unraveling": compile_pdf(
             "course_pack_ch05_borel_unraveling",
             "course_pack_ch05_borel_unraveling.tex.map.json",
             run_index=False,
+            require_zero_overfull=True,
         ),
         "course_pack_ch06_large_doctrines_vopenka": compile_pdf(
             "course_pack_ch06_large_doctrines_vopenka",
             "course_pack_ch06_large_doctrines_vopenka.tex.map.json",
             run_index=False,
+            require_zero_overfull=True,
         ),
         "course_pack_ch07_inf_inf_calibration": compile_pdf(
             "course_pack_ch07_inf_inf_calibration",
             "course_pack_ch07_inf_inf_calibration.tex.map.json",
             run_index=False,
+            require_zero_overfull=True,
         ),
         "course_pack_ch08_boffa_nu_anima": compile_pdf(
             "course_pack_ch08_boffa_nu_anima",
             "course_pack_ch08_boffa_nu_anima.tex.map.json",
             run_index=False,
+            require_zero_overfull=True,
         ),
         "course_pack_ch09_cic_vs_2ltt_horizons": compile_pdf(
             "course_pack_ch09_cic_vs_2ltt_horizons",
             "course_pack_ch09_cic_vs_2ltt_horizons.tex.map.json",
             run_index=False,
+            require_zero_overfull=True,
         ),
     }
     all_pdfs_ok = all(p["passed"] for p in pdfs.values())
@@ -718,7 +735,12 @@ def main() -> int:
     compile_report = compile_network()
     manifest, guardrails, nodes_meta, symbols, receipts = load_context()
     emit_claims_ledger(manifest, guardrails, nodes_meta, receipts, audit_json)
-    pdfs["crm_vol2_claims_ledger"] = compile_pdf("crm_vol2_claims_ledger", None, run_index=False)
+    pdfs["crm_vol2_claims_ledger"] = compile_pdf(
+        "crm_vol2_claims_ledger",
+        None,
+        run_index=False,
+        require_zero_overfull=True,
+    )
     all_pdfs_ok = all(p["passed"] for p in pdfs.values())
 
     core_gates_ok = (

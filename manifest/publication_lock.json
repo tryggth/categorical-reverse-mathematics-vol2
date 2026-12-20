@@ -1,9 +1,9 @@
 {
   "schema": "vol2.publication_lock.v1",
-  "updated_at_utc": "2026-12-20T04:19:48.806817+00:00",
+  "updated_at_utc": "2026-12-20T19:13:39.975175+00:00",
   "github_repo": "tryggth/categorical-reverse-mathematics-vol2",
   "pages_url": "https://tryggth.github.io/categorical-reverse-mathematics-vol2/",
-  "lean_export_commit": "97aca046a52227f08ae32559f2067f180fbfd71a",
+  "lean_export_commit": "0d0f9028fde03317e80d7f4b52821329dca03875",
   "pub_targets": {
     "pub:branch:lean-export": {
       "cone_hash": "577adf8922afcd843e9d2e93126e3fda3b6e2ac2a903ebd063d9eac93d614896",
@@ -14,10 +14,10 @@
         "build/lean_export_stage/EXPORT_MANIFEST.json"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
+      "locked_at_utc": "2026-12-20T19:13:39.975175+00:00"
     },
     "pub:doc:repo-frontdoor": {
-      "cone_hash": "f16e95acb09c3e17215678b197fe698b176231ea8c5d431d9139985f4e81d5c9",
+      "cone_hash": "4ec7853cc02b336b4179a9dce2bfe627ef53fa7e7ddec0f932fb25717bc1fe42",
       "channel": "main_docs",
       "sensitivity": "spec_and_metrics",
       "outputs": [
@@ -27,7 +27,7 @@
         "CITATION.cff"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
+      "locked_at_utc": "2026-12-20T19:13:39.975175+00:00"
     },
     "pub:gh:issues-board": {
       "cone_hash": "ea89b0b8fd4e3f57e29140ad29c3a552226f0cf9a7ed5f83940141d32ff01b15",
@@ -38,10 +38,10 @@
         "github:issues"
       ],
       "published_paths": [],
-      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
+      "locked_at_utc": "2026-12-20T19:13:39.975175+00:00"
     },
     "pub:pdf:claims-ledger": {
-      "cone_hash": "1285565a30d7c4afd24df0bfa184f66912f0d4e966a3a90bc516edd1fed6d181",
+      "cone_hash": "d0b4395d5e2ac6bf7cef186f659c54a9baa95d9e3940a9a692181cbb27f8ba6f",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -51,10 +51,10 @@
       "published_paths": [
         "pdfs/crm_vol2_claims_ledger.pdf"
       ],
-      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
+      "locked_at_utc": "2026-12-20T19:13:39.975175+00:00"
     },
     "pub:pdf:course-packs": {
-      "cone_hash": "e7fcea568ac830aa0fac0a3a17c27cdd8471fabe1c7270c9ace14250332679f8",
+      "cone_hash": "cf7a9b8ea2235e184bec9aa7084731e8fc758d6a67c4327b7348b27e16db871d",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -88,10 +88,10 @@
         "pdfs/course_pack_ch08_boffa_nu_anima.pdf",
         "pdfs/course_pack_ch09_cic_vs_2ltt_horizons.pdf"
       ],
-      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
+      "locked_at_utc": "2026-12-20T19:13:39.975175+00:00"
     },
     "pub:pdf:monograph": {
-      "cone_hash": "5411f8abd8bbeb4e935e21c172291754272d12bb1bbadb313e4540e649939dfb",
+      "cone_hash": "7ca4413c559f796d6b9de966fc0560ee60eaffa2c7c480e9a0de3c07876397af",
       "channel": "gh_pages",
       "sensitivity": "spec_and_body",
       "outputs": [
@@ -101,10 +101,10 @@
       "published_paths": [
         "pdfs/crm_vol2_monograph.pdf"
       ],
-      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
+      "locked_at_utc": "2026-12-20T19:13:39.975175+00:00"
     },
     "pub:web:observatory": {
-      "cone_hash": "f8d1d5cfd232dabf57b43fe8fbfa6344a304797e4783414f6f20c2469308d8a4",
+      "cone_hash": "38cc90020b34399da8d73f833d2a17cdf91e8e2e238c886dc92c2bf778f9ee72",
       "channel": "gh_pages",
       "sensitivity": "spec_body_and_grounding",
       "outputs": [
@@ -120,7 +120,7 @@
         "data/network.json",
         "badges/observatory.svg"
       ],
-      "locked_at_utc": "2026-12-20T04:19:48.806817+00:00"
+      "locked_at_utc": "2026-12-20T19:13:39.975175+00:00"
     }
   },
   "milestones": {

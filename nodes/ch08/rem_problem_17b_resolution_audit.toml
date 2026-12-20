@@ -16,7 +16,7 @@ statement = "Synthesizes the joint Volume II resolution of Volume I Open Problem
 [body]
 index_entries = [
   "Hypergraph incidence matrix!Axis VII hyperset--anima grid",
-  "Quine double loop!problem 17b resolution"
+  "Quine double loop!Problem 17b resolution"
 ]
 tex = """
 \\begin{remark}[Complete Resolution Audit of Volume~I Open Problem~17 (Parts~17a and~17b)]\\label{ch08:rem:problem-17b-resolution-audit}%

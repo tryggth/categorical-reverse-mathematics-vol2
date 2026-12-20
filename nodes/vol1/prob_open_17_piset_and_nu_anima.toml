@@ -23,7 +23,7 @@ Construct a quantitative transgression differential on pi_Set (Part 17a, resolve
 [body]
 tex = """
 \\begin{problem}[Volume~I Grounding Contract: Open Problem~17 --- \\texttt{prob:open-17}]\\label{vol1:prob:open-17-piset-and-nu-anima}%
-Pinned read-only to Volume~I (\\texttt{prob:open-17}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:3126}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{felgner1971,glazer2023,felgner1976,bernays1954,rieger1957,boffa1969}. Construct a quantitative transgression differential on $\\pi_{\\mathrm{Set}}$ governing horizontal conservativity vs.\\ $\\mathsf{ZC}$ / $\\mathsf{ZFC}_{\\neg\\mathrm{Reg}}$ leakage (Part~17a, resolved in Chapter~3), and construct the d\\'ecalage functor from the terminal coalgebra $\\nu\\mathcal{P}_{\\mathrm{Anima}}$ of non-well-founded univalent multisets ($\\Omega(\\nu\\mathcal{P}_{\\mathrm{Anima}}, [q, q]) \\cong \\mathbb{Z}/2\\mathbb{Z}$) to Rieger--Bernays permutation topoi $\\mathbf{Cont}(\\mathrm{Sym}(Q_0))$ carrying Boffa twin torsors $Q_0^{\\#(2)} \\twoheadrightarrow [Q_0]^2$ (Part~17b, the target of Chapter~8).
+Pinned read-only to Volume~I (\\texttt{prob:open-17}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:3128}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{felgner1971,glazer2023,felgner1976,bernays1954,rieger1957,boffa1969}. Construct a quantitative transgression differential on $\\pi_{\\mathrm{Set}}$ governing horizontal conservativity vs.\\ $\\mathsf{ZC}$ / $\\mathsf{ZFC}_{\\neg\\mathrm{Reg}}$ leakage (Part~17a, resolved in Chapter~3), and construct the d\\'ecalage functor from the terminal coalgebra $\\nu\\mathcal{P}_{\\mathrm{Anima}}$ of non-well-founded univalent multisets ($\\Omega(\\nu\\mathcal{P}_{\\mathrm{Anima}}, [q, q]) \\cong \\mathbb{Z}/2\\mathbb{Z}$) to Rieger--Bernays permutation topoi $\\mathbf{Cont}(\\mathrm{Sym}(Q_0))$ carrying Boffa twin torsors $Q_0^{\\#(2)} \\twoheadrightarrow [Q_0]^2$ (Part~17b, the target of Chapter~8).
 \\end{problem}
 """
 
@@ -42,5 +42,5 @@ witness_scope = ""
 [[grounding.dual_pillars]]
 kind = "vol1_contract"
 ref = "prob:open-17"
-locator = "docs/categorical_reverse_mathematics.tex:3126"
+locator = "docs/categorical_reverse_mathematics.tex:3128"
 purpose = "Pinned Volume I Open Problem 17 posing Part 17b univalent nu P_Anima decalage onto Rieger-Bernays permutation topoi"

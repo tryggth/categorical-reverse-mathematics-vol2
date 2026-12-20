@@ -136,7 +136,7 @@ SECTION_TITLES = {
         "sec:joyal-moerdijk-axis-vi",
     ),
     "4.2": (
-        r"Pointillist Continua, \texorpdfstring{$\mathsf{CZF}$}{CZF} \texorpdfstring{$\Omega^X / 2^X$}{Omega^X / 2^X}, and Cohesive Adjudication",
+        r"Pointillist Continua, \texorpdfstring{$\mathsf{CZF}$}{CZF} \texorpdfstring{$\Omega^X / 2^X$}{Omega\textasciicircum X / 2\textasciicircum X}, and Cohesive Adjudication",
         "sec:pointillist-continua-czf",
     ),
     "4.3": (
@@ -180,7 +180,7 @@ SECTION_TITLES = {
         "sec:meta-barriers-vopenka-wall",
     ),
     "7.1": (
-        r"Guardrail~2 Hom-Rank Calculus and Single-Pass \texorpdfstring{$\mathsf{GBC}$}{GBC} Stabilization on \texorpdfstring{$\mathrm{Cat}_{\le \omega}$}{Cat_{<= omega}}",
+        r"Guardrail~2 Hom-Rank Calculus and Single-Pass \texorpdfstring{$\mathsf{GBC}$}{GBC} Stabilization on \texorpdfstring{$\mathrm{Cat}_{\le \omega}$}{Cat\_(<= omega)}",
         "sec:guarded-rank-cat-le-omega",
     ),
     "7.2": (
@@ -188,11 +188,11 @@ SECTION_TITLES = {
         "sec:four-tier-coinductive-dc-gc",
     ),
     "7.3": (
-        r"Transfinite \texorpdfstring{$\mathrm{Enr}$}{Enr}-Iteration Thresholds Across \texorpdfstring{$\mathsf{ETR}_{\mathrm{Ord}}$}{ETR_Ord}, \texorpdfstring{$\mathsf{ETR}$}{ETR}, and \texorpdfstring{$\mathsf{KM}$}{KM}",
+        r"Transfinite \texorpdfstring{$\mathrm{Enr}$}{Enr}-Iteration Thresholds Across \texorpdfstring{$\mathsf{ETR}_{\mathrm{Ord}}$}{ETR\_Ord}, \texorpdfstring{$\mathsf{ETR}$}{ETR}, and \texorpdfstring{$\mathsf{KM}$}{KM}",
         "sec:enr-etr-ord-km-thresholds",
     ),
     "7.4": (
-        r"Directed Categorical Spectra \texorpdfstring{$\mathbf{CatSp}$}{CatSp} and the \texorpdfstring{$\pi_{\le 0}$}{pi_{<=0}} Group-Completion Collapse Wall",
+        r"Directed Categorical Spectra \texorpdfstring{$\mathbf{CatSp}$}{CatSp} and the \texorpdfstring{$\pi_{\le 0}$}{pi\_(<=0)} Group-Completion Collapse Wall",
         "sec:directed-catsp-collapse",
     ),
     "8.1": (
@@ -909,11 +909,19 @@ def render_node_tex(
                 idx_block = "\n".join(idx_cmds)
                 tex_lines = expanded_tex.splitlines()
                 inserted = False
+                in_xltabular = False
                 for pos, ln in enumerate(tex_lines):
+                    if r"\begin{xltabular}" in ln:
+                        in_xltabular = True
+                    if r"\end{xltabular}" in ln:
+                        in_xltabular = False
                     if (
-                        r"\label{" in ln
-                        or ln.lstrip().startswith(r"\chapter")
-                        or ln.lstrip().startswith(r"\section*")
+                        not in_xltabular
+                        and (
+                            r"\label{" in ln
+                            or ln.lstrip().startswith(r"\chapter")
+                            or ln.lstrip().startswith(r"\section*")
+                        )
                     ):
                         tex_lines.insert(pos + 1, idx_block)
                         inserted = True
@@ -1010,6 +1018,15 @@ def emit_monograph(
     author = manifest["author"]
     location = manifest["location"]
     vol1_doi = manifest["vol1_zenodo_doi"]
+    title_locked = bool(manifest.get("title_locked", False))
+    version = str(manifest.get("version", "")).strip()
+    cdate = str(manifest.get("citation_date", "")).strip()
+    if title_locked and version:
+        edition_line = f"  {{\\large Edition~v{tex_escape(version)} \\quad|\\quad {tex_escape(cdate)}\\par}}"
+        colophon_ver_line = f"Version~v{tex_escape(version)} ({tex_escape(cdate)}).\\\\"
+    else:
+        edition_line = f"  {{\\large {tex_escape(manifest['phase'])} ({tex_escape(manifest['active_slice'])})\\par}}"
+        colophon_ver_line = ""
 
     lines: list[str] = [
         r"\documentclass[10pt,twoside,openright]{book}",
@@ -1046,7 +1063,7 @@ def emit_monograph(
         r"  \vspace{0.35em}",
         f"  {{\\normalsize {location}\\par}}",
         r"  \vspace{0.6em}",
-        f"  {{\\large {tex_escape(manifest['phase'])} ({tex_escape(manifest['active_slice'])})\\par}}",
+        edition_line,
         r"  \vspace*{0.05\textheight}\par}",
         r"\clearpage",
         "",
@@ -1055,6 +1072,7 @@ def emit_monograph(
         r"\begingroup\raggedright\scriptsize\setlength{\parskip}{0.15em}",
         f"\\textbf{{{title}: {subtitle}}}\\\\",
         f"By {author} ({location}). Licensed under CC BY 4.0.\\\\",
+        *([colophon_ver_line] if colophon_ver_line else []),
         f"Companion to Volume~I (Zenodo DOI: \\texttt{{{vol1_doi}}}).\\\\",
         r"Typeset in \LaTeXe\ via \texttt{pdfLaTeX} in Royal Octavo ($6.14\,\mathrm{in} \times 9.21\,\mathrm{in}$) with a Two-Package Trusted Computing Base (\texttt{KernelArena} 2LTT + \texttt{HomotopyCRMVol2} Lean~4 / \texttt{mathlib4}).",
         r"\endgroup\clearpage",
@@ -1232,7 +1250,11 @@ def emit_claims_ledger(
         r"  \vspace{0.4em}",
         r"  {\large\itshape\color{CRMBlue} Four-Part Master Claims, Two-Tier Blueprint, and Four-Color Stratum Ledger\par}",
         r"  \vspace{0.8em}",
-        f"  {{\\normalsize {tex_escape(manifest['author'])} \\quad|\\quad {tex_escape(manifest['phase'])}: {tex_escape(manifest['active_slice'])}\\par}}",
+        (
+            f"  {{\\normalsize {tex_escape(manifest['author'])} \\quad|\\quad Edition~v{tex_escape(str(manifest.get('version', '')).strip())} ({tex_escape(str(manifest.get('citation_date', '')).strip())})\\par}}"
+            if manifest.get("title_locked") and str(manifest.get("version", "")).strip()
+            else f"  {{\\normalsize {tex_escape(manifest['author'])} \\quad|\\quad {tex_escape(manifest['phase'])}: {tex_escape(manifest['active_slice'])}\\par}}"
+        ),
         r"\end{center}",
         r"\clearpage",
         r"\mainmatter",
@@ -1242,7 +1264,7 @@ def emit_claims_ledger(
             r"This ledger catalogs every claim, contract, inline benchmark, and paraphrase container "
             r"compiled from \texttt{build/vol2.duckdb} under the Two-Package TCB "
             r"(\texttt{KernelArena} 2LTT + \texttt{HomotopyCRMVol2} Lean~4) and the Five Gatekeeper "
-            r"Honesty Invariants~\cite{abramsky2022,Shulman20,kihara2023,maschio_trotta2026}."
+            r"Honesty Invariants~\cite{abramsky2022,shulman2020,kihara2023,maschio_trotta2026}."
         ),
         "",
         # PART I

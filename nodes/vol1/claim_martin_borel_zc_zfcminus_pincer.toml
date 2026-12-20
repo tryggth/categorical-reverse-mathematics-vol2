@@ -22,8 +22,8 @@ Strict Prose-Logic parity across Stratum II: true ambient subuniverses H(aleph_1
 
 [body]
 tex = """
-\\begin{remark}[Volume~I Grounding Contract: Borel Determinacy Pincer --- \\texttt{ch07:235}]\\label{vol1:claim:martin-borel-zc-zfcminus-pincer}%
-Pinned read-only to Volume~I (\\texttt{rem:martin-borel-coalgebra}, \\texttt{docs/ch07\\_sets\\_residuum.tex:235}, anchoring \\texttt{prose:ch07-sets-martin75-finite-borel-determinacy-in-zc} and \\texttt{prose:ch07-sets-friedman71-borel-determinacy-unprovable-zc})~\\cite{friedman1971,martin1975,montalban_shore2012,gitman_hamkins_johnstone2016}. Distinguishes external inheritance of Borel winning strategies in true $H(\\aleph_1), V_{\\omega+\\omega} \\subset V \\models \\mathsf{ZFC}$ from syntactic unprovability in minimal/nonstandard $\\beta$-models of $\\mathsf{ZFC}^-$ (at $\\mathbf{\\Sigma}^0_4$) and $\\mathsf{ZC}$ (at $\\mathbf{\\Sigma}^0_\\omega$), where finite levels $\\mathcal{P}^k(\\mathbb{N}) \\in \\mathcal{S}$ fail to assemble countable families $\\{\\mathcal{P}^n(\\mathbb{N})\\}_{n \\in \\mathbb{N}} \\notin \\mathcal{S}$.
+\\begin{remark}[Volume~I Grounding Contract: Borel Determinacy Pincer --- \\texttt{ch07:233--236}]\\label{vol1:claim:martin-borel-zc-zfcminus-pincer}%
+Pinned read-only to Volume~I (\\texttt{rem:martin-borel-coalgebra}, \\texttt{docs/ch07\\_sets\\_residuum.tex:233--236}, environment beginning at line~233 and text at line~235; anchoring \\texttt{prose:ch07-sets-martin75-finite-borel-determinacy-in-zc} and \\texttt{prose:ch07-sets-friedman71-borel-determinacy-unprovable-zc})~\\cite{friedman1971,martin1975,montalban_shore2012,gitman_hamkins_johnstone2016}. Distinguishes external inheritance of Borel winning strategies in true $H(\\aleph_1), V_{\\omega+\\omega} \\subset V \\models \\mathsf{ZFC}$ from syntactic unprovability in minimal/nonstandard $\\beta$-models of $\\mathsf{ZFC}^-$ (at $\\mathbf{\\Sigma}^0_4$) and $\\mathsf{ZC}$ (at $\\mathbf{\\Sigma}^0_\\omega$), where finite levels $\\mathcal{P}^k(\\mathbb{N}) \\in \\mathcal{S}$ fail to assemble countable families $\\{\\mathcal{P}^n(\\mathbb{N})\\}_{n \\in \\mathbb{N}} \\notin \\mathcal{S}$.
 \\end{remark}
 """
 
@@ -42,5 +42,5 @@ witness_scope = ""
 [[grounding.dual_pillars]]
 kind = "vol1_contract"
 ref = "rem:martin-borel-coalgebra"
-locator = "docs/ch07_sets_residuum.tex:235"
+locator = "docs/ch07_sets_residuum.tex:233-236"
 purpose = "Pinned Volume I contract enforcing Prose-Logic parity between external V-inheritance and ZFC^-/ZC unprovability"

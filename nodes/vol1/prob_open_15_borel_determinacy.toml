@@ -23,7 +23,7 @@ Extract the explicit class-level obstruction invariant Res(kappa_Det) blocking s
 [body]
 tex = """
 \\begin{problem}[Volume~I Grounding Contract: Horizon~VIII Problem~15 --- \\texttt{prob:open-15}]\\label{vol1:prob:open-15-borel-determinacy}%
-Pinned read-only to Volume~I (\\texttt{prob:open-15}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:3118}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{martin1975,friedman1971,joyal_moerdijk1995}. Extract the class-coalgebra obstruction invariant $\\mathrm{Res}(\\kappa_{\\mathrm{Det}})$ governing small strategy descent across Martin's inductive unraveling coverings in $(\\mathcal{C}, \\mathcal{S})$ along the $\\mathsf{ZFC}^-$ ($H(\\aleph_1)$ at $\\mathbf{\\Sigma}^0_4$) vs.\\ $\\mathsf{ZC}$ ($V_{\\omega+\\omega}$ at $\\mathbf{\\Sigma}^0_\\omega$) pincer.
+Pinned read-only to Volume~I (\\texttt{prob:open-15}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:3120}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{martin1975,friedman1971,joyal_moerdijk1995}. Extract the class-coalgebra obstruction invariant $\\mathrm{Res}(\\kappa_{\\mathrm{Det}})$ governing small strategy descent across Martin's inductive unraveling coverings in $(\\mathcal{C}, \\mathcal{S})$ along the $\\mathsf{ZFC}^-$ ($H(\\aleph_1)$ at $\\mathbf{\\Sigma}^0_4$) vs.\\ $\\mathsf{ZC}$ ($V_{\\omega+\\omega}$ at $\\mathbf{\\Sigma}^0_\\omega$) pincer.
 \\end{problem}
 """
 
@@ -42,5 +42,5 @@ witness_scope = ""
 [[grounding.dual_pillars]]
 kind = "vol1_contract"
 ref = "prob:open-15"
-locator = "docs/categorical_reverse_mathematics.tex:3118"
+locator = "docs/categorical_reverse_mathematics.tex:3120"
 purpose = "Pinned read-only Volume I Horizon VIII Problem 15 contract for Borel Determinacy Res(kappa_Det)"

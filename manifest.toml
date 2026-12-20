@@ -1,6 +1,7 @@
 working_title = "Categorical Reverse Mathematics — Volume II"
 working_subtitle = "Universes, Classes, and Higher Fixed Points"
-title_locked = false
+title_locked = true
+version = "1.0.0"
 author = "James F. Walters"
 location = "Port Townsend, Washington"
 license = "CC BY 4.0"
@@ -12,5 +13,5 @@ vol1_zenodo_doi = "10.5281/zenodo.24238086"
 github_repo = "tryggth/categorical-reverse-mathematics-vol2"
 pages_base_url = "https://tryggth.github.io/categorical-reverse-mathematics-vol2"
 citation_date = "2026-12-19"
-phase = "Phase 13A"
-active_slice = "ElTop_∞ & 2-CRM Proof-Cohomology Bridges + Zero-Overfull RC1 Complete (v0.13.0-rc1)"
+phase = "Phase 13B (v1.0.0 Release)"
+active_slice = "Monograph Title Locked & All 14 Slices Verified (v1.0.0)"

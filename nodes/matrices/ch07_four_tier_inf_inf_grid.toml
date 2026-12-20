@@ -38,7 +38,7 @@ sat = ["SimplyConn_Anima", "Cat_L_Postnikov", "Cat_Le_Omega", "Cat_Omega_Tier2",
 
 [[touchstones]]
 id = "BRP2_Anima"
-label = "Projective Plane Anima B(RP^2) in (Cat_{<= omega} cap Cat^L) \\ Cat^Noeth (rank 0, pi_1 = Z/2Z)"
+label = "Projective Plane Anima RP^2 in (Cat_{<= omega} cap Cat^L) \\ Cat^Noeth (rank 0, pi_1 = Z/2Z)"
 k_ast = 2
 sat = ["Cat_L_Postnikov", "Cat_Le_Omega", "Cat_Omega_Tier2", "Cat_Coind_Tier3", "Cat_R_Inductive"]
 
@@ -106,11 +106,11 @@ id = "imp_cat_l_to_noeth"
 premises = ["Cat_L_Postnikov"]
 conclusion = "Cat_Noeth"
 candidates = ["SimplyConn_Anima", "Cat_Le_Omega", "Cat_Omega_Tier2", "Cat_Coind_Tier3", "Cat_R_Inductive"]
-description = "Postnikov vs. cell-Noetherian split: S^2 and B(RP^2) are Postnikov-complete animae with infinite hom-cell towers"
+description = "Postnikov vs. cell-Noetherian split: S^2 and RP^2 are Postnikov-complete animae with infinite hom-cell towers"
 
 [[implications]]
 id = "imp_cat_l_to_simply_conn"
 premises = ["Cat_L_Postnikov"]
 conclusion = "SimplyConn_Anima"
 candidates = ["Cat_Noeth", "Cat_Le_Omega", "Cat_Omega_Tier2", "Cat_Coind_Tier3", "Cat_R_Inductive"]
-description = "Fundamental-group separation within rank-0 animae: B(RP^2) has pi_1 = Z/2Z != 0 unlike S^2"
+description = "Fundamental-group separation within rank-0 animae: RP^2 has pi_1 = Z/2Z != 0 unlike S^2"

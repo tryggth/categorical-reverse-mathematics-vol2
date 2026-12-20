@@ -16,15 +16,19 @@ index_entries = [
   "Lawvere--Tierney topologies!LTTEff@$\\mathbf{LTT}(\\mathcal{E}\\mathrm{ff})$ Kat\\v{e}tov"
 ]
 tex = """
-\\begin{table}[htbp]
-\\centering
-\\scriptsize
-\\setlength{\\tabcolsep}{2.0pt}
-\\renewcommand{\\arraystretch}{1.14}
-\\begin{tabularx}{\\textwidth}{@{}P{0.14\\textwidth}P{0.13\\textwidth}P{0.26\\textwidth}P{0.24\\textwidth}Y@{}}
+\\noindent{\\scriptsize\\setlength{\\tabcolsep}{2.0pt}\\renewcommand{\\arraystretch}{1.14}%
+\\begin{xltabular}{\\textwidth}{@{}P{0.14\\textwidth}P{0.13\\textwidth}P{0.26\\textwidth}P{0.24\\textwidth}Y@{}}
+\\caption{Chapter~9 master atlas summarizing the Four-Layer {{sym:cic}}-vs.-{{sym:twoltt-k}} obstruction sandwich, \\texttt{KernelArena} Rungs~1--3 and {{sym:cset}} soundness, the $\\mathbf{ElTop}_\\infty$ universe-hierarchy bridge, genre-signposted proof tomography, Proof-Level 2-CRM cohomology, and Volume~II's nine open horizon problems.}\\label{ch09:tab:cic-2ltt-and-volume2-atlas}\\\\
 \\toprule
 \\textbf{Layer / Frontier} & \\textbf{Stratum} & \\textbf{Formal Obstruction / Mechanism} & \\textbf{Calibrated Model / Witness} & \\textbf{Volume II Anchors} \\\\
 \\midrule
+\\endfirsthead
+\\toprule
+\\textbf{Layer / Frontier} & \\textbf{Stratum} & \\textbf{Formal Obstruction / Mechanism} & \\textbf{Calibrated Model / Witness} & \\textbf{Volume II Anchors} \\\\
+\\midrule
+\\endhead
+\\bottomrule
+\\endfoot
 Obstruction~I: {{sym:univ-f}} $\\Rightarrow$ {{sym:univ-s}} Collapse & \\textbf{Emerald} (\\texttt{[]}) & Global $\\mathsf{UIP}$ refutes Boolean swap path $\\mathtt{uaNot} \\neq \\mathtt{reflP}$ & \\texttt{InternalPathSystem}; single-level {{sym:cic}} transport impossible & {{ref:ch09:thm:uip-blocks-bool-univalence}}, {{ref:ch09:claim:kraus-dejong-2ltt-strict-cofibrations}}~\\cite{acks2023,kraus_dejong2025_2ltt} \\\\
 Obstruction~IIa: {{sym:pi0}} Pullback Defect & \\textbf{Amber} (\\texttt{Quot.sound, propext}) & $\\kappa_{{{sym:pi0}}}$ non-injective over $1 \\times^h_{{{sym:bz2}}} 1$ & ${{sym:pi0}}(1\\times^h_{{{sym:bz2}}} 1) \\simeq \\mathbf{2}$ vs.\\ $\\mathbf{1}$ & {{ref:ch09:thm:pi0-pullback-delooping-defect}} \\\\
 Obstruction~IIb: {{sym:skel-type}} Descent & \\textbf{Crimson} (\\texttt{Classical.choice}) & \\texttt{ElSkeleton\\allowbreak{}Descent} $\\iff$ \\texttt{HasGlobal\\allowbreak{}Equipollence\\allowbreak{}Rep}; erases $\\mathrm{Aut}(\\mathbf{2})$ & \\texttt{EquipollenceQuot}, \\texttt{Quotient.out}, \\texttt{EquipollenceSystem} & {{ref:ch09:thm:el-skeleton-descent-iff-global-choice}} \\\\
@@ -35,10 +39,7 @@ Proof Tomography \\& Signpost (\\S 9.5) & \\textbf{Emerald} (\\texttt{[]}) + Ben
 Proof-Level 2-CRM Bridge (\\S 9.5) & \\textbf{Emerald} (\\texttt{[]}) + Bench & $\\mathbb{Z}/2\\mathbb{Z}$ cocycle; $Q_Y$ symmetric pullback collapse; degree-$2$ Baer sum \\& $V_4$ & \\texttt{mobiusPSh}, \\texttt{baerSum}, \\texttt{sheetR/B/RB} & {{ref:ch09:thm:two-crm-nonprincipal-cocycle-and-baer-synthesis}}, {{ref:ch09:claim:two-crm-ghost-scars-and-baer-proof-cohomology}}~\\cite{moerdijk_vermeulen2000,breen2006_bitorsors} \\\\
 Nine Open Horizons (\\S 9.6) & Open Research & $\\mathbf{LTT}(\\Eff)$ Kat\\v{e}tov; $2$-Giraud; Morleyized $d_{\\mathrm{Set}}$; Class Bousfield; Goodwillie; Pro-$2$ wreath; Filter $\\mathrm{NNO}$; $2\\mathrm{LTT}$ canonicity; strictification reversal; proper-class 2-CRM & Problems~1.1, 3.1, 6.1, 7.1, 8.1, 9.1, 9.2, 9.3, 9.4 & {{ref:ch09:claim:kihara-ng-kajikawa-total-weihrauch-katetov}}, {{ref:ch01:prob:two-giraud-prototopos-nerve}}, {{ref:ch03:prob:morleyized-classifying-topos-transgression}}, {{ref:ch06:prob:class-bousfield-pi11-calibration}}, {{ref:ch07:prob:directed-catsp-goodwillie-class-calibration}}, {{ref:ch08:prob:higher-rieger-bernays-wreath-decalage}}, {{ref:ch09:prob:moerdijk-filter-nno-potentialist-top-sheaf}}, {{ref:ch09:prob:predicative-2ltt-canonicity-and-propositional-resizing}}, {{ref:ch09:prob:strictification-inaccessible-reversal}}, {{ref:ch09:prob:two-crm-class-unraveling-and-lax-descent}}~\\cite{kihara_ng2026,kajikawa_kaku_kihara_nakata2026} \\\\
 \\bottomrule
-\\end{tabularx}
-\\caption{Chapter~9 master atlas summarizing the Four-Layer {{sym:cic}}-vs.-{{sym:twoltt-k}} obstruction sandwich, \\texttt{KernelArena} Rungs~1--3 and {{sym:cset}} soundness, the $\\mathbf{ElTop}_\\infty$ universe-hierarchy bridge, genre-signposted proof tomography, Proof-Level 2-CRM cohomology, and Volume~II's nine open horizon problems.}
-\\label{ch09:tab:cic-2ltt-and-volume2-atlas}
-\\end{table}
+\\end{xltabular}\\par}
 """
 
 [edges]

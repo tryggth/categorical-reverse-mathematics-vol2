@@ -1174,6 +1174,7 @@ def compile_network() -> dict[str, Any]:
             "working_title",
             "working_subtitle",
             "title_locked",
+            "version",
             "author",
             "location",
             "license",

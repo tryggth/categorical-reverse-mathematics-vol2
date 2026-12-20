@@ -267,7 +267,12 @@ def render_readme(ctx: dict[str, Any]) -> str:
         f"> **Synced Engineering & Open-Problem Backlog:** [GitHub Issues]({repo_url}/issues) · [Milestones]({repo_url}/milestones)",
         "",
         f"> **Glass-Box 5-Fiber Formalization & Monograph Network (`{m['phase']}`)**  ",
-        f"> **Author:** {m['author']} ({m['location']}) · **License:** {m['license']} · **Working Title Locked:** `{str(m.get('title_locked', False)).lower()}`  ",
+        f"> **Author:** {m['author']} ({m['location']}) · **License:** {m['license']} · "
+        + (
+            f"**Version:** `v{m['version']}` · **Title Locked:** `true`  "
+            if m.get("title_locked") and m.get("version")
+            else f"**Working Title Locked:** `{str(m.get('title_locked', False)).lower()}`  "
+        ),
         f"> **Companion to Volume I:** `{m['vol1_root_default']} (HEAD {m['vol1_pinned_head']})` · Zenodo Concept DOI [`{m['vol1_zenodo_doi']}`](https://doi.org/{m['vol1_zenodo_doi']})",
         "",
         "Volume II is developed as a **single-network, machine-checked mathematical and monograph architecture**. Every mathematical definition, theorem, counterexample, 2LTT certificate, LaTeX section, roadmap slice, and publication sink compiles into `build/vol2.duckdb` across five orthogonal fibers (`logical_dep`, `lean_dep`, `prose_paraphrase`, `notation`, `curriculum`) with zero cycles, disjoint 1-to-1 declaration ownership, and strict separation between **formal statement integrity (`spec_hash`)** and **proof/exposition edits (`body_hash`, `grounding_hash`)**.",
@@ -558,11 +563,25 @@ def render_citation(ctx: dict[str, Any]) -> str:
     given = " ".join(author_parts[:-1])
     cdate = m.get("citation_date", "2026-11-25")
 
+    title_locked = bool(m.get("title_locked", False))
+    version = str(m.get("version", "")).strip()
+    if title_locked and version:
+        cff_message = 'If you cite this monograph or Lean 4 / 2LTT formalization, please cite this release and companion Volume I.'
+        cff_title = f'{m["working_title"]}: {m["working_subtitle"]}'
+        vol1_notes = f'Pinned companion repository at {m["vol1_root_default"]} (HEAD {m["vol1_pinned_head"]}).'
+        version_lines = [f"version: {version}"]
+    else:
+        cff_message = 'If you cite this formalization or monograph draft, please note that the working title is unlocked (title_locked = false) and also cite Volume I.'
+        cff_title = f'{m["working_title"]}: {m["working_subtitle"]} (Working Title, title_locked = false)'
+        vol1_notes = f'Pinned companion repository at {m["vol1_root_default"]} (HEAD {m["vol1_pinned_head"]}); Volume II working title_locked = false.'
+        version_lines = []
+
     return "\n".join(
         [
             "cff-version: 1.2.0",
-            'message: "If you cite this formalization or monograph draft, please note that the working title is unlocked (title_locked = false) and also cite Volume I."',
-            f'title: "{m["working_title"]}: {m["working_subtitle"]} (Working Title, title_locked = false)"',
+            f'message: "{cff_message}"',
+            f'title: "{cff_title}"',
+            *version_lines,
             "type: software",
             "authors:",
             f'  - family-names: "{family}"',
@@ -584,7 +603,7 @@ def render_citation(ctx: dict[str, Any]) -> str:
             f'      - family-names: "{family}"',
             f'        given-names: "{given}"',
             f'    doi: "{m["vol1_zenodo_doi"]}"',
-            f'    notes: "Pinned companion repository at {m["vol1_root_default"]} (HEAD {m["vol1_pinned_head"]}); Volume II working title_locked = false."',
+            f'    notes: "{vol1_notes}"',
             "",
         ]
     )

@@ -271,6 +271,7 @@ def build_network_payload() -> dict[str, Any]:
             "working_title": manifest["working_title"],
             "working_subtitle": manifest["working_subtitle"],
             "title_locked": bool(manifest.get("title_locked", False)),
+            "version": str(manifest.get("version", "")).strip(),
             "author": manifest["author"],
             "location": manifest["location"],
             "license": manifest["license"],
@@ -1671,7 +1672,7 @@ def render_index_html(payload: dict[str, Any]) -> str:
         <span>Vol I Fence: <code>{html.escape(m['vol1_root_display'])} ({html.escape(m['vol1_pinned_head'])})</code></span>
       </div>
       <h1>{html.escape(m['working_title'])}</h1>
-      <p class="subtitle">{html.escape(m['working_subtitle'])} <span class="badge stratum-none">title_locked = {str(m['title_locked']).lower()}</span></p>
+      <p class="subtitle">{html.escape(m['working_subtitle'])} {f'<span class="badge status-CLEAN">v{html.escape(m["version"])} · Title Locked</span>' if m.get('title_locked') and m.get('version') else f'<span class="badge stratum-none">title_locked = {str(m["title_locked"]).lower()}</span>'}</p>
       <div class="header-meta">
         <span><strong>Author:</strong> {html.escape(m['author'])} ({html.escape(m['location'])})</span>
         <span><strong>Toolchain:</strong> <code>{html.escape(m['lean_toolchain'])}</code></span>
@@ -2022,6 +2023,7 @@ def render_index_html(payload: dict[str, Any]) -> str:
 def render_observatory_badge_svg(payload: dict[str, Any]) -> str:
     """Render self-hosted SVG shield badge reflecting live Observatory verification telemetry."""
     metrics = payload["metrics"]
+    version = str(payload["meta"].get("version", "")).strip()
     phase = str(payload["meta"].get("phase", "")).strip()
     tainted = int(metrics.get("core_tainted", 0))
     clean = int(metrics.get("core_clean", 0))
@@ -2029,7 +2031,8 @@ def render_observatory_badge_svg(payload: dict[str, Any]) -> str:
 
     left_label = "GLASS-BOX OBSERVATORY"
     status_prefix = f"{clean}/{total} CLEAN" if tainted == 0 else f"{tainted} TAINTED"
-    right_label = f"{status_prefix} · {phase}" if phase else status_prefix
+    right_tag = f"v{version}" if version else phase
+    right_label = f"{status_prefix} · {right_tag}" if right_tag else status_prefix
     right_bg = "#0f766e" if tainted == 0 else "#b45309"
 
     left_w = 176

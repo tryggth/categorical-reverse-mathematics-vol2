@@ -8,7 +8,7 @@ axis = "large_doctrines"
 grounding_tier = "pinned_vol1"
 formal_pkg = "none"
 stratum = "emerald"
-cite_keys = ["Johnstone02", "Hyland82"]
+cite_keys = ["johnstone2002", "Hyland82"]
 
 [spec]
 vol1_root = "../categorical-reverse-mathematics"
@@ -23,7 +23,7 @@ Over Set_AC, a cocomplete elementary topos E (in particular any Grothendieck top
 [body]
 tex = """
 \\begin{theorem}[Volume~I Grounding Contract: Rectified $\\mathrm{COSHEP}$--$\\mathrm{SVC}$ Residuum --- \\texttt{thm:coshep-svc}]\\label{vol1:thm:coshep-svc}%
-Pinned read-only to Volume~I (\\texttt{thm:coshep-svc}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:1048}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{Johnstone02,Hyland82}. Over $\\mathbf{Set}_{\\mathrm{AC}}$, a Grothendieck topos $\\mathcal{E}$ validates $\\mathrm{AC}$ if and only if $\\mathcal{E}$ is Boolean, validates $\\mathrm{COSHEP}$ and $\\mathrm{SVC}_{\\mathrm{ret}}(S)$ for a retract-adequate seed $S \\in \\mathcal{E}$, and splits every externally projective cover $P \\twoheadrightarrow S$. Without Booleanness or $\\mathrm{SVC}_{\\mathrm{ret}}(S)$ splitting (as in $\\Eff$), enough regular projectives ($\\mathrm{COSHEP}$) decouples strictly from external choice and anchors Carboni--Vitale exact completions in Stratum~I.
+Pinned read-only to Volume~I (\\texttt{thm:coshep-svc}, \\texttt{docs/categorical\\_reverse\\_mathematics.tex:1048}, Zenodo DOI \\texttt{10.5281/zenodo.24238086})~\\cite{johnstone2002,Hyland82}. Over $\\mathbf{Set}_{\\mathrm{AC}}$, a Grothendieck topos $\\mathcal{E}$ validates $\\mathrm{AC}$ if and only if $\\mathcal{E}$ is Boolean, validates $\\mathrm{COSHEP}$ and $\\mathrm{SVC}_{\\mathrm{ret}}(S)$ for a retract-adequate seed $S \\in \\mathcal{E}$, and splits every externally projective cover $P \\twoheadrightarrow S$. Without Booleanness or $\\mathrm{SVC}_{\\mathrm{ret}}(S)$ splitting (as in $\\Eff$), enough regular projectives ($\\mathrm{COSHEP}$) decouples strictly from external choice and anchors Carboni--Vitale exact completions in Stratum~I.
 \\end{theorem}
 """
 

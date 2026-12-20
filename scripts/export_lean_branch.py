@@ -178,6 +178,8 @@ def build_stage() -> dict[str, Any]:
         "schema": "vol2.lean_export.v1",
         "working_title": manifest["working_title"],
         "working_subtitle": manifest["working_subtitle"],
+        "title_locked": bool(manifest.get("title_locked", False)),
+        "version": str(manifest.get("version", "")).strip(),
         "lean_toolchain": manifest["lean_toolchain"],
         "vol1_zenodo_doi": manifest["vol1_zenodo_doi"],
         "emitted_modules": emitted_modules,

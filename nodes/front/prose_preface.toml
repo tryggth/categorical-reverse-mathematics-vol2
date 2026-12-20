@@ -9,7 +9,7 @@ grounding_tier = "expository"
 formal_pkg = "none"
 stratum = "none"
 cite_keys = [
-  "Shulman20",
+  "shulman2020",
   "abramsky2022",
   "joyal_moerdijk1995",
   "williams2018",
@@ -59,7 +59,7 @@ Yet Volume~I concluded with three open frontiers in Horizon~VIII (Problems~\\ref
 Three architectural achievements anchor Volume~II and close Horizon~VIII of Volume~I:
 \\begin{enumerate}[label=\\textup{(\\arabic*)},leftmargin=2.0em]
   \\item \\textbf{Problem~15 --- Martin's Borel Unraveling Residuum (Chapter~5):} Lifting finitary game comonads~\\cite{abramsky2022} to inverse-limit class coalgebras in {{sym:ast-pair}}, Theorem~\\ref{ch05:thm:borel-unraveling-residuum-dichotomy} extracts $\\mathrm{Res}({{sym:kappa-det}})$ and proves constructively that class-level strategy synthesis succeeds unconditionally inside $\\mathcal{C}$ while Lawvere diagonalization isolates the sharp {{sym:zfc-minus}} (Power-Set breakdown at stage~$1$ / ${{sym:sigma-borel}}_4$) versus $\\mathsf{ZC}$ (Replacement breakdown at the $\\omega$-limit) pincer~\\cite{martin1975,friedman1971}, reinforced by $\\mathsf{S4}$ potentialist cut-isolation.
-  \\item \\textbf{Problem~16 --- Four-Tier $(\\infty,\\infty)$-Ladder Calibration (Chapters~6--7):} Pricing large doctrines without Grothendieck universes across ${{sym:gbc}} \\subsetneq {{sym:nbg}} \\subsetneq {{sym:etr-ord}} \\subsetneq \\mathsf{ETR} \\subsetneq {{sym:km}} \\subsetneq {{sym:vp}}$~\\cite{adamek1974,bcmr2015,orw2026,gepner_heine2026}, Theorem~\\ref{ch07:thm:cat-le-omega-gbc-zero-step-sufficiency} establishes single-pass $\\alpha = 0$ stabilization on {{sym:cat-le-omega}} inside choiceless {{sym:gbc}} (pricing the gaunt step-product phantom $\\mathcal{Q}$ in Zero-Oracle Gauge Cost), while Sections~7.2--7.4 calibrate coinductive $\\mathsf{DC}$/Global Choice splitting, transfinite $\\mathrm{Enr}$-iteration thresholds, and the directed-loop versus $\\pi_{\\le 0}$ collapse cliff in {{sym:catsp}} (Theorem~\\ref{ch07:thm:directed-loop-truncation-dichotomy}).
+  \\item \\textbf{Problem~16 --- Four-Tier $(\\infty,\\infty)$-Ladder Calibration (Chapters~6--7):} Pricing large doctrines without Grothendieck universes across ${{sym:gbc}} \\subsetneq {{sym:nbg}} \\subsetneq {{sym:etr-ord}} \\subsetneq \\mathsf{ETR} \\subsetneq {{sym:km}} \\subsetneq {{sym:vp}}$~\\cite{adamek1974,bcmr2015,orw2026,gepner_heine2026}, Theorem~\\ref{ch07:thm:cat-le-omega-gbc-zero-step-sufficiency} establishes single-pass $\\alpha = 0$ stabilization on {{sym:cat-le-omega}} inside $\\mathsf{GC}$-free {{sym:gbc}} (pricing the gaunt step-product phantom $\\mathcal{Q}$ in Zero-Oracle Gauge Cost), while Sections~7.2--7.4 calibrate coinductive $\\mathsf{DC}$/Global Choice splitting, transfinite $\\mathrm{Enr}$-iteration thresholds, and the directed-loop versus $\\pi_{\\le 0}$ collapse cliff in {{sym:catsp}} (Theorem~\\ref{ch07:thm:directed-loop-truncation-dichotomy}).
   \\item \\textbf{Problem~17 --- $\\pi_{\\mathrm{Set}}$ Transgression and $\\nu\\mathcal{P}_{\\mathrm{Anima}}$ D\\'ecalage (Chapters~3, 8, and~9):} Part~17a is resolved in Chapter~3 by Lindenbaum--Stone transgression ${{sym:dset}}$ (Theorem~\\ref{ch03:thm:piset-transgression-exactness}) and the exact $2 \\times 2$ $(\\mathrm{Replacement} \\times \\mathrm{Foundation})$ dichotomy (Theorem~\\ref{ch03:thm:two-valve-transgression-dichotomy}) unifying Felgner's $\\kappa$-closed membrane~\\cite{felgner1971} and Glazer's Hartogs--Scott leak~\\cite{glazer2023}. Part~17b is resolved across Chapters~8--9 by pairing Boffa's Quine-atom permutation topoi~\\cite{boffa1969} under Guardrail~1 (Theorem~\\ref{ch08:thm:rieger-bernays-slice-twin-vs-global-scotoma}) with a machine-checked $\\mathbb{Z}/2\\mathbb{Z}$ swap loop on {{sym:quine-pair}} in {{sym:nu-anima}}~\\cite{gylterud_stenholm_veltri2026} (Theorem~\\ref{ch09:thm:nu-anima-quine-double-loop-cert}) and an equivariant d\\'ecalage functor into {{sym:cont-sym}} (Theorem~\\ref{ch08:thm:nu-anima-rieger-bernays-decalage}).
 \\end{enumerate}
 
@@ -77,7 +77,7 @@ Every formal claim carries an explicit Two-Tier Blueprint badge (\\texttt{\\text
 
 Immediately following this Preface, the \\textbf{Master Notation and Foundational Stratification Glossary} indexes every closed-world symbol macro, set- and class-theoretic rung, operational currency, and verification stratum used throughout the monograph. The main text then unfolds across an Overture and four Parts:
 \\begin{itemize}[leftmargin=1.8em]
-  \\item \\textbf{Overture (Chapter~1):} Upgrades Volume~I's doctrinal philosophies into a calibrated epistemic probe calculus~\\cite{Shulman20}, proving the Scotoma--Pareto Trichotomy (Theorem~\\ref{ch01:thm:scotoma-pareto-trichotomy}), intrinsic $0$-Giraud representation (Theorem~\\ref{ch01:thm:zero-giraud-representation}), and quasi-isometric Morita Resource Interleaving (Theorem~\\ref{ch01:thm:morita-resource-interleaving}) across four Operational Currencies.
+  \\item \\textbf{Overture (Chapter~1):} Upgrades Volume~I's doctrinal philosophies into a calibrated epistemic probe calculus~\\cite{shulman2020}, proving the Scotoma--Pareto Trichotomy (Theorem~\\ref{ch01:thm:scotoma-pareto-trichotomy}), intrinsic $0$-Giraud representation (Theorem~\\ref{ch01:thm:zero-giraud-representation}), and quasi-isometric Morita Resource Interleaving (Theorem~\\ref{ch01:thm:morita-resource-interleaving}) across four Operational Currencies.
   \\item \\textbf{Part~I (Chapters~2--3):} Analyzes the class--set projection {{sym:piset}}, establishing the coreflective adjunction ${{sym:def-functor}} \\dashv {{sym:piset}}$ (Theorem~\\ref{ch02:thm:def-left-adjoint-coreflection}), Williams's fixed-set kaleidoscope~\\cite{williams2018} (Theorem~\\ref{ch02:thm:williams-fixed-set-kaleidoscope}), and horizontal transgression ${{sym:dset}}$ (Theorems~\\ref{ch03:thm:piset-transgression-exactness} and~\\ref{ch03:thm:two-valve-transgression-dichotomy}).
   \\item \\textbf{Part~II (Chapters~4--5):} Dissects Axis~VI inside {{sym:ast-pair}}, equating Replacement with covariant powerset descent (Theorem~\\ref{ch04:thm:replacement-iff-covariant-powerset}), exposing Waterhouse's {{sym:fpqc}} smallness escape (Theorem~\\ref{ch04:thm:waterhouse-fpqc-smallness-escape}), and closing Problem~15 via Borel unraveling and potentialist overspill (Chapter~5).
   \\item \\textbf{Part~III (Chapters~6--7):} Calibrates universe-free $2$-categorical and $(\\infty,\\infty)$-categorical doctrines from Stratum~I exact completions through Ad\\'amek chains (Theorem~\\ref{ch06:thm:adamek-chain-initial-algebra-calibration}) and the Vop\\v{e}nka localization wall (Theorem~\\ref{ch06:thm:orthogonality-reflector-vopenka-equivalence}) to Problem~16's four-tier ladder and {{sym:catsp}} (Chapter~7).
@@ -98,7 +98,7 @@ curriculum = []
 
 [[edges.prose_paraphrase]]
 target_id = "vol1:def:doctrinal-philosophy"
-locked_spec_hash = "262565cd6aa5e2be3467bf68fb4f54b3dff521a4fd07a3e152ef209a05afcad7"
+locked_spec_hash = "ed17b360153269aea4c6b54c4123590ef6db891af97438581a33bdea26eb6e6d"
 scope_note = "Preface anchor to Volume I doctrinal philosophy framework"
 
 [[edges.prose_paraphrase]]
